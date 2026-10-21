@@ -10,11 +10,11 @@ flowchart LR
     N3["👤 N3"]
 
     %% ===== Généralisations (héritage) =====
-    N1 -.-> Technician
-    N2 -.-> Technician
-    N3 -.-> Technician
-    Technician -.-> Employee
-    LeadDirector -.-> Employee
+    N1 <-.- Technician
+    N2 <-.- Technician
+    N3 <-.- Technician
+    Technician <-.- Employee
+    LeadDirector <-.- Employee
 
     %% ===== Système =====
     subgraph Systeme["Système de gestion de tickets"]
