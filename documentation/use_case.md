@@ -14,7 +14,6 @@ flowchart LR
     N2 -.-> Technician
     N3 -.-> Technician
     Technician -.-> Employee
-    Admin -.-> Employee
     LeadDirector -.-> Employee
 
     %% ===== Système =====
@@ -36,6 +35,7 @@ flowchart LR
     Employee --- ChangeTicketLevel
     Admin --- CreateAccounts
     Admin --- ModifyAccounts
+    Admin --- Login
     Technician --- ChangeTicketState
     Technician --- ModifyTicketContent
     N1 --- CreateTicket
