@@ -1,5 +1,5 @@
 ```mermaid
-classdiagram
+classDiagram
   class Ticket {
     -TicketType type
   }
@@ -8,7 +8,7 @@ classdiagram
     <<enumeration>>
   }
 
-  note "The sector is a list that can be changed by admin"
+  note for PoolN2 "The sector is a list that can be changed by admin"
   class PoolN2 {
     -secteur
   }
