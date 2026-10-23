@@ -1,0 +1,101 @@
+﻿using MainWpfApp.Commands;
+using MainWpfApp.Model;
+using MainWpfApp.Service;
+using System.Collections.ObjectModel;
+using System.Windows;
+using System.Windows.Input;
+
+namespace MainWpfApp.ViewModels
+{
+    public class LoginVM : BaseVM
+    {
+        #region Fields
+
+        private readonly INavigationService _navigation;
+
+        private readonly MainVM _main;
+
+        #region Inputs
+
+        private string _nameInput;
+        public string NameInput
+        {
+            get => _nameInput;
+            set
+            {
+                if (_nameInput != value)
+                {
+                    _nameInput = value;
+                    OnPropertyChanged(nameof(NameInput));
+                    (LoginCommand as RelaisCommande)?.RaiseCanExecuteChanged();
+                }
+            }
+        }
+
+        private string _pwdInput;
+        public string PwdInput
+        {
+            get => _pwdInput;
+            set
+            {
+                if (_pwdInput != value)
+                {
+                    _pwdInput = value;
+                    OnPropertyChanged(nameof(PwdInput));
+                    (LoginCommand as RelaisCommande)?.RaiseCanExecuteChanged();
+                }
+            }
+        }
+
+        #endregion
+
+        #region Commands
+        
+        public ICommand GoToCreateAccount { get; }
+        public ICommand LoginCommand { get; }
+
+        #endregion
+
+        #region Error Handling
+
+        private string _errorMessage;
+        public string ErrorMessage
+        {
+            get => _errorMessage;
+            set
+            {
+                _errorMessage = value;
+                OnPropertyChanged(nameof(ErrorMessage));
+                OnPropertyChanged(nameof(HasError));
+            }
+        }
+
+        public bool HasError => !string.IsNullOrWhiteSpace(ErrorMessage);
+
+        #endregion
+
+        #endregion
+
+        public LoginVM(INavigationService navigation, MainVM main)
+        {
+            _navigation = navigation;
+
+            _main = main;
+            LoginCommand = new RelaisCommande(Login, CanLogin);
+            GoToCreateAccount= new RelaisCommande(() =>{});
+
+        }
+
+        #region Login Logic
+
+        private bool CanLogin()
+        {
+            return !string.IsNullOrWhiteSpace(NameInput)
+                && !string.IsNullOrWhiteSpace(PwdInput);
+        }
+
+        private void Login() => throw new NotImplementedException("Login logic not implemented yet.");
+
+        #endregion
+    }
+}

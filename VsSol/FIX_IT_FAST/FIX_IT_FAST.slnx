@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="MainAPIApp/MainAPIApp.csproj" />
+  <Project Path="MainWpfApp/MainWpfApp.csproj" />
+</Solution>
