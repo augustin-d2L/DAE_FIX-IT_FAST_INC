@@ -1,51 +1,52 @@
 ```mermaid
 flowchart LR
-    %% ===== Acteurs =====
+    %% ===== Actors =====
     Employee["👤 Employee"]
-    Technician["👤 Technician"]
     Admin["👤 Admin"]
-    LeadDirector["👤 Lead Director"]
+    TeamLead["👤 Team Lead"]
+    Technician["👤 Technician"]
     N1["👤 N1"]
     N2["👤 N2"]
     N3["👤 N3"]
 
-    %% ===== Généralisations (héritage) =====
-    N1 -.-> Technician
-    N2 -.-> Technician
-    N3 -.-> Technician
-    Technician -.-> Employee
-    LeadDirector -.-> Employee
+    %% ===== Generalizations (solid arrow = "is a") =====
+    N1 --> Technician
+    N2 --> Technician
+    N3 --> Technician
+    Technician --> Employee
+    TeamLead --> Employee
+    Admin --> Employee
 
-    %% ===== Système =====
-    subgraph Systeme["Système de gestion de tickets"]
+    %% ===== System =====
+    subgraph System["Ticket management system"]
         direction TB
         Login(["Log in"])
-        CreateAccounts(["Create accounts"])
-        ModifyAccounts(["Modify accounts"])
+        SearchTickets(["Search and view tickets"])
+        ManageAccounts(["Manage employee accounts (create, edit, reset password)"])
+        ManageSettings(["Manage statuses and urgency levels"])
         CreateTicket(["Create a ticket"])
-        ModifyTicketContent(["Modify a ticket's content"])
-        TakeTicketFromPool(["Take a ticket from the pool"])
-        AssignTicket(["Assign ticket to a person"])
-        ChangeTicketLevel(["Change the level of a ticket"])
-        ChangeTicketState(["Change the state of a ticket"])
+        FindCustomer(["Find or create a customer"])
+        TakeTicket(["Take a ticket from a pool"])
+        UpdateTicket(["Add notes and change ticket state"])
+        ChangeLevel(["Escalate or de-escalate a ticket"])
+        AssignTicket(["Assign a ticket to a technician"])
+        ChangeUrgency(["Change ticket urgency"])
     end
 
     %% ===== Associations =====
     Employee --- Login
-    Employee --- ChangeTicketLevel
-    Admin --- CreateAccounts
-    Admin --- ModifyAccounts
-    Admin --- Login
-    Technician --- ChangeTicketState
-    Technician --- ModifyTicketContent
+    Employee --- SearchTickets
+    Admin --- ManageAccounts
+    Admin --- ManageSettings
+    Technician --- UpdateTicket
+    Technician --- ChangeLevel
     N1 --- CreateTicket
-    N2 --- TakeTicketFromPool
-    N3 --- TakeTicketFromPool
-    LeadDirector --- AssignTicket
+    N2 --- TakeTicket
+    N3 --- TakeTicket
+    TeamLead --- AssignTicket
+    TeamLead --- ChangeUrgency
+    TeamLead --- ChangeLevel
 
-    %% ===== Styles =====
-    classDef actor fill:#f4f4f4,stroke:#333,stroke-width:1px
-    classDef usecase fill:#e8f1ff,stroke:#3b6fb6,stroke-width:1px
-    class Employee,Technician,Admin,LeadDirector,N1,N2,N3 actor
-    class Login,CreateAccounts,ModifyAccounts,CreateTicket,ModifyTicketContent,TakeTicketFromPool,AssignTicket,ChangeTicketLevel,ChangeTicketState usecase
+    %% ===== Include =====
+    CreateTicket -.->|«include»| FindCustomer
 ```
