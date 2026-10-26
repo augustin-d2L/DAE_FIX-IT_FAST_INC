@@ -1,4 +1,4 @@
-﻿using MainWpfApp.ViewModels;
+﻿using MainApp.ViewModels;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 using System.Windows.Input;
 using System.Windows.Media.Animation;
 
-namespace MainWpfApp.Service
+namespace MainApp.Services
 {
     #region Interface de Navigation 
 
