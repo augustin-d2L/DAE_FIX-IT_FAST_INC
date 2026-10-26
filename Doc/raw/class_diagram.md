@@ -2,64 +2,122 @@
 
 classDiagram
 
+ %% User
   class PermissionType {
     <<enumeration>>
   }
-
-  class TicketType {
+  
+  class LogAction {
     <<enumeration>>
+  }
+  class TicketLog {
+  + date : DateTime
+  + type : LogAction
+}
+  
+  class District {
+    + title:string
+  }
+  
+    class Role {
+    + name:string
+    + Role(string name, List~PermissionType~ permissions)
+    + hasPermission(PermissionType permission) : bool
+  }
+  
+    class RoleConfiguration {
+    + void Configure(EntityTypeBuilder~Role~ builder)
+    - void SeedUsers(EntityTypeBuilder~Role~ builder)
+  }
+ 
+  
+    class User {
+    - isAdmin:bool
+    + email:string
+    + User(string email, bool isAdmin)
+    + hasPermission(PermissionType permission) : bool
+  }
+  
+    class UserConfiguration {
+    + void Configure(EntityTypeBuilder~User~ builder)
+    - void SeedUsers(EntityTypeBuilder~User~ builder)
+  }
+  
+  class IdentityUser {
+    <<interface>>
+  }
+  
+  class IEntityTypeConfiguration {
+    <<interface>>
+  }
+  
+
+ %% Ticket
+  class TicketUrgency {
+    + TicketUrgency(string name)
+    + name:string
   }
 
   class TicketStatus {
-    <<enumeration>>
+    + TicketStatus(string name)
+    + name:string
   }
 
-  class Role {
-    -List~PermissionType~ permissions
+   class Ticket {
+    + id:int
+    + title:String
+    + description:string
+    + createdAt:DateTime
+    + updatedAt:DateTime
+    + level :int
   }
-  
-  class RoleConfiguration {
-    +  public void Configure(EntityTypeBuilder~Role~ builder)
-    - private void SeedUsers(EntityTypeBuilder~Role~ builder)
-  }
-  
-  class UserConfiguration {
-    +  public void Configure(EntityTypeBuilder~User~ builder)
-    - private void SeedUsers(EntityTypeBuilder~User~ builder)
-  }
-
-  class IEntityTypeConfiguration~IdentityRole~ {
-    <<interface>>
+  %% Company
+  class Client {
+    + Client(string name)
+    + name:string
   }
   
-   class IEntityTypeConfiguration~IdentityRole~ {
-    <<interface>>
-  }
-
-
-  class User
-
-  class Technician {
-    -Ticket ticket
-  }
-
-  class Ticket {
-    -UUID id
-    -TicketType type
-  }
-
-  class PoolN2 {
-    -sector
-  }
-  note for PoolN2 "The sector is a list that can be changed by admin"
-
-  class PoolN3
-
-  Role ..|> IEntityTypeConfiguration
-
-  User --> Role
-  Role --> PermissionType
-  Ticket --> TicketType
-  Ticket --> TicketStatus
+  class Company {
+    + Company(string name, string address, List~CompanyDomain~ domains)
+    + name:string
+    + address:string
+    + HasDomain(string domain)
+    }
     
+    class CompanyDomain {
+    + CompanyDomain(string domain)
+    + domain:string
+  }
+
+ %% Services
+ class TicketService {
+    + GetAllTickets()
+    + SearchTicket(int level, string district, string TicketUrgency, string status)
+    + CreateTicket(Ticket ticket)
+    + EditTicket(int id,Ticket ticket)
+    + AssignTicket(Ticket ticket,User user)
+    + SetTicketStatus(int id,TicketStatus status)
+    + SetTicketUrgency(int id,TicketUrgency Urgency) 
+ }
+
+%% Associations
+  RoleConfiguration ..|> IEntityTypeConfiguration
+  Role "*" --> "*" PermissionType
+  User ..|> IdentityUser
+  UserConfiguration ..|> IEntityTypeConfiguration
+  User "*" --> "*" Role
+  User "0..*" --> "0..*" District
+  
+  Ticket "*" --> "1" TicketUrgency
+  Ticket "*" --> "1" TicketStatus
+  Ticket "*" --> "1" Client
+  Ticket "*" --> "0..1" User : assignedTo
+  Ticket "0..n" --> "0..1" District
+  
+  TicketLog "*" --> "1" Ticket
+  TicketLog "*" --> "1" User
+  TicketLog "*" --> "1" LogAction
+  
+  Client "*" --> "1" Company
+  Company --> CompanyDomain
 ```
