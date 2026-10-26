@@ -1,12 +1,12 @@
-﻿using MainWpfApp.Commands;
-using MainWpfApp.Model;
-using MainWpfApp.Service;
+﻿using MainApp.Helpers.Commands;
+using MainApp.Models;
+using MainApp.Services;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Windows;
 using System.Windows.Input;
 
-namespace MainWpfApp.ViewModels
+namespace MainApp.ViewModels
 {
     public class MainVM : BaseVM
     {
@@ -21,9 +21,6 @@ namespace MainWpfApp.ViewModels
         #endregion
 
         #region Project Properties
-
-        public Participant? _user = null;
-        public Participant? User => _user;
 
         #endregion
 

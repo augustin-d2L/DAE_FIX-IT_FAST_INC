@@ -1,6 +1,6 @@
 ﻿using System.Windows.Input;
 
-namespace MainWpfApp.Commands
+namespace MainApp.Helpers.Commands
 {
     public class RelaisCommandeParametre : ICommand
     {
