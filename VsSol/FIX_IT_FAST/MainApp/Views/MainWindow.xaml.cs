@@ -1,4 +1,4 @@
-﻿using MainWpfApp.ViewModels;
+﻿using MainApp.ViewModels;
 using System.ComponentModel;
 using System.Text;
 using System.Windows;
@@ -11,7 +11,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace MainWpfApp.Views
+namespace MainApp.Views
 {
     /// <summary>
     /// Interaction logic for MainWindow.xaml

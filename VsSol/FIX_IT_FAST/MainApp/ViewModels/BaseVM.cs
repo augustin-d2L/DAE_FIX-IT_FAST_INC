@@ -1,7 +1,7 @@
 ﻿
 using System.ComponentModel;
 
-namespace MainWpfApp.ViewModels
+namespace MainApp.ViewModels
 {
     public class BaseVM : INotifyPropertyChanged
     {
