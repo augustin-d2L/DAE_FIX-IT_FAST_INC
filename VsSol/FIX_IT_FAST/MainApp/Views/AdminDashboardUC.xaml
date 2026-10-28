@@ -1,0 +1,164 @@
+<UserControl
+    x:Class="MainApp.Views.AdminDashboardUC"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:MainApp.Views"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    d:DesignHeight="650"
+    d:DesignWidth="1000"
+    mc:Ignorable="d">
+
+    <!--  Fond de la page  -->
+    <Border>
+        <Border.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Offset="0" Color="#F0EFFF" />
+                <GradientStop Offset="0.5" Color="#FAF0FF" />
+                <GradientStop Offset="1" Color="#EFF6FF" />
+            </LinearGradientBrush>
+        </Border.Background>
+
+        <Grid Margin="32">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="20" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="16" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="16" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <!--#region Header : titre, sous-titre et déconnexion-->
+            <Grid Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <TextBlock
+                    FontFamily="Segoe UI Light"
+                    FontSize="26"
+                    Foreground="#2D2D3A"
+                    Text="Tableau de bord — Administrateur" />
+
+                <Button
+                    Grid.Column="1"
+                    VerticalAlignment="Top"
+                    Content="Déconnexion"
+                    Style="{StaticResource SecondaryButton}" />
+
+                <TextBlock
+                    Grid.Row="1"
+                    Grid.ColumnSpan="2"
+                    Margin="0,4,0,0"
+                    FontSize="13"
+                    Foreground="#9898B8"
+                    Text="Vue d'ensemble du centre d'appels et gestion du système" />
+            </Grid>
+            <!--#endregion-->
+
+            <!--#region Stat cards : Ouverts / En retard / Résolus aujourd'hui-->
+            <Grid Grid.Row="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="20" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="20" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Border
+                    Padding="18"
+                    Background="White"
+                    CornerRadius="16"
+                    Effect="{StaticResource CardShadow}">
+                    <Grid>
+                        <Label Content="BILLETS OUVERTS" Style="{StaticResource LabelStyle}" />
+                        <TextBlock
+                            HorizontalAlignment="Right"
+                            Foreground="#7C6FF7"
+                            Style="{StaticResource ValueStyle}"
+                            Text="47" />
+                    </Grid>
+                </Border>
+
+                <Border
+                    Grid.Column="2"
+                    Padding="18"
+                    Background="White"
+                    CornerRadius="16"
+                    Effect="{StaticResource CardShadow}">
+                    <Grid>
+                        <Label Content="EN RETARD" Style="{StaticResource LabelStyle}" />
+                        <TextBlock
+                            HorizontalAlignment="Right"
+                            Foreground="#E05A5A"
+                            Style="{StaticResource ValueStyle}"
+                            Text="6" />
+                    </Grid>
+                </Border>
+
+                <Border
+                    Grid.Column="4"
+                    Padding="18"
+                    Background="White"
+                    CornerRadius="16"
+                    Effect="{StaticResource CardShadow}">
+                    <Grid>
+                        <Label Content="RÉSOLUS AUJOURD'HUI" Style="{StaticResource LabelStyle}" />
+                        <TextBlock
+                            HorizontalAlignment="Right"
+                            Foreground="#4CAF50"
+                            Style="{StaticResource ValueStyle}"
+                            Text="19" />
+                    </Grid>
+                </Border>
+            </Grid>
+            <!--#endregion-->
+
+            <!--#region Raccourcis de gestion-->
+            <WrapPanel Grid.Row="4">
+                <Button
+                    Margin="0,0,10,0"
+                    Content="👥 Gérer les employés"
+                    Style="{StaticResource SecondaryButton}" />
+                <Button
+                    Margin="0,0,10,0"
+                    Content="🏷️ Statuts &amp; niveaux d'urgence"
+                    Style="{StaticResource SecondaryButton}" />
+                <Button
+                    Content="🔍 Rechercher des billets"
+                    Style="{StaticResource SecondaryButton}" />
+            </WrapPanel>
+            <!--#endregion-->
+
+            <!--#region Liste des billets récents-->
+            <Border
+                Grid.Row="6"
+                Padding="24,20"
+                Background="White"
+                CornerRadius="16"
+                Effect="{StaticResource CardShadow}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Label
+                        Grid.Row="0"
+                        Margin="0,0,0,6"
+                        Content="BILLETS RÉCENTS"
+                        Style="{StaticResource LabelStyle}" />
+                </Grid>
+            </Border>
+            <!--#endregion-->
+
+        </Grid>
+    </Border>
+</UserControl>
