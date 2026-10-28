@@ -61,7 +61,7 @@ sequenceDiagram
     tl ->> app : Open team dashboard
     activate app
     app ->> db : Get tickets of the lead's level
-    app -->> tl : Show tickets (unassigned, in progress, late)
+    app -->> tl : Show tickets (unassigned, assigned, in progress, late)
 
     loop For each ticket to manage
         tl ->> app : Select a ticket
