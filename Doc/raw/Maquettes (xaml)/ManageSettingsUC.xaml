@@ -1,0 +1,241 @@
+<UserControl
+    x:Class="MainApp.Views.ManageSettingsUC"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    d:DesignHeight="620"
+    d:DesignWidth="950"
+    mc:Ignorable="d">
+
+    <Border>
+        <Border.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Offset="0" Color="#F0EFFF" />
+                <GradientStop Offset="0.5" Color="#FAF0FF" />
+                <GradientStop Offset="1" Color="#EFF6FF" />
+            </LinearGradientBrush>
+        </Border.Background>
+
+        <Grid Margin="32,28,32,28">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="20" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <!--#region  Header  -->
+            <Border Grid.Row="0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        FontFamily="Segoe UI Light"
+                        FontSize="26"
+                        Foreground="#2D2D3A"
+                        Text="Statuts &amp; niveaux d'urgence" />
+
+                    <Button
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        VerticalAlignment="Top"
+                        Content="Retour"
+                        Style="{StaticResource SecondaryButton}" />
+
+                    <TextBlock
+                        Grid.Row="1"
+                        Grid.Column="0"
+                        Grid.ColumnSpan="2"
+                        Margin="0,4,0,0"
+                        FontSize="13"
+                        Foreground="#9898B8"
+                        Text="Chaque valeur est bilingue (FR / EN)" />
+                </Grid>
+            </Border>
+            <!--#endregion-->
+
+            <Grid Grid.Row="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="20" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!--#region  Colonne gauche : Statuts  -->
+                <Border
+                    Padding="24,20"
+                    Background="White"
+                    CornerRadius="16"
+                    Effect="{StaticResource CardShadow}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <Label
+                            Grid.Row="0"
+                            Margin="0,0,0,8"
+                            Content="STATUTS DE BILLET"
+                            Style="{StaticResource LabelStyle}" />
+
+                        <StackPanel Grid.Row="1">
+                            <Grid MinHeight="36">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="150" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" VerticalAlignment="Center" Text="Nouveau" />
+                                <TextBlock Grid.Column="1" VerticalAlignment="Center" Text="New" />
+                            </Grid>
+                            <Border Height="1" Background="#F0F0F5" />
+                            <Grid MinHeight="36">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="150" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" VerticalAlignment="Center" Text="En cours" />
+                                <TextBlock Grid.Column="1" VerticalAlignment="Center" Text="In progress" />
+                            </Grid>
+                            <Border Height="1" Background="#F0F0F5" />
+                            <Grid MinHeight="36">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="150" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" VerticalAlignment="Center" Text="En attente" />
+                                <TextBlock Grid.Column="1" VerticalAlignment="Center" Text="Pending" />
+                            </Grid>
+                            <Border Height="1" Background="#F0F0F5" />
+                            <Grid MinHeight="36">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="150" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" VerticalAlignment="Center" Text="Résolu" />
+                                <TextBlock Grid.Column="1" VerticalAlignment="Center" Text="Resolved" />
+                            </Grid>
+                        </StackPanel>
+
+                        <!--  Ajouter un statut  -->
+                        <Grid Grid.Row="2" Margin="0,14,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="8" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="8" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <TextBox Style="{StaticResource InputStyle}" Tag="Nom (FR)" />
+                            <TextBox Grid.Column="2" Style="{StaticResource InputStyle}" Tag="Name (EN)" />
+                            <Button
+                                Grid.Column="4"
+                                Content="➕ Ajouter"
+                                Style="{StaticResource SecondaryButton}" />
+                        </Grid>
+                    </Grid>
+                </Border>
+                <!--#endregion-->
+
+                <!--#region  Colonne droite : Niveaux d'urgence  -->
+                <Border
+                    Grid.Column="2"
+                    Padding="24,20"
+                    Background="White"
+                    CornerRadius="16"
+                    Effect="{StaticResource CardShadow}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <Label
+                            Grid.Row="0"
+                            Margin="0,0,0,8"
+                            Content="NIVEAUX D'URGENCE"
+                            Style="{StaticResource LabelStyle}" />
+
+                        <StackPanel Grid.Row="1">
+                            <Grid MinHeight="36">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="30" />
+                                    <ColumnDefinition Width="120" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="0" Width="14" Height="14" VerticalAlignment="Center" Background="#4CAF50" CornerRadius="7" />
+                                <TextBlock Grid.Column="1" VerticalAlignment="Center" Text="Basse" />
+                                <TextBlock Grid.Column="2" VerticalAlignment="Center" Text="Low" />
+                            </Grid>
+                            <Border Height="1" Background="#F0F0F5" />
+                            <Grid MinHeight="36">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="30" />
+                                    <ColumnDefinition Width="120" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="0" Width="14" Height="14" VerticalAlignment="Center" Background="#7C6FF7" CornerRadius="7" />
+                                <TextBlock Grid.Column="1" VerticalAlignment="Center" Text="Normale" />
+                                <TextBlock Grid.Column="2" VerticalAlignment="Center" Text="Medium" />
+                            </Grid>
+                            <Border Height="1" Background="#F0F0F5" />
+                            <Grid MinHeight="36">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="30" />
+                                    <ColumnDefinition Width="120" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="0" Width="14" Height="14" VerticalAlignment="Center" Background="#E09A3E" CornerRadius="7" />
+                                <TextBlock Grid.Column="1" VerticalAlignment="Center" Text="Élevée" />
+                                <TextBlock Grid.Column="2" VerticalAlignment="Center" Text="High" />
+                            </Grid>
+                            <Border Height="1" Background="#F0F0F5" />
+                            <Grid MinHeight="36">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="30" />
+                                    <ColumnDefinition Width="120" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="0" Width="14" Height="14" VerticalAlignment="Center" Background="#E05A5A" CornerRadius="7" />
+                                <TextBlock Grid.Column="1" VerticalAlignment="Center" Text="Critique" />
+                                <TextBlock Grid.Column="2" VerticalAlignment="Center" Text="Critical" />
+                            </Grid>
+                        </StackPanel>
+
+                        <!--  Ajouter un niveau d'urgence  -->
+                        <Grid Grid.Row="2" Margin="0,14,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="8" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="8" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <TextBox Style="{StaticResource InputStyle}" Tag="Nom (FR)" />
+                            <TextBox Grid.Column="2" Style="{StaticResource InputStyle}" Tag="Name (EN)" />
+                            <Button
+                                Grid.Column="4"
+                                Content="➕ Ajouter"
+                                Style="{StaticResource SecondaryButton}" />
+                        </Grid>
+                    </Grid>
+                </Border>
+                <!--#endregion-->
+
+            </Grid>
+        </Grid>
+    </Border>
+</UserControl>
