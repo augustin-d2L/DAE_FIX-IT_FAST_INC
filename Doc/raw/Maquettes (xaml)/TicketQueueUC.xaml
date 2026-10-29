@@ -1,0 +1,155 @@
+<UserControl
+    x:Class="MainApp.Views.TicketQueueUC"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    d:DesignHeight="320"
+    d:DesignWidth="780"
+    mc:Ignorable="d">
+
+    <!--
+        Maquette statique d'une file de billets (aucune donnée liée — table dessinée à la main avec Grid + Border).
+        Repris tel quel dans AdminDashboardUC, TeamLeadDashboardUC, SearchTicketsUC et N1WorkspaceUC.
+    -->
+
+    <StackPanel>
+
+        <!--  En-tête des colonnes  -->
+        <Grid Margin="0,0,0,6">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="45" />
+                <ColumnDefinition Width="95" />
+                <ColumnDefinition Width="200" />
+                <ColumnDefinition Width="130" />
+                <ColumnDefinition Width="100" />
+                <ColumnDefinition Width="120" />
+                <ColumnDefinition Width="90" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Grid.Column="0" Style="{StaticResource ColumnHeaderTextStyle}" Text="#" />
+            <TextBlock Grid.Column="1" Style="{StaticResource ColumnHeaderTextStyle}" Text="Urgence" />
+            <TextBlock Grid.Column="2" Style="{StaticResource ColumnHeaderTextStyle}" Text="Titre" />
+            <TextBlock Grid.Column="3" Style="{StaticResource ColumnHeaderTextStyle}" Text="Client" />
+            <TextBlock Grid.Column="4" Style="{StaticResource ColumnHeaderTextStyle}" Text="Statut" />
+            <TextBlock Grid.Column="5" Style="{StaticResource ColumnHeaderTextStyle}" Text="Assigné à" />
+            <TextBlock Grid.Column="6" Style="{StaticResource ColumnHeaderTextStyle}" Text="Créé le" />
+            <TextBlock Grid.Column="7" Style="{StaticResource ColumnHeaderTextStyle}" Text="Action" />
+        </Grid>
+
+        <Border Height="1" Background="#F0F0F5" />
+
+        <!--  Ligne 1  -->
+        <Grid MinHeight="40">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="45" />
+                <ColumnDefinition Width="95" />
+                <ColumnDefinition Width="200" />
+                <ColumnDefinition Width="130" />
+                <ColumnDefinition Width="100" />
+                <ColumnDefinition Width="120" />
+                <ColumnDefinition Width="90" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Grid.Column="0" VerticalAlignment="Center" Text="1042" />
+            <Border Grid.Column="1" VerticalAlignment="Center" Background="#E05A5A" Style="{StaticResource BadgeStyle}">
+                <TextBlock Style="{StaticResource BadgeTextStyle}" Text="CRITIQUE" />
+            </Border>
+            <TextBlock Grid.Column="2" VerticalAlignment="Center" Text="Imprimante réseau hors ligne" />
+            <TextBlock Grid.Column="3" VerticalAlignment="Center" Text="Marc Dubé" />
+            <Border Grid.Column="4" VerticalAlignment="Center" Background="#4A90E2" Style="{StaticResource BadgeStyle}">
+                <TextBlock Style="{StaticResource BadgeTextStyle}" Text="NOUVEAU" />
+            </Border>
+            <TextBlock Grid.Column="5" VerticalAlignment="Center" Text="— non assigné —" />
+            <TextBlock Grid.Column="6" VerticalAlignment="Center" Text="28 oct" />
+            <Button Grid.Column="7" HorizontalAlignment="Left" Content="Ouvrir" Style="{StaticResource TernaryButton}" />
+        </Grid>
+        <Border Height="1" Background="#F0F0F5" />
+
+        <!--  Ligne 2  -->
+        <Grid MinHeight="40">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="45" />
+                <ColumnDefinition Width="95" />
+                <ColumnDefinition Width="200" />
+                <ColumnDefinition Width="130" />
+                <ColumnDefinition Width="100" />
+                <ColumnDefinition Width="120" />
+                <ColumnDefinition Width="90" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Grid.Column="0" VerticalAlignment="Center" Text="1041" />
+            <Border Grid.Column="1" VerticalAlignment="Center" Background="#E09A3E" Style="{StaticResource BadgeStyle}">
+                <TextBlock Style="{StaticResource BadgeTextStyle}" Text="ÉLEVÉE" />
+            </Border>
+            <TextBlock Grid.Column="2" VerticalAlignment="Center" Text="Lenteur du logiciel de facturation" />
+            <TextBlock Grid.Column="3" VerticalAlignment="Center" Text="Alpha Logistique" />
+            <Border Grid.Column="4" VerticalAlignment="Center" Background="#7C6FF7" Style="{StaticResource BadgeStyle}">
+                <TextBlock Style="{StaticResource BadgeTextStyle}" Text="EN COURS" />
+            </Border>
+            <TextBlock Grid.Column="5" VerticalAlignment="Center" Text="Léa Boucher" />
+            <TextBlock Grid.Column="6" VerticalAlignment="Center" Text="27 oct" />
+            <Button Grid.Column="7" HorizontalAlignment="Left" Content="Ouvrir" Style="{StaticResource TernaryButton}" />
+        </Grid>
+        <Border Height="1" Background="#F0F0F5" />
+
+        <!--  Ligne 3  -->
+        <Grid MinHeight="40">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="45" />
+                <ColumnDefinition Width="95" />
+                <ColumnDefinition Width="200" />
+                <ColumnDefinition Width="130" />
+                <ColumnDefinition Width="100" />
+                <ColumnDefinition Width="120" />
+                <ColumnDefinition Width="90" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Grid.Column="0" VerticalAlignment="Center" Text="1038" />
+            <Border Grid.Column="1" VerticalAlignment="Center" Background="#7C6FF7" Style="{StaticResource BadgeStyle}">
+                <TextBlock Style="{StaticResource BadgeTextStyle}" Text="NORMALE" />
+            </Border>
+            <TextBlock Grid.Column="2" VerticalAlignment="Center" Text="Accès refusé au partage réseau" />
+            <TextBlock Grid.Column="3" VerticalAlignment="Center" Text="Boréal Systèmes" />
+            <Border Grid.Column="4" VerticalAlignment="Center" Background="#E09A3E" Style="{StaticResource BadgeStyle}">
+                <TextBlock Style="{StaticResource BadgeTextStyle}" Text="EN ATTENTE" />
+            </Border>
+            <TextBlock Grid.Column="5" VerticalAlignment="Center" Text="Simon Gagné" />
+            <TextBlock Grid.Column="6" VerticalAlignment="Center" Text="25 oct" />
+            <Button Grid.Column="7" HorizontalAlignment="Left" Content="Ouvrir" Style="{StaticResource TernaryButton}" />
+        </Grid>
+        <Border Height="1" Background="#F0F0F5" />
+
+        <!--  Ligne 4  -->
+        <Grid MinHeight="40">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="45" />
+                <ColumnDefinition Width="95" />
+                <ColumnDefinition Width="200" />
+                <ColumnDefinition Width="130" />
+                <ColumnDefinition Width="100" />
+                <ColumnDefinition Width="120" />
+                <ColumnDefinition Width="90" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Grid.Column="0" VerticalAlignment="Center" Text="1035" />
+            <Border Grid.Column="1" VerticalAlignment="Center" Background="#4CAF50" Style="{StaticResource BadgeStyle}">
+                <TextBlock Style="{StaticResource BadgeTextStyle}" Text="BASSE" />
+            </Border>
+            <TextBlock Grid.Column="2" VerticalAlignment="Center" Text="Souris sans fil ne s'allume plus" />
+            <TextBlock Grid.Column="3" VerticalAlignment="Center" Text="Nordika Finance" />
+            <Border Grid.Column="4" VerticalAlignment="Center" Background="#4CAF50" Style="{StaticResource BadgeStyle}">
+                <TextBlock Style="{StaticResource BadgeTextStyle}" Text="RÉSOLU" />
+            </Border>
+            <TextBlock Grid.Column="5" VerticalAlignment="Center" Text="Ève Caron" />
+            <TextBlock Grid.Column="6" VerticalAlignment="Center" Text="24 oct" />
+            <Button Grid.Column="7" HorizontalAlignment="Left" Content="Ouvrir" Style="{StaticResource TernaryButton}" />
+        </Grid>
+
+    </StackPanel>
+</UserControl>

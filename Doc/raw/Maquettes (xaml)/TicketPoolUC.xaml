@@ -1,0 +1,100 @@
+<UserControl
+    x:Class="MainApp.Views.TicketPoolUC"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:MainApp.Views"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    d:DesignHeight="600"
+    d:DesignWidth="1000"
+    mc:Ignorable="d">
+
+    <!--
+        Partagé par N2 (pool par département -> filtre visible) et N3 (un seul pool -> filtre caché).
+        Maquette statique : le filtre est montré ici tel qu'il apparaît pour un technicien N2.
+    -->
+
+    <Border>
+        <Border.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Offset="0" Color="#F0EFFF" />
+                <GradientStop Offset="0.5" Color="#FAF0FF" />
+                <GradientStop Offset="1" Color="#EFF6FF" />
+            </LinearGradientBrush>
+        </Border.Background>
+
+        <Grid Margin="32">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="20" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <!--#region Header-->
+            <Grid Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="260" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <TextBlock
+                    FontFamily="Segoe UI Light"
+                    FontSize="26"
+                    Foreground="#2D2D3A"
+                    Text="Pool N2" />
+
+                <!--  Filtre par département, visible seulement pour N2  -->
+                <ComboBox
+                    Grid.Column="1"
+                    VerticalAlignment="Top"
+                    Style="{StaticResource ComboBoxStyle}">
+                    <ComboBoxItem Content="Tous les départements" IsSelected="True" />
+                    <ComboBoxItem Content="Serveurs" />
+                    <ComboBoxItem Content="Réseaux / Télécommunication" />
+                    <ComboBoxItem Content="Bases de données" />
+                    <ComboBoxItem Content="Applicatifs" />
+                </ComboBox>
+
+                <Button
+                    Grid.Column="2"
+                    VerticalAlignment="Top"
+                    Content="Déconnexion"
+                    Style="{StaticResource SecondaryButton}" />
+
+                <TextBlock
+                    Grid.Row="1"
+                    Grid.ColumnSpan="3"
+                    Margin="0,4,0,0"
+                    FontSize="13"
+                    Foreground="#9898B8"
+                    Text="Billets escaladés en attente d'un technicien" />
+            </Grid>
+            <!--#endregion-->
+
+            <Border
+                Grid.Row="2"
+                Padding="24,20"
+                Background="White"
+                CornerRadius="16"
+                Effect="{StaticResource CardShadow}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Label
+                        Grid.Row="0"
+                        Margin="0,0,0,6"
+                        Content="EN ATTENTE"
+                        Style="{StaticResource LabelStyle}" />
+                    <local:TicketQueueUC Grid.Row="1" />
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</UserControl>
