@@ -1,8 +1,11 @@
-﻿<UserControl x:Class="MainApp.Views.CreateTicket"
+﻿<UserControl x:Class="MainApp.Views.CreateTicketUC"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+    xmlns:vm="clr-namespace:MainApp.ViewModels"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             d:DataContext="{d:DesignInstance Type=vm:CreateTicketVM}"
+             
              xmlns:local="clr-namespace:MainApp.Views"
              mc:Ignorable="d" 
              >
@@ -182,8 +185,7 @@
                             <ToggleButton
                             HorizontalAlignment="Left"
                             Content="➕ Nouveau client"
-                            Cursor="Hand"
-                            Style="{StaticResource SecondaryButton}" />
+                            Cursor="Hand"/>
 
                             <StackPanel Margin="0,12,0,0">
                                 <Label Content="NOM DU CLIENT" Style="{StaticResource LabelStyle}" />
