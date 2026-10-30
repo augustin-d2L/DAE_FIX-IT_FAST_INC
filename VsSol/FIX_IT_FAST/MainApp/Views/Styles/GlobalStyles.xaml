@@ -364,4 +364,45 @@
 
     <!--#endregion-->
 
+    <!--#region place holder pour Input classique -->
+    <Style x:Key="PlaceholderTextBox" 
+           TargetType="TextBox"
+           BasedOn="{StaticResource InputStyle}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TextBox">
+                    <Grid>
+                        <!-- The underlying text editor host -->
+                        <Border x:Name="Border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                Padding="{TemplateBinding Padding}">
+                            <ScrollViewer x:Name="PART_ContentHost" Focusable="false" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/>
+                        </Border>
+
+                        <!-- The Placeholder Layer -->
+                        <TextBlock x:Name="PlaceholderHelp"
+                                   Text="{TemplateBinding Tag}"
+                                   Foreground="DarkGray"
+                                   IsHitTestVisible="False"
+                                   VerticalAlignment="Center"
+                                   Margin="5,0,0,0"
+                                   Visibility="Collapsed"/>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <!-- Show placeholder only when Text is empty -->
+                        <Trigger Property="Text" Value="">
+                            <Setter TargetName="PlaceholderHelp" Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                        <Trigger Property="Text" Value="{x:Null}">
+                            <Setter TargetName="PlaceholderHelp" Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <!--#endregion-->
+
 </ResourceDictionary>
