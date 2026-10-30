@@ -50,8 +50,8 @@
                                 Grid.Row="0"
                                 Grid.Column="1"
                                 VerticalAlignment="Top"
-                                Command="{Binding GoToCreateAccount}"
-                                Content="Pas de compte ?"
+                                Command="{Binding QuitCommand}"
+                                Content="Quitter"
                                 Style="{StaticResource SecondaryButton}" />
                         </Grid>
                     </Border>

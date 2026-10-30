@@ -43,9 +43,9 @@ namespace MainApp.ViewModels
 
         }
 
-        public bool Close()
+        public bool Close(bool promptToSave)
         {
-            if (!(_navigation.CurrentView is LoginVM || _navigation.CurrentView == null))
+            if (_navigation.CurrentView is LoginVM || _navigation.CurrentView == null)
             {
                 var result = MessageBox.Show(
                "Voulez-vous enregistrer avant de quitter?",
@@ -60,7 +60,7 @@ namespace MainApp.ViewModels
                     //close (nothing to do /save for now)
                     return true;
             }
-            
+
             return true;
         }
 
