@@ -28,7 +28,7 @@ namespace MainApp.Views
         {
             if (DataContext is MainVM vm)
             {
-                bool canClose = vm.Close();
+                bool canClose = vm.Close(true);
                 if (!canClose)
                     e.Cancel = true;
             }

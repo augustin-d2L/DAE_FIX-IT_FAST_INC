@@ -53,6 +53,7 @@ namespace MainApp.ViewModels
         
         public ICommand GoToCreateAccount { get; }
         public ICommand LoginCommand { get; }
+        public ICommand QuitCommand { get; }
 
         #endregion
 
@@ -82,6 +83,11 @@ namespace MainApp.ViewModels
 
             _main = main;
             LoginCommand = new RelaisCommande(Login, CanLogin);
+            
+            QuitCommand = new RelaisCommande(() =>
+            {
+                Application.Current.MainWindow?.Close();
+            });
 
             GoToCreateAccount = new RelaisCommande(() =>
             {
