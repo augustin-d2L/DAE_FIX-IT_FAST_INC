@@ -37,4 +37,3 @@ namespace MainApp.ViewModels
 
     }
 }
-}
