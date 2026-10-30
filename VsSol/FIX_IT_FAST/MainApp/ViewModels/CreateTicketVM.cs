@@ -15,6 +15,18 @@ namespace MainApp.ViewModels
 
         private readonly MainVM _main;
 
+        #region Ticket Properties
+
+        private string _ticketTitle;
+        public string TicketTitle
+        {
+            get => _ticketTitle; 
+            set { _ticketTitle = value; }
+        }
+
+
+        #endregion
+
         #region Commands
 
         public ICommand GoToX { get; }
