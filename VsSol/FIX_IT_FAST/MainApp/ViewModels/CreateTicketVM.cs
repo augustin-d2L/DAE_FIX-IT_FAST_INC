@@ -29,7 +29,7 @@ namespace MainApp.ViewModels
 
         #region Commands
 
-        public ICommand GoToX { get; }
+        public ICommand GoToBackCommand { get; }
 
         #endregion
 
@@ -40,9 +40,9 @@ namespace MainApp.ViewModels
             _navigation = navigation;
 
             _main = main;
-            GoToX = new RelaisCommande(() =>
+            GoToBackCommand = new RelaisCommande(() =>
             {
-                _navigation.NavigateToX();
+                _navigation.NavigateToDashboard();
             });
         }
 
