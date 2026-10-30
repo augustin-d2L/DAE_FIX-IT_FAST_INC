@@ -12,10 +12,22 @@ namespace MainApp.Models
         public DateTime CreatedAt { get; set; }
         public DateTime UpdatedAt { get; set; }
         public int Level { get; set; }
+        public bool IsEdited { get; set; }
+
 
         public int ClientId { get; set; }
-        public Client client { get; set; }
+        public Client Client { get; set; }
 
-        
+        public int TicketStatusId { get; set; }
+        public TicketStatus TicketStatus { get; set; }
+        public int TicketUrgencyId { get; set; }
+        public TicketUrgency TicketUrgency { get; set; }
+
+        public int? DistrictId { get; set; }
+        public District? District { get; set; }
+
+        public int? UserId { get; set; }
+        public User? User { get; set; }
+
     }
 }
