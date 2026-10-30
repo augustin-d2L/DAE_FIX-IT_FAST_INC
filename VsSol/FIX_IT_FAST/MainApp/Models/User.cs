@@ -4,7 +4,7 @@ using System.Text;
 
 namespace MainApp.Models
 {
-    internal class User
+    public class User
     {
     }
 }

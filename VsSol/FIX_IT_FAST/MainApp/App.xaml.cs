@@ -45,6 +45,8 @@ namespace MainApp
                     // 4. Register your ViewModels (Replacing your old Controllers)
                     services.AddTransient<MainVM>();
                 })
+
+
                 .Build();
         }
 
@@ -52,6 +54,9 @@ namespace MainApp
         {
             // Start the application hosting services background infrastructure
             await AppHost!.StartAsync();
+
+           
+
 
             // Pull MainWindow out of the DI container with its dependencies already injected
             var mainWindow = AppHost.Services.GetRequiredService<MainWindow>();
