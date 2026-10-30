@@ -21,6 +21,7 @@ namespace MainApp.Services
         void NavigateToLogin();
         
         void NavigateToMainWindow();
+        void NavigateToDashboard();
 
         void NavigateToX();
     }
@@ -60,6 +61,11 @@ namespace MainApp.Services
         {
             //Restart completely TODO le faire en effacant old MainVM ?
             CurrentView = null;
+
+        }
+        public void NavigateToDashboard()
+        {
+            CurrentView = new DashboardVM(this, _main);
 
         }
 

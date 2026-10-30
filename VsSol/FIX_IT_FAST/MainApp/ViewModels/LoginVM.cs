@@ -85,7 +85,7 @@ namespace MainApp.ViewModels
 
             GoToCreateAccount = new RelaisCommande(() =>
             {
-                _navigation.NavigateToX();
+                _navigation.NavigateToDashboard();
             });
 
         }
@@ -98,7 +98,11 @@ namespace MainApp.ViewModels
                 && !string.IsNullOrWhiteSpace(PwdInput);
         }
 
-        private void Login() => throw new NotImplementedException("Login logic not implemented yet.");
+        private void Login()
+        {
+            MessageBox.Show($"Login not implemented yet. Going to dashboard without verification.");
+            _navigation.NavigateToDashboard();
+        }
 
         #endregion
     }
