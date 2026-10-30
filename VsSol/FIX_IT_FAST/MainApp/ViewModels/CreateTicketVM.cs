@@ -7,7 +7,7 @@ using System.Windows.Input;
 
 namespace MainApp.ViewModels
 {
-    internal class CreateTicketVM
+    internal class CreateTicketVM : BaseVM
     {
         #region Fields
 
@@ -28,8 +28,10 @@ namespace MainApp.ViewModels
             _navigation = navigation;
 
             _main = main;
-            GoToX = new RelaisCommande(() => { });
-
+            GoToX = new RelaisCommande(() =>
+            {
+                _navigation.NavigateToX();
+            });
         }
 
 
