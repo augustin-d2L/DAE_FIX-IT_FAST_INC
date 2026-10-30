@@ -82,7 +82,11 @@ namespace MainApp.ViewModels
 
             _main = main;
             LoginCommand = new RelaisCommande(Login, CanLogin);
-            GoToCreateAccount= new RelaisCommande(() =>{});
+
+            GoToCreateAccount = new RelaisCommande(() =>
+            {
+                _navigation.NavigateToX();
+            });
 
         }
 

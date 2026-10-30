@@ -33,8 +33,8 @@ namespace MainApp
                     // 1. Fetch your MySQL connection string from appsettings.json
                     var connectionString = context.Configuration.GetConnectionString("DefaultConnection");
 
-                    // 2. Add your EF Core ActivityContext like a web API template
-                    services.AddDbContext<ActivityContext>(options =>
+                    // 2. Add your EF Core AppDbContext like a web API template
+                    services.AddDbContext<AppDbContext>(options =>
                     {
                         options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString));
                     });
