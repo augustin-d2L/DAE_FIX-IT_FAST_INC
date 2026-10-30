@@ -17,7 +17,7 @@ namespace MainApp.ViewModels
 
         #region Commands
 
-        public ICommand GoToX { get; }
+        public ICommand CreateTicketCommand { get; }
 
         #endregion
 
@@ -28,9 +28,9 @@ namespace MainApp.ViewModels
             _navigation = navigation;
 
             _main = main;
-            GoToX = new RelaisCommande(() =>
+            CreateTicketCommand = new RelaisCommande(() =>
             {
-                _navigation.NavigateToX();
+                _navigation.NavigateToCreateTicket();
             });
         }
 

@@ -16,9 +16,9 @@ namespace MainApp.Views
     /// <summary>
     /// Logique d'interaction pour CreateTicket.xaml
     /// </summary>
-    public partial class CreateTicket : UserControl
+    public partial class CreateTicketUC : UserControl
     {
-        public CreateTicket()
+        public CreateTicketUC()
         {
             InitializeComponent();
         }
