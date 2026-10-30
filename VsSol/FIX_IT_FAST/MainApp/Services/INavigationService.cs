@@ -22,6 +22,7 @@ namespace MainApp.Services
         
         void NavigateToMainWindow();
         void NavigateToDashboard();
+        void NavigateToCreateTicket();
 
         void NavigateToX();
     }
@@ -73,6 +74,11 @@ namespace MainApp.Services
         {
             //CurrentView = new XVM(this, _main);
             throw new NotImplementedException("Navigation vers X n'est pas encore implémentée");
+        }
+
+        public void NavigateToCreateTicket()
+        {
+            CurrentView = new CreateTicketVM(this, _main);
         }
         #endregion
     }
