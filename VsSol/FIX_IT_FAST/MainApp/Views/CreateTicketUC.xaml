@@ -50,6 +50,7 @@
                         Grid.Row="0"
                         Grid.Column="1"
                         VerticalAlignment="Top"
+                        Command="{Binding GoToBackCommand}"
                         Content="Retour"
                         Style="{StaticResource SecondaryButton}" />
 

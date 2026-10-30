@@ -16,9 +16,9 @@ namespace MainApp.Views
     /// <summary>
     /// Logique d'interaction pour TicketDetail.xaml
     /// </summary>
-    public partial class TicketDetail : UserControl
+    public partial class TicketDetailUC : UserControl
     {
-        public TicketDetail()
+        public TicketDetailUC()
         {
             InitializeComponent();
         }

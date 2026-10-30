@@ -3,6 +3,7 @@ using MainApp.Services;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Windows;
 using System.Windows.Input;
 
 namespace MainApp.ViewModels
@@ -18,6 +19,7 @@ namespace MainApp.ViewModels
         #region Commands
 
         public ICommand CreateTicketCommand { get; }
+        public ICommand LogoutCommand { get; }
 
         #endregion
 
@@ -31,6 +33,13 @@ namespace MainApp.ViewModels
             CreateTicketCommand = new RelaisCommande(() =>
             {
                 _navigation.NavigateToCreateTicket();
+            });
+
+            LogoutCommand = new RelaisCommande(() =>
+            {
+                MessageBox.Show("Logout logic not implemented yet.");
+                    //main.User = null
+                _navigation.NavigateToLogin();
             });
         }
 
