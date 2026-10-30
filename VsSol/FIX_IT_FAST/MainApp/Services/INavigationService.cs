@@ -19,6 +19,10 @@ namespace MainApp.Services
         BaseVM CurrentView { get; }
         
         void NavigateToLogin();
+        
+        void NavigateToMainWindow();
+
+        void NavigateToX();
     }
 
     #endregion
@@ -59,6 +63,11 @@ namespace MainApp.Services
 
         }
 
+        public void NavigateToX()
+        {
+            //CurrentView = new XVM(this, _main);
+            throw new NotImplementedException("Navigation vers X n'est pas encore implémentée");
+        }
         #endregion
     }
 }
