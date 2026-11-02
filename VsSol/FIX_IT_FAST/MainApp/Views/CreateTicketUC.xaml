@@ -102,8 +102,9 @@
                                 Padding="10"
                                 VerticalContentAlignment="Top"
                                 AcceptsReturn="True"
-                                Style="{StaticResource InputStyle}"
-                                Text="L'imprimante réseau du 3e étage ne répond plus depuis ce matin."
+                                Style="{StaticResource PlaceholderTextBox}"
+                                Tag="Entrez la description du billet"
+                                Text="{Binding TicketDescription, UpdateSourceTrigger=PropertyChanged}"
                                 TextWrapping="Wrap" />
 
                                 <Border
@@ -112,13 +113,10 @@
                                 Background="#F0F0F5" />
 
                                 <Label Content="DÉPARTEMENT (SI ESCALADE REQUISE)" Style="{StaticResource LabelStyle}" />
-                                <ComboBox Margin="0,8,0,0" Style="{StaticResource ComboBoxStyle}">
-                                    <ComboBoxItem Content="Aucune — résolu par N1" IsSelected="True" />
-                                    <ComboBoxItem Content="Serveurs" />
-                                    <ComboBoxItem Content="Réseaux / Télécommunication" />
-                                    <ComboBoxItem Content="Bases de données" />
-                                    <ComboBoxItem Content="Applicatifs" />
-                                </ComboBox>
+                                <ComboBox Margin="0,8,0,0"
+                                          ItemsSource="{Binding TicketTypes, UpdateSourceTrigger=PropertyChanged}" 
+                                          DisplayMemberPath="Name"/>
+                                <!--Style="{StaticResource ComboBoxStyle}" remettre le style pour le momemt probleme affichage-->
                             </StackPanel>
 
                             <Button
@@ -126,7 +124,8 @@
                             Margin="0,16,0,0"
                             HorizontalAlignment="Stretch"
                             Content="✓  Créer le billet"
-                            Style="{StaticResource PrimaryButton}" />
+                            Style="{StaticResource PrimaryButton}"
+                            Command="{Binding CreateTicketCommand}"/>
                         </Grid>
                     </Border>
                     <!--#endregion-->
