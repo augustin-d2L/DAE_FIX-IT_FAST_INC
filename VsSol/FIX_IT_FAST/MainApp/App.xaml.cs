@@ -1,22 +1,24 @@
-﻿using MainApp.Data.Context; 
-using MainApp.ViewModels;       
-using MainApp.Views;         
+﻿
+using MainApp.Data.Context;
+using MainApp.Models;
+using MainApp.Services;
+using MainApp.ViewModels;
+using MainApp.Views;
+
+using Microsoft.AspNetCore.DataProtection;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+
 using System;
-using System.IO;
 using System.Windows;
 
 namespace MainApp
 {
-    /// <summary>
-    /// Interaction logic for App.xaml
-    /// </summary>
     public partial class App : Application
     {
-        // Expose the hosting container globally to resolve services if needed
         public static IHost? AppHost { get; private set; }
 
         public App()
@@ -24,55 +26,121 @@ namespace MainApp
             AppHost = Host.CreateDefaultBuilder()
                 .ConfigureAppConfiguration((context, config) =>
                 {
-                    // Tells the host to look for appsettings.json where the executable runs
                     config.SetBasePath(AppContext.BaseDirectory);
-                    config.AddJsonFile("appsettings.json", optional: false, reloadOnChange: true);
+
+                    config.AddJsonFile(
+                        "appsettings.json",
+                        optional: false,
+                        reloadOnChange: true
+                    );
                 })
                 .ConfigureServices((context, services) =>
                 {
-                    // 1. Fetch your MySQL connection string from appsettings.json
-                    var connectionString = context.Configuration.GetConnectionString("DefaultConnection");
+                    // 1. Configuration MySQL
+                    var connectionString = context.Configuration
+                        .GetConnectionString("DefaultConnection")
+                        ?? throw new InvalidOperationException(
+                            "Chaîne de connexion manquante.");
 
-                    // 2. Add your EF Core AppDbContext like a web API template
                     services.AddDbContext<AppDbContext>(options =>
                     {
-                        options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString));
+                        options.UseMySql(
+                            connectionString,
+                            ServerVersion.AutoDetect(connectionString)
+                        );
                     });
 
-                    // 3. Register your UI windows (Views)
+                    // 2. Protection des données Identity
+                    // Corrige l'erreur IDataProtectionProvider
+                    services.AddDataProtection();
+
+                    // 3. Configuration ASP.NET Core Identity
+                    services.AddIdentityCore<User>(options =>
+                    {
+                        // Règles de mot de passe
+                        options.Password.RequireDigit = true;
+                        options.Password.RequireLowercase = true;
+                        options.Password.RequireUppercase = true;
+                        options.Password.RequireNonAlphanumeric = true;
+                        options.Password.RequiredLength = 8;
+
+                        // Adresse courriel unique
+                        options.User.RequireUniqueEmail = true;
+
+                        // Verrouillage après plusieurs échecs
+                        options.Lockout.DefaultLockoutTimeSpan =
+                            TimeSpan.FromMinutes(5);
+
+                        options.Lockout.MaxFailedAccessAttempts = 5;
+
+                        options.Lockout.AllowedForNewUsers = true;
+                    })
+                    .AddEntityFrameworkStores<AppDbContext>()
+                    .AddDefaultTokenProviders();
+
+                    // 4. Service d'authentification
+                    services.AddScoped<AuthService>();
+
+                    // 5. Fenêtre principale
                     services.AddSingleton<MainWindow>();
 
-                    // 4. Register your ViewModels (Replacing your old Controllers)
+                    // 6. ViewModels
                     services.AddTransient<MainVM>();
+
+                    // LoginVM est créé par NavigationService.
                 })
-
-
                 .Build();
         }
 
         protected override async void OnStartup(StartupEventArgs e)
         {
-            // Start the application hosting services background infrastructure
-            await AppHost!.StartAsync();
-
-           
-
-
-            // Pull MainWindow out of the DI container with its dependencies already injected
-            var mainWindow = AppHost.Services.GetRequiredService<MainWindow>();
-            mainWindow.Show();
-
             base.OnStartup(e);
+
+            try
+            {
+                // Démarrer les services
+                await AppHost!.StartAsync();
+
+                // Créer une portée pour les services Scoped
+                var scope = AppHost.Services.CreateScope();
+
+                // Résoudre MainWindow avec ses dépendances
+                var mainWindow = scope.ServiceProvider
+                    .GetRequiredService<MainWindow>();
+
+                MainWindow = mainWindow;
+
+                // Conserver le scope jusqu'à la fermeture
+                // de l'application
+                _applicationScope = scope;
+
+                mainWindow.Show();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    $"Erreur au démarrage : {ex.Message}",
+                    "Erreur",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error
+                );
+
+                Shutdown();
+            }
         }
+
+        private IServiceScope? _applicationScope;
 
         protected override async void OnExit(ExitEventArgs e)
         {
-            // Clean up resources cleanly upon closing the desktop window
+            _applicationScope?.Dispose();
+
             if (AppHost != null)
             {
                 await AppHost.StopAsync();
                 AppHost.Dispose();
             }
+
             base.OnExit(e);
         }
     }
