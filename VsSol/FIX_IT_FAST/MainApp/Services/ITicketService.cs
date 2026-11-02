@@ -1,10 +1,12 @@
-﻿using System;
+﻿using MainApp.Models;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace MainApp.Services
 {
-    internal interface ITicketService
+    public interface ITicketService
     {
+        public IReadOnlyList<Ticket> GetAllTickets();
     }
 }

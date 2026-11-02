@@ -35,13 +35,13 @@
                 <TextBlock Style="{StaticResource BadgeTextStyle}" Text="{Binding Level}" />
             </Border>
             <DataTemplate.Triggers>
-                <DataTrigger Binding="{Binding Level}" Value="N1">
+                <DataTrigger Binding="{Binding Level}" Value="1">
                     <Setter TargetName="Badge" Property="Background" Value="#4CAF50" />
                 </DataTrigger>
-                <DataTrigger Binding="{Binding Level}" Value="N2">
+                <DataTrigger Binding="{Binding Level}" Value="2">
                     <Setter TargetName="Badge" Property="Background" Value="#F5A623" />
                 </DataTrigger>
-                <DataTrigger Binding="{Binding Level}" Value="N3">
+                <DataTrigger Binding="{Binding Level}" Value="3">
                     <Setter TargetName="Badge" Property="Background" Value="#E05A5A" />
                 </DataTrigger>
             </DataTemplate.Triggers>
@@ -50,7 +50,7 @@
         <!--  Pastille de statut (neutre : on affiche simplement le texte du statut)  -->
         <DataTemplate x:Key="StatusBadgeTemplate">
             <Border Background="#7C6FF7" Style="{StaticResource BadgeStyle}">
-                <TextBlock Style="{StaticResource BadgeTextStyle}" Text="{Binding Status}" />
+                <TextBlock Style="{StaticResource BadgeTextStyle}" Text="{Binding TicketStatus.Name}" />
             </Border>
         </DataTemplate>
 
@@ -242,37 +242,64 @@
                         ItemsSource="{Binding FilteredTickets}"
                         SelectedItem="{Binding SelectedTicket, Mode=TwoWay}"
                         SelectionMode="Single"
+                        ScrollViewer.HorizontalScrollBarVisibility="Auto"
                         Style="{StaticResource ListViewStyle}">
                         <ListView.View>
                             <GridView ColumnHeaderContainerStyle="{StaticResource ColumnHeaderStyle}">
-                                <GridViewColumn
-                                    Width="60"
-                                    DisplayMemberBinding="{Binding Id}"
-                                    Header="#" />
-                                <GridViewColumn
-                                    Width="280"
-                                    DisplayMemberBinding="{Binding Title}"
-                                    Header="Titre" />
-                                <GridViewColumn
-                                    Width="160"
-                                    DisplayMemberBinding="{Binding ClientName}"
-                                    Header="Client / Compagnie" />
-                                <GridViewColumn
-                                    Width="90"
-                                    CellTemplate="{StaticResource LevelBadgeTemplate}"
-                                    Header="Niveau" />
-                                <GridViewColumn
-                                    Width="120"
-                                    CellTemplate="{StaticResource StatusBadgeTemplate}"
-                                    Header="Statut" />
-                                <GridViewColumn
-                                    Width="150"
-                                    DisplayMemberBinding="{Binding CreatedByName}"
-                                    Header="Créé par" />
+
+                                <GridViewColumn Width="60" DisplayMemberBinding="{Binding Id}" Header="#" />
+
+                                <GridViewColumn Width="260" Header="Titre">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock
+                                                Text="{Binding Title}"
+                                                TextTrimming="CharacterEllipsis"
+                                                Width="240">
+                                                <TextBlock.ToolTip>
+                                                    <ToolTip>
+                                                        <StackPanel MaxWidth="320">
+                                                            <TextBlock
+                                                                FontWeight="Bold"
+                                                                Text="{Binding Title}" TextWrapping="Wrap" />
+                                                            <TextBlock
+                                                                Margin="0,4,0,0"
+                                                                Text="{Binding Description}"
+                                                                TextWrapping="Wrap" />
+                                                        </StackPanel>
+                                                    </ToolTip>
+                                                </TextBlock.ToolTip>
+                                            </TextBlock>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+
+                                <GridViewColumn Width="160" DisplayMemberBinding="{Binding Client.Name}" Header="Client / Compagnie" />
+
+                                <GridViewColumn Width="90" CellTemplate="{StaticResource LevelBadgeTemplate}" Header="Niveau" />
+                                <GridViewColumn Width="120" CellTemplate="{StaticResource StatusBadgeTemplate}" Header="Statut" />
+
+                                <GridViewColumn Width="150" DisplayMemberBinding="{Binding User.UserName}" Header="Créé par" />
+
                                 <GridViewColumn
                                     Width="130"
                                     DisplayMemberBinding="{Binding CreatedAt, StringFormat='{}{0:yyyy-MM-dd HH:mm}'}"
                                     Header="Créé le" />
+
+                                <GridViewColumn Width="80" Header="Action">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Button
+                                                Background="Transparent"
+                                                BorderBrush="Transparent"
+                                                Command="{Binding DataContext.OpenTicketCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                CommandParameter="{Binding}"
+                                                Content="👁"
+                                                Style="{StaticResource TernaryButton}" />
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+
                             </GridView>
                         </ListView.View>
                     </ListView>
