@@ -15,16 +15,15 @@ namespace MainApp.Services
         void NavigateToX();
     }
 
-    #endregion
-
     //Classe qui découle de l'interface ci-haut, et qui implémente l'action de créer/naviguer entre les différentes instances de l'application.
     //TODO:  Vérifier si cette forme de navigation entraine une création en boucle de nouvelles instances. Si oui, est-ce que GarbageCollector le ramasse ?????
-    public class NavigationService(MainVM main, ITicketService ticketService) : INavigationService
+    public class NavigationService : INavigationService
     {
         private BaseVM? _currentView;
 
         private readonly MainVM _main;
         private readonly AuthService _authService;
+        private readonly ITicketService _ticketService;
 
         public BaseVM? CurrentView
         {
@@ -38,12 +37,11 @@ namespace MainApp.Services
 
         public event Action? CurrentViewChanged;
 
-        public NavigationService(
-            MainVM main,
-            AuthService authService)
+        public NavigationService(MainVM main,AuthService authService, ITicketService ticketService)
         {
             _main = main;
             _authService = authService;
+            _ticketService = ticketService;
         }
 
         public void NavigateToLogin()
@@ -62,14 +60,7 @@ namespace MainApp.Services
 
         public void NavigateToDashboard()
         {
-            CurrentView = new DashboardVM(this, _main, ticketService);
-
-        }
-
-        public void NavigateToX()
-        {
-            //CurrentView = new XVM(this, _main);
-            throw new NotImplementedException("Navigation vers X n'est pas encore implémentée");
+            CurrentView = new DashboardVM(this, _main, _ticketService);
         }
 
         public void NavigateToCreateTicket()
