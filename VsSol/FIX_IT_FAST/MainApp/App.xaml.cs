@@ -87,7 +87,8 @@ namespace MainApp
                     // 6. ViewModels
                     services.AddTransient<MainVM>();
 
-                    // LoginVM est créé par NavigationService.
+                    // 5. Register your services
+                    services.AddTransient<ITicketService, TicketService>();
                 })
                 .Build();
         }

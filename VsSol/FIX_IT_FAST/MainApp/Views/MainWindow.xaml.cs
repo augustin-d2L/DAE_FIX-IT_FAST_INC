@@ -1,15 +1,17 @@
-﻿using MainApp.ViewModels;
+﻿using MainApp.Services;
+using MainApp.ViewModels;
+using System.ComponentModel;
+using System.Text;
 using System.Windows;
 
 namespace MainApp.Views
 {
     public partial class MainWindow : Window
     {
-        public MainWindow(MainVM mainVM)
+        public MainWindow(MainVM mainVM, ITicketService ticketService)
         {
             InitializeComponent();
-
-            DataContext = mainVM;
+            DataContext = new MainVM(ticketService);
         }
 
         private void Window_Closing(
