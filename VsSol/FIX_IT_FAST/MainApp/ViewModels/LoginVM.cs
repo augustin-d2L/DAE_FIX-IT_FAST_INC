@@ -179,6 +179,9 @@ namespace MainApp.ViewModels
                 // Authentification réussie.
                 // TODO : Conserver l'utilisateur dans
                 // un service de session.
+                // Enregistrer l'utilisateur connecté
+                _main.Session.Login(user);
+
 
                 PwdInput = string.Empty;
 
