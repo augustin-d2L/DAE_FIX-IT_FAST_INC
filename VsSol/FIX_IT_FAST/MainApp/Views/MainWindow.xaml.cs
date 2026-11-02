@@ -8,10 +8,10 @@ namespace MainApp.Views
 {
     public partial class MainWindow : Window
     {
-        public MainWindow(MainVM mainVM, ITicketService ticketService)
+        public MainWindow(MainVM mainVM, AuthService authService,UserSession userSession, ITicketService ticketService)
         {
             InitializeComponent();
-            DataContext = new MainVM(ticketService);
+            DataContext = new MainVM(authService, userSession, ticketService);
         }
 
         private void Window_Closing(
