@@ -25,14 +25,11 @@ namespace MainApp.ViewModels
 
         #region Constructor
 
-        public MainVM(AuthService authService, UserSession session)
+        public MainVM(AuthService authService, UserSession session, ITicketService ticketService)
         {
             Session = session;
 
-            _navigation = new NavigationService(
-                this,
-                authService
-            );
+            _navigation = new NavigationService(this, authService, ticketService);
 
             _navigation.CurrentViewChanged += () =>
             {
