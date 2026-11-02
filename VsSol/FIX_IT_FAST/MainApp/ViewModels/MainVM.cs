@@ -11,6 +11,7 @@ namespace MainApp.ViewModels
         #region Fields
 
         private readonly NavigationService _navigation;
+        public UserSession Session { get; }
 
         #endregion
 
@@ -24,8 +25,10 @@ namespace MainApp.ViewModels
 
         #region Constructor
 
-        public MainVM(AuthService authService)
+        public MainVM(AuthService authService, UserSession session)
         {
+            Session = session;
+
             _navigation = new NavigationService(
                 this,
                 authService
@@ -40,6 +43,7 @@ namespace MainApp.ViewModels
             {
                 _navigation.NavigateToLogin();
             });
+            Session = session;
         }
 
         #endregion
