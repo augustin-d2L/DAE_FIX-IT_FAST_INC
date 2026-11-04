@@ -1,8 +1,8 @@
-﻿using MainApp.Helpers.Commands;
+﻿
+using MainApp.Helpers.Commands;
+using MainApp.Models;
 using MainApp.Services;
 using System;
-using System.Collections.Generic;
-using System.Text;
 using System.Windows.Input;
 
 namespace MainApp.ViewModels
@@ -12,8 +12,11 @@ namespace MainApp.ViewModels
         #region Fields
 
         private readonly INavigationService _navigation;
-
         private readonly MainVM _main;
+
+        public Ticket Ticket { get; }
+
+        #endregion
 
         #region Commands
 
@@ -21,19 +24,21 @@ namespace MainApp.ViewModels
 
         #endregion
 
-        #endregion
-
-        public TicketDetailVM(INavigationService navigation, MainVM main)
+        public TicketDetailVM(
+            INavigationService navigation,
+            MainVM main,
+            Ticket ticket)
         {
             _navigation = navigation;
-
             _main = main;
+
+            Ticket = ticket
+                ?? throw new ArgumentNullException(nameof(ticket));
+
             GoToBackCommand = new RelaisCommande(() =>
             {
                 _navigation.NavigateToDashboard();
             });
         }
-
-
     }
 }
