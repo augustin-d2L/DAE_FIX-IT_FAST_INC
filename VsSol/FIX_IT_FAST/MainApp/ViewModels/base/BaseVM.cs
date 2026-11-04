@@ -1,10 +1,20 @@
-﻿
+﻿using MainApp.Services.navigation;
 using System.ComponentModel;
 
-namespace MainApp.ViewModels
+namespace MainApp.ViewModels.@base
 {
-    public class BaseVM : INotifyPropertyChanged
+    /// <summary>
+    /// Fournit une classe de base pour les modèles de vue prenant en charge la notification des modifications de
+    /// propriétés.
+    /// </summary>
+    public abstract class BaseVM : INotifyPropertyChanged
     {
+        protected readonly INavigationService _navigation;
+        protected BaseVM(INavigationService navigation)
+        {
+            _navigation = navigation;
+        }
+
         public event PropertyChangedEventHandler PropertyChanged;
 
         protected void OnPropertyChanged(string propertyName)

@@ -1,6 +1,7 @@
 using MainApp.Data.Context;
 using MainApp.Models;
 using MainApp.Services;
+using MainApp.Services.navigation;
 using MainApp.ViewModels;
 using MainApp.Views;
 using Microsoft.AspNetCore.DataProtection;
@@ -75,21 +76,26 @@ namespace MainApp
                     .AddEntityFrameworkStores<AppDbContext>()
                     .AddDefaultTokenProviders();
 
-                    // 4. Service d'authentification
+                    // 4. Services
                     services.AddScoped<AuthService>();
+                    services.AddSingleton<INavigationService, NavigationService>();
+                    services.AddTransient<IDisctrictService, DisctrictService>();
+                    services.AddTransient<ITicketUrgencyService, TicketUrgencyService>();
+                    services.AddTransient<ITicketService, TicketService>();
 
-                    // 4b. Session de l'utilisateur connecté (requis par MainVM)
+                    // Session
                     services.AddSingleton<UserSession>();
 
                     // 5. Fenêtre principale
                     services.AddSingleton<MainWindow>();
 
                     // 6. ViewModels
+                    services.AddTransient<LoginVM>();
+                    services.AddTransient<DashboardVM>();
+                    services.AddTransient<CreateTicketVM>();
+                    services.AddTransient<TicketDetailVM>();
+                    services.AddTransient<CreateAccountVM>();
                     services.AddTransient<MainVM>();
-
-                    services.AddTransient<IDisctrictService, DisctrictService>();
-                    services.AddTransient<ITicketUrgencyService, TicketUrgencyService>();
-                    services.AddTransient<ITicketService, TicketService>();
                 })
                 .Build();
         }
@@ -119,9 +125,17 @@ namespace MainApp
                     MessageBox.Show("Impossible de charger les données de démo:\n" + ex.GetBaseException().Message,
                                     "Fixtures", MessageBoxButton.OK, MessageBoxImage.Warning);
                 }
+                var sp = scope.ServiceProvider;
+                var nav = sp.GetRequiredService<INavigationService>();
+
+                nav.AddPage<LoginVM>(Pages.Login);
+                nav.AddPage<DashboardVM>(Pages.Dashboard);
+                nav.AddPage<CreateTicketVM>(Pages.CreateTicket);
+                nav.AddPage<TicketDetailVM>(Pages.TicketDetail);
+                nav.AddPage<CreateAccountVM>(Pages.CreateAccount);
 
                 // Résoudre MainWindow avec ses dépendances et l'afficher (une seule fois)
-                var mainWindow = scope.ServiceProvider.GetRequiredService<MainWindow>();
+                var mainWindow = _applicationScope.ServiceProvider.GetRequiredService<MainWindow>();
                 MainWindow = mainWindow;
                 mainWindow.Show();
             }
@@ -136,6 +150,8 @@ namespace MainApp
 
                 Shutdown();
             }
+
+
         }
 
         // =====================================================================

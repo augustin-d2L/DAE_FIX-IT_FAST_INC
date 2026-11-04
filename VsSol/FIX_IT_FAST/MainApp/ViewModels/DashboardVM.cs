@@ -1,6 +1,9 @@
 ﻿using MainApp.Helpers.Commands;
 using MainApp.Models;
 using MainApp.Services;
+using MainApp.Services.navigation;
+using MainApp.ViewModels.@base;
+using Microsoft.AspNetCore.Http;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -15,9 +18,8 @@ namespace MainApp.ViewModels
     {
         #region Fields
 
-        private readonly INavigationService _navigation;
+        private readonly UserSession _session;
         private readonly ITicketService _ticketService;
-        private readonly MainVM _main;
 
         private IReadOnlyList<Ticket> _allTickets = [];
         private ObservableCollection<Ticket> _filteredTickets = [];
@@ -45,22 +47,20 @@ namespace MainApp.ViewModels
 
         #endregion
 
-        public DashboardVM(INavigationService navigation, MainVM main, ITicketService ticketService)
+        public DashboardVM(INavigationService navigation, MainVM main, ITicketService ticketService, UserSession session) : base(navigation)
         {
-            _navigation = navigation;
+            _session = session;
 
-            _main = main;
             _ticketService = ticketService;
             CreateTicketCommand = new RelaisCommande(() =>
             {
-                _navigation.NavigateToCreateTicket();
+                _navigation.NavigateTo(Pages.CreateTicket);
             });
 
             LogoutCommand = new RelaisCommande(() =>
             {
-                MessageBox.Show("Logout logic not implemented yet.");
-                    //main.User = null
-                _navigation.NavigateToLogin();
+                _session.Logout();
+                _navigation.NavigateTo(Pages.Login);
             });
 
             LoadTickets();
