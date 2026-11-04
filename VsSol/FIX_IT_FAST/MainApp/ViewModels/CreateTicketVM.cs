@@ -1,9 +1,13 @@
 ﻿using MainApp.Helpers.Commands;
+using MainApp.Models;
 using MainApp.Services;
+using MainApp.Views;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Text;
 using System.Windows.Input;
+using System.Windows;
 
 namespace MainApp.ViewModels
 {
@@ -12,16 +16,90 @@ namespace MainApp.ViewModels
         #region Fields
 
         private readonly INavigationService _navigation;
+        private readonly IDisctrictService _districtService;
+        private readonly ITicketUrgencyService _ticketUrgencyService;
+        public readonly ITicketService _ticketService;
+
+        public IReadOnlyList<District> DistrictsList { get; }
+        public IReadOnlyList<TicketUrgency> TicketUrgenciesList { get; }
 
         private readonly MainVM _main;
 
+        #region Functional Properties
+
+        private bool _isBusy;
+
+        public bool IsBusy
+        {
+            get => _isBusy;
+            set
+            {
+                if(SetProperty(ref _isBusy, value))
+                {
+                    (CreateTicketCommand as RelaisCommande)?.RaiseCanExecuteChanged();
+                }
+            }
+        }
+
+
+
+        private District _selectedDistrict;
+
+        public District SelectedDistrict
+        {
+            get => _selectedDistrict; 
+            set
+            {
+                if (SetProperty(ref _selectedDistrict, value))
+                {
+                    (CreateTicketCommand as RelaisCommande)?.RaiseCanExecuteChanged();
+                }
+            }
+        }
+
+        private TicketUrgency _selectedUrgency;
+
+        public TicketUrgency SelectedUrgency
+        {
+            get => _selectedUrgency; 
+            set
+            {
+                if (SetProperty(ref _selectedUrgency, value))
+                {
+                    (CreateTicketCommand as RelaisCommande)?.RaiseCanExecuteChanged();
+                }
+            }
+        }
+
+        #endregion
+
         #region Ticket Properties
 
-        private string _ticketTitle;
+        private string _ticketTitle = String.Empty;
         public string TicketTitle
         {
-            get => _ticketTitle; 
-            set { _ticketTitle = value; }
+            get => _ticketTitle;
+            set
+            {
+                if (SetProperty(ref _ticketTitle, value))
+                {
+                    (CreateTicketCommand as RelaisCommande)?.RaiseCanExecuteChanged();
+                }
+            }
+        }
+
+        private string _ticketDescription = String.Empty;
+
+        public string TicketDescription
+        {
+            get => _ticketDescription;
+            set
+            {
+                if (SetProperty(ref _ticketDescription, value))
+                {
+                    (CreateTicketCommand as RelaisCommande)?.RaiseCanExecuteChanged();
+                }
+            }
         }
 
 
@@ -30,22 +108,109 @@ namespace MainApp.ViewModels
         #region Commands
 
         public ICommand GoToBackCommand { get; }
+        public ICommand CreateTicketCommand { get; }
 
         #endregion
 
         #endregion
 
-        public CreateTicketVM(INavigationService navigation, MainVM main)
+        public CreateTicketVM(INavigationService navigation, MainVM main, IDisctrictService districtService, ITicketUrgencyService ticketUrgencyService, ITicketService ticketService)
         {
             _navigation = navigation;
-
             _main = main;
+            _districtService = districtService;
+            _ticketUrgencyService = ticketUrgencyService;
+            _ticketService = ticketService;
+
+            DistrictsList = _districtService.GetAllDistricts();
+            TicketUrgenciesList = _ticketUrgencyService.GetAllTicketUrgencies();
+
+            CreateTicketCommand = new RelaisCommande(CreateTicket, CanCreateTicket);
+
             GoToBackCommand = new RelaisCommande(() =>
             {
                 _navigation.NavigateToDashboard();
             });
         }
 
+        #region Command Methods
 
+        private bool CanCreateTicket()
+        {
+            return 
+                !IsBusy &&
+                !string.IsNullOrWhiteSpace(TicketTitle) && 
+                !string.IsNullOrWhiteSpace(TicketDescription) && 
+                SelectedDistrict != null && 
+                SelectedUrgency != null;
+        }
+        private async void CreateTicket()//creer le ticket et mettre en DB
+        {
+            IsBusy = true;
+            try
+            {
+                Ticket newTicket = new Ticket
+                {
+                    Title = TicketTitle,
+                    Description = TicketDescription,
+                    CreatedAt = DateTime.Now,
+                    UpdatedAt = DateTime.Now,
+                    Level = 1, //demander ce que c'est
+                    IsEdited = false,
+
+                    ClientId = 1,//a modifier au prochain sprint
+                    TicketStatusId = 1, //Ouvert -- a la creation logique //dans l'idéal changer à terme chercher en DB
+                    TicketUrgencyId = SelectedUrgency.Id,
+                    DistrictId = SelectedDistrict.Id
+                };
+
+                bool success = await _ticketService.CreateTicketAsync(newTicket);
+                if (success)
+                {
+                    MessageBox.Show("Ticket créé avec succès!", "Succès", MessageBoxButton.OK, MessageBoxImage.Information);
+                    ResetForm();
+                    _navigation.NavigateToDashboard();
+                }
+                else
+                {
+                    MessageBox.Show("Erreur lors de la création du ticket.", "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+            catch (Exception e)
+            {
+                MessageBox.Show(
+                        "Impossible de contacter la base de données. Réessayez dans un instant.",
+                        "Erreur", 
+                        MessageBoxButton.OK, 
+                        MessageBoxImage.Error
+                    );
+            }
+            finally
+            {
+                IsBusy = false;
+            }
+        }
+
+        #endregion
+
+        #region Private Methods
+
+        private void Notifier()
+        {
+            OnPropertyChanged(nameof(TicketTitle));
+            OnPropertyChanged(nameof(TicketDescription));
+            OnPropertyChanged(nameof(SelectedDistrict));
+        }
+
+        private void ResetForm()
+        {
+            TicketTitle = string.Empty;
+            TicketDescription = string.Empty;
+            SelectedDistrict = null;
+            SelectedUrgency = null;
+            Notifier();
+        }
+
+        #endregion
     }
 }
