@@ -28,14 +28,14 @@ namespace MainApp.ViewModels
 
         #endregion
 
-        public MainVM()
+        public MainVM(IDisctrictService districtService, ITicketUrgencyService ticketUrgencyService)
         {
 
-            _navigation = new NavigationService(this);
+            _navigation = new NavigationService(this, districtService, ticketUrgencyService);
 
             _navigation.CurrentViewChanged += () =>
                 OnPropertyChanged(nameof(CurrentView));
-
+           
             GoToLoginCommand = new RelaisCommande(() =>
             {
                 _navigation.NavigateToLogin();

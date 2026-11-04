@@ -31,9 +31,13 @@ namespace MainApp.Services
 
     //Classe qui découle de l'interface ci-haut, et qui implémente l'action de créer/naviguer entre les différentes instances de l'application.
     //TODO:  Vérifier si cette forme de navigation entraine une création en boucle de nouvelles instances. Si oui, est-ce que GarbageCollector le ramasse ?????
-    public class NavigationService(MainVM main) : INavigationService
+    public class NavigationService : INavigationService
     {
         private BaseVM? _currentView;
+
+        private readonly MainVM _main;
+        private readonly IDisctrictService _districtService;
+        private readonly ITicketUrgencyService _ticketUrgencyService;
 
         public BaseVM? CurrentView
         {
@@ -47,7 +51,12 @@ namespace MainApp.Services
 
         public event Action? CurrentViewChanged;
 
-        private readonly MainVM _main = main;
+        public NavigationService(MainVM main, IDisctrictService districtService, ITicketUrgencyService ticketUrgencyService)
+        {
+            _main = main;
+            _districtService = districtService;
+            _ticketUrgencyService = ticketUrgencyService;
+        }
 
         //Toujours ajouter le lien VM --> View dans App.xaml.cs après la création d'une méthode de navigation 
         #region Méthodes distinctes pour chaque nouvelle navigation liée à un VM et à une vue
@@ -78,7 +87,7 @@ namespace MainApp.Services
 
         public void NavigateToCreateTicket()
         {
-            CurrentView = new CreateTicketVM(this, _main);
+            CurrentView = new CreateTicketVM(this, _main, _districtService, _ticketUrgencyService);
         }
         #endregion
     }

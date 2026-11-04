@@ -1,12 +1,15 @@
-﻿using MainApp.Data.Context; 
-using MainApp.ViewModels;       
-using MainApp.Views;         
+﻿using MainApp.Data.Context;
+using MainApp.Models;
+using MainApp.Services;
+using MainApp.ViewModels;
+using MainApp.Views;
+using Microsoft.AspNetCore.DataProtection;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using System;
-using System.IO;
 using System.Windows;
 
 namespace MainApp
@@ -44,6 +47,9 @@ namespace MainApp
 
                     // 4. Register your ViewModels (Replacing your old Controllers)
                     services.AddTransient<MainVM>();
+
+                    services.AddTransient<IDisctrictService, DisctrictService>();
+                    services.AddTransient<ITicketUrgencyService, TicketUrgencyService>();
                 })
 
 

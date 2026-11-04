@@ -1,4 +1,5 @@
-﻿using MainApp.ViewModels;
+﻿using MainApp.Services;
+using MainApp.ViewModels;
 using System.ComponentModel;
 using System.Text;
 using System.Windows;
@@ -18,11 +19,11 @@ namespace MainApp.Views
     /// </summary>
     public partial class MainWindow : Window
     {
-        public MainWindow()
+        public MainWindow(IDisctrictService districtService, ITicketUrgencyService ticketUrgencyService)
         {
             //NOTE: DataContext ne devrait pas avoir besoin dêtre redefini pour chaque nouvelle fenetre, si besoin avrertir henri
             InitializeComponent();
-            DataContext = new MainVM();
+            DataContext = new MainVM(districtService, ticketUrgencyService);
         }
         private void Window_Closing(object sender, CancelEventArgs e)
         {
