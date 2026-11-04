@@ -28,10 +28,10 @@ namespace MainApp.ViewModels
 
         #endregion
 
-        public MainVM(IDisctrictService districtService, ITicketUrgencyService ticketUrgencyService)
+        public MainVM(IDisctrictService districtService, ITicketUrgencyService ticketUrgencyService, ITicketService ticketService)
         {
 
-            _navigation = new NavigationService(this, districtService, ticketUrgencyService);
+            _navigation = new NavigationService(this, districtService, ticketUrgencyService, ticketService);
 
             _navigation.CurrentViewChanged += () =>
                 OnPropertyChanged(nameof(CurrentView));

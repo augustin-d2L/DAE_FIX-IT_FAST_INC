@@ -19,11 +19,11 @@ namespace MainApp.Views
     /// </summary>
     public partial class MainWindow : Window
     {
-        public MainWindow(IDisctrictService districtService, ITicketUrgencyService ticketUrgencyService)
+        public MainWindow(IDisctrictService districtService, ITicketUrgencyService ticketUrgencyService, ITicketService ticketService)
         {
             //NOTE: DataContext ne devrait pas avoir besoin dêtre redefini pour chaque nouvelle fenetre, si besoin avrertir henri
             InitializeComponent();
-            DataContext = new MainVM(districtService, ticketUrgencyService);
+            DataContext = new MainVM(districtService, ticketUrgencyService, ticketService);
         }
         private void Window_Closing(object sender, CancelEventArgs e)
         {
