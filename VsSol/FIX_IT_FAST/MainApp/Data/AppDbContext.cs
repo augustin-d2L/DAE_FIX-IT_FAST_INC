@@ -63,21 +63,19 @@ namespace MainApp.Data.Context
 
         private void SeedUsers(EntityTypeBuilder<User> builder)
         {
-            PasswordHasher<User> ph = new PasswordHasher<User>();
-
-            var admin = new User()
+            var admin = new User
             {
                 Id = "1",
-                Email = "adminfixit@fix.it",
-                EmailConfirmed = true,
                 UserName = "Admin",
-                NormalizedUserName = "Admin".ToUpper(),
-                NormalizedEmail = "adminfixit@fix.it".ToUpper(),
-                IsAdmin = true
-
+                NormalizedUserName = "ADMIN",
+                Email = "adminfixit@fix.it",
+                NormalizedEmail = "ADMINFIXIT@FIX.IT",
+                EmailConfirmed = true,
+                IsAdmin = true,
+                PasswordHash = "AQAAAAIAAYagAAAAED9S05tu8JIlO83N0IDbBFmCI+/Vgj+fIBAMCqdVH6MexZQUP76oPs3pHIbIysl2nw==",
+                SecurityStamp = "8dcceba4-3717-40c2-bb4a-4c57c8580558",
+                ConcurrencyStamp = "f6c536e1-f26d-41f7-bfdd-a50bec199c02"
             };
-            admin.PasswordHash = ph.HashPassword(admin, "Qwerty123!");
-
             builder.HasData(admin);
 
         }
