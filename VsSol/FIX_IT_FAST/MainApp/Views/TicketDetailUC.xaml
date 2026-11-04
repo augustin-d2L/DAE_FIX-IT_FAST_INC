@@ -222,6 +222,13 @@
                         <ScrollViewer VerticalScrollBarVisibility="Auto">
                             <StackPanel>
 
+                                <Label
+                                Content="La modification sera implémentée au prochain sprint."
+                                Style="{StaticResource LabelStyle}" Foreground="Red" />
+                                <Label
+                                Content="Seul la visualisation est disponible."
+                                Style="{StaticResource LabelStyle}" Foreground="Red" />
+
                                 <!-- URGENCE -->
                                 <Label
                                     Content="URGENCE"
@@ -231,6 +238,8 @@
                                     Margin="0,6,0,0"
                                     Padding="9,3"
                                     HorizontalAlignment="Left"
+                                    Width="100"
+                                    Height="25"
                                     Background="#E0A33E"
                                     CornerRadius="10">
 
@@ -241,8 +250,7 @@
 
                                 <ComboBox
                                     Margin="0,8,0,0"
-                                    IsEnabled="False"
-                                    Style="{StaticResource ComboBoxStyle}">
+                                    IsEnabled="False">
                                     <ComboBoxItem Content="Modification à venir" />
                                 </ComboBox>
 
@@ -259,6 +267,8 @@
                                 <Border
                                     Margin="0,6,0,0"
                                     Padding="9,3"
+                                    Width="100"
+Height="25"
                                     HorizontalAlignment="Left"
                                     Background="#7C6FF7"
                                     CornerRadius="10">
@@ -270,8 +280,7 @@
 
                                 <ComboBox
                                     Margin="0,8,0,0"
-                                    IsEnabled="False"
-                                    Style="{StaticResource ComboBoxStyle}">
+                                    IsEnabled="False">
                                     <ComboBoxItem Content="Modification à venir" />
                                 </ComboBox>
 
@@ -288,6 +297,8 @@
                                 <Border
                                     Margin="0,6,0,0"
                                     Padding="9,3"
+                                    Width="100"
+Height="25"
                                     HorizontalAlignment="Left"
                                     Background="#7C6FF7"
                                     CornerRadius="10">
@@ -299,8 +310,7 @@
 
                                 <ComboBox
                                     Margin="0,8,0,0"
-                                    IsEnabled="False"
-                                    Style="{StaticResource ComboBoxStyle}">
+                                    IsEnabled="False">
                                     <ComboBoxItem Content="Modification à venir" />
                                 </ComboBox>
 
