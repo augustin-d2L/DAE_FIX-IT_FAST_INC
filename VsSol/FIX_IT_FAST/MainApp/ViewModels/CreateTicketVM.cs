@@ -8,22 +8,22 @@ using System.Collections.ObjectModel;
 using System.Text;
 using System.Windows.Input;
 using System.Windows;
+using MainApp.Services.navigation;
+using MainApp.ViewModels.@base;
 
 namespace MainApp.ViewModels
 {
     internal class CreateTicketVM : BaseVM
     {
         #region Fields
-
-        private readonly INavigationService _navigation;
+        private readonly UserSession _session;
         private readonly IDisctrictService _districtService;
         private readonly ITicketUrgencyService _ticketUrgencyService;
-        public readonly ITicketService _ticketService;
+        private readonly ITicketService _ticketService;
 
         public IReadOnlyList<District> DistrictsList { get; }
         public IReadOnlyList<TicketUrgency> TicketUrgenciesList { get; }
 
-        private readonly MainVM _main;
 
         #region Functional Properties
 
@@ -114,13 +114,12 @@ namespace MainApp.ViewModels
 
         #endregion
 
-        public CreateTicketVM(INavigationService navigation, MainVM main, IDisctrictService districtService, ITicketUrgencyService ticketUrgencyService, ITicketService ticketService)
+        public CreateTicketVM(UserSession session, INavigationService navigation, IDisctrictService districtService, ITicketUrgencyService ticketUrgencyService, ITicketService ticketService) :base(navigation)
         {
-            _navigation = navigation;
-            _main = main;
             _districtService = districtService;
             _ticketUrgencyService = ticketUrgencyService;
             _ticketService = ticketService;
+            _session = session;
 
             DistrictsList = _districtService.GetAllDistricts();
             TicketUrgenciesList = _ticketUrgencyService.GetAllTicketUrgencies();
@@ -129,7 +128,7 @@ namespace MainApp.ViewModels
 
             GoToBackCommand = new RelaisCommande(() =>
             {
-                _navigation.NavigateToDashboard();
+                _navigation.NavigateTo(Pages.Dashboard);
             });
         }
 
@@ -162,7 +161,7 @@ namespace MainApp.ViewModels
                     TicketStatusId = 1, //Ouvert -- a la creation logique //dans l'idéal changer à terme chercher en DB
                     TicketUrgencyId = SelectedUrgency.Id,
                     DistrictId = SelectedDistrict.Id,
-                    User = _main.Session.CurrentUser
+                    User = _session.CurrentUser
                 };
 
                 bool success = await _ticketService.CreateTicketAsync(newTicket);
@@ -170,7 +169,7 @@ namespace MainApp.ViewModels
                 {
                     MessageBox.Show("Ticket créé avec succès!", "Succès", MessageBoxButton.OK, MessageBoxImage.Information);
                     ResetForm();
-                    _navigation.NavigateToDashboard();
+                    _navigation.NavigateTo(Pages.Dashboard);
                 }
                 else
                 {

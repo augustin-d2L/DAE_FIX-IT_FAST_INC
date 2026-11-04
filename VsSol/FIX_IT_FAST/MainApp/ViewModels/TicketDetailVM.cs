@@ -1,19 +1,18 @@
 ﻿using MainApp.Helpers.Commands;
-using MainApp.Services;
+using MainApp.Models;
+using MainApp.Services.navigation;
+using MainApp.ViewModels.@base;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Text;
 using System.Windows.Input;
 
 namespace MainApp.ViewModels
 {
-    internal class TicketDetailVM : BaseVM
+    internal class TicketDetailVM : NavigableVM<int>
     {
         #region Fields
-
-        private readonly INavigationService _navigation;
-
-        private readonly MainVM _main;
 
         #region Commands
 
@@ -23,15 +22,20 @@ namespace MainApp.ViewModels
 
         #endregion
 
-        public TicketDetailVM(INavigationService navigation, MainVM main)
+        public TicketDetailVM(INavigationService navigation) : base(navigation)
         {
-            _navigation = navigation;
 
-            _main = main;
             GoToBackCommand = new RelaisCommande(() =>
             {
-                _navigation.NavigateToDashboard();
+                _navigation.NavigateTo(Pages.Dashboard);
             });
+        }
+
+        protected override void OnNavigatedTo(int ticketId)
+        {
+            Debug.WriteLine($"Navigated to TicketDetailVM with ticketId: {ticketId}");
+            // var ticket = _ticketService.GetTicketById(ticketId);
+
         }
 
 

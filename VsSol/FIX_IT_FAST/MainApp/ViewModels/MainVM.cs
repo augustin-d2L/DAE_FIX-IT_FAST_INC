@@ -1,6 +1,8 @@
 ﻿
 using MainApp.Helpers.Commands;
 using MainApp.Services;
+using MainApp.Services.navigation;
+using MainApp.ViewModels.@base;
 using System.Windows;
 using System.Windows.Input;
 
@@ -10,7 +12,6 @@ namespace MainApp.ViewModels
     {
         #region Fields
 
-        private readonly NavigationService _navigation;
         public UserSession Session { get; }
 
         #endregion
@@ -26,11 +27,8 @@ namespace MainApp.ViewModels
         #region Constructor
 
         //authService, userSession, districtService, ticketUrgencyService, ticketService
-        public MainVM(AuthService auth, UserSession session, IDisctrictService disctrictService, ITicketUrgencyService urgency,  ITicketService ticketService)
+        public MainVM(INavigationService navigationService, UserSession session) : base(navigationService)
         {
-            Session = session;
-
-            _navigation = new NavigationService(this, auth, disctrictService, urgency, ticketService);
 
             _navigation.CurrentViewChanged += () =>
             {
@@ -39,7 +37,7 @@ namespace MainApp.ViewModels
 
             GoToLoginCommand = new RelaisCommande(() =>
             {
-                _navigation.NavigateToLogin();
+                _navigation.NavigateTo(Pages.Login);
             });
             Session = session;
         }
