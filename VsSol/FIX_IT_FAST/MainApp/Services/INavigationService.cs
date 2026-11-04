@@ -23,6 +23,8 @@ namespace MainApp.Services
 
         private readonly MainVM _main;
         private readonly AuthService _authService;
+        private readonly IDisctrictService _districtService;
+        private readonly ITicketUrgencyService _ticketUrgencyService;
         private readonly ITicketService _ticketService;
 
         public BaseVM? CurrentView
@@ -37,12 +39,18 @@ namespace MainApp.Services
 
         public event Action? CurrentViewChanged;
 
-        public NavigationService(MainVM main,AuthService authService, ITicketService ticketService)
+        public NavigationService(MainVM main, AuthService authService, IDisctrictService districtService, ITicketUrgencyService ticketUrgencyService, ITicketService ticketService)
         {
             _main = main;
-            _authService = authService;
+            _districtService = districtService;
+             _authService = authService;
+            _ticketUrgencyService = ticketUrgencyService;
             _ticketService = ticketService;
         }
+
+        //Toujours ajouter le lien VM --> View dans App.xaml.cs après la création d'une méthode de navigation 
+        #region Méthodes distinctes pour chaque nouvelle navigation liée à un VM et à une vue
+
 
         public void NavigateToLogin()
         {
@@ -65,10 +73,7 @@ namespace MainApp.Services
 
         public void NavigateToCreateTicket()
         {
-            CurrentView = new CreateTicketVM(
-                this,
-                _main
-            );
+                        CurrentView = new CreateTicketVM(this, _main, _districtService, _ticketUrgencyService, _ticketService);
         }
 
         public void NavigateToX()
@@ -77,5 +82,6 @@ namespace MainApp.Services
                 "Navigation vers X non implémentée."
             );
         }
+        #endregion
     }
 }

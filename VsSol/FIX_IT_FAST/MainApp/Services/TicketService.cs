@@ -17,5 +17,12 @@ namespace MainApp.Services
                  .Include(t => t.District)
                  .Include(t => t.User)
                  .ToList();
+
+        public async Task<bool> CreateTicketAsync(Ticket ticket)
+        {
+            context.Tickets.Add(ticket);
+            await context.SaveChangesAsync();
+            return true;
+        }
     }
 }
