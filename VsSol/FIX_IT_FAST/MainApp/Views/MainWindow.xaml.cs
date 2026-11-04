@@ -1,4 +1,5 @@
 ﻿using MainApp.Services;
+using MainApp.Services.navigation;
 using MainApp.ViewModels;
 using System.ComponentModel;
 using System.Text;
@@ -8,10 +9,10 @@ namespace MainApp.Views
 {
     public partial class MainWindow : Window
     {
-        public MainWindow(AuthService authService,UserSession userSession,  IDisctrictService districtService, ITicketUrgencyService ticketUrgencyService,  ITicketService ticketService)
+        public MainWindow(UserSession userSession, INavigationService navigationService)
         {
             InitializeComponent();
-            DataContext = new MainVM(authService, userSession, districtService, ticketUrgencyService, ticketService);
+            DataContext = new MainVM(navigationService, userSession);
         }
 
         private void Window_Closing(
