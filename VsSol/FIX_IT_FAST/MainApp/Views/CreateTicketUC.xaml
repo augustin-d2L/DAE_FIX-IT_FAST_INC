@@ -114,9 +114,15 @@
 
                                 <Label Content="DÉPARTEMENT (SI ESCALADE REQUISE)" Style="{StaticResource LabelStyle}" />
                                 <ComboBox Margin="0,8,0,0"
-                                          ItemsSource="{Binding TicketTypes, UpdateSourceTrigger=PropertyChanged}" 
+                                          ItemsSource="{Binding DistrictsList, UpdateSourceTrigger=PropertyChanged}" 
+                                          SelectedItem="{Binding SelectedDistrict, UpdateSourceTrigger=PropertyChanged}"
                                           DisplayMemberPath="Name"/>
                                 <!--Style="{StaticResource ComboBoxStyle}" remettre le style pour le momemt probleme affichage-->
+                                <Label Content="NIVEAU D'URGENCE" Style="{StaticResource LabelStyle}" />
+                                <ComboBox Margin="0,8,0,0"
+                                          ItemsSource="{Binding TicketUrgenciesList, UpdateSourceTrigger=PropertyChanged}" 
+                                          SelectedItem="{Binding SelectedUrgency, UpdateSourceTrigger=PropertyChanged}"
+                                          DisplayMemberPath="Name"/>
                             </StackPanel>
 
                             <Button
