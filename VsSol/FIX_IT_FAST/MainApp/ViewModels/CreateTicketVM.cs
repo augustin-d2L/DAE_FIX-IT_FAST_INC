@@ -161,7 +161,8 @@ namespace MainApp.ViewModels
                     ClientId = 1,//a modifier au prochain sprint
                     TicketStatusId = 1, //Ouvert -- a la creation logique //dans l'idéal changer à terme chercher en DB
                     TicketUrgencyId = SelectedUrgency.Id,
-                    DistrictId = SelectedDistrict.Id
+                    DistrictId = SelectedDistrict.Id,
+                    User = _main.Session.CurrentUser
                 };
 
                 bool success = await _ticketService.CreateTicketAsync(newTicket);
