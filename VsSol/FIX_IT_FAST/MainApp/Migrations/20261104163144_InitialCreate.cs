@@ -4,60 +4,18 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
+#pragma warning disable CA1814 // Prefer jagged arrays over multidimensional
+
 namespace MainApp.Migrations
 {
     /// <inheritdoc />
-    public partial class PopulateAndCreateDb : Migration
+    public partial class InitialCreate : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.AddColumn<int>(
-                name: "DistrictId",
-                table: "Tickets",
-                type: "int",
-                nullable: true);
-
-            migrationBuilder.AddColumn<bool>(
-                name: "IsEdited",
-                table: "Tickets",
-                type: "tinyint(1)",
-                nullable: false,
-                defaultValue: false);
-
-            migrationBuilder.AddColumn<int>(
-                name: "TicketStatusId",
-                table: "Tickets",
-                type: "int",
-                nullable: false,
-                defaultValue: 0);
-
-            migrationBuilder.AddColumn<int>(
-                name: "TicketUrgencyId",
-                table: "Tickets",
-                type: "int",
-                nullable: false,
-                defaultValue: 0);
-
-            migrationBuilder.AddColumn<int>(
-                name: "UserId",
-                table: "Tickets",
-                type: "int",
-                nullable: true);
-
-            migrationBuilder.AddColumn<string>(
-                name: "UserId1",
-                table: "Tickets",
-                type: "varchar(255)",
-                nullable: true)
+            migrationBuilder.AlterDatabase()
                 .Annotation("MySql:CharSet", "utf8mb4");
-
-            migrationBuilder.AddColumn<int>(
-                name: "CompanyId",
-                table: "Client",
-                type: "int",
-                nullable: false,
-                defaultValue: 0);
 
             migrationBuilder.CreateTable(
                 name: "AspNetRoles",
@@ -143,6 +101,36 @@ namespace MainApp.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_District", x => x.Id);
+                })
+                .Annotation("MySql:CharSet", "utf8mb4");
+
+            migrationBuilder.CreateTable(
+                name: "TicketStatuses",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
+                    Name = table.Column<string>(type: "longtext", nullable: false)
+                        .Annotation("MySql:CharSet", "utf8mb4")
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_TicketStatuses", x => x.Id);
+                })
+                .Annotation("MySql:CharSet", "utf8mb4");
+
+            migrationBuilder.CreateTable(
+                name: "TicketUrgencies",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
+                    Name = table.Column<string>(type: "longtext", nullable: false)
+                        .Annotation("MySql:CharSet", "utf8mb4")
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_TicketUrgencies", x => x.Id);
                 })
                 .Annotation("MySql:CharSet", "utf8mb4");
 
@@ -274,6 +262,28 @@ namespace MainApp.Migrations
                 .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateTable(
+                name: "Client",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
+                    Name = table.Column<string>(type: "longtext", nullable: false)
+                        .Annotation("MySql:CharSet", "utf8mb4"),
+                    CompanyId = table.Column<int>(type: "int", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Client", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_Client_Company_CompanyId",
+                        column: x => x.CompanyId,
+                        principalTable: "Company",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                })
+                .Annotation("MySql:CharSet", "utf8mb4");
+
+            migrationBuilder.CreateTable(
                 name: "CompanyDomain",
                 columns: table => new
                 {
@@ -321,15 +331,92 @@ namespace MainApp.Migrations
                 })
                 .Annotation("MySql:CharSet", "utf8mb4");
 
+            migrationBuilder.CreateTable(
+                name: "Tickets",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
+                    Title = table.Column<string>(type: "longtext", nullable: false)
+                        .Annotation("MySql:CharSet", "utf8mb4"),
+                    Description = table.Column<string>(type: "longtext", nullable: false)
+                        .Annotation("MySql:CharSet", "utf8mb4"),
+                    CreatedAt = table.Column<DateTime>(type: "datetime(6)", nullable: false),
+                    UpdatedAt = table.Column<DateTime>(type: "datetime(6)", nullable: false),
+                    Level = table.Column<int>(type: "int", nullable: false),
+                    IsEdited = table.Column<bool>(type: "tinyint(1)", nullable: false),
+                    ClientId = table.Column<int>(type: "int", nullable: false),
+                    TicketStatusId = table.Column<int>(type: "int", nullable: false),
+                    TicketUrgencyId = table.Column<int>(type: "int", nullable: false),
+                    DistrictId = table.Column<int>(type: "int", nullable: true),
+                    UserId = table.Column<string>(type: "varchar(255)", nullable: true)
+                        .Annotation("MySql:CharSet", "utf8mb4")
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Tickets", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_Tickets_AspNetUsers_UserId",
+                        column: x => x.UserId,
+                        principalTable: "AspNetUsers",
+                        principalColumn: "Id");
+                    table.ForeignKey(
+                        name: "FK_Tickets_Client_ClientId",
+                        column: x => x.ClientId,
+                        principalTable: "Client",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_Tickets_District_DistrictId",
+                        column: x => x.DistrictId,
+                        principalTable: "District",
+                        principalColumn: "Id");
+                    table.ForeignKey(
+                        name: "FK_Tickets_TicketStatuses_TicketStatusId",
+                        column: x => x.TicketStatusId,
+                        principalTable: "TicketStatuses",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_Tickets_TicketUrgencies_TicketUrgencyId",
+                        column: x => x.TicketUrgencyId,
+                        principalTable: "TicketUrgencies",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                })
+                .Annotation("MySql:CharSet", "utf8mb4");
+
             migrationBuilder.InsertData(
                 table: "AspNetUsers",
                 columns: new[] { "Id", "AccessFailedCount", "ConcurrencyStamp", "Email", "EmailConfirmed", "IsAdmin", "LockoutEnabled", "LockoutEnd", "NormalizedEmail", "NormalizedUserName", "PasswordHash", "PhoneNumber", "PhoneNumberConfirmed", "SecurityStamp", "TwoFactorEnabled", "UserName" },
-                values: new object[] { "1", 0, "f6c536e1-f26d-41f7-bfdd-a50bec199c02", "adminfixit@fix.it", true, true, false, null, "ADMINFIXIT@FIX.IT", "ADMIN", "AQAAAAIAAYagAAAAEFFi9AWdKbYJPV/oMR2yGz+8TU9fcuHRGSxzzu0M0trSI2jMhnUgFJGM+cmfXb2vpA==", null, false, "8dcceba4-3717-40c2-bb4a-4c57c8580558", false, "Admin" });
+                values: new object[] { "1", 0, "f6c536e1-f26d-41f7-bfdd-a50bec199c02", "adminfixit@fix.it", true, true, false, null, "ADMINFIXIT@FIX.IT", "ADMIN", "AQAAAAIAAYagAAAAED9S05tu8JIlO83N0IDbBFmCI+/Vgj+fIBAMCqdVH6MexZQUP76oPs3pHIbIysl2nw==", null, false, "8dcceba4-3717-40c2-bb4a-4c57c8580558", false, "Admin" });
 
             migrationBuilder.InsertData(
                 table: "Company",
                 columns: new[] { "Id", "Address", "Name" },
                 values: new object[] { 1, "123 rue de test", "Entreprise test" });
+
+            migrationBuilder.InsertData(
+                table: "TicketStatuses",
+                columns: new[] { "Id", "Name" },
+                values: new object[,]
+                {
+                    { 1, "Ouvert" },
+                    { 2, "En attente" },
+                    { 3, "Resolu" },
+                    { 4, "Ferme" }
+                });
+
+            migrationBuilder.InsertData(
+                table: "TicketUrgencies",
+                columns: new[] { "Id", "Name" },
+                values: new object[,]
+                {
+                    { 1, "Urgent" },
+                    { 2, "Moyen" },
+                    { 3, "Eleve" },
+                    { 4, "Faible" }
+                });
 
             migrationBuilder.InsertData(
                 table: "Client",
@@ -340,31 +427,6 @@ namespace MainApp.Migrations
                 table: "CompanyDomain",
                 columns: new[] { "Id", "CompanyId", "Domain" },
                 values: new object[] { 1, 1, "test.test" });
-
-            migrationBuilder.CreateIndex(
-                name: "IX_Tickets_DistrictId",
-                table: "Tickets",
-                column: "DistrictId");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_Tickets_TicketStatusId",
-                table: "Tickets",
-                column: "TicketStatusId");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_Tickets_TicketUrgencyId",
-                table: "Tickets",
-                column: "TicketUrgencyId");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_Tickets_UserId1",
-                table: "Tickets",
-                column: "UserId1");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_Client_CompanyId",
-                table: "Client",
-                column: "CompanyId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_AspNetRoleClaims_RoleId",
@@ -404,6 +466,11 @@ namespace MainApp.Migrations
                 unique: true);
 
             migrationBuilder.CreateIndex(
+                name: "IX_Client_CompanyId",
+                table: "Client",
+                column: "CompanyId");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_CompanyDomain_CompanyId",
                 table: "CompanyDomain",
                 column: "CompanyId");
@@ -413,68 +480,35 @@ namespace MainApp.Migrations
                 table: "DistrictUser",
                 column: "UsersId");
 
-            migrationBuilder.AddForeignKey(
-                name: "FK_Client_Company_CompanyId",
-                table: "Client",
-                column: "CompanyId",
-                principalTable: "Company",
-                principalColumn: "Id",
-                onDelete: ReferentialAction.Cascade);
-
-            migrationBuilder.AddForeignKey(
-                name: "FK_Tickets_AspNetUsers_UserId1",
+            migrationBuilder.CreateIndex(
+                name: "IX_Tickets_ClientId",
                 table: "Tickets",
-                column: "UserId1",
-                principalTable: "AspNetUsers",
-                principalColumn: "Id");
+                column: "ClientId");
 
-            migrationBuilder.AddForeignKey(
-                name: "FK_Tickets_District_DistrictId",
+            migrationBuilder.CreateIndex(
+                name: "IX_Tickets_DistrictId",
                 table: "Tickets",
-                column: "DistrictId",
-                principalTable: "District",
-                principalColumn: "Id");
+                column: "DistrictId");
 
-            migrationBuilder.AddForeignKey(
-                name: "FK_Tickets_TicketStatuses_TicketStatusId",
+            migrationBuilder.CreateIndex(
+                name: "IX_Tickets_TicketStatusId",
                 table: "Tickets",
-                column: "TicketStatusId",
-                principalTable: "TicketStatuses",
-                principalColumn: "Id",
-                onDelete: ReferentialAction.Cascade);
+                column: "TicketStatusId");
 
-            migrationBuilder.AddForeignKey(
-                name: "FK_Tickets_TicketUrgencies_TicketUrgencyId",
+            migrationBuilder.CreateIndex(
+                name: "IX_Tickets_TicketUrgencyId",
                 table: "Tickets",
-                column: "TicketUrgencyId",
-                principalTable: "TicketUrgencies",
-                principalColumn: "Id",
-                onDelete: ReferentialAction.Cascade);
+                column: "TicketUrgencyId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Tickets_UserId",
+                table: "Tickets",
+                column: "UserId");
         }
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.DropForeignKey(
-                name: "FK_Client_Company_CompanyId",
-                table: "Client");
-
-            migrationBuilder.DropForeignKey(
-                name: "FK_Tickets_AspNetUsers_UserId1",
-                table: "Tickets");
-
-            migrationBuilder.DropForeignKey(
-                name: "FK_Tickets_District_DistrictId",
-                table: "Tickets");
-
-            migrationBuilder.DropForeignKey(
-                name: "FK_Tickets_TicketStatuses_TicketStatusId",
-                table: "Tickets");
-
-            migrationBuilder.DropForeignKey(
-                name: "FK_Tickets_TicketUrgencies_TicketUrgencyId",
-                table: "Tickets");
-
             migrationBuilder.DropTable(
                 name: "AspNetRoleClaims");
 
@@ -497,69 +531,28 @@ namespace MainApp.Migrations
                 name: "DistrictUser");
 
             migrationBuilder.DropTable(
-                name: "AspNetRoles");
+                name: "Tickets");
 
             migrationBuilder.DropTable(
-                name: "Company");
+                name: "AspNetRoles");
 
             migrationBuilder.DropTable(
                 name: "AspNetUsers");
 
             migrationBuilder.DropTable(
+                name: "Client");
+
+            migrationBuilder.DropTable(
                 name: "District");
 
-            migrationBuilder.DropIndex(
-                name: "IX_Tickets_DistrictId",
-                table: "Tickets");
+            migrationBuilder.DropTable(
+                name: "TicketStatuses");
 
-            migrationBuilder.DropIndex(
-                name: "IX_Tickets_TicketStatusId",
-                table: "Tickets");
+            migrationBuilder.DropTable(
+                name: "TicketUrgencies");
 
-            migrationBuilder.DropIndex(
-                name: "IX_Tickets_TicketUrgencyId",
-                table: "Tickets");
-
-            migrationBuilder.DropIndex(
-                name: "IX_Tickets_UserId1",
-                table: "Tickets");
-
-            migrationBuilder.DropIndex(
-                name: "IX_Client_CompanyId",
-                table: "Client");
-
-            migrationBuilder.DeleteData(
-                table: "Client",
-                keyColumn: "Id",
-                keyValue: 1);
-
-            migrationBuilder.DropColumn(
-                name: "DistrictId",
-                table: "Tickets");
-
-            migrationBuilder.DropColumn(
-                name: "IsEdited",
-                table: "Tickets");
-
-            migrationBuilder.DropColumn(
-                name: "TicketStatusId",
-                table: "Tickets");
-
-            migrationBuilder.DropColumn(
-                name: "TicketUrgencyId",
-                table: "Tickets");
-
-            migrationBuilder.DropColumn(
-                name: "UserId",
-                table: "Tickets");
-
-            migrationBuilder.DropColumn(
-                name: "UserId1",
-                table: "Tickets");
-
-            migrationBuilder.DropColumn(
-                name: "CompanyId",
-                table: "Client");
+            migrationBuilder.DropTable(
+                name: "Company");
         }
     }
 }

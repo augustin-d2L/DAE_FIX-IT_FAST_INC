@@ -42,8 +42,8 @@ namespace MainApp
                     services.AddDbContext<AppDbContext>(options =>
                     {
                         options.UseMySql(
-                            connectionString,
-                            ServerVersion.AutoDetect(connectionString)
+                        connectionString,
+                        new MySqlServerVersion(new Version(8, 0, 46))
                         );
                     });
 
@@ -112,6 +112,7 @@ namespace MainApp
                 try
                 {
                     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+                    await db.Database.MigrateAsync();
                     await SeedDemoDataAsync(db);
                 }
                 catch (Exception ex)

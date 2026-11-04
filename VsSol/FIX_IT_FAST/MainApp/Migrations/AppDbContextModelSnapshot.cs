@@ -183,10 +183,7 @@ namespace MainApp.Migrations
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("datetime(6)");
 
-                    b.Property<int?>("UserId")
-                        .HasColumnType("int");
-
-                    b.Property<string>("UserId1")
+                    b.Property<string>("UserId")
                         .HasColumnType("varchar(255)");
 
                     b.HasKey("Id");
@@ -199,7 +196,7 @@ namespace MainApp.Migrations
 
                     b.HasIndex("TicketUrgencyId");
 
-                    b.HasIndex("UserId1");
+                    b.HasIndex("UserId");
 
                     b.ToTable("Tickets");
                 });
@@ -360,7 +357,7 @@ namespace MainApp.Migrations
                             LockoutEnabled = false,
                             NormalizedEmail = "ADMINFIXIT@FIX.IT",
                             NormalizedUserName = "ADMIN",
-                            PasswordHash = "AQAAAAIAAYagAAAAEFFi9AWdKbYJPV/oMR2yGz+8TU9fcuHRGSxzzu0M0trSI2jMhnUgFJGM+cmfXb2vpA==",
+                            PasswordHash = "AQAAAAIAAYagAAAAED9S05tu8JIlO83N0IDbBFmCI+/Vgj+fIBAMCqdVH6MexZQUP76oPs3pHIbIysl2nw==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "8dcceba4-3717-40c2-bb4a-4c57c8580558",
                             TwoFactorEnabled = false,
@@ -563,7 +560,7 @@ namespace MainApp.Migrations
 
                     b.HasOne("MainApp.Models.User", "User")
                         .WithMany("Tickets")
-                        .HasForeignKey("UserId1");
+                        .HasForeignKey("UserId");
 
                     b.Navigation("Client");
 
