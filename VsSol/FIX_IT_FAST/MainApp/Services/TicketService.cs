@@ -18,10 +18,11 @@ namespace MainApp.Services
                  .Include(t => t.User)
                  .ToList();
 
-        public void CreateTicket(Ticket ticket)
+        public async Task<bool> CreateTicketAsync(Ticket ticket)
         {
             context.Tickets.Add(ticket);
-            context.SaveChanges();
+            await context.SaveChangesAsync();
+            return true;
         }
     }
 }

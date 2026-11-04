@@ -50,6 +50,7 @@ namespace MainApp
 
                     services.AddTransient<IDisctrictService, DisctrictService>();
                     services.AddTransient<ITicketUrgencyService, TicketUrgencyService>();
+                    services.AddTransient<ITicketService, TicketService>();
                 })
 
 

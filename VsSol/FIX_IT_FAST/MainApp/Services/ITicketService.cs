@@ -10,6 +10,6 @@ namespace MainApp.Services
     {
         public IReadOnlyList<Ticket> GetAllTickets();
 
-        public void CreateTicket(Ticket ticket);
+        public Task<bool> CreateTicketAsync(Ticket ticket);
     }
 }
