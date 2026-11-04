@@ -1,5 +1,6 @@
 ﻿using MainApp.Helpers.Commands;
-using MainApp.Services;
+using MainApp.Services.navigation;
+using MainApp.ViewModels.@base;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -7,13 +8,9 @@ using System.Windows.Input;
 
 namespace MainApp.ViewModels
 {
-    internal class CreateAccountVM
+    internal class CreateAccountVM : BaseVM
     {
         #region Fields
-
-        private readonly INavigationService _navigation;
-
-        private readonly MainVM _main;
 
         #region Commands
 
@@ -23,14 +20,12 @@ namespace MainApp.ViewModels
 
         #endregion
 
-        public CreateAccountVM(INavigationService navigation, MainVM main)
+        public CreateAccountVM(INavigationService navigation) : base(navigation)
         {
-            _navigation = navigation;
 
-            _main = main;
             GoToX = new RelaisCommande(() =>
             {
-                _navigation.NavigateToX();
+                _navigation.NavigateTo(Pages.Dashboard);
             });
         }
 

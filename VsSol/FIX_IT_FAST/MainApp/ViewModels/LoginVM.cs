@@ -2,9 +2,12 @@
 using MainApp.Helpers.Commands;
 using MainApp.Models;
 using MainApp.Services;
+using MainApp.Services.navigation;
+using MainApp.ViewModels.@base;
 using System;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
 
 namespace MainApp.ViewModels
@@ -13,8 +16,7 @@ namespace MainApp.ViewModels
     {
         #region Fields
 
-        private readonly INavigationService _navigation;
-        private readonly MainVM _main;
+        private readonly UserSession _session;
         private readonly AuthService _authService;
 
         private bool _isLoggingIn = false;
@@ -116,13 +118,9 @@ namespace MainApp.ViewModels
 
         #region Constructor
 
-        public LoginVM(
-            INavigationService navigation,
-            MainVM main,
-            AuthService authService)
+        public LoginVM(INavigationService navigation, UserSession session, AuthService authService) : base(navigation)
         {
-            _navigation = navigation;
-            _main = main;
+            _session = session;
             _authService = authService;
 
             LoginCommand = new RelaisCommande(
@@ -137,8 +135,7 @@ namespace MainApp.ViewModels
 
             GoToCreateAccount = new RelaisCommande(() =>
             {
-                // TODO : Naviguer vers la page de création
-                // de compte lorsque celle-ci sera disponible.
+                _navigation.NavigateTo(Pages.CreateAccount);
             });
         }
 
@@ -180,12 +177,12 @@ namespace MainApp.ViewModels
                 // TODO : Conserver l'utilisateur dans
                 // un service de session.
                 // Enregistrer l'utilisateur connecté
-                _main.Session.Login(user);
+                _session.Login(user);
 
 
                 PwdInput = string.Empty;
 
-                _navigation.NavigateToDashboard();
+                _navigation.NavigateTo(Pages.Dashboard);
             }
             catch (Exception)
             {
