@@ -87,7 +87,8 @@ namespace MainApp
                     // 6. ViewModels
                     services.AddTransient<MainVM>();
 
-                    // 5. Register your services
+                    services.AddTransient<IDisctrictService, DisctrictService>();
+                    services.AddTransient<ITicketUrgencyService, TicketUrgencyService>();
                     services.AddTransient<ITicketService, TicketService>();
                 })
                 .Build();
