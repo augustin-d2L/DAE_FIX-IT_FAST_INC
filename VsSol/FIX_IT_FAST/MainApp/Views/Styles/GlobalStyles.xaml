@@ -230,7 +230,7 @@
         <Setter Property="FontFamily" Value="Segoe UI" />
         <Setter Property="FontSize" Value="13" />
         <Setter Property="Foreground" Value="#2D2D3A" />
-        <Setter Property="Background" Value="#F4F4F8" />
+        <Setter Property="Background" Value="Gray" />
         <Setter Property="BorderBrush" Value="#DDDDE8" />
         <Setter Property="BorderThickness" Value="1.5" />
         <Setter Property="Template">
