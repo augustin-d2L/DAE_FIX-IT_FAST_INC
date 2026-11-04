@@ -15,21 +15,38 @@ namespace MainApp.ViewModels
         #region Fields
 
         private readonly INavigationService _navigation;
+        private readonly IDisctrictService _districtService;
+        private readonly ITicketUrgencyService _ticketUrgencyService;
 
-        public ObservableCollection<District> TicketTypes { get; }
+        public IReadOnlyList<District> DistrictsList { get; }
+        public IReadOnlyList<TicketUrgency> TicketUrgenciesList { get; }
 
         private readonly MainVM _main;
 
-        private District _selectedItemProperty;
+        private District _selectedDistrict;
 
-        public District SelectedItemProperty
+        public District SelectedDistrict
         {
-            get => _selectedItemProperty; 
+            get => _selectedDistrict; 
             set
             {
-                if (SelectedItemProperty != value)
+                if (SetProperty(ref _selectedDistrict, value))
                 {
-                    _selectedItemProperty = value;
+                    (CreateTicketCommand as RelaisCommande)?.RaiseCanExecuteChanged();
+                }
+            }
+        }
+
+        private TicketUrgency _selectedUrgency;
+
+        public TicketUrgency SelectedUrgency
+        {
+            get => _selectedUrgency; 
+            set
+            {
+                if (SetProperty(ref _selectedUrgency, value))
+                {
+                    (CreateTicketCommand as RelaisCommande)?.RaiseCanExecuteChanged();
                 }
             }
         }
@@ -76,20 +93,15 @@ namespace MainApp.ViewModels
 
         #endregion
 
-        public CreateTicketVM(INavigationService navigation, MainVM main)
+        public CreateTicketVM(INavigationService navigation, MainVM main, IDisctrictService districtService, ITicketUrgencyService ticketUrgencyService)
         {
             _navigation = navigation;
-
             _main = main;
+            _districtService = districtService;
+            _ticketUrgencyService = ticketUrgencyService;
 
-            TicketTypes = new ObservableCollection<District> 
-            { 
-                new() { Id = 1, Name = "Aucune — résolu par N1" },
-                new() { Id = 2, Name = "Serveurs" },
-                new() { Id = 3, Name = "Réseaux / Télécommunication" },
-                new() { Id = 4, Name = "Bases de données" },
-                new() { Id = 5, Name = "Applicatifs" }
-            };// a aller chercher en DB
+            DistrictsList = _districtService.GetAllDistricts();
+            TicketUrgenciesList = _ticketUrgencyService.GetAllTicketUrgencies();
 
             GoToBackCommand = new RelaisCommande(() =>
             {
@@ -98,9 +110,13 @@ namespace MainApp.ViewModels
             CreateTicketCommand = new RelaisCommande(CreateTicket, CanCreateTicket);
         }
 
-        private bool CanCreateTicket()//faire la validation des inputs
+        private bool CanCreateTicket()
         {
-            return !string.IsNullOrWhiteSpace(TicketTitle) && !string.IsNullOrWhiteSpace(TicketDescription);
+            return 
+                !string.IsNullOrWhiteSpace(TicketTitle) && 
+                !string.IsNullOrWhiteSpace(TicketDescription) && 
+                SelectedDistrict != null && 
+                SelectedUrgency != null;
         }
         private async void CreateTicket()//creer le ticket et mettre en DB
         {
@@ -110,22 +126,25 @@ namespace MainApp.ViewModels
                 Description = TicketDescription,
                 CreatedAt = DateTime.Now,
                 UpdatedAt = DateTime.Now,
-                Level = 1,
+                Level = 1, //demander ce que c'est
                 IsEdited = false,
+
                 ClientId = -1,
-                TicketStatusId = 1,
-                TicketUrgencyId = 1,
-                DistrictId = SelectedItemProperty?.Id // issues to parsse the distrcit
+                TicketStatusId = 1, //Ouvert -- a la creation logique //dans l'idéal changer à terme chercher en DB
+                TicketUrgencyId = SelectedUrgency.Id,
+                DistrictId = SelectedDistrict.Id
             };
             Console.WriteLine(newTicket);
             Notifier();
+
+            //retour dashboard avec message de confirmation
         }
 
         private void Notifier()
         {
             OnPropertyChanged(nameof(TicketTitle));
             OnPropertyChanged(nameof(TicketDescription));
-            OnPropertyChanged(nameof(SelectedItemProperty));
+            OnPropertyChanged(nameof(SelectedDistrict));
         }
     }
 }
