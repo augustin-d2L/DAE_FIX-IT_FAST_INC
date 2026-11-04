@@ -38,6 +38,7 @@ namespace MainApp.Services
         private readonly MainVM _main;
         private readonly IDisctrictService _districtService;
         private readonly ITicketUrgencyService _ticketUrgencyService;
+        private readonly ITicketService _ticketService;
 
         public BaseVM? CurrentView
         {
@@ -51,11 +52,12 @@ namespace MainApp.Services
 
         public event Action? CurrentViewChanged;
 
-        public NavigationService(MainVM main, IDisctrictService districtService, ITicketUrgencyService ticketUrgencyService)
+        public NavigationService(MainVM main, IDisctrictService districtService, ITicketUrgencyService ticketUrgencyService, ITicketService ticketService)
         {
             _main = main;
             _districtService = districtService;
             _ticketUrgencyService = ticketUrgencyService;
+            _ticketService = ticketService;
         }
 
         //Toujours ajouter le lien VM --> View dans App.xaml.cs après la création d'une méthode de navigation 
@@ -87,7 +89,7 @@ namespace MainApp.Services
 
         public void NavigateToCreateTicket()
         {
-            CurrentView = new CreateTicketVM(this, _main, _districtService, _ticketUrgencyService);
+            CurrentView = new CreateTicketVM(this, _main, _districtService, _ticketUrgencyService, _ticketService);
         }
         #endregion
     }
