@@ -138,6 +138,7 @@
 
                     <!--#region Colonne droite : trouver / créer le client-->
                     <Border
+                        IsEnabled="False"
                     Grid.Column="2"
                     Padding="24,20"
                     Background="White"
@@ -145,6 +146,7 @@
                     Effect="{StaticResource CardShadow}">
 
                         <StackPanel>
+                            <Label Content="La liaison/création client sera implémentée au prochain sprint" Style="{StaticResource LabelStyle}" Foreground="Red" />
                             <Label Content="CLIENT" Style="{StaticResource LabelStyle}" />
 
                             <!--  Recherche par courriel  -->
