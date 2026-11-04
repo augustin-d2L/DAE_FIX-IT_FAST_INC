@@ -26,6 +26,25 @@ namespace MainApp.ViewModels
         public int CountN1 => _allTickets.Count(t => t.Level == 1);
         public int CountN2 => _allTickets.Count(t => t.Level == 2);
         public int CountN3 => _allTickets.Count(t => t.Level == 3);
+        private Ticket? _selectedTicket;
+
+        public Ticket? SelectedTicket
+        {
+            get => _selectedTicket;
+            set
+            {
+                if (_selectedTicket != value)
+                {
+                    _selectedTicket = value;
+                    OnPropertyChanged(nameof(SelectedTicket));
+
+                    if (value != null)
+                    {
+                        _navigation.NavigateToTicketDetail(value);
+                    }
+                }
+            }
+        }
 
 
         public ObservableCollection<Ticket> FilteredTickets
@@ -40,6 +59,7 @@ namespace MainApp.ViewModels
 
         public ICommand CreateTicketCommand { get; }
         public ICommand LogoutCommand { get; }
+        public ICommand OpenTicketCommand { get; }
 
         #endregion
 
@@ -61,6 +81,13 @@ namespace MainApp.ViewModels
                 MessageBox.Show("Logout logic not implemented yet.");
                     //main.User = null
                 _navigation.NavigateToLogin();
+            });
+            OpenTicketCommand = new RelaisCommandeParametre(parametre =>
+            {
+                if (parametre is Ticket ticket)
+                {
+                    _navigation.NavigateToTicketDetail(ticket);
+                }
             });
 
             LoadTickets();

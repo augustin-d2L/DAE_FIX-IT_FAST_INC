@@ -1,4 +1,5 @@
 ﻿
+using MainApp.Models;
 using MainApp.ViewModels;
 using System;
 
@@ -13,6 +14,7 @@ namespace MainApp.Services
         void NavigateToDashboard();
         void NavigateToCreateTicket();
         void NavigateToX();
+        void NavigateToTicketDetail(Ticket ticket);
     }
 
     //Classe qui découle de l'interface ci-haut, et qui implémente l'action de créer/naviguer entre les différentes instances de l'application.
@@ -47,7 +49,14 @@ namespace MainApp.Services
             _ticketUrgencyService = ticketUrgencyService;
             _ticketService = ticketService;
         }
-
+        public void NavigateToTicketDetail(Ticket ticket)
+        {
+            CurrentView = new TicketDetailVM(
+                this,
+                _main,
+                ticket
+            );
+        }
         //Toujours ajouter le lien VM --> View dans App.xaml.cs après la création d'une méthode de navigation 
         #region Méthodes distinctes pour chaque nouvelle navigation liée à un VM et à une vue
 
