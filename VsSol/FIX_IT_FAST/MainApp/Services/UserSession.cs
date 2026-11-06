@@ -23,6 +23,15 @@ namespace MainApp.Services
             CurrentUser = user;
         }
 
+        public bool HasPermission(Permission permission)
+        {
+            if (CurrentUser == null || CurrentUser.Role == null)
+            {
+                return false;
+            }
+            return CurrentUser.Role.Permissions.HasFlag(permission);
+        }
+
         // Déconnecter l'utilisateur
         public void Logout()
         {
