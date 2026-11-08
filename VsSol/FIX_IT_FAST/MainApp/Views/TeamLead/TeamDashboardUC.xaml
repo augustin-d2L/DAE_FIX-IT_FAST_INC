@@ -181,7 +181,7 @@
                                 SortMemberPath="TicketUrgency.Name">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <Border Style="{StaticResource Tag.Outline}">
+                                        <Border Style="{StaticResource Tag.Urgency}">
                                             <TextBlock Style="{StaticResource Tag.Text}" Text="{Binding TicketUrgency.Name}" />
                                         </Border>
                                     </DataTemplate>
@@ -193,7 +193,7 @@
                                 SortMemberPath="TicketStatus.Name">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <Border Style="{StaticResource Tag.Status}">
+                                        <Border Style="{StaticResource Tag.TicketStatus}">
                                             <TextBlock Style="{StaticResource Tag.Text}" Text="{Binding TicketStatus.Name}" />
                                         </Border>
                                     </DataTemplate>
@@ -205,7 +205,7 @@
                                 Header="{DynamicResource Str.Ticket.District}" />
                             <DataGridTextColumn
                                 Width="140"
-                                Binding="{Binding AssignedTo.UserName}"
+                                Binding="{Binding User.UserName, FallbackValue='—', TargetNullValue='—'}"
                                 Header="{DynamicResource Str.Ticket.AssignedTo}" />
                             <DataGridTextColumn
                                 Width="150"

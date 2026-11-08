@@ -99,6 +99,7 @@ namespace MainApp
                     // 6. ViewModels
                     services.AddTransient<LoginVM>();
                     services.AddTransient<DashboardVM>();
+                    services.AddTransient<WorkspaceVM>();
                     services.AddTransient<CreateTicketVM>();
                     services.AddTransient<TicketDetailVM>();
                     services.AddTransient<CreateAccountVM>();
@@ -120,6 +121,7 @@ namespace MainApp
                 var navigation = AppHost.Services.GetRequiredService<INavigationService>();
                 navigation.AddPage<LoginVM>(Pages.Login);
                 navigation.AddPage<DashboardVM>(Pages.Dashboard);
+                navigation.AddPage<WorkspaceVM>(Pages.Workspace);
                 navigation.AddPage<CreateTicketVM>(Pages.CreateTicket);
                 navigation.AddPage<TicketDetailVM>(Pages.TicketDetail);
                 navigation.AddPage<CreateAccountVM>(Pages.CreateAccount);

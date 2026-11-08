@@ -38,6 +38,10 @@
                 <views:CreateTicketUC />
             </DataTemplate>
 
+            <DataTemplate DataType="{x:Type viewModels:WorkspaceVM}">
+                <views:WorkspaceUC />
+            </DataTemplate>
+
             <!--  team lead  -->
             <DataTemplate DataType="{x:Type viewModels:DashboardVM}">
                 <views:TeamDashboardUC />

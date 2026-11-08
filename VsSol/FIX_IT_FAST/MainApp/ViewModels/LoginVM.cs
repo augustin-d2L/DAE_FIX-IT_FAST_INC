@@ -176,7 +176,7 @@ namespace MainApp.ViewModels
 
                 PwdInput = string.Empty;
 
-                _navigation.NavigateTo(Pages.Dashboard);
+                _navigation.NavigateTo(_session.HomePage);
             }
             catch (Exception)
             {

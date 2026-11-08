@@ -3,106 +3,69 @@ using MainApp.Models;
 using MainApp.Services;
 using MainApp.Services.navigation;
 using MainApp.ViewModels.@base;
-using Microsoft.AspNetCore.Http;
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Diagnostics.Metrics;
-using System.Text;
-using System.Windows;
 using System.Windows.Input;
 
 namespace MainApp.ViewModels
 {
     internal class DashboardVM : BaseVM
     {
+        private const int StatusResolvedId = 3;
+        private const int StatusClosedId = 4;
+
+        //TODO: Make dynamic Urgency = 6hrs, etc - ask client what late equals to in time
+        private static readonly TimeSpan LateAfter = TimeSpan.FromDays(2);
+
         #region Fields
 
         private readonly UserSession _session;
         private readonly ITicketService _ticketService;
 
-        private IReadOnlyList<Ticket> _allTickets = [];
-        private ObservableCollection<Ticket> _filteredTickets = [];
+        private readonly IReadOnlyList<Ticket> _allTickets;
+
+        public ObservableCollection<Ticket> FilteredTickets { get; }
+
+        public string? CurrentUserName => _session.UserName;
 
         public int CountTotal => _allTickets.Count;
-        public int CountN1 => _allTickets.Count(t => t.Level == 1);
-        public int CountN2 => _allTickets.Count(t => t.Level == 2);
-        public int CountN3 => _allTickets.Count(t => t.Level == 3);
-        private Ticket? _selectedTicket;
+        public int CountUnassigned => _allTickets.Count(t => IsOpen(t) && t.UserId == null);
+        public int CountInProgress => _allTickets.Count(t => IsOpen(t) && t.UserId != null);
+        public int CountLate => _allTickets.Count(t => IsOpen(t) && DateTime.Now - t.CreatedAt > LateAfter);
 
+        private Ticket? _selectedTicket;
         public Ticket? SelectedTicket
         {
             get => _selectedTicket;
             set
             {
-                if (_selectedTicket != value)
-                {
-                    _selectedTicket = value;
-                    OnPropertyChanged(nameof(SelectedTicket));
-
-                    if (value != null)
-                    {
-                        _navigation.NavigateTo(Pages.TicketDetail, value.Id);
-                    }
-                }
+                if (SetProperty(ref _selectedTicket, value) && value != null)
+                    _navigation.NavigateTo(Pages.TicketDetail, value.Id);
             }
         }
 
-
-        public ObservableCollection<Ticket> FilteredTickets
-        {
-            get => _filteredTickets;
-            private set { _filteredTickets = value; }
-        }
-
-       
-
         #region Commands
 
-        public ICommand CreateTicketCommand { get; }
         public ICommand LogoutCommand { get; }
-        public ICommand OpenTicketCommand { get; }
 
         #endregion
 
         #endregion
 
-        public DashboardVM(INavigationService navigation, MainVM main, ITicketService ticketService, UserSession session) : base(navigation)
+        public DashboardVM(INavigationService navigation, ITicketService ticketService, UserSession session) : base(navigation)
         {
             _session = session;
-
             _ticketService = ticketService;
-            CreateTicketCommand = new RelaisCommande(() =>
-            {
-                _navigation.NavigateTo(Pages.CreateTicket);
-            });
 
             LogoutCommand = new RelaisCommande(() =>
             {
                 _session.Logout();
                 _navigation.NavigateTo(Pages.Login);
             });
-            OpenTicketCommand = new RelaisCommandeParametre(parametre =>
-            {
-                if (parametre is Ticket ticket)
-                {
-                    _navigation.NavigateTo(Pages.TicketDetail, ticket.Id);
-                }
-            });
 
-            LoadTickets();
-        }
-
-
-        public IReadOnlyList<Ticket> Tickets => _ticketService.GetAllTickets();
-
-        private void LoadTickets()
-        {
             _allTickets = _ticketService.GetAllTickets();
             FilteredTickets = new ObservableCollection<Ticket>(_allTickets);
         }
 
-
+        private static bool IsOpen(Ticket t) => t.TicketStatusId != StatusResolvedId && t.TicketStatusId != StatusClosedId;
     }
-
 }

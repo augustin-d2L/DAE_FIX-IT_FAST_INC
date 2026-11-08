@@ -14,15 +14,19 @@
     <SolidColorBrush x:Key="App.Brush.Divider" Color="#E1DFD8" />
     <SolidColorBrush x:Key="App.Brush.Danger" Color="#A13A2C" />
 
-    <!--  tags bg / fg  -->
-    <SolidColorBrush x:Key="App.Brush.Tag.Neutral.Bg" Color="#E6E4DC" />
-    <SolidColorBrush x:Key="App.Brush.Tag.Neutral.Fg" Color="#3B3F37" />
-    <SolidColorBrush x:Key="App.Brush.Tag.Info.Bg" Color="#DCE5EA" />
-    <SolidColorBrush x:Key="App.Brush.Tag.Info.Fg" Color="#264457" />
-    <SolidColorBrush x:Key="App.Brush.Tag.Accent.Bg" Color="#D9E6DD" />
-    <SolidColorBrush x:Key="App.Brush.Tag.Accent.Fg" Color="#1E4D3A" />
-    <SolidColorBrush x:Key="App.Brush.Tag.Warn.Bg" Color="#F2E4C4" />
-    <SolidColorBrush x:Key="App.Brush.Tag.Warn.Fg" Color="#664713" />
+    <!--  tags bg / fg : couleurs pleines, texte blanc (sauf amber, texte foncé pour la lisibilité)  -->
+    <SolidColorBrush x:Key="App.Brush.Tag.Neutral.Bg" Color="#6B7066" />
+    <SolidColorBrush x:Key="App.Brush.Tag.Neutral.Fg" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="App.Brush.Tag.Info.Bg" Color="#2F6FB0" />
+    <SolidColorBrush x:Key="App.Brush.Tag.Info.Fg" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="App.Brush.Tag.Accent.Bg" Color="#2E8B57" />
+    <SolidColorBrush x:Key="App.Brush.Tag.Accent.Fg" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="App.Brush.Tag.Warn.Bg" Color="#E8A317" />
+    <SolidColorBrush x:Key="App.Brush.Tag.Warn.Fg" Color="#2B1D00" />
+    <SolidColorBrush x:Key="App.Brush.Tag.High.Bg" Color="#E06A1B" />
+    <SolidColorBrush x:Key="App.Brush.Tag.High.Fg" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="App.Brush.Tag.Danger.Bg" Color="#C62828" />
+    <SolidColorBrush x:Key="App.Brush.Tag.Danger.Fg" Color="#FFFFFF" />
     <!--#endregion-->
 
     <BooleanToVisibilityConverter x:Key="BoolToVis" />
@@ -197,7 +201,7 @@
 
     <Style x:Key="Tag.Text" TargetType="TextBlock">
         <Setter Property="FontSize" Value="12" />
-        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="FontWeight" Value="SemiBold" />
     </Style>
 
     <!--  status: theme tint  -->
@@ -209,14 +213,56 @@
         <Setter Property="TextElement.Foreground" Value="{StaticResource App.Brush.Tag.Accent.Fg}" />
     </Style>
 
-    <!--  urgency: outline only, names are set by admin so no color per name  -->
+    <!--
+        urgency + status : DataContext = ticket. Couleur selon l'Id du seed (AppDbContext).
+        Un statut/urgence ajouté par l'admin tombe sur le neutre. Si les Ids du seed changent, changer ici.
+    -->
     <Style
-        x:Key="Tag.Outline"
+        x:Key="Tag.Urgency"
         BasedOn="{StaticResource Tag}"
         TargetType="Border">
-        <Setter Property="Background" Value="Transparent" />
-        <Setter Property="BorderBrush" Value="{StaticResource App.Brush.TextMuted}" />
-        <Setter Property="BorderThickness" Value="1" />
+        <Style.Triggers>
+            <!--  1 Urgent  -->
+            <DataTrigger Binding="{Binding TicketUrgencyId}" Value="1">
+                <Setter Property="Background" Value="{StaticResource App.Brush.Tag.Danger.Bg}" />
+                <Setter Property="TextElement.Foreground" Value="{StaticResource App.Brush.Tag.Danger.Fg}" />
+            </DataTrigger>
+            <!--  3 Eleve  -->
+            <DataTrigger Binding="{Binding TicketUrgencyId}" Value="3">
+                <Setter Property="Background" Value="{StaticResource App.Brush.Tag.High.Bg}" />
+                <Setter Property="TextElement.Foreground" Value="{StaticResource App.Brush.Tag.High.Fg}" />
+            </DataTrigger>
+            <!--  2 Moyen  -->
+            <DataTrigger Binding="{Binding TicketUrgencyId}" Value="2">
+                <Setter Property="Background" Value="{StaticResource App.Brush.Tag.Warn.Bg}" />
+                <Setter Property="TextElement.Foreground" Value="{StaticResource App.Brush.Tag.Warn.Fg}" />
+            </DataTrigger>
+            <!--  4 Faible = neutre  -->
+        </Style.Triggers>
+    </Style>
+
+    <Style
+        x:Key="Tag.TicketStatus"
+        BasedOn="{StaticResource Tag}"
+        TargetType="Border">
+        <Style.Triggers>
+            <!--  1 Ouvert  -->
+            <DataTrigger Binding="{Binding TicketStatusId}" Value="1">
+                <Setter Property="Background" Value="{StaticResource App.Brush.Tag.Info.Bg}" />
+                <Setter Property="TextElement.Foreground" Value="{StaticResource App.Brush.Tag.Info.Fg}" />
+            </DataTrigger>
+            <!--  2 En attente  -->
+            <DataTrigger Binding="{Binding TicketStatusId}" Value="2">
+                <Setter Property="Background" Value="{StaticResource App.Brush.Tag.Warn.Bg}" />
+                <Setter Property="TextElement.Foreground" Value="{StaticResource App.Brush.Tag.Warn.Fg}" />
+            </DataTrigger>
+            <!--  3 Resolu  -->
+            <DataTrigger Binding="{Binding TicketStatusId}" Value="3">
+                <Setter Property="Background" Value="{StaticResource App.Brush.Tag.Accent.Bg}" />
+                <Setter Property="TextElement.Foreground" Value="{StaticResource App.Brush.Tag.Accent.Fg}" />
+            </DataTrigger>
+            <!--  4 Ferme = neutre  -->
+        </Style.Triggers>
     </Style>
 
     <!--  level: DataContext = ticket (Level 1-3)  -->
