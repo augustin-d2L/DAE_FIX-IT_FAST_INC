@@ -1,5 +1,6 @@
 ﻿
 using MainApp.Models;
+using MainApp.Services.navigation;
 
 namespace MainApp.Services
 {
@@ -17,6 +18,12 @@ namespace MainApp.Services
 
         public bool IsAdmin => CurrentUser?.IsAdmin ?? false;
 
+        // no role = technicien
+        public bool IsTeamLead => CurrentUser?.Role?.Name == "Team Lead";
+
+        // page d'accueil selon le rôle. TODO: admin Pages.Employees quand EmployeesVM done
+        public string HomePage => IsAdmin || IsTeamLead ? Pages.Dashboard : Pages.Workspace;
+
         // Enregistrer l'utilisateur connecté
         public void Login(User user)
         {
@@ -32,7 +39,6 @@ namespace MainApp.Services
             return CurrentUser.Role.Permissions.HasFlag(permission);
         }
 
-        // Déconnecter l'utilisateur
         public void Logout()
         {
             CurrentUser = null;

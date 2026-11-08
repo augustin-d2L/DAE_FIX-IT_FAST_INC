@@ -120,7 +120,7 @@
                                 <DataGridTemplateColumn Width="120" Header="{DynamicResource Str.Ticket.Urgency}">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
-                                            <Border Style="{StaticResource Tag.Outline}">
+                                            <Border Style="{StaticResource Tag.Urgency}">
                                                 <TextBlock Style="{StaticResource Tag.Text}" Text="{Binding TicketUrgency.Name}" />
                                             </Border>
                                         </DataTemplate>
@@ -129,7 +129,7 @@
                                 <DataGridTemplateColumn Width="130" Header="{DynamicResource Str.Ticket.Status}">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
-                                            <Border Style="{StaticResource Tag.Status}">
+                                            <Border Style="{StaticResource Tag.TicketStatus}">
                                                 <TextBlock Style="{StaticResource Tag.Text}" Text="{Binding TicketStatus.Name}" />
                                             </Border>
                                         </DataTemplate>
@@ -182,7 +182,7 @@
                                     <DataGridTemplateColumn Width="120" Header="{DynamicResource Str.Ticket.Urgency}">
                                         <DataGridTemplateColumn.CellTemplate>
                                             <DataTemplate>
-                                                <Border Style="{StaticResource Tag.Outline}">
+                                                <Border Style="{StaticResource Tag.Urgency}">
                                                     <TextBlock Style="{StaticResource Tag.Text}" Text="{Binding TicketUrgency.Name}" />
                                                 </Border>
                                             </DataTemplate>

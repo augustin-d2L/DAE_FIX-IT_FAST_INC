@@ -128,7 +128,7 @@ namespace MainApp.ViewModels
 
             GoToBackCommand = new RelaisCommande(() =>
             {
-                _navigation.NavigateTo(Pages.Dashboard);
+                _navigation.NavigateTo(_session.HomePage);
             });
         }
 
@@ -169,7 +169,7 @@ namespace MainApp.ViewModels
                 {
                     MessageBox.Show("Ticket created.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
                     ResetForm();
-                    _navigation.NavigateTo(Pages.Dashboard);
+                    _navigation.NavigateTo(_session.HomePage);
                 }
                 else
                 {

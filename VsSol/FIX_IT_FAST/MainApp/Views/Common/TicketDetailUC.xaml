@@ -71,15 +71,6 @@
                                 Margin="8,0"
                                 Style="{StaticResource Text.Muted}"
                                 Text="·" />
-                            <TextBlock Style="{StaticResource Text.Muted}" Text="{DynamicResource Str.Ticket.CreatedBy}" />
-                            <TextBlock
-                                Margin="4,0,0,0"
-                                Style="{StaticResource Text.Muted}"
-                                Text="{Binding Ticket.User.UserName}" />
-                            <TextBlock
-                                Margin="8,0"
-                                Style="{StaticResource Text.Muted}"
-                                Text="·" />
                             <TextBlock Style="{StaticResource Text.Muted}" Text="{Binding Ticket.CreatedAt, StringFormat='{}{0:yyyy-MM-dd HH:mm}'}" />
                             <TextBlock
                                 Margin="8,0"
@@ -89,7 +80,7 @@
                             <TextBlock
                                 Margin="4,0,0,0"
                                 Style="{StaticResource Text.Muted}"
-                                Text="{Binding Ticket.AssignedTo.UserName}" />
+                                Text="{Binding Ticket.User.UserName, FallbackValue='—', TargetNullValue='—'}" />
                         </StackPanel>
                     </StackPanel>
 
@@ -100,11 +91,17 @@
                         <Border DataContext="{Binding Ticket}" Style="{StaticResource Tag.Level}">
                             <TextBlock Style="{StaticResource Tag.Text}" Text="{Binding Level, StringFormat='N{0}'}" />
                         </Border>
-                        <Border Margin="8,0,0,0" Style="{StaticResource Tag.Outline}">
-                            <TextBlock Style="{StaticResource Tag.Text}" Text="{Binding Ticket.TicketUrgency.Name}" />
+                        <Border
+                            Margin="8,0,0,0"
+                            DataContext="{Binding Ticket}"
+                            Style="{StaticResource Tag.Urgency}">
+                            <TextBlock Style="{StaticResource Tag.Text}" Text="{Binding TicketUrgency.Name}" />
                         </Border>
-                        <Border Margin="8,0,0,0" Style="{StaticResource Tag.Status}">
-                            <TextBlock Style="{StaticResource Tag.Text}" Text="{Binding Ticket.TicketStatus.Name}" />
+                        <Border
+                            Margin="8,0,0,0"
+                            DataContext="{Binding Ticket}"
+                            Style="{StaticResource Tag.TicketStatus}">
+                            <TextBlock Style="{StaticResource Tag.Text}" Text="{Binding TicketStatus.Name}" />
                         </Border>
                     </StackPanel>
                 </Grid>
@@ -138,13 +135,13 @@
                                     Visibility="{Binding Ticket.IsEdited, Converter={StaticResource BoolToVis}}">
                                     <TextBlock Style="{StaticResource Tag.Text}" Text="{DynamicResource Str.Ticket.Edited}" />
                                 </Border>
-                                <TextBox materialDesign:HintAssist.Hint="{DynamicResource Str.Ticket.Title}" Text="{Binding Ticket.Title, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBox materialDesign:HintAssist.Hint="{DynamicResource Str.Ticket.Title}" Text="{Binding Ticket.Title, Mode=OneWay}" />
                                 <TextBox
                                     MinHeight="110"
                                     VerticalContentAlignment="Top"
                                     materialDesign:HintAssist.Hint="{DynamicResource Str.Ticket.Description}"
                                     AcceptsReturn="True"
-                                    Text="{Binding Ticket.Description, UpdateSourceTrigger=PropertyChanged}"
+                                    Text="{Binding Ticket.Description, Mode=OneWay}"
                                     TextWrapping="Wrap" />
                             </StackPanel>
                         </materialDesign:Card>
@@ -167,7 +164,7 @@
                                             <DataGrid.Columns>
                                                 <DataGridTextColumn
                                                     Width="140"
-                                                    Binding="{Binding CreatedAt, StringFormat='{}{0:yyyy-MM-dd HH:mm}'}"
+                                                    Binding="{Binding PostedAt, StringFormat='{}{0:yyyy-MM-dd HH:mm}'}"
                                                     Header="{DynamicResource Str.Detail.ActionDate}" />
                                                 <DataGridTextColumn
                                                     Width="120"
@@ -208,7 +205,7 @@
                                                         <DataTemplate>
                                                             <TextBlock
                                                                 VerticalAlignment="Center"
-                                                                Text="{Binding Description}"
+                                                                Text="{Binding Content}"
                                                                 TextWrapping="Wrap" />
                                                         </DataTemplate>
                                                     </DataGridTemplateColumn.CellTemplate>
@@ -217,7 +214,10 @@
                                                 <DataGridTemplateColumn Width="80" Header="{DynamicResource Str.Detail.IsSolution}">
                                                     <DataGridTemplateColumn.CellTemplate>
                                                         <DataTemplate>
-                                                            <CheckBox HorizontalAlignment="Center" IsChecked="{Binding IsSolution, UpdateSourceTrigger=PropertyChanged}">
+                                                            <CheckBox
+                                                                HorizontalAlignment="Center"
+                                                                Command="{Binding DataContext.ToggleSolutionCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                                IsChecked="{Binding IsUseful, UpdateSourceTrigger=PropertyChanged}">
                                                                 <CheckBox.Style>
                                                                     <Style BasedOn="{StaticResource {x:Type CheckBox}}" TargetType="CheckBox">
                                                                         <Style.Triggers>
