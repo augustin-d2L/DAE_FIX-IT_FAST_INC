@@ -52,8 +52,8 @@ namespace MainApp.ViewModels
                 _navigation.CurrentView == null)
             {
                 var result = MessageBox.Show(
-                    "Voulez-vous enregistrer avant de quitter?",
-                    "Quitter",
+                    "Do you want to save before quitting?",
+                    "Quit",
                     MessageBoxButton.YesNoCancel,
                     MessageBoxImage.Warning
                 );

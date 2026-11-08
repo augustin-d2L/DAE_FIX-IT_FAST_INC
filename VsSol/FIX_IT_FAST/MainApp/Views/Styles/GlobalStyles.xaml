@@ -1,407 +1,262 @@
-﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes">
 
+    <!--  Tout est BasedOn les styles Material, aucun ControlTemplate custom  -->
 
+    <!--#region palette (stone neutrals around the forest green)-->
+    <SolidColorBrush x:Key="App.Brush.Page" Color="#EEEDE8" />
+    <SolidColorBrush x:Key="App.Brush.Surface" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="App.Brush.Text" Color="#23281F" />
+    <SolidColorBrush x:Key="App.Brush.TextMuted" Color="#6A6E64" />
+    <SolidColorBrush x:Key="App.Brush.Primary" Color="#1E4D3A" />
+    <SolidColorBrush x:Key="App.Brush.Divider" Color="#E1DFD8" />
+    <SolidColorBrush x:Key="App.Brush.Danger" Color="#A13A2C" />
 
-    <DropShadowEffect
-        x:Key="CardShadow"
-        x:Shared="False"
-        BlurRadius="18"
-        Direction="270"
-        Opacity="0.18"
-        ShadowDepth="2"
-        Color="#22000000" />
-
-    <Style x:Key="LabelStyle" TargetType="Label">
-        <Setter Property="FontFamily" Value="Segoe UI Semibold" />
-        <Setter Property="FontSize" Value="14" />
-        <Setter Property="Foreground" Value="#6B6B8A" />
-    </Style>
-
-    <Style x:Key="ValueStyle" TargetType="TextBlock">
-        <Setter Property="FontFamily" Value="Segoe UI" />
-        <Setter Property="FontSize" Value="22" />
-        <Setter Property="Foreground" Value="#2D2D3A" />
-        <Setter Property="FontWeight" Value="SemiBold" />
-    </Style>
-
-    <Style x:Key="InputStyle" TargetType="TextBox">
-        <Setter Property="Height" Value="38" />
-        <Setter Property="Padding" Value="10,0" />
-        <Setter Property="FontFamily" Value="Segoe UI" />
-        <Setter Property="FontSize" Value="13" />
-        <Setter Property="Foreground" Value="#2D2D3A" />
-        <Setter Property="Background" Value="#F4F4F8" />
-        <Setter Property="BorderBrush" Value="#DDDDE8" />
-        <Setter Property="BorderThickness" Value="1.5" />
-        <Setter Property="VerticalContentAlignment" Value="Center" />
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="TextBox">
-                    <Border
-                        Background="{TemplateBinding Background}"
-                        BorderBrush="{TemplateBinding BorderBrush}"
-                        BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="8">
-                        <ScrollViewer
-                            x:Name="PART_ContentHost"
-                            Margin="{TemplateBinding Padding}"
-                            VerticalAlignment="Center" />
-                    </Border>
-                    <ControlTemplate.Triggers>
-                        <Trigger Property="IsFocused" Value="True">
-                            <Setter Property="BorderBrush" Value="#7C6FF7" />
-                            <Setter Property="Background" Value="#FFFFFF" />
-                        </Trigger>
-                    </ControlTemplate.Triggers>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
-    </Style>
-
-    <Style x:Key="PasswordInputStyle" TargetType="PasswordBox">
-        <Setter Property="Height" Value="38" />
-        <Setter Property="Padding" Value="10,0" />
-        <Setter Property="FontFamily" Value="Segoe UI" />
-        <Setter Property="FontSize" Value="13" />
-        <Setter Property="Foreground" Value="#2D2D3A" />
-        <Setter Property="Background" Value="#F4F4F8" />
-        <Setter Property="BorderBrush" Value="#DDDDE8" />
-        <Setter Property="BorderThickness" Value="1.5" />
-        <Setter Property="VerticalContentAlignment" Value="Center" />
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="PasswordBox">
-                    <Border
-                        Background="{TemplateBinding Background}"
-                        BorderBrush="{TemplateBinding BorderBrush}"
-                        BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="8">
-                        <ScrollViewer
-                            x:Name="PART_ContentHost"
-                            Margin="{TemplateBinding Padding}"
-                            VerticalAlignment="Center" />
-                    </Border>
-                    <ControlTemplate.Triggers>
-                        <Trigger Property="IsFocused" Value="True">
-                            <Setter Property="BorderBrush" Value="#7C6FF7" />
-                            <Setter Property="Background" Value="#FFFFFF" />
-                        </Trigger>
-                    </ControlTemplate.Triggers>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
-    </Style>
-
-    <!--#region listview-->
-
-    <Style x:Key="ListViewStyle" TargetType="ListView">
-        <Setter Property="Background" Value="#F4F4F8" />
-        <Setter Property="BorderBrush" Value="#DDDDE8" />
-        <Setter Property="BorderThickness" Value="1.5" />
-        <Setter Property="FontFamily" Value="Segoe UI" />
-        <Setter Property="FontSize" Value="13" />
-        <Setter Property="Foreground" Value="#2D2D3A" />
-    </Style>
-
-    <Style x:Key="ColumnHeaderStyle" TargetType="GridViewColumnHeader">
-        <Setter Property="FontFamily" Value="Segoe UI Semibold" />
-        <Setter Property="FontSize" Value="12" />
-        <Setter Property="Foreground" Value="#6B6B8A" />
-        <Setter Property="Background" Value="Transparent" />
-        <Setter Property="BorderThickness" Value="0" />
-        <Setter Property="Padding" Value="10,6" />
-    </Style>
-
-    <!--  Même habillage que ColumnHeaderStyle, mais pour un TextBlock (tables dessinées à la main sans ListView/GridView)  -->
-    <Style x:Key="ColumnHeaderTextStyle" TargetType="TextBlock">
-        <Setter Property="FontFamily" Value="Segoe UI Semibold" />
-        <Setter Property="FontSize" Value="12" />
-        <Setter Property="Foreground" Value="#6B6B8A" />
-        <Setter Property="Padding" Value="10,6" />
-    </Style>
+    <!--  tags bg / fg  -->
+    <SolidColorBrush x:Key="App.Brush.Tag.Neutral.Bg" Color="#E6E4DC" />
+    <SolidColorBrush x:Key="App.Brush.Tag.Neutral.Fg" Color="#3B3F37" />
+    <SolidColorBrush x:Key="App.Brush.Tag.Info.Bg" Color="#DCE5EA" />
+    <SolidColorBrush x:Key="App.Brush.Tag.Info.Fg" Color="#264457" />
+    <SolidColorBrush x:Key="App.Brush.Tag.Accent.Bg" Color="#D9E6DD" />
+    <SolidColorBrush x:Key="App.Brush.Tag.Accent.Fg" Color="#1E4D3A" />
+    <SolidColorBrush x:Key="App.Brush.Tag.Warn.Bg" Color="#F2E4C4" />
+    <SolidColorBrush x:Key="App.Brush.Tag.Warn.Fg" Color="#664713" />
     <!--#endregion-->
 
-    <!--#region button-->
+    <BooleanToVisibilityConverter x:Key="BoolToVis" />
 
-    <Style x:Key="PrimaryButton" TargetType="Button">
-        <Setter Property="Height" Value="38" />
-        <Setter Property="Padding" Value="18,0" />
-        <Setter Property="FontFamily" Value="Segoe UI Semibold" />
-        <Setter Property="FontSize" Value="13" />
-        <Setter Property="Foreground" Value="White" />
-        <Setter Property="Background" Value="#7C6FF7" />
-        <Setter Property="BorderThickness" Value="0" />
-        <Setter Property="Cursor" Value="Hand" />
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="Button">
-                    <Border
-                        Padding="{TemplateBinding Padding}"
-                        Background="{TemplateBinding Background}"
-                        CornerRadius="8">
-                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    </Border>
-                    <ControlTemplate.Triggers>
-                        <Trigger Property="IsMouseOver" Value="True">
-                            <Setter Property="Background" Value="#6357E0" />
-                        </Trigger>
-                        <Trigger Property="IsPressed" Value="True">
-                            <Setter Property="Background" Value="#5246C9" />
-                        </Trigger>
-                    </ControlTemplate.Triggers>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
-        <Style.Triggers>
-            <Trigger Property="IsEnabled" Value="False">
-                <Setter Property="Opacity" Value="0.4" />
-                <Setter Property="Cursor" Value="Arrow" />
-            </Trigger>
-        </Style.Triggers>
+    <!--#region text-->
+    <Style
+        x:Key="Text.PageTitle"
+        BasedOn="{StaticResource MaterialDesignHeadline5TextBlock}"
+        TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource App.Brush.Text}" />
+        <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
 
     <Style
-        x:Key="SecondaryButton"
-        BasedOn="{StaticResource PrimaryButton}"
-        TargetType="Button">
-        <Setter Property="Background" Value="#EBEBF8" />
-        <Setter Property="Foreground" Value="#7C6FF7" />
-        <Style.Triggers>
-            <Trigger Property="IsMouseOver" Value="True">
-                <Setter Property="Background" Value="#DDDDF5" />
-            </Trigger>
-        </Style.Triggers>
+        x:Key="Text.PageSubtitle"
+        BasedOn="{StaticResource MaterialDesignBody2TextBlock}"
+        TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource App.Brush.TextMuted}" />
+        <Setter Property="Margin" Value="0,2,0,0" />
     </Style>
 
     <Style
-        x:Key="TernaryButton"
-        BasedOn="{StaticResource PrimaryButton}"
-        TargetType="Button">
-        <Setter Property="Background" Value="#EBEBF8" />
-        <Setter Property="Foreground" Value="#7C6FF7" />
-        <Setter Property="Padding" Value="7" />
-        <Style.Triggers>
-            <Trigger Property="IsMouseOver" Value="True">
-                <Setter Property="Background" Value="#DDDDF5" />
-            </Trigger>
-        </Style.Triggers>
+        x:Key="Text.SectionTitle"
+        BasedOn="{StaticResource MaterialDesignSubtitle1TextBlock}"
+        TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource App.Brush.Text}" />
+        <Setter Property="Margin" Value="0,0,0,12" />
     </Style>
 
-    <Style x:Key="ToggleButtonStyle" TargetType="ToggleButton">
-        <Setter Property="Width" Value="50" />
-        <Setter Property="Height" Value="26" />
-        <Setter Property="Cursor" Value="Hand" />
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="ToggleButton">
-                    <Border
-                        x:Name="Track"
-                        Background="#E0E0E0"
-                        BorderBrush="#CCCCCC"
-                        BorderThickness="1"
-                        CornerRadius="13">
-                        <Ellipse
-                            x:Name="Thumb"
-                            Width="22"
-                            Height="22"
-                            Margin="2,0,0,0"
-                            HorizontalAlignment="Left"
-                            Fill="White" />
-                    </Border>
-                    <ControlTemplate.Triggers>
-                        <Trigger Property="IsChecked" Value="True">
-                            <Setter TargetName="Track" Property="Background" Value="#4CAF50" />
-                            <Setter TargetName="Thumb" Property="Margin" Value="0,0,2,0" />
-                            <Setter TargetName="Thumb" Property="HorizontalAlignment" Value="Right" />
-                        </Trigger>
-                    </ControlTemplate.Triggers>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
+    <Style
+        x:Key="Text.Muted"
+        BasedOn="{StaticResource MaterialDesignBody2TextBlock}"
+        TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource App.Brush.TextMuted}" />
     </Style>
 
-    <!--#endregion-->
-
-    <!--#region combobox (technique inspirée de UnleashedGo, recolorée au thème violet)-->
-
-    <Style x:Key="ComboBoxStyle" TargetType="ComboBox">
-        <Setter Property="Height" Value="38" />
-        <Setter Property="Padding" Value="10,0" />
-        <Setter Property="FontFamily" Value="Segoe UI" />
-        <Setter Property="FontSize" Value="13" />
-        <Setter Property="Foreground" Value="#2D2D3A" />
-        <Setter Property="Background" Value="Gray" />
-        <Setter Property="BorderBrush" Value="#DDDDE8" />
-        <Setter Property="BorderThickness" Value="1.5" />
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="ComboBox">
-                    <Grid>
-                        <ToggleButton
-                            x:Name="ToggleBtn"
-                            ClickMode="Press"
-                            Focusable="False"
-                            IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
-                            OverridesDefaultStyle="True">
-                            <ToggleButton.Template>
-                                <ControlTemplate TargetType="ToggleButton">
-                                    <Border
-                                        Background="{TemplateBinding Background}"
-                                        BorderBrush="{TemplateBinding BorderBrush}"
-                                        BorderThickness="{TemplateBinding BorderThickness}"
-                                        CornerRadius="8">
-                                        <Grid>
-                                            <ContentPresenter
-                                                Margin="{TemplateBinding Padding}"
-                                                HorizontalAlignment="Left"
-                                                VerticalAlignment="Center"
-                                                Content="{TemplateBinding Content}" />
-                                            <TextBlock
-                                                Margin="0,0,10,0"
-                                                HorizontalAlignment="Right"
-                                                VerticalAlignment="Center"
-                                                FontSize="10"
-                                                Foreground="#9898B8"
-                                                Text="▼" />
-                                        </Grid>
-                                    </Border>
-                                </ControlTemplate>
-                            </ToggleButton.Template>
-                        </ToggleButton>
-
-                        <!--  Contenu affiché quand fermé  -->
-                        <ContentPresenter
-                            Margin="{TemplateBinding Padding}"
-                            HorizontalAlignment="Left"
-                            VerticalAlignment="Center"
-                            IsHitTestVisible="False" />
-
-                        <Popup
-                            x:Name="Popup"
-                            AllowsTransparency="True"
-                            Focusable="False"
-                            IsOpen="{TemplateBinding IsDropDownOpen}"
-                            PopupAnimation="Slide">
-                            <Border
-                                MinWidth="{TemplateBinding ActualWidth}"
-                                MaxHeight="220"
-                                Margin="0,4,0,0"
-                                Background="White"
-                                BorderBrush="#DDDDE8"
-                                BorderThickness="1.5"
-                                CornerRadius="8"
-                                Effect="{StaticResource CardShadow}">
-                                <ScrollViewer SnapsToDevicePixels="True">
-                                    <ItemsPresenter />
-                                </ScrollViewer>
-                            </Border>
-                        </Popup>
-                    </Grid>
-                    <ControlTemplate.Triggers>
-                        <Trigger Property="IsDropDownOpen" Value="True">
-                            <Setter Property="BorderBrush" Value="#7C6FF7" />
-                        </Trigger>
-                    </ControlTemplate.Triggers>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
+    <Style
+        x:Key="Text.Caption"
+        BasedOn="{StaticResource MaterialDesignCaptionTextBlock}"
+        TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource App.Brush.TextMuted}" />
     </Style>
 
-    <!--#endregion-->
-
-    <!--#region segmented radiobutton (pour choisir un niveau N1/N2/N3, un rôle, etc.)-->
-
-    <Style x:Key="SegmentedButton" TargetType="RadioButton">
-        <Setter Property="Height" Value="34" />
-        <Setter Property="Padding" Value="14,0" />
-        <Setter Property="FontFamily" Value="Segoe UI Semibold" />
-        <Setter Property="FontSize" Value="12" />
-        <Setter Property="Foreground" Value="#6B6B8A" />
-        <Setter Property="Background" Value="#F4F4F8" />
-        <Setter Property="Cursor" Value="Hand" />
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="RadioButton">
-                    <Border
-                        x:Name="Bg"
-                        Background="{TemplateBinding Background}"
-                        CornerRadius="8">
-                        <ContentPresenter
-                            Margin="{TemplateBinding Padding}"
-                            HorizontalAlignment="Center"
-                            VerticalAlignment="Center" />
-                    </Border>
-                    <ControlTemplate.Triggers>
-                        <Trigger Property="IsChecked" Value="True">
-                            <Setter TargetName="Bg" Property="Background" Value="#7C6FF7" />
-                            <Setter Property="Foreground" Value="White" />
-                        </Trigger>
-                        <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Bg" Property="Background" Value="#DDDDF5" />
-                        </Trigger>
-                    </ControlTemplate.Triggers>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
+    <Style
+        x:Key="Text.Error"
+        BasedOn="{StaticResource MaterialDesignBody2TextBlock}"
+        TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource App.Brush.Danger}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
     </Style>
 
-    <!--#endregion-->
-
-    <!--#region badge (pastille colorée pour l'urgence / le statut d'un billet)-->
-
-    <!--  La couleur (urgence / statut) est fixée directement en Background sur chaque Border ; ce style ne gère que la forme  -->
-    <Style x:Key="BadgeStyle" TargetType="Border">
-        <Setter Property="Padding" Value="9,3" />
-        <Setter Property="CornerRadius" Value="10" />
+    <Style
+        x:Key="Text.Metric"
+        BasedOn="{StaticResource MaterialDesignHeadline5TextBlock}"
+        TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource App.Brush.Text}" />
         <Setter Property="HorizontalAlignment" Value="Left" />
     </Style>
 
-    <Style x:Key="BadgeTextStyle" TargetType="TextBlock">
-        <Setter Property="FontFamily" Value="Segoe UI Semibold" />
-        <Setter Property="FontSize" Value="11" />
-        <Setter Property="Foreground" Value="White" />
+    <Style x:Key="Text.Brand" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="22" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Foreground" Value="{StaticResource App.Brush.Primary}" />
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display" />
     </Style>
-
     <!--#endregion-->
 
-    <!--#region place holder pour Input classique -->
-    <Style x:Key="PlaceholderTextBox" 
-           TargetType="TextBox"
-           BasedOn="{StaticResource InputStyle}">
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="TextBox">
-                    <Grid>
-                        <!-- The underlying text editor host -->
-                        <Border x:Name="Border"
-                                Background="{TemplateBinding Background}"
-                                BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}"
-                                Padding="{TemplateBinding Padding}">
-                            <ScrollViewer x:Name="PART_ContentHost" Focusable="false" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/>
-                        </Border>
+    <!--#region buttons-->
+    <Style
+        x:Key="Btn.Primary"
+        BasedOn="{StaticResource MaterialDesignRaisedButton}"
+        TargetType="Button">
+        <Setter Property="Height" Value="36" />
+        <Setter Property="materialDesign:ButtonAssist.CornerRadius" Value="4" />
+    </Style>
 
-                        <!-- The Placeholder Layer -->
-                        <TextBlock x:Name="PlaceholderHelp"
-                                   Text="{TemplateBinding Tag}"
-                                   Foreground="DarkGray"
-                                   IsHitTestVisible="False"
-                                   VerticalAlignment="Center"
-                                   Margin="5,0,0,0"
-                                   Visibility="Collapsed"/>
-                    </Grid>
-                    <ControlTemplate.Triggers>
-                        <!-- Show placeholder only when Text is empty -->
-                        <Trigger Property="Text" Value="">
-                            <Setter TargetName="PlaceholderHelp" Property="Visibility" Value="Visible"/>
-                        </Trigger>
-                        <Trigger Property="Text" Value="{x:Null}">
-                            <Setter TargetName="PlaceholderHelp" Property="Visibility" Value="Visible"/>
-                        </Trigger>
-                    </ControlTemplate.Triggers>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
+    <Style
+        x:Key="Btn.Secondary"
+        BasedOn="{StaticResource MaterialDesignOutlinedButton}"
+        TargetType="Button">
+        <Setter Property="Height" Value="36" />
+        <Setter Property="materialDesign:ButtonAssist.CornerRadius" Value="4" />
+    </Style>
+
+    <Style
+        x:Key="Btn.Text"
+        BasedOn="{StaticResource MaterialDesignFlatButton}"
+        TargetType="Button">
+        <Setter Property="Height" Value="36" />
+        <Setter Property="materialDesign:ButtonAssist.CornerRadius" Value="4" />
+    </Style>
+
+    <Style
+        x:Key="Btn.Icon"
+        BasedOn="{StaticResource MaterialDesignIconButton}"
+        TargetType="Button">
+        <Setter Property="Width" Value="36" />
+        <Setter Property="Height" Value="36" />
+    </Style>
+    <!--#endregion-->
+
+    <!--#region inputs (label = floating Hint, pas besoin de Label)-->
+    <Style
+        x:Key="In.Text"
+        BasedOn="{StaticResource MaterialDesignOutlinedTextBox}"
+        TargetType="TextBox">
+        <Setter Property="Margin" Value="0,0,0,16" />
+        <Setter Property="VerticalAlignment" Value="Top" />
+    </Style>
+
+    <Style
+        x:Key="In.TextMulti"
+        BasedOn="{StaticResource In.Text}"
+        TargetType="TextBox">
+        <Setter Property="AcceptsReturn" Value="True" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="MinHeight" Value="110" />
+        <Setter Property="VerticalContentAlignment" Value="Top" />
+        <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
+    </Style>
+
+    <Style
+        x:Key="In.Search"
+        BasedOn="{StaticResource In.Text}"
+        TargetType="TextBox">
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="materialDesign:TextFieldAssist.HasClearButton" Value="True" />
+    </Style>
+
+    <Style
+        x:Key="In.Password"
+        BasedOn="{StaticResource MaterialDesignOutlinedPasswordBox}"
+        TargetType="PasswordBox">
+        <Setter Property="Margin" Value="0,0,0,16" />
+    </Style>
+
+    <Style
+        x:Key="In.Combo"
+        BasedOn="{StaticResource MaterialDesignOutlinedComboBox}"
+        TargetType="ComboBox">
+        <Setter Property="Margin" Value="0,0,0,16" />
+    </Style>
+    <!--#endregion-->
+
+    <!--#region surfaces-->
+    <Style
+        x:Key="Surface"
+        BasedOn="{StaticResource {x:Type materialDesign:Card}}"
+        TargetType="materialDesign:Card">
+        <Setter Property="Padding" Value="24" />
+        <Setter Property="Background" Value="{StaticResource App.Brush.Surface}" />
+        <Setter Property="materialDesign:ElevationAssist.Elevation" Value="Dp1" />
+        <Setter Property="UniformCornerRadius" Value="6" />
+    </Style>
+
+    <Style x:Key="Divider" TargetType="Separator">
+        <Setter Property="Margin" Value="0,16" />
+        <Setter Property="Background" Value="{StaticResource App.Brush.Divider}" />
+        <Setter Property="Height" Value="1" />
+    </Style>
+    <!--#endregion-->
+
+    <!--#region tags (level, status, urgency)-->
+    <Style x:Key="Tag" TargetType="Border">
+        <Setter Property="Padding" Value="8,2" />
+        <Setter Property="CornerRadius" Value="4" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Background" Value="{StaticResource App.Brush.Tag.Neutral.Bg}" />
+        <Setter Property="TextElement.Foreground" Value="{StaticResource App.Brush.Tag.Neutral.Fg}" />
+    </Style>
+
+    <Style x:Key="Tag.Text" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontWeight" Value="Medium" />
+    </Style>
+
+    <!--  status: theme tint  -->
+    <Style
+        x:Key="Tag.Status"
+        BasedOn="{StaticResource Tag}"
+        TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource App.Brush.Tag.Accent.Bg}" />
+        <Setter Property="TextElement.Foreground" Value="{StaticResource App.Brush.Tag.Accent.Fg}" />
+    </Style>
+
+    <!--  urgency: outline only, names are set by admin so no color per name  -->
+    <Style
+        x:Key="Tag.Outline"
+        BasedOn="{StaticResource Tag}"
+        TargetType="Border">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="{StaticResource App.Brush.TextMuted}" />
+        <Setter Property="BorderThickness" Value="1" />
+    </Style>
+
+    <!--  level: DataContext = ticket (Level 1-3)  -->
+    <Style
+        x:Key="Tag.Level"
+        BasedOn="{StaticResource Tag}"
+        TargetType="Border">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding Level}" Value="2">
+                <Setter Property="Background" Value="{StaticResource App.Brush.Tag.Info.Bg}" />
+                <Setter Property="TextElement.Foreground" Value="{StaticResource App.Brush.Tag.Info.Fg}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Level}" Value="3">
+                <Setter Property="Background" Value="{StaticResource App.Brush.Tag.Warn.Bg}" />
+                <Setter Property="TextElement.Foreground" Value="{StaticResource App.Brush.Tag.Warn.Fg}" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+    <!--#endregion-->
+
+    <!--#region tables-->
+    <Style
+        x:Key="Table"
+        BasedOn="{StaticResource MaterialDesignDataGrid}"
+        TargetType="DataGrid">
+        <Setter Property="AutoGenerateColumns" Value="False" />
+        <Setter Property="IsReadOnly" Value="True" />
+        <Setter Property="CanUserAddRows" Value="False" />
+        <Setter Property="CanUserDeleteRows" Value="False" />
+        <Setter Property="CanUserResizeRows" Value="False" />
+        <Setter Property="HeadersVisibility" Value="Column" />
+        <Setter Property="GridLinesVisibility" Value="Horizontal" />
+        <Setter Property="HorizontalGridLinesBrush" Value="{StaticResource App.Brush.Divider}" />
+        <Setter Property="SelectionMode" Value="Single" />
+        <Setter Property="SelectionUnit" Value="FullRow" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="RowHeight" Value="48" />
+        <Setter Property="materialDesign:DataGridAssist.CellPadding" Value="12,8,12,8" />
+        <Setter Property="materialDesign:DataGridAssist.ColumnHeaderPadding" Value="12,8,12,8" />
     </Style>
     <!--#endregion-->
 

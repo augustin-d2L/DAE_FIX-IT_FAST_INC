@@ -1,0 +1,89 @@
+<UserControl
+    x:Class="MainApp.Views.ClientFormUC"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    d:DesignHeight="760"
+    d:DesignWidth="1000"
+    mc:Ignorable="d">
+
+    <Grid Background="{StaticResource App.Brush.Page}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel MaxWidth="760" Margin="32,24">
+
+                <StackPanel Margin="0,0,0,24" Orientation="Horizontal">
+                    <Button
+                        Margin="0,0,12,0"
+                        Command="{Binding CancelCommand}"
+                        Style="{StaticResource Btn.Icon}"
+                        ToolTip="{DynamicResource Str.Common.Back}">
+                        <materialDesign:PackIcon Kind="ArrowLeft" />
+                    </Button>
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Text.PageTitle}" Text="{DynamicResource Str.ClientForm.Title}" />
+                        <TextBlock Style="{StaticResource Text.PageSubtitle}" Text="{DynamicResource Str.ClientForm.Subtitle}" />
+                    </StackPanel>
+                </StackPanel>
+
+                <materialDesign:Card Style="{StaticResource Surface}">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Text.SectionTitle}" Text="{DynamicResource Str.ClientForm.SectionClient}" />
+
+                        <TextBox
+                            materialDesign:HintAssist.Hint="{DynamicResource Str.Client.Name}"
+                            Style="{StaticResource In.Text}"
+                            Text="{Binding ClientName, UpdateSourceTrigger=PropertyChanged}" />
+
+                        <TextBox
+                            materialDesign:HintAssist.Hint="{DynamicResource Str.Client.Email}"
+                            Style="{StaticResource In.Text}"
+                            Text="{Binding ClientEmail, UpdateSourceTrigger=PropertyChanged}" />
+
+                        <StackPanel Margin="0,0,0,16" Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource Text.Muted}" Text="{DynamicResource Str.Client.DetectedCompany}" />
+                            <TextBlock
+                                Margin="6,0,0,0"
+                                FontWeight="Medium"
+                                Text="{Binding DetectedCompanyName}" />
+                        </StackPanel>
+
+                        <ComboBox
+                            materialDesign:HintAssist.Hint="{DynamicResource Str.Client.Company}"
+                            DisplayMemberPath="Name"
+                            ItemsSource="{Binding CompaniesList}"
+                            SelectedItem="{Binding SelectedCompany}"
+                            Style="{StaticResource In.Combo}" />
+
+                        <TextBlock
+                            Margin="0,16,0,0"
+                            Style="{StaticResource Text.Error}"
+                            Text="{Binding ErrorMessage}"
+                            Visibility="{Binding HasError, Converter={StaticResource BoolToVis}}" />
+
+                        <StackPanel
+                            Margin="0,24,0,0"
+                            HorizontalAlignment="Right"
+                            Orientation="Horizontal">
+                            <ProgressBar
+                                Width="80"
+                                Margin="0,0,16,0"
+                                IsIndeterminate="True"
+                                Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}" />
+                            <Button
+                                Margin="0,0,8,0"
+                                Command="{Binding CancelCommand}"
+                                Content="{DynamicResource Str.Common.Cancel}"
+                                Style="{StaticResource Btn.Text}" />
+                            <Button
+                                Command="{Binding SaveCommand}"
+                                Content="{DynamicResource Str.Common.Save}"
+                                Style="{StaticResource Btn.Primary}" />
+                        </StackPanel>
+                    </StackPanel>
+                </materialDesign:Card>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

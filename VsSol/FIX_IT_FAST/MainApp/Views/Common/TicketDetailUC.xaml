@@ -1,0 +1,423 @@
+<UserControl
+    x:Class="MainApp.Views.TicketDetailUC"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:scm="clr-namespace:System.ComponentModel;assembly=WindowsBase"
+    xmlns:viewmodels="clr-namespace:MainApp.ViewModels"
+    d:DataContext="{d:DesignInstance Type=viewmodels:TicketDetailVM}"
+    d:DesignHeight="760"
+    d:DesignWidth="1200"
+    mc:Ignorable="d">
+
+    <!--
+        Workflow:
+        - N1: one ticket at a time. Can't fix it -> sends it to an N2 department pool.
+        - N2: takes from his department pool. Can send back to the N1 who escalated, or up to a specific N3 / N3 department (no N3 pool).
+        - N3: can send back to the N2 who escalated.
+        - Team lead doesn't work tickets: edit, assign to his team, back to pool (N2), change urgency.
+        Chaque section de "Handling" est visible seulement si le Can* correspondant est true.
+    -->
+
+    <UserControl.Resources>
+        <!--  tri chronologique fait ici, pas besoin de trier dans la VM  -->
+        <CollectionViewSource x:Key="SortedActions" Source="{Binding Actions}">
+            <CollectionViewSource.SortDescriptions>
+                <scm:SortDescription Direction="Ascending" PropertyName="CreatedAt" />
+            </CollectionViewSource.SortDescriptions>
+        </CollectionViewSource>
+    </UserControl.Resources>
+
+    <Grid Background="{StaticResource App.Brush.Page}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <Grid MaxWidth="1280" Margin="32,24">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="24" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!--#region header-->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <Button
+                        Margin="0,0,12,0"
+                        VerticalAlignment="Top"
+                        Command="{Binding GoToBackCommand}"
+                        Style="{StaticResource Btn.Icon}"
+                        ToolTip="{DynamicResource Str.Common.Back}">
+                        <materialDesign:PackIcon Kind="ArrowLeft" />
+                    </Button>
+
+                    <StackPanel Grid.Column="1">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource Text.PageTitle}" Text="{Binding Ticket.Id, StringFormat='#{0}'}" />
+                            <TextBlock
+                                Margin="12,0,0,0"
+                                Style="{StaticResource Text.PageTitle}"
+                                Text="{Binding Ticket.Title}"
+                                TextTrimming="CharacterEllipsis" />
+                        </StackPanel>
+                        <StackPanel Margin="0,4,0,0" Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource Text.Muted}" Text="{Binding Ticket.Client.Name}" />
+                            <TextBlock
+                                Margin="8,0"
+                                Style="{StaticResource Text.Muted}"
+                                Text="·" />
+                            <TextBlock Style="{StaticResource Text.Muted}" Text="{DynamicResource Str.Ticket.CreatedBy}" />
+                            <TextBlock
+                                Margin="4,0,0,0"
+                                Style="{StaticResource Text.Muted}"
+                                Text="{Binding Ticket.User.UserName}" />
+                            <TextBlock
+                                Margin="8,0"
+                                Style="{StaticResource Text.Muted}"
+                                Text="·" />
+                            <TextBlock Style="{StaticResource Text.Muted}" Text="{Binding Ticket.CreatedAt, StringFormat='{}{0:yyyy-MM-dd HH:mm}'}" />
+                            <TextBlock
+                                Margin="8,0"
+                                Style="{StaticResource Text.Muted}"
+                                Text="·" />
+                            <TextBlock Style="{StaticResource Text.Muted}" Text="{DynamicResource Str.Ticket.AssignedTo}" />
+                            <TextBlock
+                                Margin="4,0,0,0"
+                                Style="{StaticResource Text.Muted}"
+                                Text="{Binding Ticket.AssignedTo.UserName}" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel
+                        Grid.Column="2"
+                        VerticalAlignment="Top"
+                        Orientation="Horizontal">
+                        <Border DataContext="{Binding Ticket}" Style="{StaticResource Tag.Level}">
+                            <TextBlock Style="{StaticResource Tag.Text}" Text="{Binding Level, StringFormat='N{0}'}" />
+                        </Border>
+                        <Border Margin="8,0,0,0" Style="{StaticResource Tag.Outline}">
+                            <TextBlock Style="{StaticResource Tag.Text}" Text="{Binding Ticket.TicketUrgency.Name}" />
+                        </Border>
+                        <Border Margin="8,0,0,0" Style="{StaticResource Tag.Status}">
+                            <TextBlock Style="{StaticResource Tag.Text}" Text="{Binding Ticket.TicketStatus.Name}" />
+                        </Border>
+                    </StackPanel>
+                </Grid>
+                <!--#endregion-->
+
+                <Grid Grid.Row="2">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.5*" />
+                        <ColumnDefinition Width="24" />
+                        <ColumnDefinition Width="*" MinWidth="320" />
+                    </Grid.ColumnDefinitions>
+
+                    <!--#region left-->
+                    <StackPanel>
+                        <!--  title desc, edit if canedit  -->
+                        <materialDesign:Card Style="{StaticResource Surface}">
+                            <materialDesign:Card.Resources>
+                                <Style BasedOn="{StaticResource In.Text}" TargetType="TextBox">
+                                    <Setter Property="IsReadOnly" Value="True" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding CanEdit}" Value="True">
+                                            <Setter Property="IsReadOnly" Value="False" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </materialDesign:Card.Resources>
+                            <StackPanel>
+                                <Border
+                                    Margin="0,0,0,12"
+                                    Style="{StaticResource Tag}"
+                                    Visibility="{Binding Ticket.IsEdited, Converter={StaticResource BoolToVis}}">
+                                    <TextBlock Style="{StaticResource Tag.Text}" Text="{DynamicResource Str.Ticket.Edited}" />
+                                </Border>
+                                <TextBox materialDesign:HintAssist.Hint="{DynamicResource Str.Ticket.Title}" Text="{Binding Ticket.Title, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBox
+                                    MinHeight="110"
+                                    VerticalContentAlignment="Top"
+                                    materialDesign:HintAssist.Hint="{DynamicResource Str.Ticket.Description}"
+                                    AcceptsReturn="True"
+                                    Text="{Binding Ticket.Description, UpdateSourceTrigger=PropertyChanged}"
+                                    TextWrapping="Wrap" />
+                            </StackPanel>
+                        </materialDesign:Card>
+
+                        <materialDesign:Card Margin="0,16,0,0" Style="{StaticResource Surface}">
+                            <TabControl MinHeight="260" materialDesign:ColorZoneAssist.Mode="Standard">
+
+                                <!--  actions = what the tech did + notes, sorted by time. Plusieurs actions peuvent être cochées comme solution  -->
+                                <TabItem Header="{DynamicResource Str.Detail.Actions}">
+                                    <Grid Margin="0,16,0,0">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="*" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+
+                                        <DataGrid
+                                            MaxHeight="360"
+                                            ItemsSource="{Binding Source={StaticResource SortedActions}}"
+                                            Style="{StaticResource Table}">
+                                            <DataGrid.Columns>
+                                                <DataGridTextColumn
+                                                    Width="140"
+                                                    Binding="{Binding CreatedAt, StringFormat='{}{0:yyyy-MM-dd HH:mm}'}"
+                                                    Header="{DynamicResource Str.Detail.ActionDate}" />
+                                                <DataGridTextColumn
+                                                    Width="120"
+                                                    Binding="{Binding User.UserName}"
+                                                    Header="{DynamicResource Str.Detail.ActionBy}" />
+                                                <DataGridTemplateColumn Width="90" Header="{DynamicResource Str.Detail.ActionType}">
+                                                    <DataGridTemplateColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <Border>
+                                                                <Border.Style>
+                                                                    <Style BasedOn="{StaticResource Tag.Status}" TargetType="Border">
+                                                                        <Style.Triggers>
+                                                                            <DataTrigger Binding="{Binding IsNote}" Value="True">
+                                                                                <Setter Property="Background" Value="{StaticResource App.Brush.Tag.Neutral.Bg}" />
+                                                                                <Setter Property="TextElement.Foreground" Value="{StaticResource App.Brush.Tag.Neutral.Fg}" />
+                                                                            </DataTrigger>
+                                                                        </Style.Triggers>
+                                                                    </Style>
+                                                                </Border.Style>
+                                                                <TextBlock>
+                                                                    <TextBlock.Style>
+                                                                        <Style BasedOn="{StaticResource Tag.Text}" TargetType="TextBlock">
+                                                                            <Setter Property="Text" Value="{DynamicResource Str.Detail.TypeAction}" />
+                                                                            <Style.Triggers>
+                                                                                <DataTrigger Binding="{Binding IsNote}" Value="True">
+                                                                                    <Setter Property="Text" Value="{DynamicResource Str.Detail.TypeNote}" />
+                                                                                </DataTrigger>
+                                                                            </Style.Triggers>
+                                                                        </Style>
+                                                                    </TextBlock.Style>
+                                                                </TextBlock>
+                                                            </Border>
+                                                        </DataTemplate>
+                                                    </DataGridTemplateColumn.CellTemplate>
+                                                </DataGridTemplateColumn>
+                                                <DataGridTemplateColumn Width="*" Header="{DynamicResource Str.Detail.ActionDescription}">
+                                                    <DataGridTemplateColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <TextBlock
+                                                                VerticalAlignment="Center"
+                                                                Text="{Binding Description}"
+                                                                TextWrapping="Wrap" />
+                                                        </DataTemplate>
+                                                    </DataGridTemplateColumn.CellTemplate>
+                                                </DataGridTemplateColumn>
+                                                <!--  pas de checkbox pour une note  -->
+                                                <DataGridTemplateColumn Width="80" Header="{DynamicResource Str.Detail.IsSolution}">
+                                                    <DataGridTemplateColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <CheckBox HorizontalAlignment="Center" IsChecked="{Binding IsSolution, UpdateSourceTrigger=PropertyChanged}">
+                                                                <CheckBox.Style>
+                                                                    <Style BasedOn="{StaticResource {x:Type CheckBox}}" TargetType="CheckBox">
+                                                                        <Style.Triggers>
+                                                                            <DataTrigger Binding="{Binding IsNote}" Value="True">
+                                                                                <Setter Property="Visibility" Value="Collapsed" />
+                                                                            </DataTrigger>
+                                                                        </Style.Triggers>
+                                                                    </Style>
+                                                                </CheckBox.Style>
+                                                            </CheckBox>
+                                                        </DataTemplate>
+                                                    </DataGridTemplateColumn.CellTemplate>
+                                                </DataGridTemplateColumn>
+                                            </DataGrid.Columns>
+                                        </DataGrid>
+
+                                        <!--  add: type (0 = action, 1 = note) + description  -->
+                                        <Grid Grid.Row="1" Margin="0,16,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="130" />
+                                                <ColumnDefinition Width="12" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="12" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <ComboBox
+                                                Margin="0"
+                                                materialDesign:HintAssist.Hint="{DynamicResource Str.Detail.ActionType}"
+                                                SelectedIndex="{Binding NewActionKind}"
+                                                Style="{StaticResource In.Combo}">
+                                                <ComboBoxItem Content="{DynamicResource Str.Detail.TypeAction}" />
+                                                <ComboBoxItem Content="{DynamicResource Str.Detail.TypeNote}" />
+                                            </ComboBox>
+                                            <TextBox
+                                                Grid.Column="2"
+                                                Margin="0"
+                                                materialDesign:HintAssist.Hint="{DynamicResource Str.Detail.NewActionHint}"
+                                                Style="{StaticResource In.Text}"
+                                                Text="{Binding NewActionText, UpdateSourceTrigger=PropertyChanged}" />
+                                            <Button
+                                                Grid.Column="4"
+                                                VerticalAlignment="Center"
+                                                Command="{Binding AddActionCommand}"
+                                                Content="{DynamicResource Str.Common.Add}"
+                                                Style="{StaticResource Btn.Secondary}" />
+                                        </Grid>
+                                    </Grid>
+                                </TabItem>
+
+                                <!--  linked tickets (global issue -> main ticket)  -->
+                                <TabItem Header="{DynamicResource Str.Detail.Linked}">
+                                    <StackPanel Margin="0,16,0,0">
+                                        <ListBox MaxHeight="260" ItemsSource="{Binding LinkedTickets}">
+                                            <ListBox.ItemTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel Margin="4,2" Orientation="Horizontal">
+                                                        <TextBlock FontWeight="Medium" Text="{Binding Id, StringFormat='#{0}'}" />
+                                                        <TextBlock Margin="12,0,0,0" Text="{Binding Title}" />
+                                                        <TextBlock
+                                                            Margin="12,0,0,0"
+                                                            Style="{StaticResource Text.Caption}"
+                                                            Text="{Binding TicketStatus.Name}" />
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </ListBox.ItemTemplate>
+                                        </ListBox>
+                                        <Button
+                                            Margin="0,16,0,0"
+                                            HorizontalAlignment="Left"
+                                            Command="{Binding LinkTicketCommand}"
+                                            Content="{DynamicResource Str.Detail.LinkTicket}"
+                                            Style="{StaticResource Btn.Secondary}" />
+                                    </StackPanel>
+                                </TabItem>
+                            </TabControl>
+                        </materialDesign:Card>
+                    </StackPanel>
+                    <!--#endregion-->
+
+                    <!--#region right: handling-->
+                    <materialDesign:Card
+                        Grid.Column="2"
+                        VerticalAlignment="Top"
+                        Style="{StaticResource Surface}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource Text.SectionTitle}" Text="{DynamicResource Str.Detail.Handling}" />
+
+                            <ComboBox
+                                materialDesign:HintAssist.Hint="{DynamicResource Str.Ticket.Status}"
+                                DisplayMemberPath="Name"
+                                ItemsSource="{Binding StatusList}"
+                                SelectedItem="{Binding SelectedStatus}"
+                                Style="{StaticResource In.Combo}"
+                                Visibility="{Binding CanChangeStatus, Converter={StaticResource BoolToVis}}" />
+
+                            <ComboBox
+                                materialDesign:HintAssist.Hint="{DynamicResource Str.Ticket.Urgency}"
+                                DisplayMemberPath="Name"
+                                ItemsSource="{Binding UrgencyList}"
+                                SelectedItem="{Binding SelectedUrgency}"
+                                Style="{StaticResource In.Combo}"
+                                Visibility="{Binding CanChangeUrgency, Converter={StaticResource BoolToVis}}" />
+
+                            <Button
+                                Margin="0,0,0,8"
+                                Command="{Binding SaveCommand}"
+                                Content="{DynamicResource Str.Common.Save}"
+                                Style="{StaticResource Btn.Primary}" />
+
+                            <!--  tech: take (N2 pool) / resolve  -->
+                            <Button
+                                Margin="0,0,0,8"
+                                Command="{Binding TakeTicketCommand}"
+                                Content="{DynamicResource Str.Detail.Take}"
+                                Style="{StaticResource Btn.Secondary}"
+                                Visibility="{Binding CanTake, Converter={StaticResource BoolToVis}}" />
+                            <Button
+                                Margin="0,0,0,8"
+                                Command="{Binding ResolveCommand}"
+                                Content="{DynamicResource Str.Detail.Resolve}"
+                                Style="{StaticResource Btn.Secondary}"
+                                Visibility="{Binding CanResolve, Converter={StaticResource BoolToVis}}" />
+
+                            <!--  escalate: N1 -> N2 dept pool, N2 -> specific N3 or N3 dept  -->
+                            <StackPanel Visibility="{Binding CanEscalate, Converter={StaticResource BoolToVis}}">
+                                <Separator Style="{StaticResource Divider}" />
+                                <TextBlock Style="{StaticResource Text.SectionTitle}" Text="{DynamicResource Str.Detail.EscalateTitle}" />
+                                <ComboBox
+                                    materialDesign:HintAssist.Hint="{DynamicResource Str.Ticket.District}"
+                                    DisplayMemberPath="Name"
+                                    ItemsSource="{Binding EscalationDistricts}"
+                                    SelectedItem="{Binding SelectedEscalationDistrict}"
+                                    Style="{StaticResource In.Combo}" />
+                                <ComboBox
+                                    materialDesign:HintAssist.HelperText="{DynamicResource Str.Detail.EscalateTechnicianHelp}"
+                                    materialDesign:HintAssist.Hint="{DynamicResource Str.Detail.EscalateTechnician}"
+                                    DisplayMemberPath="UserName"
+                                    ItemsSource="{Binding EscalationTechnicians}"
+                                    SelectedItem="{Binding SelectedEscalationTechnician}"
+                                    Style="{StaticResource In.Combo}"
+                                    Visibility="{Binding CanEscalateToTechnician, Converter={StaticResource BoolToVis}}" />
+                                <Button Command="{Binding EscalateCommand}" Style="{StaticResource Btn.Secondary}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <materialDesign:PackIcon
+                                            Width="18"
+                                            Height="18"
+                                            Margin="0,0,6,0"
+                                            VerticalAlignment="Center"
+                                            Kind="ArrowUp" />
+                                        <TextBlock Text="{DynamicResource Str.Detail.Escalate}" />
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
+
+                            <!--  send back to whoever escalated  -->
+                            <StackPanel Visibility="{Binding CanSendBack, Converter={StaticResource BoolToVis}}">
+                                <Separator Style="{StaticResource Divider}" />
+                                <Button Command="{Binding SendBackCommand}" Style="{StaticResource Btn.Secondary}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <materialDesign:PackIcon
+                                            Width="18"
+                                            Height="18"
+                                            Margin="0,0,6,0"
+                                            VerticalAlignment="Center"
+                                            Kind="ArrowDown" />
+                                        <TextBlock Text="{DynamicResource Str.Detail.SendBack}" />
+                                    </StackPanel>
+                                </Button>
+                                <TextBlock
+                                    Margin="0,6,0,0"
+                                    Style="{StaticResource Text.Caption}"
+                                    Text="{Binding SendBackToName}" />
+                            </StackPanel>
+
+                            <!--  team lead: assign to his team / back to pool  -->
+                            <StackPanel Visibility="{Binding CanAssign, Converter={StaticResource BoolToVis}}">
+                                <Separator Style="{StaticResource Divider}" />
+                                <TextBlock Style="{StaticResource Text.SectionTitle}" Text="{DynamicResource Str.Detail.AssignTitle}" />
+                                <ComboBox
+                                    materialDesign:HintAssist.Hint="{DynamicResource Str.Detail.AssignTo}"
+                                    DisplayMemberPath="UserName"
+                                    ItemsSource="{Binding TeamMembers}"
+                                    SelectedItem="{Binding SelectedTeamMember}"
+                                    Style="{StaticResource In.Combo}" />
+                                <Button
+                                    Margin="0,0,0,8"
+                                    Command="{Binding AssignCommand}"
+                                    Content="{DynamicResource Str.Detail.Assign}"
+                                    Style="{StaticResource Btn.Secondary}" />
+                                <Button
+                                    Command="{Binding ReturnToPoolCommand}"
+                                    Content="{DynamicResource Str.Detail.ReturnToPool}"
+                                    Style="{StaticResource Btn.Text}"
+                                    Visibility="{Binding CanReturnToPool, Converter={StaticResource BoolToVis}}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </materialDesign:Card>
+                    <!--#endregion-->
+                </Grid>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</UserControl>
