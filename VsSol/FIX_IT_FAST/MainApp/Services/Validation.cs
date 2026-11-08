@@ -20,7 +20,7 @@ namespace MainApp.Services
         {
             if (string.IsNullOrWhiteSpace(valeur))
             {
-                return $"Le champ {nomChamp} est obligatoire.";
+                return $"{nomChamp} is required.";
             }
 
             return null;

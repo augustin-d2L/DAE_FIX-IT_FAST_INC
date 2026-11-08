@@ -14,11 +14,11 @@ using System.Windows.Shapes;
 namespace MainApp.Views
 {
     /// <summary>
-    /// Logique d'interaction pour EditTicket.xaml
+    /// Logique d'interaction pour TicketDetailUC.xaml
     /// </summary>
-    public partial class EditTicket : UserControl
+    public partial class TicketDetailUC : UserControl
     {
-        public EditTicket()
+        public TicketDetailUC()
         {
             InitializeComponent();
         }

@@ -1,4 +1,4 @@
-using MainApp.Data.Context;
+﻿using MainApp.Data.Context;
 using MainApp.Models;
 using MainApp.Services;
 using MainApp.Services.navigation;
@@ -17,6 +17,7 @@ namespace MainApp
 {
     public partial class App : Application
     {
+        //TODO: Traduire exceptions et chaines de caractères en backend
         public static IHost? AppHost { get; private set; }
 
         public App()
@@ -42,7 +43,16 @@ namespace MainApp
 
                     services.AddDbContext<AppDbContext>(options =>
                     {
-                        options.UseMySql( connectionString,ServerVersion.AutoDetect(connectionString));
+                        //Show exception when db fails (bad pwd or time out )
+                        try
+                        {
+                            options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString));
+                        }
+                        catch (Exception ex)
+                        {
+                            MessageBox.Show($"Database connection failed.\nThe app will close after this message.\n\nDetails: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                            Shutdown();
+                        }
                     });
 
                     // 2. Protection des données Identity
@@ -106,6 +116,14 @@ namespace MainApp
                 // Démarrer les services (une seule fois)
                 await AppHost!.StartAsync();
 
+                //avoid "Page does not exist" exception
+                var navigation = AppHost.Services.GetRequiredService<INavigationService>();
+                navigation.AddPage<LoginVM>(Pages.Login);
+                navigation.AddPage<DashboardVM>(Pages.Dashboard);
+                navigation.AddPage<CreateTicketVM>(Pages.CreateTicket);
+                navigation.AddPage<TicketDetailVM>(Pages.TicketDetail);
+                navigation.AddPage<CreateAccountVM>(Pages.CreateAccount);
+
                 // Une portée gardée pour toute la vie de l'application (services Scoped)
                 var scope = AppHost.Services.CreateScope();
                 _applicationScope = scope;
@@ -117,20 +135,17 @@ namespace MainApp
             catch (Exception ex)
             {
                 MessageBox.Show(
-                    $"Erreur au démarrage : {ex.Message}",
-                    "Erreur",
+                    $"Startup error: {ex.Message}",
+                    "Error",
                     MessageBoxButton.OK,
                     MessageBoxImage.Error
                 );
 
                 Shutdown();
             }
-
-
         }
 
-      
-       private IServiceScope? _applicationScope;
+        private IServiceScope? _applicationScope;
 
         protected override async void OnExit(ExitEventArgs e)
         {
