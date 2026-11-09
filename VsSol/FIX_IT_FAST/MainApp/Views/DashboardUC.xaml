@@ -122,6 +122,10 @@
                 </StackPanel>
 
                 <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button Content="Créer un employé"
+                            Margin="10,0,10,0"
+                            Command="{Binding CreateAccountCommand}"
+                            Style="{StaticResource PrimaryButton}"/>
                     <Button
                         Command="{Binding CreateTicketCommand}"
                         Content="＋ Nouveau billet"

@@ -71,6 +71,7 @@ namespace MainApp.Data.Context
                 Email = "adminfixit@fix.it",
                 EmailConfirmed = true,
                 UserName = "Admin",
+                
                 NormalizedUserName = "Admin".ToUpper(),
                 NormalizedEmail = "adminfixit@fix.it".ToUpper(),
                 IsAdmin = true

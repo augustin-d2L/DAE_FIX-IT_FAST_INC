@@ -73,6 +73,7 @@ namespace MainApp
 
                         options.Lockout.AllowedForNewUsers = true;
                     })
+                    .AddRoles<IdentityRole>()
                     .AddEntityFrameworkStores<AppDbContext>()
                     .AddDefaultTokenProviders();
 
@@ -82,6 +83,7 @@ namespace MainApp
                     services.AddTransient<IDisctrictService, DisctrictService>();
                     services.AddTransient<ITicketUrgencyService, TicketUrgencyService>();
                     services.AddTransient<ITicketService, TicketService>();
+                    services.AddScoped<EmployeeService>();
 
                     // Session
                     services.AddSingleton<UserSession>();
@@ -99,7 +101,56 @@ namespace MainApp
                 })
                 .Build();
         }
+        private static async Task InitializeRolesAsync(
+    IServiceProvider services)
+        {
+            var roleManager =
+                services.GetRequiredService<RoleManager<IdentityRole>>();
 
+            var userManager =
+                services.GetRequiredService<UserManager<User>>();
+
+            // Créer les rôles manquants
+            foreach (var role in new[]
+            {
+        "Admin",
+        "ChefEquipe",
+        "N1",
+        "N2",
+        "N3"
+    })
+            {
+                if (!await roleManager.RoleExistsAsync(role))
+                {
+                    var result = await roleManager.CreateAsync(
+                        new IdentityRole(role));
+
+                    if (!result.Succeeded)
+                        throw new InvalidOperationException(
+                            string.Join("; ",
+                                result.Errors.Select(e => e.Description)));
+                }
+            }
+
+            // Récupérer l'administrateur existant
+            var admin = await userManager.FindByNameAsync("Admin");
+
+            if (admin == null)
+                throw new InvalidOperationException(
+                    "Le compte administrateur initial est introuvable.");
+
+            // Lui attribuer le rôle Admin
+            if (!await userManager.IsInRoleAsync(admin, "Admin"))
+            {
+                var result = await userManager.AddToRoleAsync(
+                    admin, "Admin");
+
+                if (!result.Succeeded)
+                    throw new InvalidOperationException(
+                        string.Join("; ",
+                            result.Errors.Select(e => e.Description)));
+            }
+        }
         protected override async void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
@@ -112,6 +163,7 @@ namespace MainApp
                 // Une portée gardée pour toute la vie de l'application (services Scoped)
                 var scope = AppHost.Services.CreateScope();
                 _applicationScope = scope;
+                await InitializeRolesAsync(scope.ServiceProvider);
 
                 // Fixtures de démo: upsert par Id (écrase ce qui est différent, crée ce qui manque).
                 // TODO: retirer avant la release.
