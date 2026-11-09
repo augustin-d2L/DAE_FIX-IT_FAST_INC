@@ -13,7 +13,7 @@ using MainApp.ViewModels.@base;
 
 namespace MainApp.ViewModels
 {
-    internal class CreateTicketVM : BaseVM
+    public class CreateTicketVM : BaseVM
     {
         #region Fields
         private readonly UserSession _session;

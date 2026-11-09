@@ -14,7 +14,7 @@ using System.Windows.Input;
 
 namespace MainApp.ViewModels
 {
-    internal class DashboardVM : BaseVM
+    public class DashboardVM : BaseVM
     {
         #region Fields
 
@@ -62,6 +62,7 @@ namespace MainApp.ViewModels
         public ICommand CreateTicketCommand { get; }
         public ICommand LogoutCommand { get; }
         public ICommand OpenTicketCommand { get; }
+        public ICommand CreateAccountCommand { get; }
 
         #endregion
 
@@ -88,6 +89,10 @@ namespace MainApp.ViewModels
                 {
                     _navigation.NavigateTo(Pages.TicketDetail, ticket.Id);
                 }
+            });
+            CreateAccountCommand = new RelaisCommande(() =>
+            {
+                _navigation.NavigateTo(Pages.CreateAccount);
             });
 
             LoadTickets();
