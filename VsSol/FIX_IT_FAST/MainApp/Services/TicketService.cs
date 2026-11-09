@@ -24,11 +24,11 @@ namespace MainApp.Services
                  .Include(t => t.User)
                  .FirstOrDefault(t => t.Id == id);
 
-        public async Task<bool> CreateTicketAsync(Ticket ticket)
+        public async Task<int> CreateTicketAsync(Ticket ticket)
         {
             context.Tickets.Add(ticket);
             await context.SaveChangesAsync();
-            return true;
+            return ticket.Id;
         }
     }
 }
