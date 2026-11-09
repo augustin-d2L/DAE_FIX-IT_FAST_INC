@@ -1,0 +1,190 @@
+<UserControl
+    x:Class="MainApp.Views.EmployeesUC"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewModels="clr-namespace:MainApp.ViewModels"
+    d:DataContext="{d:DesignInstance Type=viewModels:EmployeeVM}"
+    d:DesignHeight="650"
+    d:DesignWidth="1100"
+    mc:Ignorable="d">
+
+    <materialDesign:DialogHost CloseOnClickAway="False" IsOpen="{Binding IsResetDialogOpen}">
+
+        <!--#region reset pwd (optional do it later or not)-->
+        <materialDesign:DialogHost.DialogContent>
+            <StackPanel Width="380" Margin="24">
+                <TextBlock Style="{StaticResource Text.SectionTitle}" Text="{DynamicResource Str.Users.ResetTitle}" />
+                <TextBlock
+                    Margin="0,0,0,20"
+                    FontWeight="Medium"
+                    Text="{Binding ResetTargetName}" />
+
+                <PasswordBox
+                    materialDesign:HintAssist.Hint="{DynamicResource Str.Account.NewPassword}"
+                    PasswordChanged="PasswordBox_PasswordChanged"
+                    Style="{StaticResource In.Password}"
+                    Tag="{Binding ResetPassword, Mode=OneWayToSource}" />
+
+                <PasswordBox
+                    materialDesign:HintAssist.Hint="{DynamicResource Str.Account.ConfirmPassword}"
+                    PasswordChanged="PasswordBox_PasswordChanged"
+                    Style="{StaticResource In.Password}"
+                    Tag="{Binding ResetPasswordConfirm, Mode=OneWayToSource}" />
+
+                <TextBlock
+                    Margin="0,0,0,16"
+                    Style="{StaticResource Text.Error}"
+                    Text="{Binding ResetError}"
+                    Visibility="{Binding HasResetError, Converter={StaticResource BoolToVis}}" />
+
+                <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+                    <Button
+                        Margin="0,0,8,0"
+                        Command="{Binding CancelResetCommand}"
+                        Content="{DynamicResource Str.Common.Cancel}"
+                        Style="{StaticResource Btn.Text}" />
+                    <Button
+                        Command="{Binding ConfirmResetCommand}"
+                        Content="{DynamicResource Str.Users.ResetConfirm}"
+                        Style="{StaticResource Btn.Primary}" />
+                </StackPanel>
+            </StackPanel>
+        </materialDesign:DialogHost.DialogContent>
+        <!--#endregion-->
+
+        <Grid Background="{StaticResource App.Brush.Page}">
+            <Grid Margin="32,24">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="24" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="12" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Text.PageTitle}" Text="{DynamicResource Str.Users.Title}" />
+                        <TextBlock Style="{StaticResource Text.PageSubtitle}" Text="{DynamicResource Str.Users.Subtitle}" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                        <Button
+                            Margin="0,0,8,0"
+                            Command="{Binding GoToClientsCommand}"
+                            Content="{DynamicResource Str.Users.GoToClients}"
+                            Style="{StaticResource Btn.Secondary}" />
+                        <Button
+                            Margin="0,0,16,0"
+                            Command="{Binding GoToReferenceListsCommand}"
+                            Content="{DynamicResource Str.Users.GoToLists}"
+                            Style="{StaticResource Btn.Secondary}" />
+                        <Button
+                            Margin="0,0,8,0"
+                            Command="{Binding NewUserCommand}"
+                            Style="{StaticResource Btn.Primary}">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon
+                                    Width="18"
+                                    Height="18"
+                                    Margin="0,0,8,0"
+                                    VerticalAlignment="Center"
+                                    Kind="AccountPlusOutline" />
+                                <TextBlock Text="{DynamicResource Str.Users.New}" />
+                            </StackPanel>
+                        </Button>
+
+                        <materialDesign:PopupBox
+                            PlacementMode="BottomAndAlignRightEdges"
+                            StaysOpen="False"
+                            ToolTip="{DynamicResource Str.Common.Account}">
+                            <materialDesign:PopupBox.ToggleContent>
+                                <materialDesign:PackIcon
+                                    Width="24"
+                                    Height="24"
+                                    Kind="AccountCircleOutline" />
+                            </materialDesign:PopupBox.ToggleContent>
+                            <StackPanel MinWidth="200">
+                                <Button
+                                    HorizontalContentAlignment="Left"
+                                    Command="{Binding LogoutCommand}"
+                                    Content="{DynamicResource Str.Common.Logout}"
+                                    Style="{StaticResource Btn.Text}" />
+                            </StackPanel>
+                        </materialDesign:PopupBox>
+                    </StackPanel>
+                </Grid>
+
+                <TextBox
+                    Grid.Row="2"
+                    Width="320"
+                    HorizontalAlignment="Left"
+                    materialDesign:HintAssist.Hint="{DynamicResource Str.Users.Search}"
+                    Style="{StaticResource In.Search}"
+                    Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
+
+                <materialDesign:Card
+                    Grid.Row="4"
+                    Padding="8"
+                    Style="{StaticResource Surface}">
+                    <DataGrid ItemsSource="{Binding Users}" Style="{StaticResource Table}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn
+                                Width="200"
+                                Binding="{Binding UserName}"
+                                Header="{DynamicResource Str.Account.UserName}" />
+                            <DataGridTextColumn
+                                Width="*"
+                                MinWidth="200"
+                                Binding="{Binding Email}"
+                                Header="{DynamicResource Str.Account.Email}" />
+                            <DataGridTemplateColumn Width="140" Header="{DynamicResource Str.Account.Role}">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Border Style="{StaticResource Tag}">
+                                            <TextBlock Style="{StaticResource Tag.Text}" Text="{Binding RoleName}" />
+                                        </Border>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTextColumn
+                                Width="220"
+                                Binding="{Binding DistrictsText}"
+                                Header="{DynamicResource Str.Account.Districts}" />
+                            <DataGridTemplateColumn Width="110">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Button
+                                                Command="{Binding DataContext.EditUserCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                                CommandParameter="{Binding}"
+                                                Style="{StaticResource Btn.Icon}"
+                                                ToolTip="{DynamicResource Str.Common.Edit}">
+                                                <materialDesign:PackIcon Kind="Pencil" />
+                                            </Button>
+                                            <Button
+                                                Command="{Binding DataContext.ResetPasswordCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                                CommandParameter="{Binding}"
+                                                Style="{StaticResource Btn.Icon}"
+                                                ToolTip="{DynamicResource Str.Users.Reset}">
+                                                <materialDesign:PackIcon Kind="LockReset" />
+                                            </Button>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </materialDesign:Card>
+            </Grid>
+        </Grid>
+    </materialDesign:DialogHost>
+</UserControl>

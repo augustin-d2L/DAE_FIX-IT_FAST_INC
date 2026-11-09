@@ -11,5 +11,13 @@ namespace MainApp.Services.navigation
         public const string CreateTicket = "create-ticket";
         public const string TicketDetail = "ticket-detail";
         public const string CreateAccount = "create-account";
+
+        //unimplemented yet mais ready
+        public const string Workspace = "workspace";
+        public const string Employees = "employees";
+        public const string ClientsAndCompanies = "clients-and-companies";
+        public const string ClientForm = "client-form";
+        public const string CompanyForm = "company-form";
+        public const string ReferenceLists = "reference-lists";
     }
 }

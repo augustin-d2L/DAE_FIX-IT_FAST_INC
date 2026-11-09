@@ -1,0 +1,218 @@
+﻿using MainApp.Helpers.Commands;
+using MainApp.Models;
+using MainApp.Services;
+using MainApp.Services.navigation;
+using MainApp.ViewModels.@base;
+using System.Collections.ObjectModel;
+using System.Windows.Input;
+
+namespace MainApp.ViewModels
+{
+    public class EmployeeVM : BaseVM
+    {
+        #region Fields
+
+        private readonly UserSession _session;
+        private readonly EmployeeService _employeeService;
+
+        private readonly IReadOnlyList<EmployeeListItem> _allUsers;
+
+        // employé ciblé par le dialog de reset
+        private EmployeeListItem? _resetTarget;
+
+        public ObservableCollection<EmployeeListItem> Users { get; }
+
+        public string? CurrentUserName => _session.UserName;
+
+        private string _searchText = string.Empty;
+        public string SearchText
+        {
+            get => _searchText;
+            set
+            {
+                if (SetProperty(ref _searchText, value))
+                    ApplyFilter();
+            }
+        }
+
+        #region Reset password dialog
+
+        private bool _isResetDialogOpen;
+        public bool IsResetDialogOpen
+        {
+            get => _isResetDialogOpen;
+            set => SetProperty(ref _isResetDialogOpen, value);
+        }
+
+        public string ResetTargetName => _resetTarget?.UserName ?? string.Empty;
+
+        private string _resetPassword = string.Empty;
+        public string ResetPassword
+        {
+            get => _resetPassword;
+            set => SetProperty(ref _resetPassword, value ?? string.Empty);
+        }
+
+        private string _resetPasswordConfirm = string.Empty;
+        public string ResetPasswordConfirm
+        {
+            get => _resetPasswordConfirm;
+            set => SetProperty(ref _resetPasswordConfirm, value ?? string.Empty);
+        }
+
+        private string _resetError = string.Empty;
+        public string ResetError
+        {
+            get => _resetError;
+            set
+            {
+                if (SetProperty(ref _resetError, value))
+                    OnPropertyChanged(nameof(HasResetError));
+            }
+        }
+
+        public bool HasResetError => !string.IsNullOrEmpty(ResetError);
+
+        private bool _isResetting;
+
+        #endregion
+
+        #region Commands
+
+        public ICommand LogoutCommand { get; }
+        public ICommand NewUserCommand { get; }
+        public ICommand EditUserCommand { get; }
+        public ICommand GoToClientsCommand { get; }
+        public ICommand GoToReferenceListsCommand { get; }
+
+        public ICommand ResetPasswordCommand { get; }
+        public ICommand CancelResetCommand { get; }
+        public ICommand ConfirmResetCommand { get; }
+
+        #endregion
+
+        #endregion
+
+        public EmployeeVM(INavigationService navigation, EmployeeService employeeService, UserSession session) : base(navigation)
+        {
+            _session = session;
+            _employeeService = employeeService;
+
+            LogoutCommand = new RelaisCommande(() =>
+            {
+                _session.Logout();
+                _navigation.NavigateTo(Pages.Login);
+            });
+
+            // était dans le DashboardVM (team lead) avant, c'est une affaire d'admin
+            NewUserCommand = new RelaisCommande(() =>
+            {
+                _navigation.NavigateTo(Pages.CreateAccount);
+            });
+
+            //TODO: page edit employé pas faite encore (CreateAccountVM fait juste du create) - disabled en attendant
+            EditUserCommand = new RelaisCommandeParametre(_ => { }, _ => false);
+
+            //TODO: ClientsAndCompaniesVM + ReferenceListsVM pas register dans la nav -> NavigateTo throw. Enable quand c'est fait
+            GoToClientsCommand = new RelaisCommande(
+                () => _navigation.NavigateTo(Pages.ClientsAndCompanies),
+                () => false);
+            GoToReferenceListsCommand = new RelaisCommande(
+                () => _navigation.NavigateTo(Pages.ReferenceLists),
+                () => false);
+
+            ResetPasswordCommand = new RelaisCommandeParametre(parametre =>
+            {
+                if (parametre is EmployeeListItem user)
+                    OpenResetDialog(user);
+            });
+            CancelResetCommand = new RelaisCommande(CloseResetDialog);
+            ConfirmResetCommand = new RelaisCommandeParametre(
+                _ => _ = ConfirmResetAsync(),
+                _ => !_isResetting);
+
+            _allUsers = _employeeService.GetAllEmployees();
+            Users = new ObservableCollection<EmployeeListItem>(_allUsers);
+        }
+
+        #region Methods
+
+        private void ApplyFilter()
+        {
+            var search = SearchText.Trim();
+
+            var filtered = string.IsNullOrEmpty(search)
+                ? _allUsers
+                : _allUsers.Where(u =>
+                    u.UserName.Contains(search, StringComparison.OrdinalIgnoreCase) ||
+                    u.Email.Contains(search, StringComparison.OrdinalIgnoreCase) ||
+                    u.RoleName.Contains(search, StringComparison.OrdinalIgnoreCase) ||
+                    u.DistrictsText.Contains(search, StringComparison.OrdinalIgnoreCase)).ToList();
+
+            Users.Clear();
+            foreach (var user in filtered)
+                Users.Add(user);
+        }
+
+        private void OpenResetDialog(EmployeeListItem user)
+        {
+            _resetTarget = user;
+            OnPropertyChanged(nameof(ResetTargetName));
+            ResetPassword = string.Empty;
+            ResetPasswordConfirm = string.Empty;
+            ResetError = string.Empty;
+            IsResetDialogOpen = true;
+        }
+
+        private void CloseResetDialog()
+        {
+            IsResetDialogOpen = false;
+            _resetTarget = null;
+            ResetPassword = string.Empty;
+            ResetPasswordConfirm = string.Empty;
+            ResetError = string.Empty;
+        }
+
+        private async Task ConfirmResetAsync()
+        {
+            if (_isResetting || _resetTarget == null)
+                return;
+
+            ResetError = string.Empty;
+
+            if (string.IsNullOrWhiteSpace(ResetPassword))
+            {
+                ResetError = "Le mot de passe est obligatoire.";
+                return;
+            }
+
+            if (ResetPassword != ResetPasswordConfirm)
+            {
+                ResetError = "Les mots de passe ne correspondent pas.";
+                return;
+            }
+
+            try
+            {
+                _isResetting = true;
+
+                var result = await _employeeService.ResetPasswordAsync(_resetTarget.Id, ResetPassword);
+
+                if (result.Succeeded)
+                    CloseResetDialog();
+                else
+                    ResetError = string.Join(Environment.NewLine, result.Errors.Select(e => e.Description));
+            }
+            catch (Exception)
+            {
+                ResetError = "Une erreur est survenue pendant la réinitialisation.";
+            }
+            finally
+            {
+                _isResetting = false;
+            }
+        }
+
+        #endregion
+    }
+}
