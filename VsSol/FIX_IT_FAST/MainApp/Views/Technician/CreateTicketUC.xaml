@@ -86,11 +86,11 @@
                                 Margin="0,0,0,8"
                                 materialDesign:HintAssist.Hint="{DynamicResource Str.CreateTicket.ClientSearch}"
                                 Style="{StaticResource In.Search}"
-                                Text="{Binding ClientSearchText, UpdateSourceTrigger=PropertyChanged}" />
+                                Text="{Binding ClientSearchText, UpdateSourceTrigger=PropertyChanged, Delay=750}" />
 
                             <ListBox
                                 MaxHeight="200"
-                                ItemsSource="{Binding ClientResults}"
+                                ItemsSource="{Binding ClientsListResult}"
                                 SelectedItem="{Binding SelectedClient}">
                                 <ListBox.ItemTemplate>
                                     <DataTemplate>

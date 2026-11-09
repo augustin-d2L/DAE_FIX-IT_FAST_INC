@@ -1,15 +1,16 @@
 ﻿using MainApp.Helpers.Commands;
 using MainApp.Models;
 using MainApp.Services;
+using MainApp.Services.navigation;
+using MainApp.ViewModels.@base;
 using MainApp.Views;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Net.Mail;
 using System.Text;
-using System.Windows.Input;
 using System.Windows;
-using MainApp.Services.navigation;
-using MainApp.ViewModels.@base;
+using System.Windows.Input;
 
 namespace MainApp.ViewModels
 {
@@ -20,21 +21,25 @@ namespace MainApp.ViewModels
         private readonly IDisctrictService _districtService;
         private readonly ITicketUrgencyService _ticketUrgencyService;
         private readonly ITicketService _ticketService;
+        private readonly IClientService _clientService;
+        private readonly ICompanyService _companyService;
 
         public IReadOnlyList<District> DistrictsList { get; }
         public IReadOnlyList<TicketUrgency> TicketUrgenciesList { get; }
+        public IReadOnlyList<Client> ClientsListResult { get; private set; } = new List<Client>();
+        public IReadOnlyList<Company> CompaniesList { get; }
 
 
         #region Functional Properties
 
-        private bool _isBusy;
+        private bool _isCreatingTicket;
 
-        public bool IsBusy
+        public bool IsCreatingTicket
         {
-            get => _isBusy;
+            get => _isCreatingTicket;
             set
             {
-                if(SetProperty(ref _isBusy, value))
+                if (SetProperty(ref _isCreatingTicket, value))
                 {
                     (CreateTicketCommand as RelaisCommande)?.RaiseCanExecuteChanged();
                 }
@@ -47,7 +52,7 @@ namespace MainApp.ViewModels
 
         public District SelectedDistrict
         {
-            get => _selectedDistrict; 
+            get => _selectedDistrict;
             set
             {
                 if (SetProperty(ref _selectedDistrict, value))
@@ -61,7 +66,7 @@ namespace MainApp.ViewModels
 
         public TicketUrgency SelectedUrgency
         {
-            get => _selectedUrgency; 
+            get => _selectedUrgency;
             set
             {
                 if (SetProperty(ref _selectedUrgency, value))
@@ -102,33 +107,123 @@ namespace MainApp.ViewModels
             }
         }
 
+        private Client _selectedClient;
+
+        public Client SelectedClient
+        {
+            get => _selectedClient;
+            set
+            {
+                if (SetProperty(ref _selectedClient, value))
+                {
+                    (CreateTicketCommand as RelaisCommande)?.RaiseCanExecuteChanged();
+                }
+            }
+        }
 
         #endregion
+
+        #region Create Client Properties
+
+        private string _newClientName;
+
+        public string NewClientName
+        {
+            get => _newClientName; 
+            set
+            {
+                if (SetProperty(ref _newClientName, value))
+                {
+                    (CreateClientCommand as RelaisCommande)?.RaiseCanExecuteChanged();
+                }
+            }
+        }
+
+        private string _newClientEmail;
+
+        public string NewClientEmail
+        {
+            get => _newClientEmail; 
+            set
+            {
+                if(SetProperty(ref _newClientEmail, value))
+                {
+                    (CreateClientCommand as RelaisCommande)?.RaiseCanExecuteChanged();
+                }
+            }
+        }
+
+        private Company _selectedCompany;
+
+        public Company SelectedCompany
+        {
+            get => _selectedCompany;
+            set
+            {
+                if (SetProperty(ref _selectedCompany, value))
+                {
+                    (CreateClientCommand as RelaisCommande)?.RaiseCanExecuteChanged();
+                }
+            }
+        }
+
+        #endregion
+
+        private string _clientSearchText;
+
+        public string ClientSearchText
+        {
+            get => _clientSearchText;
+            set
+            {
+                if (SetProperty(ref _clientSearchText, value))
+                {
+                    (SearchClientCommand as RelaisCommande)?.RaiseCanExecuteChanged();
+                    SearchClient();
+                }
+            }
+        }
+
 
         #region Commands
 
         public ICommand GoToBackCommand { get; }
         public ICommand CreateTicketCommand { get; }
+        public ICommand SearchClientCommand { get; }
+        public ICommand CreateClientCommand { get; }
 
         #endregion
 
         #endregion
 
-        public CreateTicketVM(UserSession session, INavigationService navigation, IDisctrictService districtService, ITicketUrgencyService ticketUrgencyService, ITicketService ticketService) :base(navigation)
+        public CreateTicketVM(
+            UserSession session,
+            INavigationService navigation,
+            IDisctrictService districtService,
+            ITicketUrgencyService ticketUrgencyService,
+            ITicketService ticketService,
+            IClientService clientService,
+            ICompanyService companyService
+            ) : base(navigation)
         {
             _districtService = districtService;
             _ticketUrgencyService = ticketUrgencyService;
             _ticketService = ticketService;
+            _clientService = clientService;
+            _companyService = companyService;
             _session = session;
 
             DistrictsList = _districtService.GetAllDistricts();
             TicketUrgenciesList = _ticketUrgencyService.GetAllTicketUrgencies();
+            CompaniesList = _companyService.GetAllCompanies();
 
             CreateTicketCommand = new RelaisCommande(CreateTicket, CanCreateTicket);
+            SearchClientCommand = new RelaisCommande(SearchClient, CanSearchClient);
+            CreateClientCommand = new RelaisCommande(CreateClient, CanCreateClient);
 
             GoToBackCommand = new RelaisCommande(() =>
             {
-                _navigation.NavigateTo(_session.HomePage);
+                _navigation.NavigateTo(Pages.Dashboard);
             });
         }
 
@@ -136,16 +231,17 @@ namespace MainApp.ViewModels
 
         private bool CanCreateTicket()
         {
-            return 
-                !IsBusy &&
-                !string.IsNullOrWhiteSpace(TicketTitle) && 
-                !string.IsNullOrWhiteSpace(TicketDescription) && 
-                SelectedDistrict != null && 
-                SelectedUrgency != null;
+            return
+                !IsCreatingTicket &&
+                !string.IsNullOrWhiteSpace(TicketTitle) &&
+                !string.IsNullOrWhiteSpace(TicketDescription) &&
+                SelectedDistrict != null &&
+                SelectedUrgency != null &&
+                SelectedClient != null;
         }
         private async void CreateTicket()//creer le ticket et mettre en DB
         {
-            IsBusy = true;
+            IsCreatingTicket = true;
             try
             {
                 Ticket newTicket = new Ticket
@@ -154,22 +250,22 @@ namespace MainApp.ViewModels
                     Description = TicketDescription,
                     CreatedAt = DateTime.Now,
                     UpdatedAt = DateTime.Now,
-                    Level = 1, //demander ce que c'est
+                    Level = 1, //demander ce que c'est (c'est le niveau du ticket N1, N2, etc.)
                     IsEdited = false,
 
-                    ClientId = 1,//a modifier au prochain sprint
+                    ClientId = SelectedClient.Id,
                     TicketStatusId = 1, //Ouvert -- a la creation logique //dans l'idéal changer à terme chercher en DB
                     TicketUrgencyId = SelectedUrgency.Id,
                     DistrictId = SelectedDistrict.Id,
                     User = _session.CurrentUser
                 };
 
-                bool success = await _ticketService.CreateTicketAsync(newTicket);
-                if (success)
+                int newTicketId = await _ticketService.CreateTicketAsync(newTicket);
+                if (newTicketId > 0)
                 {
                     MessageBox.Show("Ticket created.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
                     ResetForm();
-                    _navigation.NavigateTo(_session.HomePage);
+                    _navigation.NavigateTo(Pages.TicketDetail, newTicketId);
                 }
                 else
                 {
@@ -180,16 +276,62 @@ namespace MainApp.ViewModels
             {
                 MessageBox.Show(
                         "Can't reach the database. Try again in a moment.",
-                        "Error", 
-                        MessageBoxButton.OK, 
+                        "Error",
+                        MessageBoxButton.OK,
                         MessageBoxImage.Error
                     );
             }
             finally
             {
-                IsBusy = false;
+                IsCreatingTicket = false;
             }
         }
+
+        private bool CanSearchClient() => !string.IsNullOrWhiteSpace(ClientSearchText);
+        private async void SearchClient()
+        {
+            try
+            {
+                if (!string.IsNullOrWhiteSpace(ClientSearchText))
+                    ClientsListResult = await _clientService.GetClientsByEmailAsync(ClientSearchText);
+                else
+                    ClientsListResult = new List<Client>();
+
+                Notifier();
+            }
+            catch (Exception e)
+            {
+                MessageBox.Show(
+                        "Can't reach the database. Try again in a moment.",
+                        "Error",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Error
+                    );
+            }
+        }
+
+        private bool CanCreateClient()
+        {
+            return 
+                NewClientName != null && 
+                NewClientEmail != null &&
+                SelectedCompany != null &&
+                IsValidEmail(NewClientEmail);
+        }
+        private async void CreateClient()
+        {
+            Client newClient = new() {
+                Name = NewClientName,
+                Email = NewClientEmail,
+                CompanyId = SelectedCompany.Id
+            };
+            await _clientService.CreateClientAsync(newClient);
+
+            ClientSearchText = newClient.Email;
+            ClientsListResult = new List<Client> { newClient };
+            SelectedClient = newClient;
+        }
+
 
         #endregion
 
@@ -200,6 +342,7 @@ namespace MainApp.ViewModels
             OnPropertyChanged(nameof(TicketTitle));
             OnPropertyChanged(nameof(TicketDescription));
             OnPropertyChanged(nameof(SelectedDistrict));
+            OnPropertyChanged(nameof(ClientsListResult));
         }
 
         private void ResetForm()
@@ -209,6 +352,23 @@ namespace MainApp.ViewModels
             SelectedDistrict = null;
             SelectedUrgency = null;
             Notifier();
+        }
+
+        private bool IsValidEmail(string email)
+        {
+            bool isValid = false;
+            if (!string.IsNullOrWhiteSpace(email))
+            {
+                try
+                {
+                    var mailAddress = new MailAddress(email);
+                    return true;
+                }
+                catch (FormatException)
+                {
+                }
+            }
+            return isValid;
         }
 
         #endregion
