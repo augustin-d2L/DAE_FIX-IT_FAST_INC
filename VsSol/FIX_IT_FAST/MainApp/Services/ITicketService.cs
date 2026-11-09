@@ -8,6 +8,6 @@ namespace MainApp.Services
 
         public Ticket? GetTicketById(int id);
 
-        public Task<bool> CreateTicketAsync(Ticket ticket);
+        public Task<int> CreateTicketAsync(Ticket ticket);
     }
 }

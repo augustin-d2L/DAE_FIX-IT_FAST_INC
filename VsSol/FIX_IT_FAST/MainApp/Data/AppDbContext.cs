@@ -12,6 +12,8 @@ namespace MainApp.Data.Context
         public DbSet<TicketUrgency> TicketUrgencies { get; set; }
         public DbSet<TicketStatus> TicketStatuses { get; set; }
         public DbSet<District> District { get; set; }
+        public DbSet<Client> Client { get; set; }
+        public DbSet<Company> Company { get; set; }
 
         public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
         {
