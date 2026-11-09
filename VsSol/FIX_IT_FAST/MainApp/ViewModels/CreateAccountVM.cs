@@ -24,16 +24,27 @@ namespace MainApp.ViewModels
         private string _phoneNumber = string.Empty;
         private string _password = string.Empty;
         private string _confirmPassword = string.Empty;
-        private string _message = string.Empty;
+        private string _errorMessage = string.Empty;
         private string _selectedRole = AppRoles.N1;
-        private bool _isCreating;
+        private int? _teamLeadLevel;
+        private bool _isBusy;
 
         #endregion
 
         #region Properties
 
-        // Liste des rôles disponibles
-        public IReadOnlyList<string> Roles { get; } = AppRoles.All;
+        // Liste des rôles disponibles (ComboBox Role)
+        public IReadOnlyList<string> RolesList { get; } = AppRoles.All;
+
+        // Niveaux gérés par un chef d'équipe (ComboBox Managed level)
+        public IReadOnlyList<int> LevelsList { get; } = [1, 2, 3];
+
+        //TODO: pas encore sauvegardé, User a pas de colonne pour le niveau géré
+        public int? TeamLeadLevel
+        {
+            get => _teamLeadLevel;
+            set => SetProperty(ref _teamLeadLevel, value);
+        }
 
         // Rôle sélectionné
         public string SelectedRole
@@ -72,24 +83,30 @@ namespace MainApp.ViewModels
             set => SetProperty(ref _confirmPassword, value);
         }
 
-        public string Message
+        public string ErrorMessage
         {
-            get => _message;
-            set => SetProperty(ref _message, value);
+            get => _errorMessage;
+            set
+            {
+                if (SetProperty(ref _errorMessage, value))
+                    OnPropertyChanged(nameof(HasError));
+            }
         }
 
-        public bool IsCreating
+        public bool HasError => !string.IsNullOrEmpty(ErrorMessage);
+
+        public bool IsBusy
         {
-            get => _isCreating;
-            private set => SetProperty(ref _isCreating, value);
+            get => _isBusy;
+            private set => SetProperty(ref _isBusy, value);
         }
 
         #endregion
 
         #region Commands
 
-        public ICommand CreateAccountCommand { get; }
-        public ICommand GoToX { get; }
+        public ICommand SaveCommand { get; }
+        public ICommand CancelCommand { get; }
 
         #endregion
 
@@ -100,23 +117,23 @@ namespace MainApp.ViewModels
         {
             _employeeService = employeeService;
 
-            CreateAccountCommand = new RelaisCommande(
+            SaveCommand = new RelaisCommande(
                 () => _ = CreateAccountAsync(),
-                () => !IsCreating
+                () => !IsBusy
             );
 
-            GoToX = new RelaisCommande(() =>
+            CancelCommand = new RelaisCommande(() =>
             {
-                _navigation.NavigateTo(Pages.Dashboard);
+                _navigation.NavigateTo(Pages.Employees);
             });
         }
 
         private async Task CreateAccountAsync()
         {
-            if (IsCreating)
+            if (IsBusy)
                 return;
 
-            Message = string.Empty;
+            ErrorMessage = string.Empty;
 
             // Vérification des champs obligatoires
             if (string.IsNullOrWhiteSpace(UserName) ||
@@ -124,20 +141,20 @@ namespace MainApp.ViewModels
                 string.IsNullOrWhiteSpace(Password) ||
                 string.IsNullOrWhiteSpace(SelectedRole))
             {
-                Message = "Veuillez remplir tous les champs obligatoires.";
+                ErrorMessage = "Veuillez remplir tous les champs obligatoires.";
                 return;
             }
 
             // Vérification des mots de passe
             if (Password != ConfirmPassword)
             {
-                Message = "Les mots de passe ne correspondent pas.";
+                ErrorMessage = "Les mots de passe ne correspondent pas.";
                 return;
             }
 
             try
             {
-                IsCreating = true;
+                IsBusy = true;
 
                 // Création du compte avec le rôle sélectionné
                 var result = await _employeeService.CreateEmployeeAsync(
@@ -160,12 +177,12 @@ namespace MainApp.ViewModels
                         MessageBoxImage.Information
                     );
 
-                    // Retour au Dashboard
-                    _navigation.NavigateTo(Pages.Dashboard);
+                    // Retour à la liste des employés (admin)
+                    _navigation.NavigateTo(Pages.Employees);
                 }
                 else
                 {
-                    Message = string.Join(
+                    ErrorMessage = string.Join(
                         Environment.NewLine,
                         result.Errors.Select(e => e.Description)
                     );
@@ -173,11 +190,11 @@ namespace MainApp.ViewModels
             }
             catch (Exception)
             {
-                Message = "Une erreur est survenue pendant la création du compte.";
+                ErrorMessage = "Une erreur est survenue pendant la création du compte.";
             }
             finally
             {
-                IsCreating = false;
+                IsBusy = false;
             }
         }
     }

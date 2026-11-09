@@ -31,10 +31,10 @@
 
   <ItemGroup>
     <Folder Include="Helpers\Converters\" />
-    <Folder Include="Models\Enums\" />
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="MaterialDesignThemes" Version="5.4.0" />
     <PackageReference Include="Microsoft.AspNetCore.Identity" Version="2.3.13" />
     <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="9.0.22" />
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.0.22" />
@@ -51,12 +51,6 @@
     <PackageReference Include="Microsoft.Extensions.Identity.Core" Version="9.0.22" />
     <PackageReference Include="MySqlConnector" Version="2.6.2" />
     <PackageReference Include="Pomelo.EntityFrameworkCore.MySql" Version="9.0.0" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Compile Update="Views\EditTicket.xaml.cs">
-      <SubType>Code</SubType>
-    </Compile>
   </ItemGroup>
 
 </Project>

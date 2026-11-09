@@ -16,9 +16,9 @@ namespace MainApp.Views
     /// <summary>
     /// Logique d'interaction pour Dashboard.xaml
     /// </summary>
-    public partial class DashboardUC : UserControl
+    public partial class TeamDashboardUC : UserControl
     {
-        public DashboardUC()
+        public TeamDashboardUC()
         {
             InitializeComponent();
         }

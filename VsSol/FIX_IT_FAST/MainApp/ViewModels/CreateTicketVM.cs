@@ -128,7 +128,7 @@ namespace MainApp.ViewModels
 
             GoToBackCommand = new RelaisCommande(() =>
             {
-                _navigation.NavigateTo(Pages.Dashboard);
+                _navigation.NavigateTo(_session.HomePage);
             });
         }
 
@@ -167,20 +167,20 @@ namespace MainApp.ViewModels
                 bool success = await _ticketService.CreateTicketAsync(newTicket);
                 if (success)
                 {
-                    MessageBox.Show("Ticket créé avec succès!", "Succès", MessageBoxButton.OK, MessageBoxImage.Information);
+                    MessageBox.Show("Ticket created.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
                     ResetForm();
-                    _navigation.NavigateTo(Pages.Dashboard);
+                    _navigation.NavigateTo(_session.HomePage);
                 }
                 else
                 {
-                    MessageBox.Show("Erreur lors de la création du ticket.", "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show("The ticket could not be created.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
             catch (Exception e)
             {
                 MessageBox.Show(
-                        "Impossible de contacter la base de données. Réessayez dans un instant.",
-                        "Erreur", 
+                        "Can't reach the database. Try again in a moment.",
+                        "Error", 
                         MessageBoxButton.OK, 
                         MessageBoxImage.Error
                     );

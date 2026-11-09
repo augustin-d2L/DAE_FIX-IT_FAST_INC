@@ -65,7 +65,6 @@ namespace MainApp.ViewModels
 
         #region Commands
 
-        public ICommand GoToCreateAccount { get; }
         public ICommand LoginCommand { get; }
         public ICommand QuitCommand { get; }
 
@@ -132,11 +131,6 @@ namespace MainApp.ViewModels
             {
                 Application.Current.MainWindow?.Close();
             });
-
-            GoToCreateAccount = new RelaisCommande(() =>
-            {
-                _navigation.NavigateTo(Pages.CreateAccount);
-            });
         }
 
         #endregion
@@ -168,7 +162,7 @@ namespace MainApp.ViewModels
                 if (user == null)
                 {
                     ErrorMessage =
-                        "Nom d'utilisateur ou mot de passe incorrect.";
+                        "Incorrect username or password.";
 
                     return;
                 }
@@ -182,12 +176,12 @@ namespace MainApp.ViewModels
 
                 PwdInput = string.Empty;
 
-                _navigation.NavigateTo(Pages.Dashboard);
+                _navigation.NavigateTo(_session.HomePage);
             }
             catch (Exception)
             {
                 ErrorMessage =
-                    "Une erreur est survenue lors de la connexion.";
+                    "An error occurred while signing in.";
             }
             finally
             {
