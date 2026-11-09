@@ -89,6 +89,8 @@ namespace MainApp
                     services.AddTransient<IDisctrictService, DisctrictService>();
                     services.AddTransient<ITicketUrgencyService, TicketUrgencyService>();
                     services.AddTransient<ITicketService, TicketService>();
+                    services.AddTransient<IClientService, ClientService>();
+                    services.AddTransient<ICompanyService, CompanyService>();
 
                     // Session
                     services.AddSingleton<UserSession>();
