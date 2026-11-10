@@ -15,6 +15,11 @@ namespace MainApp.Data.Context
         public DbSet<Client> Client { get; set; }
         public DbSet<Company> Company { get; set; }
 
+        public DbSet<CompanyDomain> CompanyDomains { get; set; }
+        public DbSet<Comment> Comments { get; set; }
+        public DbSet<Role> Roles { get; set; }
+        public DbSet<User> Users { get; set; }
+
         public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
         {
         }
