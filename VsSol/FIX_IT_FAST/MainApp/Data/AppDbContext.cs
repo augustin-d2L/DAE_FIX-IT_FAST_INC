@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace MainApp.Data.Context
 {
-    public class AppDbContext : IdentityDbContext<User>
+    public class AppDbContext : IdentityDbContext<User, Role, string>
     {
         public DbSet<Ticket> Tickets { get; set; }
         public DbSet<TicketUrgency> TicketUrgencies { get; set; }
@@ -21,6 +21,91 @@ namespace MainApp.Data.Context
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
+            modelBuilder.Entity<User>(e =>
+            {
+                e.HasIndex(u => u.NormalizedEmail).IsUnique();
+                e.HasOne(u => u.Role)
+                 .WithMany(r => r.Users)
+                 .HasForeignKey(u => u.RoleId)
+                 .IsRequired(false)
+                 .OnDelete(DeleteBehavior.SetNull);
+            });
+            modelBuilder.Entity<Role>(e =>
+            {
+                e.Property(r => r.Name).IsRequired();
+                e.HasIndex(r => r.Level);
+            });
+
+            modelBuilder.Entity<Company>(e =>
+            {
+                e.Property(c => c.Name).IsRequired();
+                e.Property(c => c.Address).IsRequired();
+                e.HasIndex(c => c.Name).IsUnique();
+                e.HasMany(c => c.Clients).WithOne(c => c.Company)
+                 .HasForeignKey(c => c.CompanyId).OnDelete(DeleteBehavior.Restrict);
+            });
+
+            modelBuilder.Entity<CompanyDomain>(e =>
+            {
+                e.Property(d => d.Domain).IsRequired().HasMaxLength(255);
+                e.HasIndex(d => d.Domain).IsUnique();
+            });
+
+            modelBuilder.Entity<Client>(e =>
+            {
+                e.Property(c => c.Name).IsRequired();
+                e.Property(c => c.Email).IsRequired();
+                e.HasIndex(c => c.Email).IsUnique();
+            });
+
+            modelBuilder.Entity<Client>()
+                .HasIndex(c => c.Email)
+                .IsUnique();
+
+            modelBuilder.Entity<District>(e =>
+            {
+                e.Property(d => d.Name).IsRequired();
+                e.HasIndex(d => d.Name).IsUnique();
+            });
+
+            modelBuilder.Entity<TicketStatus>(e =>
+            {
+                e.Property(s => s.Name).IsRequired().HasMaxLength(50);
+                e.Property(s => s.Color).IsRequired().HasMaxLength(30);
+                e.HasIndex(s => s.Name).IsUnique();
+            });
+
+            modelBuilder.Entity<TicketUrgency>(e =>
+            {
+                e.Property(u => u.Name).IsRequired().HasMaxLength(50);
+                e.HasIndex(u => u.Name).IsUnique();
+            });
+
+            modelBuilder.Entity<Ticket>(e =>
+            {
+                e.Property(t => t.Title).IsRequired().HasMaxLength(250);
+                e.Property(t => t.Description).IsRequired().HasMaxLength(500);
+
+                e.HasOne(t => t.Client).WithMany(c => c.Tickets)
+                 .HasForeignKey(t => t.ClientId).OnDelete(DeleteBehavior.Restrict);
+                e.HasOne(t => t.User).WithMany(u => u.Tickets)
+                 .HasForeignKey(t => t.UserId).OnDelete(DeleteBehavior.SetNull);
+                e.HasOne(t => t.District).WithMany()
+                 .HasForeignKey(t => t.DistrictId).OnDelete(DeleteBehavior.SetNull);
+
+                e.HasIndex(t => t.TicketStatusId);
+                e.HasIndex(t => new { t.DistrictId, t.Level });
+            });
+
+
+            modelBuilder.Entity<Comment>(e =>
+            {
+                e.Property(c => c.Content).IsRequired().HasMaxLength(4000);
+                e.HasOne(c => c.Ticket)
+                 .WithMany(t => t.Comments)
+                 .HasForeignKey(c => c.TicketId)
+                 .OnDelete(DeleteBehavior.Cascade);
+            });
 
             SeedTicketStatus(modelBuilder.Entity<TicketStatus>());
             SeedTicketUrgency(modelBuilder.Entity<TicketUrgency>());
@@ -38,6 +123,7 @@ namespace MainApp.Data.Context
             SeedTickets(modelBuilder.Entity<Ticket>());
             SeedCommentsOnTickets(modelBuilder.Entity<Comment>());
 
+
         }
 
         private static void SeedTicketUrgency(EntityTypeBuilder<TicketUrgency> builder)
@@ -51,10 +137,10 @@ namespace MainApp.Data.Context
 
         private void SeedTicketStatus(EntityTypeBuilder<TicketStatus> builder)
         {
-            var status1 = new TicketStatus { Id = 1, Name = "Ouvert" };
-            var status2 = new TicketStatus { Id = 2, Name = "En attente" };
-            var status3 = new TicketStatus { Id = 3, Name = "Resolu" };
-            var status4 = new TicketStatus { Id = 4, Name = "Ferme" };
+            var status1 = new TicketStatus { Id = 1, Name = "Ouvert", Color = "Green" };
+            var status2 = new TicketStatus { Id = 2, Name = "En attente", Color = "Yellow" };
+            var status3 = new TicketStatus { Id = 3, Name = "Resolu", Color = "Blue" };
+            var status4 = new TicketStatus { Id = 4, Name = "Ferme", Color = "Red" };
             builder.HasData(status1, status2, status3, status4);
         }
 
@@ -70,7 +156,8 @@ namespace MainApp.Data.Context
                 UserName = "Admin",
                 NormalizedUserName = "Admin".ToUpper(),
                 NormalizedEmail = "adminfixit@fix.it".ToUpper(),
-                IsAdmin = true
+                IsAdmin = true,
+                RoleId = "1"
 
             };
 
@@ -83,7 +170,8 @@ namespace MainApp.Data.Context
                 NormalizedUserName = "lbergeron".ToUpper(),
                 NormalizedEmail = "lucie.bergeron@fix.it".ToUpper(),
                 IsAdmin = false,
-              
+                RoleId = "2"
+
             };
             var agent2 = new User()
             {
@@ -94,7 +182,8 @@ namespace MainApp.Data.Context
                 NormalizedUserName = "mcarrier".ToUpper(),
                 NormalizedEmail = "marc.carrier@fix.it".ToUpper(),
                 IsAdmin = false,
-             
+                RoleId = "3"
+
             };
 
             var agent3 = new User()
@@ -106,7 +195,8 @@ namespace MainApp.Data.Context
                 NormalizedUserName = "ndesjardins".ToUpper(),
                 NormalizedEmail = "nadia.desjardins@fix.it".ToUpper(),
                 IsAdmin = false,
-               
+                RoleId = "4"
+
             };
 
             var agent4 = new User()
@@ -118,10 +208,11 @@ namespace MainApp.Data.Context
                 NormalizedUserName = "ptremblay".ToUpper(),
                 NormalizedEmail = "pascal.tremblay@fix.it".ToUpper(),
                 IsAdmin = false,
-              
+                RoleId = "5"
+
             };
 
-            admin.PasswordHash = agent1.PasswordHash  = agent2.PasswordHash  = agent3.PasswordHash  = agent4.PasswordHash  = ph.HashPassword(admin, "Qwerty123!");
+            admin.PasswordHash = agent1.PasswordHash = agent2.PasswordHash = agent3.PasswordHash = agent4.PasswordHash = ph.HashPassword(admin, "Qwerty123!");
             builder.HasData(admin, agent1, agent2, agent3, agent4);
 
         }
@@ -140,7 +231,7 @@ namespace MainApp.Data.Context
 
         private static void SeedCompaniesDomains(EntityTypeBuilder<CompanyDomain> builder)
         {
-            var companyDomain1 = new CompanyDomain{ Id = 1,Domain = "test.test", CompanyId = 1 };
+            var companyDomain1 = new CompanyDomain { Id = 1, Domain = "test.test", CompanyId = 1 };
             var companyDomain2 = new CompanyDomain { Id = 2, Domain = "fournil.ca", CompanyId = 2 };
             var companyDomain3 = new CompanyDomain { Id = 3, Domain = "cliniquebouchard.com", CompanyId = 3 };
             var companyDomain4 = new CompanyDomain { Id = 4, Domain = "laurentide-immo.ca", CompanyId = 4 };
@@ -181,11 +272,11 @@ namespace MainApp.Data.Context
         }
 
         private static void SeedTickets(EntityTypeBuilder<Ticket> builder)
-        {            
-            var ticket1 = new Ticket { Id = 1, Title = "Imprimante réseau hors ligne", Description = "L'imprimante HP du comptoir n'apparaît plus sur le réseau depuis ce matin. Redémarrage essayé, même résultat. Impossible d'imprimer les bons de commande.", CreatedAt = new DateTime(2026, 11, 2, 13, 0, 0, DateTimeKind.Utc), Level = 1, ClientId = 2, TicketStatusId = 1, TicketUrgencyId = 3, DistrictId = 1, UserId= "1" };
+        {
+            var ticket1 = new Ticket { Id = 1, Title = "Imprimante réseau hors ligne", Description = "L'imprimante HP du comptoir n'apparaît plus sur le réseau depuis ce matin. Redémarrage essayé, même résultat. Impossible d'imprimer les bons de commande.", CreatedAt = new DateTime(2026, 11, 2, 13, 0, 0, DateTimeKind.Utc), Level = 1, ClientId = 2, TicketStatusId = 1, TicketUrgencyId = 3, DistrictId = 1, UserId = "1" };
             var ticket2 = new Ticket { Id = 2, Title = "Système de caisse figé pendant le rush", Description = "Le POS gèle quand on essaie de payer par carte. Ça arrive depuis hier, surtout entre 11h et 13h. Les clients font la file.", CreatedAt = new DateTime(2026, 11, 2, 14, 0, 0, DateTimeKind.Utc), Level = 2, ClientId = 3, TicketStatusId = 1, TicketUrgencyId = 1, DistrictId = 1, UserId = "1" };
-            var ticket3 = new Ticket { Id = 3, Title = "Impossible de se connecter au logiciel de dossiers patients", Description = "Message « identifiants invalides » pour toute la réception depuis la mise à jour de lundi. Le mot de passe a pourtant été réinitialisé deux fois.", CreatedAt = new DateTime(2026, 10, 31, 15, 0, 0, DateTimeKind.Utc), UpdatedAt = new DateTime(2026, 11, 1, 15, 0, 0, DateTimeKind.Utc), Level = 2, ClientId = 5, TicketStatusId = 2, TicketUrgencyId = 1, DistrictId = 1, UserId = "2"};
-            var ticket4 = new Ticket { Id = 4, Title = "Demande d'une nouvelle adresse courriel", Description = "On a engagé une nouvelle hygiéniste dentaire, il nous faudrait une adresse @cliniquebouchard.com pour elle avant lundi prochain.", CreatedAt = new DateTime(2026, 10, 30, 15, 0, 0, DateTimeKind.Utc), Level = 1, ClientId = 4, TicketStatusId = 1, TicketUrgencyId = 4, DistrictId = 1, UserId = "3"};
+            var ticket3 = new Ticket { Id = 3, Title = "Impossible de se connecter au logiciel de dossiers patients", Description = "Message « identifiants invalides » pour toute la réception depuis la mise à jour de lundi. Le mot de passe a pourtant été réinitialisé deux fois.", CreatedAt = new DateTime(2026, 10, 31, 15, 0, 0, DateTimeKind.Utc), UpdatedAt = new DateTime(2026, 11, 1, 15, 0, 0, DateTimeKind.Utc), Level = 2, ClientId = 5, TicketStatusId = 2, TicketUrgencyId = 1, DistrictId = 1, UserId = "2" };
+            var ticket4 = new Ticket { Id = 4, Title = "Demande d'une nouvelle adresse courriel", Description = "On a engagé une nouvelle hygiéniste dentaire, il nous faudrait une adresse @cliniquebouchard.com pour elle avant lundi prochain.", CreatedAt = new DateTime(2026, 10, 30, 15, 0, 0, DateTimeKind.Utc), Level = 1, ClientId = 4, TicketStatusId = 1, TicketUrgencyId = 4, DistrictId = 1, UserId = "3" };
             var ticket5 = new Ticket { Id = 5, Title = "Radiographie numérique ne s'envoie plus au serveur", Description = "Le capteur fonctionne mais les images n'arrivent plus dans le dossier du patient. Erreur « timeout » après environ 30 secondes.", CreatedAt = new DateTime(2026, 11, 1, 15, 0, 0, DateTimeKind.Utc), Level = 2, ClientId = 6, TicketStatusId = 1, TicketUrgencyId = 3, DistrictId = 1, UserId = "3" };
             var ticket6 = new Ticket { Id = 6, Title = "VPN qui coupe aux 10 minutes", Description = "Les courtiers en télétravail se font déconnecter du VPN régulièrement, ils perdent l'accès au CRM. Ça touche environ 8 personnes.", CreatedAt = new DateTime(2026, 10, 29, 15, 0, 0, DateTimeKind.Utc), UpdatedAt = new DateTime(2026, 10, 31, 15, 0, 0, DateTimeKind.Utc), Level = 3, ClientId = 7, TicketStatusId = 2, TicketUrgencyId = 3, DistrictId = 3, UserId = "3" };
             var ticket7 = new Ticket { Id = 7, Title = "Mise à jour Windows bloquée à 35 %", Description = "Le poste de la réceptionniste reste bloqué sur l'écran de mise à jour depuis 2 heures. Je n'ose pas l'éteindre.", CreatedAt = new DateTime(2026, 10, 27, 15, 0, 0, DateTimeKind.Utc), UpdatedAt = new DateTime(2026, 10, 28, 15, 0, 0, DateTimeKind.Utc), Level = 1, ClientId = 8, TicketStatusId = 2, TicketUrgencyId = 2, DistrictId = 2, UserId = "1" };
@@ -210,8 +301,8 @@ namespace MainApp.Data.Context
         private static void SeedCommentsOnTickets(EntityTypeBuilder<Comment> builder)
         {
             var comment1 = new Comment { Id = 1, Content = "Nous avons redémarré l'imprimante et vérifié les câbles réseau. Le problème persiste.", PostedAt = new DateTime(2026, 11, 2, 13, 30, 0, DateTimeKind.Utc), TicketId = 1, UserId = "2", IsUseful = true };
-            var comment2 = new Comment { Id = 2, Content = "Nous avons contacté le fournisseur de l'imprimante pour obtenir de l'aide. Ils nous ont demandé de vérifier les paramètres réseau.", PostedAt = new DateTime(2026, 11, 2, 14, 0, 0, DateTimeKind.Utc), TicketId = 1, UserId = "1", IsUseful=false };
-            var comment3 = new Comment { Id = 3, Content = "Le fournisseur a confirmé qu'il y a un problème avec le serveur d'impression. Ils travaillent à le résoudre.", PostedAt = new DateTime(2026, 11, 2, 14, 30, 0, DateTimeKind.Utc), TicketId = 1,UserId ="1", IsUseful=false };
+            var comment2 = new Comment { Id = 2, Content = "Nous avons contacté le fournisseur de l'imprimante pour obtenir de l'aide. Ils nous ont demandé de vérifier les paramètres réseau.", PostedAt = new DateTime(2026, 11, 2, 14, 0, 0, DateTimeKind.Utc), TicketId = 1, UserId = "1", IsUseful = false };
+            var comment3 = new Comment { Id = 3, Content = "Le fournisseur a confirmé qu'il y a un problème avec le serveur d'impression. Ils travaillent à le résoudre.", PostedAt = new DateTime(2026, 11, 2, 14, 30, 0, DateTimeKind.Utc), TicketId = 1, UserId = "1", IsUseful = false };
             builder.HasData(comment1, comment2, comment3);
         }
 
@@ -266,6 +357,7 @@ namespace MainApp.Data.Context
             {
                 Id = "2",
                 Name = "n1",
+                Level = 1,
                 NormalizedName = "n1".ToUpper(),
                 Permissions = PermissionExtensions.CombinePermission(new List<Permission> { Permission.CREATE_TICKET, Permission.CREATE_CLIENT, Permission.ADD_COMMENT })
             };
@@ -274,6 +366,7 @@ namespace MainApp.Data.Context
             {
                 Id = "3",
                 Name = "n2",
+                Level = 2,
                 NormalizedName = "n2".ToUpper(),
                 Permissions = PermissionExtensions.CombinePermission(new List<Permission> { Permission.TAKE_TICKET, Permission.CREATE_CLIENT, Permission.ADD_COMMENT })
             };
@@ -282,6 +375,7 @@ namespace MainApp.Data.Context
             {
                 Id = "4",
                 Name = "n3",
+                Level = 3,
                 NormalizedName = "n3".ToUpper(),
                 Permissions = PermissionExtensions.CombinePermission(new List<Permission> { Permission.TAKE_TICKET, Permission.CREATE_CLIENT, Permission.ADD_COMMENT })
             };
@@ -297,7 +391,7 @@ namespace MainApp.Data.Context
             builder.HasData(admin, n1, n2, n3, teamLead);
         }
 
-       
+
 
     }
 }

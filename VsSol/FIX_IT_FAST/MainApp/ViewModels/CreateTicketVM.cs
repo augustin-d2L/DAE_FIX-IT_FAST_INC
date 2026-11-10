@@ -20,6 +20,7 @@ namespace MainApp.ViewModels
         private readonly IDisctrictService _districtService;
         private readonly ITicketUrgencyService _ticketUrgencyService;
         private readonly ITicketService _ticketService;
+        private bool PermissionCanCreateTicket => _session.HasPermission(Permission.CREATE_TICKET);
 
         public IReadOnlyList<District> DistrictsList { get; }
         public IReadOnlyList<TicketUrgency> TicketUrgenciesList { get; }
@@ -145,6 +146,11 @@ namespace MainApp.ViewModels
         }
         private async void CreateTicket()//creer le ticket et mettre en DB
         {
+            if(!PermissionCanCreateTicket)
+            {
+                MessageBox.Show("You don't have permission to create a ticket.", "Permission Denied", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
             IsBusy = true;
             try
             {

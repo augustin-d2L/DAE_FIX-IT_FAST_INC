@@ -18,11 +18,9 @@ namespace MainApp.Services
 
         public bool IsAdmin => CurrentUser?.IsAdmin ?? false;
 
-        // no role = technicien
-        public bool IsTeamLead => CurrentUser?.Role?.Name == "Team Lead";
+        public int? UserLevel => CurrentUser?.GetUserLevel();
 
-        // page d'accueil selon le rôle. TODO: admin Pages.Employees quand EmployeesVM done
-        public string HomePage => IsAdmin || IsTeamLead ? Pages.Dashboard : Pages.Workspace;
+        public string HomePage => GetHomePageForRole();
 
         // Enregistrer l'utilisateur connecté
         public void Login(User user)
@@ -32,16 +30,38 @@ namespace MainApp.Services
 
         public bool HasPermission(Permission permission)
         {
-            if (CurrentUser == null || CurrentUser.Role == null)
+            if (CurrentUser == null)
             {
                 return false;
             }
-            return CurrentUser.Role.Permissions.HasFlag(permission);
+            return CurrentUser.HasPermission(permission);
         }
 
         public void Logout()
         {
             CurrentUser = null;
+        }
+
+       
+
+        private string GetHomePageForRole()
+        {
+
+            if (CurrentUser == null || CurrentUser.Role == null)
+            {
+                return Pages.Workspace;
+            }
+
+            switch (CurrentUser.Role.Name)
+            {
+                case "Admin":
+                    return Pages.Dashboard;
+                //return Pages.Employees; // TODO quqnd on aura la page des employés
+                case "Team Lead":
+                    return Pages.Dashboard;
+                default:
+                    return Pages.Workspace;
+            }
         }
     }
 }
