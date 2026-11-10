@@ -7,20 +7,14 @@ classDiagram
     <<enumeration>>
   }
   
-  class LogAction {
-    <<enumeration>>
-  }
-  class TicketLog {
-  + date : DateTime
-  + type : LogAction
-}
-  
   class District {
     + title:string
   }
   
     class Role {
     + name:string
+    + level:int
+    + permissions:List~PermissionType~
     + Role(string name, List~PermissionType~ permissions)
     + hasPermission(PermissionType permission) : bool
   }
@@ -61,6 +55,7 @@ classDiagram
   class TicketStatus {
     + TicketStatus(string name)
     + name:string
+    + color:string
   }
 
    class Ticket {
@@ -71,10 +66,18 @@ classDiagram
     + updatedAt:DateTime
     + level :int
   }
+
+   class Comment {
+    + id:int
+    + content:string
+    + postedAt:DateTime
+    + isUseful:bool
+   }
   %% Company
   class Client {
     + Client(string name)
     + name:string
+    + email:string
   }
   
   class Company {
@@ -113,11 +116,9 @@ classDiagram
   Ticket "*" --> "1" Client
   Ticket "*" --> "0..1" User : assignedTo
   Ticket "0..n" --> "0..1" District
-  
-  TicketLog "*" --> "1" Ticket
-  TicketLog "*" --> "1" User
-  TicketLog "*" --> "1" LogAction
+  Ticket "1" --> "0..*" Comment
+  User "1" --> "0..*" Comment
   
   Client "*" --> "1" Company
-  Company --> CompanyDomain
+  Company "1" *-- "*" CompanyDomain
 ```
