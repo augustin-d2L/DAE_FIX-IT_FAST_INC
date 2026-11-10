@@ -40,5 +40,10 @@ namespace MainApp.Models
             }
             return combinedPermission;
         }
+
+        public static bool HasPermission(Permission userPermissions, Permission permissionToCheck)
+        {
+            return (userPermissions & permissionToCheck) == permissionToCheck;
+        }
     }
 }
