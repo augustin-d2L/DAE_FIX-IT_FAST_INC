@@ -13,5 +13,6 @@ namespace MainApp.Models
         public Company Company { get; set; }
 
         public IEnumerable<Ticket> Tickets { get; set; } = new List<Ticket>();
+
     }
 }

@@ -1,6 +1,7 @@
 ﻿
 using MainApp.Models;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Threading.Tasks;
 
@@ -31,13 +32,11 @@ namespace MainApp.Services
 
             if (identifier.Contains('@'))
             {
-                user = await _userManager
-                    .FindByEmailAsync(identifier);
+                user = await _userManager.Users.Include(u => u.Role).FirstOrDefaultAsync(u => u.NormalizedEmail == _userManager.NormalizeEmail(identifier));
             }
             else
             {
-                user = await _userManager
-                    .FindByNameAsync(identifier);
+                user = await _userManager.Users.Include(u => u.Role).FirstOrDefaultAsync(u => u.NormalizedUserName == _userManager.NormalizeName(identifier));
             }
 
             if (user == null)

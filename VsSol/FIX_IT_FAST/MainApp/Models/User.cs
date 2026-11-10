@@ -11,7 +11,29 @@ namespace MainApp.Models
         public bool IsAdmin { get; set; } = false;
 
         public Role? Role { get; set; }
-        public int? RoleId { get; set; }
+        public string? RoleId { get; set; }
+
+        public bool HasPermission(Permission permission)
+        {
+            if (IsAdmin)
+            {
+                return true;
+            }
+            if (Role == null)
+            {
+                return false;
+            }
+            return Role.HasPermission(permission);
+        }
+
+        public int? GetUserLevel()
+        {
+            if (Role == null)
+            {
+                return null;
+            }
+            return Role.Level;
+        }
 
     }
 }

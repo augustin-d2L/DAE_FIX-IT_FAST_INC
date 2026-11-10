@@ -6,6 +6,8 @@ namespace MainApp.Services
     {
         public IReadOnlyList<Ticket> GetAllTickets();
 
+        public IReadOnlyList<Ticket> GetAllTicketsByLevel(int level);
+
         public Ticket? GetTicketById(int id);
 
         public Task<int> CreateTicketAsync(Ticket ticket);

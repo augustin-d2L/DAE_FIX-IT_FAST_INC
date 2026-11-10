@@ -7,11 +7,13 @@ namespace MainApp.Models
 {
     public class Role : IdentityRole
     {
-        public string Name { get; set; } = string.Empty;
 
         public Permission Permissions { get; set; }
 
         public List<User> Users { get; set; } = [];
 
+        public int? Level { get; set; }
+
+        public bool HasPermission(Permission permission) => PermissionExtensions.HasPermission(Permissions, permission);
     }
 }

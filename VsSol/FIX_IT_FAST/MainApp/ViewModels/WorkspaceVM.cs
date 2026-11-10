@@ -15,10 +15,9 @@ namespace MainApp.ViewModels
 
         private readonly UserSession _session;
 
-        public string? CurrentUserName => _session.UserName;
+        public bool CanCreateTicket => _session.HasPermission(Permission.CREATE_TICKET);
 
-        // pas de rôle (seed actuel) = visible pour pouvoir créer des tickets
-        public bool CanCreateTicket => _session.CurrentUser?.Role == null || _session.HasPermission(Permission.CREATE_TICKET);
+        public bool CanTakeTicket => _session.HasPermission(Permission.TAKE_TICKET);
 
         public ObservableCollection<Ticket> MyTickets { get; }
 
@@ -45,19 +44,24 @@ namespace MainApp.ViewModels
         public WorkspaceVM(INavigationService navigation, ITicketService ticketService, UserSession session) : base(navigation)
         {
             _session = session;
+            
+            CreateTicketCommand = new RelaisCommande(GoToCreateTicket, () => CanCreateTicket);
+            LogoutCommand = new RelaisCommande(Logout);
 
-            CreateTicketCommand = new RelaisCommande(() => _navigation.NavigateTo(Pages.CreateTicket));
-
-            LogoutCommand = new RelaisCommande(() =>
-            {
-                _session.Logout();
-                _navigation.NavigateTo(Pages.Login);
-            });
 
             MyTickets = new ObservableCollection<Ticket>(
                 ticketService.GetAllTickets()
                     .Where(t => t.UserId == _session.UserId)
                     .OrderByDescending(t => t.CreatedAt));
+        }
+
+        private void GoToCreateTicket() => _navigation.NavigateTo(Pages.CreateTicket);
+
+
+        private void Logout()
+        {
+            _session.Logout();
+            _navigation.NavigateTo(Pages.Login);
         }
     }
 }
