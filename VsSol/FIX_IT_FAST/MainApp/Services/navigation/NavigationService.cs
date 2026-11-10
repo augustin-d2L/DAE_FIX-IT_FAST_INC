@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using MainApp.ViewModels.@base;
+using System.Diagnostics;
 
 namespace MainApp.Services.navigation
 {
@@ -39,6 +40,8 @@ namespace MainApp.Services.navigation
             {
                 throw new ArgumentException($"The page {pageName} does not exist");
             }
+
+            Debug.WriteLine("navigating to {0}", pageName);
 
             var vm = (BaseVM)_provider.GetRequiredService(vmType);
            
