@@ -131,6 +131,7 @@ namespace MainApp
                 navigation.AddPage<TicketDetailVM>(Pages.TicketDetail);
                 navigation.AddPage<CreateAccountVM>(Pages.CreateAccount);
                 navigation.AddPage<EmployeeVM>(Pages.Employees);
+                navigation.AddPage<TeamDashboardVM>(Pages.TeamDashboard);
 
                 // Une portée gardée pour toute la vie de l'application (services Scoped)
                 var scope = AppHost.Services.CreateScope();
@@ -140,15 +141,17 @@ namespace MainApp
 
                 PreloadDatabase(sp);
 
-
+                /*
                 var nav = sp.GetRequiredService<INavigationService>();
 
                 nav.AddPage<LoginVM>(Pages.Login);
                 nav.AddPage<DashboardVM>(Pages.Dashboard);
                 nav.AddPage<CreateTicketVM>(Pages.CreateTicket);
+                nav.AddPage<CreateTicketVM>(Pages.CreateTicket);
                 nav.AddPage<TicketDetailVM>(Pages.TicketDetail);
                 nav.AddPage<CreateAccountVM>(Pages.CreateAccount);
                 nav.AddPage<EmployeeVM>(Pages.Employees);
+                */
 
                 // Résoudre MainWindow avec ses dépendances et l'afficher (une seule fois)
                 var mainWindow = _applicationScope.ServiceProvider.GetRequiredService<MainWindow>();
