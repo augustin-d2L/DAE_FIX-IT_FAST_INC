@@ -113,7 +113,6 @@ namespace MainApp.ViewModels
         public ICommand CancelCommand { get; }
 
         #endregion
-        private readonly UserSession _session
 
         public CreateAccountVM(
             INavigationService navigation,

@@ -13,12 +13,12 @@ namespace MainApp.Services
     public class EmployeeService
     {
         private readonly UserManager<User> _userManager;
-        private readonly RoleManager<IdentityRole> _roleManager;
+        private readonly RoleManager<Role> _roleManager;
         private readonly AppDbContext _context;
 
         public EmployeeService(
             UserManager<User> userManager,
-            RoleManager<IdentityRole> roleManager,
+            RoleManager<Role> roleManager,
             AppDbContext context)
         {
             _userManager = userManager;
@@ -29,32 +29,16 @@ namespace MainApp.Services
         /// <summary>
         /// Liste de tous les employés pour le tableau admin (rôle + districts déjà en texte).
         /// </summary>
-        public IReadOnlyList<EmployeeListItem> GetAllEmployees()
-        {
-            // rôles Identity (AspNetUserRoles) en une seule query, pas un GetRolesAsync par user
-            var rolesByUser = (
-                    from ur in _context.UserRoles
-                    join r in _context.Roles on ur.RoleId equals r.Id
-                    select new { ur.UserId, r.Name })
-                .AsNoTracking()
-                .ToList()
-                .GroupBy(x => x.UserId)
-                .ToDictionary(g => g.Key, g => string.Join(", ", g.Select(x => x.Name)));
-
-            return _userManager.Users
-                .Include(u => u.Districts)
-                .AsNoTracking()
+        public IReadOnlyList<EmployeeListItem> GetAllEmployees() => _userManager.Users
+                .Include(u => u.Districts).Include(u => u.Role).AsNoTracking()
                 .OrderBy(u => u.UserName)
                 .ToList()
                 .Select(u => new EmployeeListItem(
-                    u.Id,
-                    u.UserName ?? string.Empty,
+                    u.Id,u.UserName ?? string.Empty,
                     u.Email ?? string.Empty,
-                    rolesByUser.TryGetValue(u.Id, out var roles) ? roles
-                        : u.IsAdmin ? AppRoles.Admin : "—",
+                    u.Role?.Name.ToUpperInvariant() ?? "AUCUN",
                     u.Districts.Any() ? string.Join(", ", u.Districts.Select(d => d.Name)) : "—"))
                 .ToList();
-        }
 
         /// <summary>
         /// Reset le mot de passe d'un employé (admin seulement), sans connaître l'ancien.

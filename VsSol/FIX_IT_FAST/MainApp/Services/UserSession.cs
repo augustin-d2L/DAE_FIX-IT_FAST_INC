@@ -51,17 +51,14 @@ namespace MainApp.Services
             {
                 return Pages.Workspace;
             }
-
-            switch (CurrentUser.Role.Name)
+            if (CurrentUser.HasPermission(Permission.ALL))
             {
-                case "Admin":
-                    return Pages.Dashboard;
-                //return Pages.Employees; // TODO quqnd on aura la page des employés
-                case "Team Lead":
-                    return Pages.Dashboard;
-                default:
-                    return Pages.Workspace;
+                return Pages.Employees;
+            } else if (CurrentUser.HasPermission(Permission.MANAGE_DISTRICTS))
+            {
+                return Pages.Dashboard;
             }
+            return Pages.Workspace;
         }
     }
 }
