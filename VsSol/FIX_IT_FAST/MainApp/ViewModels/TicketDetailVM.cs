@@ -15,6 +15,10 @@ namespace MainApp.ViewModels
         private readonly ITicketService _ticketService;
         private readonly UserSession _session;
 
+        #endregion
+
+        #region Properties
+
         private Ticket? _ticket;
         public Ticket? Ticket
         {
@@ -22,15 +26,18 @@ namespace MainApp.ViewModels
             private set => SetProperty(ref _ticket, value);
         }
 
+        #endregion
+
         #region Commands
 
         public ICommand GoToBackCommand { get; }
 
         #endregion
 
-        #endregion
+        #region Constructor
 
-        public TicketDetailVM(INavigationService navigation, ITicketService ticketService, UserSession session) : base(navigation)
+        public TicketDetailVM(INavigationService navigation, ITicketService ticketService, UserSession session)
+            : base(navigation)
         {
             _ticketService = ticketService;
             _session = session;
@@ -38,9 +45,12 @@ namespace MainApp.ViewModels
             GoToBackCommand = new RelaisCommande(() => _navigation.NavigateTo(_session.HomePage));
         }
 
+        #endregion
+
+        #region Navigation
+
         protected override void OnNavigatedTo(int ticketId)
         {
-            // var ticket = _ticketService.GetTicketById(ticketId);
             Ticket = _ticketService.GetTicketById(ticketId);
 
             if (Ticket == null)
@@ -49,5 +59,7 @@ namespace MainApp.ViewModels
                 _navigation.NavigateTo(_session.HomePage);
             }
         }
+
+        #endregion
     }
 }
