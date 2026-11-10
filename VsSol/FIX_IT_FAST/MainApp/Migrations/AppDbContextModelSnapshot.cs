@@ -87,7 +87,7 @@ namespace MainApp.Migrations
 
                     b.Property<string>("Email")
                         .IsRequired()
-                        .HasColumnType("longtext");
+                        .HasColumnType("varchar(255)");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -96,6 +96,9 @@ namespace MainApp.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("CompanyId");
+
+                    b.HasIndex("Email")
+                        .IsUnique();
 
                     b.ToTable("Client");
 
@@ -210,7 +213,8 @@ namespace MainApp.Migrations
 
                     b.Property<string>("Content")
                         .IsRequired()
-                        .HasColumnType("longtext");
+                        .HasMaxLength(4000)
+                        .HasColumnType("varchar(4000)");
 
                     b.Property<bool>("IsUseful")
                         .HasColumnType("tinyint(1)");
@@ -277,9 +281,12 @@ namespace MainApp.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("longtext");
+                        .HasColumnType("varchar(255)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
 
                     b.ToTable("Company");
 
@@ -341,11 +348,15 @@ namespace MainApp.Migrations
 
                     b.Property<string>("Domain")
                         .IsRequired()
-                        .HasColumnType("longtext");
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
 
                     b.HasKey("Id");
 
                     b.HasIndex("CompanyId");
+
+                    b.HasIndex("Domain")
+                        .IsUnique();
 
                     b.ToTable("CompanyDomain");
 
@@ -410,9 +421,12 @@ namespace MainApp.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("longtext");
+                        .HasColumnType("varchar(255)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
 
                     b.ToTable("District");
 
@@ -444,6 +458,81 @@ namespace MainApp.Migrations
                         });
                 });
 
+            modelBuilder.Entity("MainApp.Models.Role", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("ConcurrencyStamp")
+                        .IsConcurrencyToken()
+                        .HasColumnType("longtext");
+
+                    b.Property<int?>("Level")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(256)
+                        .HasColumnType("varchar(256)");
+
+                    b.Property<string>("NormalizedName")
+                        .HasMaxLength(256)
+                        .HasColumnType("varchar(256)");
+
+                    b.Property<long>("Permissions")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Level");
+
+                    b.HasIndex("NormalizedName")
+                        .IsUnique()
+                        .HasDatabaseName("RoleNameIndex");
+
+                    b.ToTable("AspNetRoles", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = "1",
+                            Name = "admin",
+                            NormalizedName = "ADMIN",
+                            Permissions = 9223372036854775807L
+                        },
+                        new
+                        {
+                            Id = "2",
+                            Level = 1,
+                            Name = "n1",
+                            NormalizedName = "N1",
+                            Permissions = 133L
+                        },
+                        new
+                        {
+                            Id = "3",
+                            Level = 2,
+                            Name = "n2",
+                            NormalizedName = "N2",
+                            Permissions = 140L
+                        },
+                        new
+                        {
+                            Id = "4",
+                            Level = 3,
+                            Name = "n3",
+                            NormalizedName = "N3",
+                            Permissions = 140L
+                        },
+                        new
+                        {
+                            Id = "5",
+                            Name = "Team Lead",
+                            NormalizedName = "TEAM_LEAD",
+                            Permissions = 50L
+                        });
+                });
+
             modelBuilder.Entity("MainApp.Models.Ticket", b =>
                 {
                     b.Property<int>("Id")
@@ -460,9 +549,13 @@ namespace MainApp.Migrations
 
                     b.Property<string>("Description")
                         .IsRequired()
-                        .HasColumnType("longtext");
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
 
                     b.Property<int?>("DistrictId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("DistrictId1")
                         .HasColumnType("int");
 
                     b.Property<bool>("IsEdited")
@@ -479,7 +572,8 @@ namespace MainApp.Migrations
 
                     b.Property<string>("Title")
                         .IsRequired()
-                        .HasColumnType("longtext");
+                        .HasMaxLength(250)
+                        .HasColumnType("varchar(250)");
 
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("datetime(6)");
@@ -491,13 +585,15 @@ namespace MainApp.Migrations
 
                     b.HasIndex("ClientId");
 
-                    b.HasIndex("DistrictId");
+                    b.HasIndex("DistrictId1");
 
                     b.HasIndex("TicketStatusId");
 
                     b.HasIndex("TicketUrgencyId");
 
                     b.HasIndex("UserId");
+
+                    b.HasIndex("DistrictId", "Level");
 
                     b.ToTable("Tickets");
 
@@ -812,11 +908,20 @@ namespace MainApp.Migrations
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("Color")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("varchar(30)");
+
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("longtext");
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
 
                     b.ToTable("TicketStatuses");
 
@@ -824,21 +929,25 @@ namespace MainApp.Migrations
                         new
                         {
                             Id = 1,
+                            Color = "Green",
                             Name = "Ouvert"
                         },
                         new
                         {
                             Id = 2,
+                            Color = "Yellow",
                             Name = "En attente"
                         },
                         new
                         {
                             Id = 3,
+                            Color = "Blue",
                             Name = "Resolu"
                         },
                         new
                         {
                             Id = 4,
+                            Color = "Red",
                             Name = "Ferme"
                         });
                 });
@@ -853,9 +962,13 @@ namespace MainApp.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("longtext");
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
 
                     b.ToTable("TicketUrgencies");
 
@@ -927,10 +1040,7 @@ namespace MainApp.Migrations
                     b.Property<bool>("PhoneNumberConfirmed")
                         .HasColumnType("tinyint(1)");
 
-                    b.Property<int?>("RoleId")
-                        .HasColumnType("int");
-
-                    b.Property<string>("RoleId1")
+                    b.Property<string>("RoleId")
                         .HasColumnType("varchar(255)");
 
                     b.Property<string>("SecurityStamp")
@@ -946,13 +1056,14 @@ namespace MainApp.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("NormalizedEmail")
+                        .IsUnique()
                         .HasDatabaseName("EmailIndex");
 
                     b.HasIndex("NormalizedUserName")
                         .IsUnique()
                         .HasDatabaseName("UserNameIndex");
 
-                    b.HasIndex("RoleId1");
+                    b.HasIndex("RoleId");
 
                     b.ToTable("AspNetUsers", (string)null);
 
@@ -961,16 +1072,17 @@ namespace MainApp.Migrations
                         {
                             Id = "1",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "58e96723-62ea-4f95-8a20-348b92d3ed23",
+                            ConcurrencyStamp = "c286870c-2424-4c3a-a546-59b6b57c2465",
                             Email = "adminfixit@fix.it",
                             EmailConfirmed = true,
                             IsAdmin = true,
                             LockoutEnabled = false,
                             NormalizedEmail = "ADMINFIXIT@FIX.IT",
                             NormalizedUserName = "ADMIN",
-                            PasswordHash = "AQAAAAIAAYagAAAAEPQ37XRefQIFx942eYrCcnjihdGDCTN3rVB6+0pA15V/jnBGKz4WUSi8/KQnGq1t0A==",
+                            PasswordHash = "AQAAAAIAAYagAAAAENaXBRJycW+7VDtK2Mf6wG27BVB8lU3RGK63CFEqQjR92twt//1VEgYiQ47Z8vnQUw==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "a7d2dd42-ffb8-4a51-bae8-97b838a43b18",
+                            RoleId = "1",
+                            SecurityStamp = "0f9437f2-b8e0-4293-bac4-4c83431f690c",
                             TwoFactorEnabled = false,
                             UserName = "Admin"
                         },
@@ -978,16 +1090,17 @@ namespace MainApp.Migrations
                         {
                             Id = "2",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "7fe145b3-d7c1-455f-8aa3-daa1a0c8ebc6",
+                            ConcurrencyStamp = "211b2197-2c88-4922-9f72-b67b9a2f6c68",
                             Email = "lucie.bergeron@fix.it",
                             EmailConfirmed = true,
                             IsAdmin = false,
                             LockoutEnabled = false,
                             NormalizedEmail = "LUCIE.BERGERON@FIX.IT",
                             NormalizedUserName = "LBERGERON",
-                            PasswordHash = "AQAAAAIAAYagAAAAEPQ37XRefQIFx942eYrCcnjihdGDCTN3rVB6+0pA15V/jnBGKz4WUSi8/KQnGq1t0A==",
+                            PasswordHash = "AQAAAAIAAYagAAAAENaXBRJycW+7VDtK2Mf6wG27BVB8lU3RGK63CFEqQjR92twt//1VEgYiQ47Z8vnQUw==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "b0848201-5275-45eb-8291-50ebfd8a5fde",
+                            RoleId = "2",
+                            SecurityStamp = "ded86415-fd5d-4bb9-aa7b-95b3f0941b2d",
                             TwoFactorEnabled = false,
                             UserName = "lbergeron"
                         },
@@ -995,16 +1108,17 @@ namespace MainApp.Migrations
                         {
                             Id = "3",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "fe059ab6-1d3c-4f35-a2c6-458cae390e47",
+                            ConcurrencyStamp = "64a521b1-dbc5-4200-8786-a9239ff6dfb4",
                             Email = "marc.carrier@fix.it",
                             EmailConfirmed = true,
                             IsAdmin = false,
                             LockoutEnabled = false,
                             NormalizedEmail = "MARC.CARRIER@FIX.IT",
                             NormalizedUserName = "MCARRIER",
-                            PasswordHash = "AQAAAAIAAYagAAAAEPQ37XRefQIFx942eYrCcnjihdGDCTN3rVB6+0pA15V/jnBGKz4WUSi8/KQnGq1t0A==",
+                            PasswordHash = "AQAAAAIAAYagAAAAENaXBRJycW+7VDtK2Mf6wG27BVB8lU3RGK63CFEqQjR92twt//1VEgYiQ47Z8vnQUw==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "97b1b00d-83a6-4886-a19a-e69a0f082c2a",
+                            RoleId = "3",
+                            SecurityStamp = "45c45bf1-b452-4f59-a0bc-34edc21255e6",
                             TwoFactorEnabled = false,
                             UserName = "mcarrier"
                         },
@@ -1012,16 +1126,17 @@ namespace MainApp.Migrations
                         {
                             Id = "4",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "2e819c0c-c8a6-4348-82c9-cfe739dbe4d7",
+                            ConcurrencyStamp = "f725adc3-e31b-4ba0-bbcc-8df7c594b6ae",
                             Email = "nadia.desjardins@fix.it",
                             EmailConfirmed = true,
                             IsAdmin = false,
                             LockoutEnabled = false,
                             NormalizedEmail = "NADIA.DESJARDINS@FIX.IT",
                             NormalizedUserName = "NDESJARDINS",
-                            PasswordHash = "AQAAAAIAAYagAAAAEPQ37XRefQIFx942eYrCcnjihdGDCTN3rVB6+0pA15V/jnBGKz4WUSi8/KQnGq1t0A==",
+                            PasswordHash = "AQAAAAIAAYagAAAAENaXBRJycW+7VDtK2Mf6wG27BVB8lU3RGK63CFEqQjR92twt//1VEgYiQ47Z8vnQUw==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "871ae857-9a49-4e9f-b0e9-5a2cb66fedd7",
+                            RoleId = "4",
+                            SecurityStamp = "b7f5a765-699d-45ea-a818-9a3598457a23",
                             TwoFactorEnabled = false,
                             UserName = "ndesjardins"
                         },
@@ -1029,54 +1144,20 @@ namespace MainApp.Migrations
                         {
                             Id = "5",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "7fb24891-c61b-4c69-ac12-c508370ebe72",
+                            ConcurrencyStamp = "d8274b3b-5d47-44c7-bbab-0f697beea8b7",
                             Email = "pascal.tremblay@fix.it",
                             EmailConfirmed = true,
                             IsAdmin = false,
                             LockoutEnabled = false,
                             NormalizedEmail = "PASCAL.TREMBLAY@FIX.IT",
                             NormalizedUserName = "PTREMBLAY",
-                            PasswordHash = "AQAAAAIAAYagAAAAEPQ37XRefQIFx942eYrCcnjihdGDCTN3rVB6+0pA15V/jnBGKz4WUSi8/KQnGq1t0A==",
+                            PasswordHash = "AQAAAAIAAYagAAAAENaXBRJycW+7VDtK2Mf6wG27BVB8lU3RGK63CFEqQjR92twt//1VEgYiQ47Z8vnQUw==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "6efbdb3b-e0c6-49aa-a779-e8c28b9447f6",
+                            RoleId = "5",
+                            SecurityStamp = "367f2e01-0af2-43ec-ae64-1aa754473a74",
                             TwoFactorEnabled = false,
                             UserName = "ptremblay"
                         });
-                });
-
-            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
-                {
-                    b.Property<string>("Id")
-                        .HasColumnType("varchar(255)");
-
-                    b.Property<string>("ConcurrencyStamp")
-                        .IsConcurrencyToken()
-                        .HasColumnType("longtext");
-
-                    b.Property<string>("Discriminator")
-                        .IsRequired()
-                        .HasMaxLength(13)
-                        .HasColumnType("varchar(13)");
-
-                    b.Property<string>("Name")
-                        .HasMaxLength(256)
-                        .HasColumnType("varchar(256)");
-
-                    b.Property<string>("NormalizedName")
-                        .HasMaxLength(256)
-                        .HasColumnType("varchar(256)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("NormalizedName")
-                        .IsUnique()
-                        .HasDatabaseName("RoleNameIndex");
-
-                    b.ToTable("AspNetRoles", (string)null);
-
-                    b.HasDiscriminator().HasValue("IdentityRole");
-
-                    b.UseTphMappingStrategy();
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -1185,48 +1266,6 @@ namespace MainApp.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
-            modelBuilder.Entity("MainApp.Models.Role", b =>
-                {
-                    b.HasBaseType("Microsoft.AspNetCore.Identity.IdentityRole");
-
-                    b.Property<long>("Permissions")
-                        .HasColumnType("bigint");
-
-                    b.HasDiscriminator().HasValue("Role");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = "1",
-                            NormalizedName = "ADMIN",
-                            Permissions = 9223372036854775807L
-                        },
-                        new
-                        {
-                            Id = "2",
-                            NormalizedName = "N1",
-                            Permissions = 133L
-                        },
-                        new
-                        {
-                            Id = "3",
-                            NormalizedName = "N2",
-                            Permissions = 140L
-                        },
-                        new
-                        {
-                            Id = "4",
-                            NormalizedName = "N3",
-                            Permissions = 140L
-                        },
-                        new
-                        {
-                            Id = "5",
-                            NormalizedName = "TEAM_LEAD",
-                            Permissions = 50L
-                        });
-                });
-
             modelBuilder.Entity("DistrictUser", b =>
                 {
                     b.HasOne("MainApp.Models.District", null)
@@ -1247,7 +1286,7 @@ namespace MainApp.Migrations
                     b.HasOne("MainApp.Models.Company", "Company")
                         .WithMany("Clients")
                         .HasForeignKey("CompanyId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Company");
@@ -1288,12 +1327,17 @@ namespace MainApp.Migrations
                     b.HasOne("MainApp.Models.Client", "Client")
                         .WithMany("Tickets")
                         .HasForeignKey("ClientId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("MainApp.Models.District", "District")
+                        .WithMany()
+                        .HasForeignKey("DistrictId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("MainApp.Models.District", null)
                         .WithMany("Tickets")
-                        .HasForeignKey("DistrictId");
+                        .HasForeignKey("DistrictId1");
 
                     b.HasOne("MainApp.Models.TicketStatus", "TicketStatus")
                         .WithMany("Tickets")
@@ -1309,7 +1353,8 @@ namespace MainApp.Migrations
 
                     b.HasOne("MainApp.Models.User", "User")
                         .WithMany("Tickets")
-                        .HasForeignKey("UserId");
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.Navigation("Client");
 
@@ -1326,14 +1371,15 @@ namespace MainApp.Migrations
                 {
                     b.HasOne("MainApp.Models.Role", "Role")
                         .WithMany("Users")
-                        .HasForeignKey("RoleId1");
+                        .HasForeignKey("RoleId")
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.Navigation("Role");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
-                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
+                    b.HasOne("MainApp.Models.Role", null)
                         .WithMany()
                         .HasForeignKey("RoleId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -1360,7 +1406,7 @@ namespace MainApp.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<string>", b =>
                 {
-                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
+                    b.HasOne("MainApp.Models.Role", null)
                         .WithMany()
                         .HasForeignKey("RoleId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -1399,6 +1445,11 @@ namespace MainApp.Migrations
                     b.Navigation("Tickets");
                 });
 
+            modelBuilder.Entity("MainApp.Models.Role", b =>
+                {
+                    b.Navigation("Users");
+                });
+
             modelBuilder.Entity("MainApp.Models.Ticket", b =>
                 {
                     b.Navigation("Comments");
@@ -1417,11 +1468,6 @@ namespace MainApp.Migrations
             modelBuilder.Entity("MainApp.Models.User", b =>
                 {
                     b.Navigation("Tickets");
-                });
-
-            modelBuilder.Entity("MainApp.Models.Role", b =>
-                {
-                    b.Navigation("Users");
                 });
 #pragma warning restore 612, 618
         }

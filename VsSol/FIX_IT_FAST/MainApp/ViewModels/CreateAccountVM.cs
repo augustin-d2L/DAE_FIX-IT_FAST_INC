@@ -1,6 +1,7 @@
 ﻿
 using MainApp.Constants;
 using MainApp.Helpers.Commands;
+using MainApp.Models;
 using MainApp.Services;
 using MainApp.Services.navigation;
 using MainApp.ViewModels.@base;
@@ -9,6 +10,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Text;
 using System.Windows.Input;
 
 namespace MainApp.ViewModels
@@ -17,6 +19,8 @@ namespace MainApp.ViewModels
     {
         #region Fields
 
+        private bool CanCreateAccount => _session.HasPermission(Permission.MANAGE_EMPLOYEES);
+        private readonly UserSession _session;
         private readonly EmployeeService _employeeService;
 
         private string _userName = string.Empty;
@@ -109,10 +113,11 @@ namespace MainApp.ViewModels
         public ICommand CancelCommand { get; }
 
         #endregion
+        private readonly UserSession _session
 
         public CreateAccountVM(
             INavigationService navigation,
-            EmployeeService employeeService)
+            EmployeeService employeeService, UserSession userSession)
             : base(navigation)
         {
             _employeeService = employeeService;
@@ -133,7 +138,13 @@ namespace MainApp.ViewModels
             if (IsBusy)
                 return;
 
-            ErrorMessage = string.Empty;
+            if (!CanCreateAccount)
+            {
+                MessageBox.Show("You don't have permission to create an account.", "Permission Denied", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+                ErrorMessage = string.Empty;
 
             // Vérification des champs obligatoires
             if (string.IsNullOrWhiteSpace(UserName) ||
@@ -197,5 +208,8 @@ namespace MainApp.ViewModels
                 IsBusy = false;
             }
         }
+        }
+
+
     }
-}
+
