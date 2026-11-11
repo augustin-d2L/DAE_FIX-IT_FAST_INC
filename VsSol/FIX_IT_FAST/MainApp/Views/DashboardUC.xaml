@@ -50,7 +50,10 @@
         <!--  Pastille de statut (neutre : on affiche simplement le texte du statut)  -->
         <DataTemplate x:Key="StatusBadgeTemplate">
             <Border Background="#7C6FF7" Style="{StaticResource BadgeStyle}">
-                <TextBlock Style="{StaticResource BadgeTextStyle}" Text="{Binding TicketStatus.Name}" />
+                <TextBlock 
+                    Background="{Binding TicketStatus, Converter={StaticResource TicketStatusColorConverter}}"
+                    Style="{StaticResource BadgeTextStyle}"
+                    Text="{Binding TicketStatus, Converter={StaticResource TicketStatusConverter}}" />
             </Border>
         </DataTemplate>
 

@@ -1,5 +1,6 @@
 ﻿using MainApp.Helpers.Commands;
 using MainApp.Models;
+using MainApp.Models.Enums;
 using MainApp.Services;
 using MainApp.Services.navigation;
 using MainApp.ViewModels.@base;
@@ -74,6 +75,6 @@ namespace MainApp.ViewModels
             FilteredTickets = new ObservableCollection<Ticket>(_allTickets);
         }
 
-        private static bool IsOpen(Ticket t) => t.TicketStatusId != StatusResolvedId && t.TicketStatusId != StatusClosedId;
+        private static bool IsOpen(Ticket t) => t.TicketStatus != TicketStatus.RESOLVED && t.TicketStatus != TicketStatus.CLOSED;
     }
 }

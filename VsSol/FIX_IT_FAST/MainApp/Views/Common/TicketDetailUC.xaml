@@ -101,7 +101,10 @@
                             Margin="8,0,0,0"
                             DataContext="{Binding Ticket}"
                             Style="{StaticResource Tag.TicketStatus}">
-                            <TextBlock Style="{StaticResource Tag.Text}" Text="{Binding TicketStatus.Name}" />
+                            <TextBlock 
+                                Background="{Binding TicketStatus, Converter={StaticResource TicketStatusColorConverter}}"
+                                Style="{StaticResource Tag.Text}"
+                                Text="{Binding TicketStatus, Converter={StaticResource TicketStatusConverter}}" />
                         </Border>
                     </StackPanel>
                 </Grid>
@@ -279,7 +282,7 @@
                                                         <TextBlock
                                                             Margin="12,0,0,0"
                                                             Style="{StaticResource Text.Caption}"
-                                                            Text="{Binding TicketStatus.Name}" />
+                                                            Text="{Binding TicketStatus, Converter={StaticResource TicketStatusConverter}}" />
                                                     </StackPanel>
                                                 </DataTemplate>
                                             </ListBox.ItemTemplate>
