@@ -50,7 +50,7 @@
             </DataTemplate>
 
             <!--  team lead  -->
-            <DataTemplate DataType="{x:Type viewModels:DashboardVM}">
+            <DataTemplate DataType="{x:Type viewModels:TeamDashboardVM}">
                 <views:TeamDashboardUC />
             </DataTemplate>
 
