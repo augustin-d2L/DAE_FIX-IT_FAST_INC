@@ -114,12 +114,11 @@ namespace MainApp.ViewModels
 
         #endregion
 
-        public CreateAccountVM(
-            INavigationService navigation,
-            EmployeeService employeeService, UserSession userSession)
+        public CreateAccountVM(INavigationService navigation, EmployeeService employeeService, UserSession userSession)
             : base(navigation)
         {
             _employeeService = employeeService;
+            _session = userSession;
 
             SaveCommand = new RelaisCommande(
                 () => _ = CreateAccountAsync(),
@@ -143,7 +142,7 @@ namespace MainApp.ViewModels
                 return;
             }
 
-                ErrorMessage = string.Empty;
+            ErrorMessage = string.Empty;
 
             // Vérification des champs obligatoires
             if (string.IsNullOrWhiteSpace(UserName) ||
@@ -207,8 +206,8 @@ namespace MainApp.ViewModels
                 IsBusy = false;
             }
         }
-        }
-
-
     }
+
+
+}
 
