@@ -1,4 +1,5 @@
-﻿using System;
+﻿using MainApp.Models.Enums;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -18,8 +19,7 @@ namespace MainApp.Models
         public int ClientId { get; set; }
         public Client Client { get; set; }
 
-        public int TicketStatusId { get; set; }
-        public TicketStatus TicketStatus { get; set; }
+        public TicketStatus TicketStatus { get; set; } = TicketStatus.OPEN;
         public int TicketUrgencyId { get; set; }
         public TicketUrgency TicketUrgency { get; set; }
 

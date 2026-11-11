@@ -9,7 +9,6 @@ namespace MainApp.Services
         public IReadOnlyList<Ticket> GetAllTickets() =>
              context.Tickets
                  .Include(t => t.Client)
-                 .Include(t => t.TicketStatus)
                  .Include(t => t.TicketUrgency)
                  .Include(t => t.District)
                  .Include(t => t.User)
@@ -18,7 +17,6 @@ namespace MainApp.Services
         public IReadOnlyList<Ticket> GetAllTicketsByLevel(int level) =>
              context.Tickets.Where(t => t.Level == level)
                  .Include(t => t.Client)
-                 .Include(t => t.TicketStatus)
                  .Include(t => t.TicketUrgency)
                  .Include(t => t.District)
                  .Include(t => t.User)
@@ -27,7 +25,6 @@ namespace MainApp.Services
         public Ticket? GetTicketById(int id) =>
              context.Tickets
                  .Include(t => t.Client)
-                 .Include(t => t.TicketStatus)
                  .Include(t => t.TicketUrgency)
                  .Include(t => t.District)
                  .Include(t => t.User)

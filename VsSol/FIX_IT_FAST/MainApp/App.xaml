@@ -21,10 +21,13 @@
                 <!-- Txt interface -->
                 <ResourceDictionary Source="Views/Styles/Strings.en.xaml" />
                 <ResourceDictionary Source="Views/Styles/GlobalStyles.xaml" />
-
+                
             </ResourceDictionary.MergedDictionaries>
 
             <converters:BoolToVis x:Key="BoolConverter" />
+            <converters:TicketStatusConverter x:Key="TicketStatusConverter" />
+            <converters:TicketStatusColorConverter x:Key="TicketStatusColorConverter" />
+
 
             <!--#region Assignation des dataTemplates Views à VM (Linker le ContentControl de SelectedVM à xaml correspondant au VM)
                 *Si t'oublies de faire ça, le nom de la VM sera affichée en texte dans ta page et ne loadera pas.-->

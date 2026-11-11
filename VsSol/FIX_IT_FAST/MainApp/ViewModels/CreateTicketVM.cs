@@ -1,5 +1,6 @@
 ﻿using MainApp.Helpers.Commands;
 using MainApp.Models;
+using MainApp.Models.Enums;
 using MainApp.Services;
 using MainApp.Services.navigation;
 using MainApp.ViewModels.@base;
@@ -260,7 +261,7 @@ namespace MainApp.ViewModels
                     IsEdited = false,
 
                     ClientId = SelectedClient.Id,
-                    TicketStatusId = 1, //Ouvert -- a la creation logique //dans l'idéal changer à terme chercher en DB
+                    TicketStatus  = TicketStatus.OPEN,
                     TicketUrgencyId = SelectedUrgency.Id,
                     DistrictId = SelectedDistrict.Id,
                     User = _session.CurrentUser

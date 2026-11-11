@@ -193,8 +193,11 @@
                                 SortMemberPath="TicketStatus.Name">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <Border Style="{StaticResource Tag.TicketStatus}">
-                                            <TextBlock Style="{StaticResource Tag.Text}" Text="{Binding TicketStatus.Name}" />
+                                        <Border Padding="8,4" CornerRadius="10" Background="{Binding TicketStatus, Converter={StaticResource TicketStatusColorConverter}}">
+                                            <TextBlock HorizontalAlignment="Center" 
+                                                       Style="{StaticResource Tag.Text}" 
+                                                       Foreground="White"  
+                                                       Text="{Binding TicketStatus, Converter={StaticResource TicketStatusConverter}}" />
                                         </Border>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>

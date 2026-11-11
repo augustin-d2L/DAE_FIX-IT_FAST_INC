@@ -1,5 +1,6 @@
 ﻿using MainApp.Helpers.Commands;
 using MainApp.Models;
+using MainApp.Models.Enums;
 using MainApp.Services;
 using MainApp.Services.navigation;
 using MainApp.ViewModels.@base;
@@ -97,7 +98,7 @@ namespace MainApp.ViewModels
 
             CountTotal = _allTickets.Count;
             CountUnassigned = _allTickets.Count(t => t.UserId == null);
-            CountInProgress = _allTickets.Count(t => t.TicketStatus.Name.Equals("en attente", StringComparison.CurrentCultureIgnoreCase));
+            CountInProgress = _allTickets.Count(t => t.TicketStatus.Equals(TicketStatus.IN_PROGRESS));
             CountLate = 0; // todo correspond à quoi ?
 
         }
