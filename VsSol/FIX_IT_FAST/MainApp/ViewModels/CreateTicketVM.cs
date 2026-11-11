@@ -224,7 +224,7 @@ namespace MainApp.ViewModels
 
             GoToBackCommand = new RelaisCommande(() =>
             {
-                _navigation.NavigateTo(Pages.Dashboard);
+                _navigation.NavigateTo(_session.HomePage);
             });
         }
 
