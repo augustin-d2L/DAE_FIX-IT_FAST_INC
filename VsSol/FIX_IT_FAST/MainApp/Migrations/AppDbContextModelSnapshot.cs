@@ -611,7 +611,7 @@ namespace MainApp.Migrations
                             TicketUrgencyId = 3,
                             Title = "Imprimante réseau hors ligne",
                             UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UserId = "1"
+                            UserId = "2"
                         },
                         new
                         {
@@ -626,7 +626,7 @@ namespace MainApp.Migrations
                             TicketUrgencyId = 1,
                             Title = "Système de caisse figé pendant le rush",
                             UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UserId = "1"
+                            UserId = "3"
                         },
                         new
                         {
@@ -641,7 +641,7 @@ namespace MainApp.Migrations
                             TicketUrgencyId = 1,
                             Title = "Impossible de se connecter au logiciel de dossiers patients",
                             UpdatedAt = new DateTime(2026, 11, 1, 15, 0, 0, 0, DateTimeKind.Utc),
-                            UserId = "2"
+                            UserId = "3"
                         },
                         new
                         {
@@ -656,7 +656,7 @@ namespace MainApp.Migrations
                             TicketUrgencyId = 4,
                             Title = "Demande d'une nouvelle adresse courriel",
                             UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UserId = "3"
+                            UserId = "2"
                         },
                         new
                         {
@@ -686,7 +686,7 @@ namespace MainApp.Migrations
                             TicketUrgencyId = 3,
                             Title = "VPN qui coupe aux 10 minutes",
                             UpdatedAt = new DateTime(2026, 10, 31, 15, 0, 0, 0, DateTimeKind.Utc),
-                            UserId = "3"
+                            UserId = "4"
                         },
                         new
                         {
@@ -701,7 +701,7 @@ namespace MainApp.Migrations
                             TicketUrgencyId = 2,
                             Title = "Mise à jour Windows bloquée à 35 %",
                             UpdatedAt = new DateTime(2026, 10, 28, 15, 0, 0, 0, DateTimeKind.Utc),
-                            UserId = "1"
+                            UserId = "2"
                         },
                         new
                         {
@@ -716,7 +716,7 @@ namespace MainApp.Migrations
                             TicketUrgencyId = 1,
                             Title = "Courriels frauduleux reçus (hameçonnage)",
                             UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UserId = "3"
+                            UserId = "4"
                         },
                         new
                         {
@@ -731,7 +731,7 @@ namespace MainApp.Migrations
                             TicketUrgencyId = 2,
                             Title = "Problème de synchronisation des fichiers sur le serveur",
                             UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UserId = "2"
+                            UserId = "3"
                         },
                         new
                         {
@@ -746,7 +746,7 @@ namespace MainApp.Migrations
                             TicketUrgencyId = 1,
                             Title = "Problème de connexion à l'application mobile",
                             UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UserId = "1"
+                            UserId = "2"
                         },
                         new
                         {
@@ -776,7 +776,7 @@ namespace MainApp.Migrations
                             TicketUrgencyId = 3,
                             Title = "Problème de sauvegarde des données",
                             UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UserId = "2"
+                            UserId = "4"
                         },
                         new
                         {
@@ -821,7 +821,7 @@ namespace MainApp.Migrations
                             TicketUrgencyId = 1,
                             Title = "Problème de sécurité du système",
                             UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UserId = "2"
+                            UserId = "4"
                         },
                         new
                         {
@@ -836,7 +836,7 @@ namespace MainApp.Migrations
                             TicketUrgencyId = 1,
                             Title = "Problème de configuration du serveur",
                             UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UserId = "2"
+                            UserId = "4"
                         },
                         new
                         {
@@ -851,7 +851,7 @@ namespace MainApp.Migrations
                             TicketUrgencyId = 2,
                             Title = "Problème de mise à jour du firmware",
                             UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UserId = "2"
+                            UserId = "3"
                         },
                         new
                         {
@@ -866,7 +866,7 @@ namespace MainApp.Migrations
                             TicketUrgencyId = 3,
                             Title = "Problème de configuration des permissions",
                             UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UserId = "1"
+                            UserId = "2"
                         },
                         new
                         {
@@ -881,7 +881,7 @@ namespace MainApp.Migrations
                             TicketUrgencyId = 2,
                             Title = "Problème de synchronisation des bases de données",
                             UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UserId = "1"
+                            UserId = "3"
                         },
                         new
                         {
@@ -1072,17 +1072,17 @@ namespace MainApp.Migrations
                         {
                             Id = "1",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "8ca4ae1f-eb76-4d91-a08e-55747e77d1cc",
+                            ConcurrencyStamp = "1f7c6a5c-984b-474f-9121-40f67dd353b4",
                             Email = "adminfixit@fix.it",
                             EmailConfirmed = true,
                             IsAdmin = true,
                             LockoutEnabled = false,
                             NormalizedEmail = "ADMINFIXIT@FIX.IT",
                             NormalizedUserName = "ADMIN",
-                            PasswordHash = "AQAAAAIAAYagAAAAEBzTpTKpZ4lWiRpJYDCo3yYGM62TemUAqCkT5clJmn3biG3CSvoe2pihuuvv0rtF3A==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEI0Dz/65LtdZE4R7lEsxcElPOfSgsmyHdTD3rrT9iUIYDgekDswhz+NI7ppqBntfiw==",
                             PhoneNumberConfirmed = false,
                             RoleId = "1",
-                            SecurityStamp = "f7bb8be5-0ed5-459a-8741-a6b96a17e29c",
+                            SecurityStamp = "05ad6bf4-2877-4807-b540-4f0e58e1ff63",
                             TwoFactorEnabled = false,
                             UserName = "Admin"
                         },
@@ -1090,17 +1090,17 @@ namespace MainApp.Migrations
                         {
                             Id = "2",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "5cc556a4-3a8c-4acb-bab0-20cf2d8094ae",
+                            ConcurrencyStamp = "f5de5c4e-a322-4f08-8b98-b7180d25b4dd",
                             Email = "lucie.bergeron@fix.it",
                             EmailConfirmed = true,
                             IsAdmin = false,
                             LockoutEnabled = false,
                             NormalizedEmail = "LUCIE.BERGERON@FIX.IT",
                             NormalizedUserName = "LBERGERON",
-                            PasswordHash = "AQAAAAIAAYagAAAAEBzTpTKpZ4lWiRpJYDCo3yYGM62TemUAqCkT5clJmn3biG3CSvoe2pihuuvv0rtF3A==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEI0Dz/65LtdZE4R7lEsxcElPOfSgsmyHdTD3rrT9iUIYDgekDswhz+NI7ppqBntfiw==",
                             PhoneNumberConfirmed = false,
                             RoleId = "2",
-                            SecurityStamp = "0216d030-876d-4953-bea5-10dbdc8e80e3",
+                            SecurityStamp = "e8389e40-e3ac-45ff-97a0-aa81a5fdb6ad",
                             TwoFactorEnabled = false,
                             UserName = "lbergeron"
                         },
@@ -1108,17 +1108,17 @@ namespace MainApp.Migrations
                         {
                             Id = "3",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "bf09314d-cd6e-451c-a6e4-a1ffa6b1353b",
+                            ConcurrencyStamp = "d5d30b38-bcd4-4ec0-87f2-91a8982c7269",
                             Email = "marc.carrier@fix.it",
                             EmailConfirmed = true,
                             IsAdmin = false,
                             LockoutEnabled = false,
                             NormalizedEmail = "MARC.CARRIER@FIX.IT",
                             NormalizedUserName = "MCARRIER",
-                            PasswordHash = "AQAAAAIAAYagAAAAEBzTpTKpZ4lWiRpJYDCo3yYGM62TemUAqCkT5clJmn3biG3CSvoe2pihuuvv0rtF3A==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEI0Dz/65LtdZE4R7lEsxcElPOfSgsmyHdTD3rrT9iUIYDgekDswhz+NI7ppqBntfiw==",
                             PhoneNumberConfirmed = false,
                             RoleId = "3",
-                            SecurityStamp = "598bf7e9-93bc-4333-acd4-d3da4823e761",
+                            SecurityStamp = "dc9e5fc1-52b4-4b7f-a459-2549dce7f208",
                             TwoFactorEnabled = false,
                             UserName = "mcarrier"
                         },
@@ -1126,17 +1126,17 @@ namespace MainApp.Migrations
                         {
                             Id = "4",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "b6815571-6927-4c6f-b204-6dd2106f065a",
+                            ConcurrencyStamp = "322d6444-deef-48b9-874b-39eb58effd50",
                             Email = "nadia.desjardins@fix.it",
                             EmailConfirmed = true,
                             IsAdmin = false,
                             LockoutEnabled = false,
                             NormalizedEmail = "NADIA.DESJARDINS@FIX.IT",
                             NormalizedUserName = "NDESJARDINS",
-                            PasswordHash = "AQAAAAIAAYagAAAAEBzTpTKpZ4lWiRpJYDCo3yYGM62TemUAqCkT5clJmn3biG3CSvoe2pihuuvv0rtF3A==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEI0Dz/65LtdZE4R7lEsxcElPOfSgsmyHdTD3rrT9iUIYDgekDswhz+NI7ppqBntfiw==",
                             PhoneNumberConfirmed = false,
                             RoleId = "4",
-                            SecurityStamp = "ea1b048f-d5ac-4f04-838f-74b5f2f01a82",
+                            SecurityStamp = "66a6d526-1521-4c5b-abb8-d1fc8fddc5b0",
                             TwoFactorEnabled = false,
                             UserName = "ndesjardins"
                         },
@@ -1144,17 +1144,17 @@ namespace MainApp.Migrations
                         {
                             Id = "5",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "7f6dbcda-25d3-472e-81e8-969e4c789be7",
+                            ConcurrencyStamp = "78d70b41-547f-47db-9cbf-14f0868737bb",
                             Email = "pascal.tremblay@fix.it",
                             EmailConfirmed = true,
                             IsAdmin = false,
                             LockoutEnabled = false,
                             NormalizedEmail = "PASCAL.TREMBLAY@FIX.IT",
                             NormalizedUserName = "PTREMBLAY",
-                            PasswordHash = "AQAAAAIAAYagAAAAEBzTpTKpZ4lWiRpJYDCo3yYGM62TemUAqCkT5clJmn3biG3CSvoe2pihuuvv0rtF3A==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEI0Dz/65LtdZE4R7lEsxcElPOfSgsmyHdTD3rrT9iUIYDgekDswhz+NI7ppqBntfiw==",
                             PhoneNumberConfirmed = false,
                             RoleId = "5",
-                            SecurityStamp = "13f81374-2181-4c89-97ce-24f9fdefad6d",
+                            SecurityStamp = "43805a83-b797-4e57-bd87-67edbdd9033b",
                             TwoFactorEnabled = false,
                             UserName = "ptremblay"
                         });
