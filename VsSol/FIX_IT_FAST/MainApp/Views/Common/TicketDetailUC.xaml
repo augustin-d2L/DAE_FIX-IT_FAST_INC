@@ -311,18 +311,17 @@
                             <ComboBox
                                 materialDesign:HintAssist.Hint="{DynamicResource Str.Ticket.Status}"
                                 DisplayMemberPath="Name"
-                                ItemsSource="{Binding StatusList}"
-                                SelectedItem="{Binding SelectedStatus}"
+                                ItemsSource="{Binding TicketStatusList}"
+                                SelectedItem="{Binding Ticket.TicketStatus}"
                                 Style="{StaticResource In.Combo}"
                                 Visibility="{Binding CanChangeStatus, Converter={StaticResource BoolToVis}}" />
 
                             <ComboBox
                                 materialDesign:HintAssist.Hint="{DynamicResource Str.Ticket.Urgency}"
                                 DisplayMemberPath="Name"
-                                ItemsSource="{Binding UrgencyList}"
+                                ItemsSource="{Binding TicketUrgenciesList}"
                                 SelectedItem="{Binding SelectedUrgency}"
-                                Style="{StaticResource In.Combo}"
-                                Visibility="{Binding CanChangeUrgency, Converter={StaticResource BoolToVis}}" />
+                                Style="{StaticResource In.Combo}" />
 
                             <Button
                                 Margin="0,0,0,8"
@@ -351,8 +350,8 @@
                                 <ComboBox
                                     materialDesign:HintAssist.Hint="{DynamicResource Str.Ticket.District}"
                                     DisplayMemberPath="Name"
-                                    ItemsSource="{Binding EscalationDistricts}"
-                                    SelectedItem="{Binding SelectedEscalationDistrict}"
+                                    ItemsSource="{Binding DistrictList}"
+                                    SelectedItem="{Binding SelectedDistrict}"
                                     Style="{StaticResource In.Combo}" />
                                 <ComboBox
                                     materialDesign:HintAssist.HelperText="{DynamicResource Str.Detail.EscalateTechnicianHelp}"

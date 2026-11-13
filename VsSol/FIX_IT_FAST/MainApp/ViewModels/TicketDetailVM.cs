@@ -1,5 +1,6 @@
 ﻿using MainApp.Helpers.Commands;
 using MainApp.Models;
+using MainApp.Models.Enums;
 using MainApp.Services;
 using MainApp.Services.navigation;
 using MainApp.ViewModels.@base;
@@ -12,9 +13,14 @@ namespace MainApp.ViewModels
     {
         #region Fields
 
-        private readonly ITicketService _ticketService;
         private readonly UserSession _session;
+        private readonly ITicketService _ticketService;
+        private readonly ITicketUrgencyService _ticketUrgencyService;
+        private readonly IDisctrictService _districtService;
 
+        public IReadOnlyList<TicketUrgency> TicketUrgenciesList { get; }
+        public IReadOnlyList<District> DistrictList { get; set; }
+        //public List<string> TicketStatusList { get; }
         #endregion
 
         #region Properties
@@ -24,6 +30,22 @@ namespace MainApp.ViewModels
         {
             get => _ticket;
             private set => SetProperty(ref _ticket, value);
+        }
+
+        private TicketUrgency _selectedUrgency;
+
+        public TicketUrgency SelectedUrgency
+        {
+            get => _selectedUrgency; 
+            set => SetProperty(ref _selectedUrgency, value);
+        }
+
+        private District _selectedDistrict;
+
+        public District SelectedDistrict
+        {
+            get => _selectedDistrict;
+            set => SetProperty(ref _selectedDistrict, value);
         }
 
         #endregion
@@ -36,11 +58,17 @@ namespace MainApp.ViewModels
 
         #region Constructor
 
-        public TicketDetailVM(INavigationService navigation, ITicketService ticketService, UserSession session)
+        public TicketDetailVM(INavigationService navigation, ITicketService ticketService, UserSession session, ITicketUrgencyService ticketUrgencyService, IDisctrictService disctrictService)
             : base(navigation)
         {
             _ticketService = ticketService;
             _session = session;
+            _ticketUrgencyService = ticketUrgencyService;
+            _districtService = disctrictService;
+
+            TicketUrgenciesList = _ticketUrgencyService.GetAllTicketUrgencies();
+            DistrictList = _districtService.GetAllDistricts();
+            //TicketStatusList = TicketStatusExtensions.String()//Enum.GetNames(typeof(TicketStatus)).ToList();
 
             GoToBackCommand = new RelaisCommande(() => _navigation.NavigateTo(_session.HomePage));
         }
@@ -58,6 +86,10 @@ namespace MainApp.ViewModels
                 MessageBox.Show($"Ticket #{ticketId} not found.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 _navigation.NavigateTo(_session.HomePage);
             }
+
+            //SelectedUrgency = Ticket.TicketUrgency;
+            SelectedUrgency = TicketUrgenciesList.FirstOrDefault(u => u.Id == Ticket.TicketUrgency.Id);
+            SelectedDistrict = DistrictList.FirstOrDefault(d => d.Id == Ticket.District.Id);
         }
 
         #endregion
