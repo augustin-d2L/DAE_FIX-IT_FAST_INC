@@ -14,12 +14,15 @@ namespace MainApp.ViewModels
         #region Fields
 
         private readonly UserSession _session;
+        private readonly ITicketService _ticketService;
 
         public bool CanCreateTicket => _session.HasPermission(Permission.CREATE_TICKET);
 
         public bool CanTakeTicket => _session.HasPermission(Permission.TAKE_TICKET);
 
         public ObservableCollection<Ticket> MyTickets { get; }
+
+        public ObservableCollection<Ticket> PoolTickets { get; }
 
         private Ticket? _selectedTicket;
         public Ticket? SelectedTicket
@@ -44,19 +47,44 @@ namespace MainApp.ViewModels
         public WorkspaceVM(INavigationService navigation, ITicketService ticketService, UserSession session) : base(navigation)
         {
             _session = session;
-            
+            _ticketService = ticketService;
+
             CreateTicketCommand = new RelaisCommande(GoToCreateTicket, () => CanCreateTicket);
             LogoutCommand = new RelaisCommande(Logout);
 
+            if (string.IsNullOrEmpty(_session.UserId))
+            {
+                _navigation.NavigateTo(Pages.Login);
+                return;
+            } else if (!_session.HasPermission(Permission.TAKE_TICKET))
+            {
+                _navigation.NavigateTo(_session.HomePage);
+                return;
+            }
 
-            MyTickets = new ObservableCollection<Ticket>(
-                ticketService.GetAllTickets()
-                    .Where(t => t.UserId == _session.UserId)
-                    .OrderByDescending(t => t.CreatedAt));
+            MyTickets = new ObservableCollection<Ticket>(ticketService.GetUserTickets(_session.UserId));
+            PoolTickets = GetPoolTickets();
         }
 
         private void GoToCreateTicket() => _navigation.NavigateTo(Pages.CreateTicket);
 
+
+        private ObservableCollection<Ticket> GetPoolTickets()
+        {
+            
+            if (string.IsNullOrEmpty(_session.UserId))
+            {
+                Logout();
+                _navigation.NavigateTo(Pages.Login);
+            }
+
+            if (_session.UserLevel == null)
+            {
+                return new ObservableCollection<Ticket>(_ticketService.GetAllTickets());
+            }
+                
+            return new ObservableCollection<Ticket>(_ticketService.GetPoolTickets(_session.UserLevel.Value, _session.UserDistricts));
+        }
 
         private void Logout()
         {

@@ -14,6 +14,8 @@ namespace MainApp.Services
 
         public string? UserName => CurrentUser?.UserName;
 
+        public ICollection<string> UserDistricts => CurrentUser?.Districts?.Select(d => d.Name).ToList() ?? [];
+
         public string? Email => CurrentUser?.Email;
 
         public bool IsAdmin => CurrentUser?.IsAdmin ?? false;

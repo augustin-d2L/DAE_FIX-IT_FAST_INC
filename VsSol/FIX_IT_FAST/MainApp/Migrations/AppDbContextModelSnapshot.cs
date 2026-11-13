@@ -34,7 +34,7 @@ namespace MainApp.Migrations
 
                     b.HasIndex("UsersId");
 
-                    b.ToTable("DistrictUser");
+                    b.ToTable("DistrictUser", (string)null);
 
                     b.HasData(
                         new
@@ -100,7 +100,7 @@ namespace MainApp.Migrations
                     b.HasIndex("Email")
                         .IsUnique();
 
-                    b.ToTable("Client");
+                    b.ToTable("Client", (string)null);
 
                     b.HasData(
                         new
@@ -235,7 +235,7 @@ namespace MainApp.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Comments");
+                    b.ToTable("Comments", (string)null);
 
                     b.HasData(
                         new
@@ -288,7 +288,7 @@ namespace MainApp.Migrations
                     b.HasIndex("Name")
                         .IsUnique();
 
-                    b.ToTable("Company");
+                    b.ToTable("Company", (string)null);
 
                     b.HasData(
                         new
@@ -358,7 +358,7 @@ namespace MainApp.Migrations
                     b.HasIndex("Domain")
                         .IsUnique();
 
-                    b.ToTable("CompanyDomains");
+                    b.ToTable("CompanyDomains", (string)null);
 
                     b.HasData(
                         new
@@ -428,7 +428,7 @@ namespace MainApp.Migrations
                     b.HasIndex("Name")
                         .IsUnique();
 
-                    b.ToTable("District");
+                    b.ToTable("District", (string)null);
 
                     b.HasData(
                         new
@@ -593,7 +593,7 @@ namespace MainApp.Migrations
 
                     b.HasIndex("DistrictId", "Level");
 
-                    b.ToTable("Tickets");
+                    b.ToTable("Tickets", (string)null);
 
                     b.HasData(
                         new
@@ -916,7 +916,7 @@ namespace MainApp.Migrations
                     b.HasIndex("Name")
                         .IsUnique();
 
-                    b.ToTable("TicketUrgencies");
+                    b.ToTable("TicketUrgencies", (string)null);
 
                     b.HasData(
                         new

@@ -6,7 +6,11 @@ namespace MainApp.Services
     {
         public IReadOnlyList<Ticket> GetAllTickets();
 
-        public IReadOnlyList<Ticket> GetAllTicketsByLevel(int level);
+        public IReadOnlyList<Ticket> GetUserTickets(string userId);
+
+        public IReadOnlyList<Ticket> GetLevelTickets(int level);
+
+        public IReadOnlyList<Ticket> GetPoolTickets(int level, IEnumerable<string> districts);
 
         public Ticket? GetTicketById(int id);
 

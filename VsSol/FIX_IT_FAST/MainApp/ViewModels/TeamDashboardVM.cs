@@ -93,7 +93,7 @@ namespace MainApp.ViewModels
         {
             // adapt to your service: tickets visible at the lead's level
             var level = _session.UserLevel ?? 0 ;
-            _allTickets = _ticketService.GetAllTicketsByLevel(level);
+            _allTickets = _ticketService.GetLevelTickets(level);
             FilteredTickets = new ObservableCollection<Ticket>(_allTickets);
 
             CountTotal = _allTickets.Count;
