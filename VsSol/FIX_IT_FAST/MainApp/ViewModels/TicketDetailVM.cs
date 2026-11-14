@@ -68,11 +68,6 @@ namespace MainApp.ViewModels
 
             TicketUrgenciesList = _ticketUrgencyService.GetAllTicketUrgencies();
             DistrictList = _districtService.GetAllDistricts();
-            //foreach (var status in TicketStatus)
-            //{
-
-            //}
-            //TicketStatusList = TicketStatusExtensions.String()//Enum.GetNames(typeof(TicketStatus)).ToList();
 
             GoToBackCommand = new RelaisCommande(() => _navigation.NavigateTo(_session.HomePage));
         }
@@ -91,7 +86,6 @@ namespace MainApp.ViewModels
                 _navigation.NavigateTo(_session.HomePage);
             }
 
-            //SelectedUrgency = Ticket.TicketUrgency;
             SelectedUrgency = TicketUrgenciesList.FirstOrDefault(u => u.Id == Ticket.TicketUrgency.Id);
             SelectedDistrict = DistrictList.FirstOrDefault(d => d.Id == Ticket.District.Id);
         }
