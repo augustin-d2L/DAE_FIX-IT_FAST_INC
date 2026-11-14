@@ -162,7 +162,7 @@
 
                                         <DataGrid
                                             MaxHeight="360"
-                                            ItemsSource="{Binding Source={StaticResource SortedActions}}"
+                                            ItemsSource="{Binding CommentList}"
                                             Style="{StaticResource Table}">
                                             <DataGrid.Columns>
                                                 <DataGridTextColumn
