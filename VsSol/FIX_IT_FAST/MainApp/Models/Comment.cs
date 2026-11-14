@@ -17,5 +17,19 @@ namespace MainApp.Models
         public User User { get; set; }
 
         public bool IsUseful { get; set; } = false;
+
+        public Comment()
+        {
+        }
+
+        public Comment(string content, int ticketId, string userId)
+        {
+            Content = content;
+            TicketId = ticketId;
+            UserId = userId;
+
+            PostedAt = DateTime.Now;
+            IsUseful = false;
+        }
     }
 }

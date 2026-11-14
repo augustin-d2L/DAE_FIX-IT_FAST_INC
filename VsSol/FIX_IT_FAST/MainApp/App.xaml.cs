@@ -93,6 +93,7 @@ namespace MainApp
                     services.AddScoped<EmployeeService>();
                     services.AddTransient<IClientService, ClientService>();
                     services.AddTransient<ICompanyService, CompanyService>();
+                    services.AddTransient<ICommentService, CommentService>();
 
                     // Session
                     services.AddSingleton<UserSession>();
