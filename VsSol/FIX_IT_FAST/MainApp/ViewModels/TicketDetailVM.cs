@@ -22,6 +22,7 @@ namespace MainApp.ViewModels
         public IReadOnlyList<TicketUrgency> TicketUrgenciesList { get; }
         public IReadOnlyList<District> DistrictList { get; set; }
         public IReadOnlyList<TicketStatus> TicketStatusList { get; } = Enum.GetValues(typeof(TicketStatus)).Cast<TicketStatus>().ToList();
+        public IReadOnlyList<Comment> CommentList { get; set; }
         #endregion
 
         #region Properties
@@ -98,10 +99,10 @@ namespace MainApp.ViewModels
         private bool CanAddComment() => CommentText != null;
         private async void AddComment()
         {
-            //content + type action = "TYPE" + ": " + "content"
             await _commentService.AddCommentAsync(new Comment(CommentText, Ticket.Id, _session.CurrentUser.Id));
             CommentText = String.Empty;
-            //actualiser l'affichage pour montrer la note
+            CommentList = _commentService.GetAllCommentsByTicketId(Ticket.Id);
+            OnPropertyChanged(nameof(CommentList));
         }
 
         #endregion
@@ -117,6 +118,8 @@ namespace MainApp.ViewModels
                 MessageBox.Show($"Ticket #{ticketId} not found.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 _navigation.NavigateTo(_session.HomePage);
             }
+
+            CommentList = _commentService.GetAllCommentsByTicketId(Ticket.Id);
 
             SelectedUrgency = TicketUrgenciesList.FirstOrDefault(u => u.Id == Ticket.TicketUrgency.Id);
             SelectedDistrict = DistrictList.FirstOrDefault(d => d.Id == Ticket.District.Id);

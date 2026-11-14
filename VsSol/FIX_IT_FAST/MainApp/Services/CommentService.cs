@@ -1,5 +1,6 @@
 ﻿using MainApp.Data.Context;
 using MainApp.Models;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -14,5 +15,9 @@ namespace MainApp.Services
             await context.SaveChangesAsync();
             return comment.Id;
         }
+
+        public IReadOnlyList<Comment> GetAllCommentsByTicketId(int id) =>
+            context.Comments.Where(c => c.TicketId == id)
+            .ToList();
     }
 }
