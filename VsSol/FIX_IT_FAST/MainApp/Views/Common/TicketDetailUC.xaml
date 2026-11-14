@@ -259,11 +259,11 @@
                                                 Margin="0"
                                                 materialDesign:HintAssist.Hint="{DynamicResource Str.Detail.NewActionHint}"
                                                 Style="{StaticResource In.Text}"
-                                                Text="{Binding NewActionText, UpdateSourceTrigger=PropertyChanged}" />
+                                                Text="{Binding CommentText, UpdateSourceTrigger=PropertyChanged}" />
                                             <Button
                                                 Grid.Column="4"
                                                 VerticalAlignment="Center"
-                                                Command="{Binding AddActionCommand}"
+                                                Command="{Binding AddCommentCommand}"
                                                 Content="{DynamicResource Str.Common.Add}"
                                                 Style="{StaticResource Btn.Secondary}" />
                                         </Grid>

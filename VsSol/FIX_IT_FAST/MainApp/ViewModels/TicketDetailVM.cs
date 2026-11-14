@@ -17,6 +17,7 @@ namespace MainApp.ViewModels
         private readonly ITicketService _ticketService;
         private readonly ITicketUrgencyService _ticketUrgencyService;
         private readonly IDisctrictService _districtService;
+        private readonly ICommentService _commentService;
 
         public IReadOnlyList<TicketUrgency> TicketUrgenciesList { get; }
         public IReadOnlyList<District> DistrictList { get; set; }
@@ -48,28 +49,59 @@ namespace MainApp.ViewModels
             set => SetProperty(ref _selectedDistrict, value);
         }
 
+        private string _commentText;
+
+        public string CommentText
+        {
+            get => _commentText;
+            set
+            {
+                if (SetProperty(ref _commentText, value))
+                {
+                    (AddCommentCommand as RelaisCommande)?.RaiseCanExecuteChanged();
+                }
+            }
+        }
+
+
         #endregion
 
         #region Commands
 
         public ICommand GoToBackCommand { get; }
+        public ICommand AddCommentCommand { get; }
 
         #endregion
 
         #region Constructor
 
-        public TicketDetailVM(INavigationService navigation, ITicketService ticketService, UserSession session, ITicketUrgencyService ticketUrgencyService, IDisctrictService disctrictService)
+        public TicketDetailVM(INavigationService navigation, ITicketService ticketService, UserSession session, ITicketUrgencyService ticketUrgencyService, IDisctrictService disctrictService, ICommentService commentService)
             : base(navigation)
         {
             _ticketService = ticketService;
             _session = session;
             _ticketUrgencyService = ticketUrgencyService;
             _districtService = disctrictService;
+            _commentService = commentService;
 
             TicketUrgenciesList = _ticketUrgencyService.GetAllTicketUrgencies();
             DistrictList = _districtService.GetAllDistricts();
 
             GoToBackCommand = new RelaisCommande(() => _navigation.NavigateTo(_session.HomePage));
+            AddCommentCommand = new RelaisCommande(AddComment, CanAddComment);
+        }
+
+        #endregion
+
+        #region AddCommment
+
+        private bool CanAddComment() => CommentText != null;
+        private async void AddComment()
+        {
+            //content + type action = "TYPE" + ": " + "content"
+            await _commentService.AddCommentAsync(new Comment(CommentText, Ticket.Id, _session.CurrentUser.Id));
+            CommentText = String.Empty;
+            //actualiser l'affichage pour montrer la note
         }
 
         #endregion
