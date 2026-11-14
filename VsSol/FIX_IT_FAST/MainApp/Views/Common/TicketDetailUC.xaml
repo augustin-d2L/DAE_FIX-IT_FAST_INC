@@ -310,11 +310,24 @@
 
                             <ComboBox
                                 materialDesign:HintAssist.Hint="{DynamicResource Str.Ticket.Status}"
-                                DisplayMemberPath="Name"
                                 ItemsSource="{Binding TicketStatusList}"
                                 SelectedItem="{Binding Ticket.TicketStatus}"
                                 Style="{StaticResource In.Combo}"
-                                Visibility="{Binding CanChangeStatus, Converter={StaticResource BoolToVis}}" />
+                                Visibility="{Binding CanChangeStatus, Converter={StaticResource BoolToVis}}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Ellipse
+                                                Width="10"
+                                                Height="10"
+                                                Margin="0,0,8,0"
+                                                VerticalAlignment="Center"
+                                                Fill="{Binding Converter={StaticResource TicketStatusColorConverter}}" />
+                                            <TextBlock Text="{Binding Converter={StaticResource TicketStatusConverter}}" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
 
                             <ComboBox
                                 materialDesign:HintAssist.Hint="{DynamicResource Str.Ticket.Urgency}"

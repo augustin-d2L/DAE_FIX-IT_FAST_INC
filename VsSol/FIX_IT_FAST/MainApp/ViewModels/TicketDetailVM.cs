@@ -20,7 +20,7 @@ namespace MainApp.ViewModels
 
         public IReadOnlyList<TicketUrgency> TicketUrgenciesList { get; }
         public IReadOnlyList<District> DistrictList { get; set; }
-        //public List<string> TicketStatusList { get; }
+        public IReadOnlyList<TicketStatus> TicketStatusList { get; } = Enum.GetValues(typeof(TicketStatus)).Cast<TicketStatus>().ToList();
         #endregion
 
         #region Properties
@@ -68,6 +68,10 @@ namespace MainApp.ViewModels
 
             TicketUrgenciesList = _ticketUrgencyService.GetAllTicketUrgencies();
             DistrictList = _districtService.GetAllDistricts();
+            //foreach (var status in TicketStatus)
+            //{
+
+            //}
             //TicketStatusList = TicketStatusExtensions.String()//Enum.GetNames(typeof(TicketStatus)).ToList();
 
             GoToBackCommand = new RelaisCommande(() => _navigation.NavigateTo(_session.HomePage));
