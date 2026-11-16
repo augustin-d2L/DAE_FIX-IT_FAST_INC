@@ -18,6 +18,7 @@ namespace MainApp.Services
 
         public IReadOnlyList<Comment> GetAllCommentsByTicketId(int id) =>
             context.Comments.Where(c => c.TicketId == id)
+            .Include(c => c.User)
             .ToList();
     }
 }
