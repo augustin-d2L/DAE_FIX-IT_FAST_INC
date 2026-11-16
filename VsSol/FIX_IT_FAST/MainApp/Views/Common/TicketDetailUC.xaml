@@ -80,7 +80,7 @@
                             <TextBlock
                                 Margin="4,0,0,0"
                                 Style="{StaticResource Text.Muted}"
-                                Text="{Binding Ticket.User.UserName, FallbackValue='—', TargetNullValue='—'}" />
+                                Text="{Binding Ticket.AssignedTo.UserName, FallbackValue='—', TargetNullValue='—'}" />
                         </StackPanel>
                     </StackPanel>
 
@@ -171,7 +171,7 @@
                                                     Header="{DynamicResource Str.Detail.ActionDate}" />
                                                 <DataGridTextColumn
                                                     Width="120"
-                                                    Binding="{Binding User.UserName}"
+                                                    Binding="{Binding AssignedTo.UserName}"
                                                     Header="{DynamicResource Str.Detail.ActionBy}" />
                                                 <DataGridTemplateColumn Width="90" Header="{DynamicResource Str.Detail.ActionType}">
                                                     <DataGridTemplateColumn.CellTemplate>

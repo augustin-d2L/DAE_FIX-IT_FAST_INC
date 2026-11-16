@@ -208,7 +208,7 @@
                                 Header="{DynamicResource Str.Ticket.District}" />
                             <DataGridTextColumn
                                 Width="140"
-                                Binding="{Binding User.UserName, FallbackValue='—', TargetNullValue='—'}"
+                                Binding="{Binding AssignedTo.UserName, FallbackValue='—', TargetNullValue='—'}"
                                 Header="{DynamicResource Str.Ticket.AssignedTo}" />
                             <DataGridTextColumn
                                 Width="150"
