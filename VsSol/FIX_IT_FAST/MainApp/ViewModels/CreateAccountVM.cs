@@ -22,6 +22,7 @@ namespace MainApp.ViewModels
         private bool CanCreateAccount => _session.HasPermission(Permission.MANAGE_EMPLOYEES);
         private readonly UserSession _session;
         private readonly EmployeeService _employeeService;
+        private District? _selectedDistrict;
 
         private string _userName = string.Empty;
         private string _email = string.Empty;
@@ -54,7 +55,32 @@ namespace MainApp.ViewModels
         public string SelectedRole
         {
             get => _selectedRole;
-            set => SetProperty(ref _selectedRole, value);
+            set
+            {
+                if (SetProperty(ref _selectedRole, value))
+                {
+                    OnPropertyChanged(nameof(IsTeamLeadSelected));
+                    OnPropertyChanged(nameof(IsN2Selected));
+                    if (!IsTeamLeadSelected)
+                        TeamLeadLevel = null;
+                    if (!IsN2Selected)
+                        SelectedDistrict = null;
+                }
+            }
+        }
+
+        // show managed level if team lead only
+        public bool IsTeamLeadSelected => SelectedRole == AppRoles.ChefEquipe;
+
+        // show specialisation if n2 obly
+        public bool IsN2Selected => SelectedRole == AppRoles.N2;
+
+        public IReadOnlyList<District> DistrictsList { get; }
+
+        public District? SelectedDistrict
+        {
+            get => _selectedDistrict;
+            set => SetProperty(ref _selectedDistrict, value);
         }
 
         public string UserName
@@ -114,11 +140,12 @@ namespace MainApp.ViewModels
 
         #endregion
 
-        public CreateAccountVM(INavigationService navigation, EmployeeService employeeService, UserSession userSession)
+        public CreateAccountVM(INavigationService navigation, EmployeeService employeeService, UserSession userSession, IDisctrictService districtService)
             : base(navigation)
         {
             _employeeService = employeeService;
             _session = userSession;
+            DistrictsList = districtService.GetAllDistricts();
 
             SaveCommand = new RelaisCommande(
                 () => _ = CreateAccountAsync(),
@@ -171,7 +198,8 @@ namespace MainApp.ViewModels
                     Email.Trim(),
                     Password,
                     SelectedRole,
-                    PhoneNumber
+                    PhoneNumber,
+                    IsN2Selected ? SelectedDistrict : null
                 );
 
                 if (result.Succeeded)

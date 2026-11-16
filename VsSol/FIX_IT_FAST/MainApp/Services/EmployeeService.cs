@@ -62,7 +62,8 @@ namespace MainApp.Services
             string email,
             string password,
             string selectedRole,
-            string? phoneNumber = null)
+            string? phoneNumber = null,
+            District? preferredDistrict = null)
         {
             // 1. Vérifier les champs obligatoires
             if (string.IsNullOrWhiteSpace(username) ||
@@ -107,6 +108,9 @@ namespace MainApp.Services
                 PhoneNumber = phoneNumber,
                 IsAdmin = selectedRole == AppRoles.Admin
             };
+
+            if (preferredDistrict != null)
+                employee.Districts.Add(preferredDistrict);
 
             var result = await _userManager.CreateAsync(
                 employee, password);

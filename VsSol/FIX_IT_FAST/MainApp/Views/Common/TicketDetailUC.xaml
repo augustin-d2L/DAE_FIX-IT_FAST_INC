@@ -310,16 +310,29 @@
 
                             <ComboBox
                                 materialDesign:HintAssist.Hint="{DynamicResource Str.Ticket.Status}"
-                                DisplayMemberPath="Name"
-                                ItemsSource="{Binding StatusList}"
-                                SelectedItem="{Binding SelectedStatus}"
+                                ItemsSource="{Binding TicketStatusList}"
+                                SelectedItem="{Binding Ticket.TicketStatus}"
                                 Style="{StaticResource In.Combo}"
-                                Visibility="{Binding CanChangeStatus, Converter={StaticResource BoolToVis}}" />
+                                Visibility="{Binding CanChangeStatus, Converter={StaticResource BoolToVis}}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Ellipse
+                                                Width="10"
+                                                Height="10"
+                                                Margin="0,0,8,0"
+                                                VerticalAlignment="Center"
+                                                Fill="{Binding Converter={StaticResource TicketStatusColorConverter}}" />
+                                            <TextBlock Text="{Binding Converter={StaticResource TicketStatusConverter}}" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
 
                             <ComboBox
                                 materialDesign:HintAssist.Hint="{DynamicResource Str.Ticket.Urgency}"
                                 DisplayMemberPath="Name"
-                                ItemsSource="{Binding UrgencyList}"
+                                ItemsSource="{Binding TicketUrgenciesList}"
                                 SelectedItem="{Binding SelectedUrgency}"
                                 Style="{StaticResource In.Combo}"
                                 Visibility="{Binding CanChangeUrgency, Converter={StaticResource BoolToVis}}" />
@@ -328,7 +341,8 @@
                                 Margin="0,0,0,8"
                                 Command="{Binding SaveCommand}"
                                 Content="{DynamicResource Str.Common.Save}"
-                                Style="{StaticResource Btn.Primary}" />
+                                Style="{StaticResource Btn.Primary}"
+                                Visibility="{Binding CanSave, Converter={StaticResource BoolToVis}}" />
 
                             <!--  tech: take (N2 pool) / resolve  -->
                             <Button
@@ -351,17 +365,9 @@
                                 <ComboBox
                                     materialDesign:HintAssist.Hint="{DynamicResource Str.Ticket.District}"
                                     DisplayMemberPath="Name"
-                                    ItemsSource="{Binding EscalationDistricts}"
-                                    SelectedItem="{Binding SelectedEscalationDistrict}"
+                                    ItemsSource="{Binding DistrictList}"
+                                    SelectedItem="{Binding SelectedDistrict}"
                                     Style="{StaticResource In.Combo}" />
-                                <ComboBox
-                                    materialDesign:HintAssist.HelperText="{DynamicResource Str.Detail.EscalateTechnicianHelp}"
-                                    materialDesign:HintAssist.Hint="{DynamicResource Str.Detail.EscalateTechnician}"
-                                    DisplayMemberPath="UserName"
-                                    ItemsSource="{Binding EscalationTechnicians}"
-                                    SelectedItem="{Binding SelectedEscalationTechnician}"
-                                    Style="{StaticResource In.Combo}"
-                                    Visibility="{Binding CanEscalateToTechnician, Converter={StaticResource BoolToVis}}" />
                                 <Button Command="{Binding EscalateCommand}" Style="{StaticResource Btn.Secondary}">
                                     <StackPanel Orientation="Horizontal">
                                         <materialDesign:PackIcon
