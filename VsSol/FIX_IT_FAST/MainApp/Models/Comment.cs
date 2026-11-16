@@ -31,5 +31,8 @@ namespace MainApp.Models
             PostedAt = DateTime.Now;
             IsUseful = false;
         }
+
+        public int CommentTypeId { get; set; }
+        public CommentType CommentType { get; set; }
     }
 }

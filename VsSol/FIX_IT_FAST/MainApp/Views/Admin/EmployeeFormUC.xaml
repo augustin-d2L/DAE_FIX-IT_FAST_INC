@@ -69,32 +69,26 @@
                             <TextBlock Style="{StaticResource Text.SectionTitle}" Text="{DynamicResource Str.Account.SectionAccess}" />
 
                             <ComboBox
-                                materialDesign:HintAssist.Hint="{DynamicResource Str.Account.Role}"
-                                ItemsSource="{Binding RolesList}"
-                                SelectedItem="{Binding SelectedRole}"
-                                Style="{StaticResource In.Combo}" />
+        ItemsSource="{Binding RolesList}"
+        SelectedItem="{Binding SelectedRole, Mode=TwoWay}"
+        DisplayMemberPath="Name"
+        IsEnabled="{Binding CanSave}" />    
 
                             <ComboBox
                                 materialDesign:HintAssist.HelperText="{DynamicResource Str.Account.TeamLevelHelp}"
                                 materialDesign:HintAssist.Hint="{DynamicResource Str.Account.TeamLevel}"
                                 ItemsSource="{Binding LevelsList}"
                                 SelectedItem="{Binding TeamLeadLevel}"
-                                Style="{StaticResource In.Combo}" />
+                                Style="{StaticResource In.Combo}"
+                                Visibility="{Binding IsTeamLeadSelected, Converter={StaticResource BoolToVis}}" />
 
-                            <!--  districts (N2 pool / N3 dept)  -->
-                            <StackPanel Visibility="{Binding ShowDistricts, Converter={StaticResource BoolToVis}}">
-                                <TextBlock Style="{StaticResource Text.Muted}" Text="{DynamicResource Str.Account.Districts}" />
-                                <ItemsControl Margin="0,8,0,0" ItemsSource="{Binding DistrictOptions}">
-                                    <ItemsControl.ItemTemplate>
-                                        <DataTemplate>
-                                            <CheckBox
-                                                Margin="0,0,0,4"
-                                                Content="{Binding Name}"
-                                                IsChecked="{Binding IsSelected, Mode=TwoWay}" />
-                                        </DataTemplate>
-                                    </ItemsControl.ItemTemplate>
-                                </ItemsControl>
-                            </StackPanel>
+                            <ComboBox
+                                materialDesign:HintAssist.Hint="{DynamicResource Str.Account.PreferredDistrict}"
+                                DisplayMemberPath="Name"
+                                ItemsSource="{Binding DistrictsList}"
+                                SelectedItem="{Binding SelectedDistrict}"
+                                Style="{StaticResource In.Combo}"
+                                Visibility="{Binding IsN2Selected, Converter={StaticResource BoolToVis}}" />
                         </StackPanel>
 
                         <TextBlock

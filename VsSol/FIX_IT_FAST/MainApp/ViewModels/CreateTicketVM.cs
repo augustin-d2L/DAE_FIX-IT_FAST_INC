@@ -264,7 +264,7 @@ namespace MainApp.ViewModels
                     TicketStatus  = TicketStatus.OPEN,
                     TicketUrgencyId = SelectedUrgency.Id,
                     DistrictId = SelectedDistrict.Id,
-                    User = _session.CurrentUser
+                    CreatedBy = _session.CurrentUser
                 };
 
                 int newTicketId = await _ticketService.CreateTicketAsync(newTicket);

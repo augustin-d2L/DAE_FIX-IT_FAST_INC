@@ -144,7 +144,7 @@
                     </TabItem>
 
                     <!--  pool: N2 only  -->
-                    <TabItem Header="{DynamicResource Str.Workspace.Pool}" Visibility="{Binding CanTakeTicket, Converter={StaticResource BoolToVis}}">
+                    <TabItem Header="{DynamicResource Str.Workspace.Pool}" Visibility="{Binding CanTakeTicket , Converter={StaticResource BoolToVis}}">
                         <Grid Margin="0,16,0,0">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto" />
