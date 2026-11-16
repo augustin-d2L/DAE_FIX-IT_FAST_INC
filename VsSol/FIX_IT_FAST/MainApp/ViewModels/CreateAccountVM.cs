@@ -1,5 +1,4 @@
 ﻿
-using MainApp.Constants;
 using MainApp.Helpers.Commands;
 using MainApp.Models;
 using MainApp.Services;
@@ -7,10 +6,10 @@ using MainApp.Services.navigation;
 using MainApp.ViewModels.@base;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
-using System.Text;
 using System.Windows.Input;
 
 namespace MainApp.ViewModels
@@ -19,10 +18,11 @@ namespace MainApp.ViewModels
     {
         #region Fields
 
-        private bool CanCreateAccount => _session.HasPermission(Permission.MANAGE_EMPLOYEES);
         private readonly UserSession _session;
         private readonly EmployeeService _employeeService;
+
         private District? _selectedDistrict;
+        private Role? _selectedRole;
 
         private string _userName = string.Empty;
         private string _email = string.Empty;
@@ -30,29 +30,29 @@ namespace MainApp.ViewModels
         private string _password = string.Empty;
         private string _confirmPassword = string.Empty;
         private string _errorMessage = string.Empty;
-        private string _selectedRole = AppRoles.N1;
+
         private int? _teamLeadLevel;
         private bool _isBusy;
+        private bool _isLoadingRoles;
+
+        private bool CanCreateAccount =>
+            _session.HasPermission(Permission.MANAGE_EMPLOYEES);
 
         #endregion
 
         #region Properties
 
-        // Liste des rôles disponibles (ComboBox Role)
-        public IReadOnlyList<string> RolesList { get; } = AppRoles.All;
+        // Rôles récupérés dynamiquement depuis AspNetRoles
+        public ObservableCollection<Role> RolesList { get; } = new();
 
-        // Niveaux gérés par un chef d'équipe (ComboBox Managed level)
-        public IReadOnlyList<int> LevelsList { get; } = [1, 2, 3];
-
-        //TODO: pas encore sauvegardé, User a pas de colonne pour le niveau géré
-        public int? TeamLeadLevel
+        // Niveaux disponibles pour le chef d'équipe
+        public IReadOnlyList<int> LevelsList { get; } = new List<int>
         {
-            get => _teamLeadLevel;
-            set => SetProperty(ref _teamLeadLevel, value);
-        }
+            1, 2, 3
+        };
 
-        // Rôle sélectionné
-        public string SelectedRole
+        // Rôle sélectionné dans la ComboBox
+        public Role? SelectedRole
         {
             get => _selectedRole;
             set
@@ -61,26 +61,45 @@ namespace MainApp.ViewModels
                 {
                     OnPropertyChanged(nameof(IsTeamLeadSelected));
                     OnPropertyChanged(nameof(IsN2Selected));
+                    OnPropertyChanged(nameof(CanSave));
+
+
                     if (!IsTeamLeadSelected)
+                    {
                         TeamLeadLevel = null;
+                    }
+
                     if (!IsN2Selected)
+                    {
                         SelectedDistrict = null;
+                    }
                 }
             }
         }
 
-        // show managed level if team lead only
-        public bool IsTeamLeadSelected => SelectedRole == AppRoles.ChefEquipe;
+        // Afficher le niveau géré si le rôle est Chef d'équipe
+        public bool IsTeamLeadSelected =>
+            SelectedRole?.NormalizedName == "TEAM_LEAD";
 
-        // show specialisation if n2 obly
-        public bool IsN2Selected => SelectedRole == AppRoles.N2;
+        // Afficher le district si le rôle est N2
+        public bool IsN2Selected =>
+            SelectedRole?.Level == 2;
 
+        // Districts disponibles
         public IReadOnlyList<District> DistrictsList { get; }
 
         public District? SelectedDistrict
         {
             get => _selectedDistrict;
             set => SetProperty(ref _selectedDistrict, value);
+        }
+
+        // Niveau géré par le chef d'équipe
+        // Attention : pas encore enregistré dans la base de données
+        public int? TeamLeadLevel
+        {
+            get => _teamLeadLevel;
+            set => SetProperty(ref _teamLeadLevel, value);
         }
 
         public string UserName
@@ -119,17 +138,43 @@ namespace MainApp.ViewModels
             set
             {
                 if (SetProperty(ref _errorMessage, value))
+                {
                     OnPropertyChanged(nameof(HasError));
+                }
             }
         }
 
-        public bool HasError => !string.IsNullOrEmpty(ErrorMessage);
+        public bool HasError =>
+            !string.IsNullOrWhiteSpace(ErrorMessage);
 
         public bool IsBusy
         {
             get => _isBusy;
-            private set => SetProperty(ref _isBusy, value);
+            private set
+            {
+                if (SetProperty(ref _isBusy, value))
+                {
+                    OnPropertyChanged(nameof(CanSave));
+                }
+            }
         }
+
+        public bool IsLoadingRoles
+        {
+            get => _isLoadingRoles;
+            private set
+            {
+                if (SetProperty(ref _isLoadingRoles, value))
+                {
+                    OnPropertyChanged(nameof(CanSave));
+                }
+            }
+        }
+
+        public bool CanSave =>
+            !IsBusy &&
+            !IsLoadingRoles &&
+            SelectedRole != null;
 
         #endregion
 
@@ -140,11 +185,18 @@ namespace MainApp.ViewModels
 
         #endregion
 
-        public CreateAccountVM(INavigationService navigation, EmployeeService employeeService, UserSession userSession, IDisctrictService districtService)
+        #region Constructor
+
+        public CreateAccountVM(
+            INavigationService navigation,
+            EmployeeService employeeService,
+            UserSession userSession,
+            IDisctrictService districtService)
             : base(navigation)
         {
             _employeeService = employeeService;
             _session = userSession;
+
             DistrictsList = districtService.GetAllDistricts();
 
             SaveCommand = new RelaisCommande(
@@ -156,35 +208,107 @@ namespace MainApp.ViewModels
             {
                 _navigation.NavigateTo(Pages.Employees);
             });
+
+            // Charger les rôles depuis la base de données
+            _ = LoadRolesAsync();
         }
+
+        #endregion
+
+        #region Load Roles
+
+        private async Task LoadRolesAsync()
+        {
+            try
+            {
+                IsLoadingRoles = true;
+                ErrorMessage = string.Empty;
+
+                var roles = await _employeeService.GetAllRolesAsync();
+
+                RolesList.Clear();
+
+                foreach (var role in roles)
+                {
+                    RolesList.Add(role);
+                }
+
+                if (RolesList.Count == 0)
+                {
+                    ErrorMessage =
+                        "Aucun rôle disponible dans la base de données.";
+                    return;
+                }
+
+                // Sélectionner le premier rôle disponible
+                SelectedRole = RolesList.FirstOrDefault();
+                OnPropertyChanged(nameof(CanSave));
+            }
+            catch (Exception ex)
+            {
+                ErrorMessage =
+                    "Impossible de charger les rôles : " + ex.Message;
+            }
+            finally
+            {
+                IsLoadingRoles = false;
+            }
+        }
+
+        #endregion
+
+        #region Create Account
 
         private async Task CreateAccountAsync()
         {
-            if (IsBusy)
+            if (IsBusy || IsLoadingRoles)
+            {
                 return;
+            }
 
+            // Vérifier les permissions
             if (!CanCreateAccount)
             {
-                MessageBox.Show("You don't have permission to create an account.", "Permission Denied", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show(
+                    "Vous n'avez pas la permission de créer un compte.",
+                    "Permission refusée",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning
+                );
+
                 return;
             }
 
             ErrorMessage = string.Empty;
 
-            // Vérification des champs obligatoires
+            // Vérifier les champs obligatoires
             if (string.IsNullOrWhiteSpace(UserName) ||
                 string.IsNullOrWhiteSpace(Email) ||
                 string.IsNullOrWhiteSpace(Password) ||
-                string.IsNullOrWhiteSpace(SelectedRole))
+                SelectedRole == null)
             {
-                ErrorMessage = "Veuillez remplir tous les champs obligatoires.";
+                ErrorMessage =
+                    "Veuillez remplir tous les champs obligatoires.";
+
                 return;
             }
 
-            // Vérification des mots de passe
+            // Vérifier la confirmation du mot de passe
             if (Password != ConfirmPassword)
             {
-                ErrorMessage = "Les mots de passe ne correspondent pas.";
+                ErrorMessage =
+                    "Les mots de passe ne correspondent pas.";
+
+                return;
+            }
+
+            // Vérifier que le rôle sélectionné existe
+            // dans la liste chargée depuis la base
+            if (!RolesList.Any(r => r.Id == SelectedRole.Id))
+            {
+                ErrorMessage =
+                    "Le rôle sélectionné est invalide.";
+
                 return;
             }
 
@@ -192,29 +316,32 @@ namespace MainApp.ViewModels
             {
                 IsBusy = true;
 
-                // Création du compte avec le rôle sélectionné
+                // Création du compte avec l'ID du rôle
                 var result = await _employeeService.CreateEmployeeAsync(
                     UserName.Trim(),
                     Email.Trim(),
                     Password,
-                    SelectedRole,
+                    SelectedRole.Id,
                     PhoneNumber,
                     IsN2Selected ? SelectedDistrict : null
                 );
 
                 if (result.Succeeded)
                 {
+                    string roleName =
+                        SelectedRole.Name ?? "Inconnu";
+
                     Password = string.Empty;
                     ConfirmPassword = string.Empty;
 
                     MessageBox.Show(
-                        $"Le compte a été créé avec le rôle {SelectedRole}.",
+                        $"Le compte a été créé avec le rôle {roleName}.",
                         "Création réussie",
                         MessageBoxButton.OK,
                         MessageBoxImage.Information
                     );
 
-                    // Retour à la liste des employés (admin)
+                    // Retour à la liste des employés
                     _navigation.NavigateTo(Pages.Employees);
                 }
                 else
@@ -225,17 +352,18 @@ namespace MainApp.ViewModels
                     );
                 }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                ErrorMessage = "Une erreur est survenue pendant la création du compte.";
+                ErrorMessage =
+                    "Une erreur est survenue pendant la création du compte : "
+                    + ex.Message;
             }
             finally
             {
                 IsBusy = false;
             }
         }
+
+        #endregion
     }
-
-
 }
-
