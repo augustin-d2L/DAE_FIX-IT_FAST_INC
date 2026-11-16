@@ -69,10 +69,10 @@
                             <TextBlock Style="{StaticResource Text.SectionTitle}" Text="{DynamicResource Str.Account.SectionAccess}" />
 
                             <ComboBox
-                                materialDesign:HintAssist.Hint="{DynamicResource Str.Account.Role}"
-                                ItemsSource="{Binding RolesList}"
-                                SelectedItem="{Binding SelectedRole}"
-                                Style="{StaticResource In.Combo}" />
+        ItemsSource="{Binding RolesList}"
+        SelectedItem="{Binding SelectedRole, Mode=TwoWay}"
+        DisplayMemberPath="Name"
+        IsEnabled="{Binding CanSave}" />    
 
                             <ComboBox
                                 materialDesign:HintAssist.HelperText="{DynamicResource Str.Account.TeamLevelHelp}"
