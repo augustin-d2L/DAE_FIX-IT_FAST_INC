@@ -72,11 +72,6 @@ namespace MainApp.ViewModels
                 _navigation.NavigateTo(Pages.Login);
                 return;
             }
-            else if (!_session.HasPermission(Permission.TAKE_TICKET))
-            {
-                _navigation.NavigateTo(_session.HomePage);
-                return;
-            }
             
             
             MyTickets = new ObservableCollection<Ticket>(ticketService.GetUserTickets(_session.UserId));
