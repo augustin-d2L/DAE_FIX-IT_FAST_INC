@@ -171,7 +171,7 @@
                                                     Header="{DynamicResource Str.Detail.ActionDate}" />
                                                 <DataGridTextColumn
                                                     Width="120"
-                                                    Binding="{Binding AssignedTo.UserName}"
+                                                    Binding="{Binding User.UserName}"
                                                     Header="{DynamicResource Str.Detail.ActionBy}" />
                                                 <DataGridTemplateColumn Width="90" Header="{DynamicResource Str.Detail.ActionType}">
                                                     <DataGridTemplateColumn.CellTemplate>
@@ -250,9 +250,10 @@
                                                 Margin="0"
                                                 materialDesign:HintAssist.Hint="{DynamicResource Str.Detail.ActionType}"
                                                 SelectedIndex="{Binding NewActionKind}"
-                                                Style="{StaticResource In.Combo}">
-                                                <ComboBoxItem Content="{DynamicResource Str.Detail.TypeAction}" />
-                                                <ComboBoxItem Content="{DynamicResource Str.Detail.TypeNote}" />
+                                                Style="{StaticResource In.Combo}"
+                                                ItemsSource="{Binding CommentTypeList}"
+                                                DisplayMemberPath="Name"
+                                                SelectedItem="{Binding SelectedCommentType}">
                                             </ComboBox>
                                             <TextBox
                                                 Grid.Column="2"
