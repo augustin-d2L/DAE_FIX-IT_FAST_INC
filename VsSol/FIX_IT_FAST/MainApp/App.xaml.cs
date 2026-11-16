@@ -103,6 +103,7 @@ namespace MainApp
                     // 6. ViewModels
                     services.AddTransient<LoginVM>();
                     services.AddTransient<WorkspaceVM>();
+                    services.AddTransient<TeamDashboardVM>();
                     services.AddTransient<CreateTicketVM>();
                     services.AddTransient<TicketDetailVM>();
                     services.AddTransient<CreateAccountVM>();
