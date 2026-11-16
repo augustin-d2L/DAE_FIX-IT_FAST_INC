@@ -10,6 +10,9 @@ namespace MainApp.Data.Context
     public class AppDbContext : IdentityDbContext<User, Role, string>
     {
         public DbSet<Ticket> Tickets { get; set; }
+
+        public DbSet<CommentType> CommentTypes { get; set; }
+
         public DbSet<TicketUrgency> TicketUrgencies { get; set; }
         public DbSet<District> District { get; set; }
         public DbSet<Client> Client { get; set; }
@@ -103,15 +106,20 @@ namespace MainApp.Data.Context
 
             modelBuilder.Entity<Comment>(e =>
             {
-                e.Property(c => c.Content).IsRequired().HasMaxLength(4000);
+                e.Property(c => c.Content).IsRequired().HasMaxLength(250);
                 e.HasOne(c => c.Ticket)
                  .WithMany(t => t.Comments)
                  .HasForeignKey(c => c.TicketId)
                  .OnDelete(DeleteBehavior.Cascade);
             });
+            modelBuilder.Entity<CommentType>(e =>
+            {
+                e.Property(ct => ct.Name).IsRequired().HasMaxLength(100);
+                e.Property(ct => ct.Color).IsRequired().HasMaxLength(7);
+            });
 
             SeedTicketUrgency(modelBuilder.Entity<TicketUrgency>());
-
+            SeedCommentType(modelBuilder.Entity<CommentType>());
 
             SeedUsers(modelBuilder.Entity<User>());
             SeedRoles(modelBuilder.Entity<Role>());
@@ -213,6 +221,13 @@ namespace MainApp.Data.Context
 
         }
 
+        private static void SeedCommentType(EntityTypeBuilder<CommentType> builder)
+        {
+            var commentType1 = new CommentType { Id = 1, Name = "Action", Color = "#00FF00" };
+            var commentType2 = new CommentType { Id = 2, Name = "Note", Color = "#666666" };
+            builder.HasData(commentType1, commentType2);
+        }
+
         private static void SeedCompanies(EntityTypeBuilder<Company> builder)
         {
             var company1 = new Company { Id = 1, Name = "Entreprise test", Address = "123 rue de test" };
@@ -273,7 +288,7 @@ namespace MainApp.Data.Context
             var ticket2 = new Ticket { Id = 2, Title = "Système de caisse figé pendant le rush", Description = "Le POS gèle quand on essaie de payer par carte. Ça arrive depuis hier, surtout entre 11h et 13h. Les clients font la file.", CreatedAt = new DateTime(2026, 11, 2, 14, 0, 0, DateTimeKind.Utc), Level = 2, ClientId = 3, TicketStatus = TicketStatus.IN_PROGRESS, TicketUrgencyId = 1, DistrictId = 1, CreatedById = "1", };
             var ticket3 = new Ticket { Id = 3, Title = "Impossible de se connecter au logiciel de dossiers patients", Description = "Message « identifiants invalides » pour toute la réception depuis la mise à jour de lundi. Le mot de passe a pourtant été réinitialisé deux fois.", CreatedAt = new DateTime(2026, 10, 31, 15, 0, 0, DateTimeKind.Utc), UpdatedAt = new DateTime(2026, 11, 1, 15, 0, 0, DateTimeKind.Utc), Level = 2, ClientId = 5, TicketStatus = TicketStatus.RESOLVED, TicketUrgencyId = 1, DistrictId = 1, CreatedById = "2", };
             var ticket4 = new Ticket { Id = 4, Title = "Demande d'une nouvelle adresse courriel", Description = "On a engagé une nouvelle hygiéniste dentaire, il nous faudrait une adresse @cliniquebouchard.com pour elle avant lundi prochain.", CreatedAt = new DateTime(2026, 10, 30, 15, 0, 0, DateTimeKind.Utc), Level = 1, ClientId = 4, TicketStatus = TicketStatus.IN_PROGRESS, TicketUrgencyId = 4, DistrictId = 1, AssignedToId = "2", CreatedById = "2", };
-            var ticket5 = new Ticket { Id = 5, Title = "Radiographie numérique ne s'envoie plus au serveur", Description = "Le capteur fonctionne mais les images n'arrivent plus dans le dossier du patient. Erreur « timeout » après environ 30 secondes.", CreatedAt = new DateTime(2026, 11, 1, 15, 0, 0, DateTimeKind.Utc), Level = 2, ClientId = 6, TicketStatus = TicketStatus.IN_PROGRESS, TicketUrgencyId = 3, DistrictId = 1, AssignedToId = "3", CreatedById = "2", };
+            var ticket5 = new Ticket { Id = 5, Title = "Radiographie numérique ne s'envoie plus au serveur", Description = "Le capteur fonctionne mais les images n'arrivent plus dans le dossier du patient. Erreur « timeout » après environ 30 secondes.", CreatedAt = new DateTime(2026, 11, 1, 15, 0, 0, DateTimeKind.Utc), Level = 2, ClientId = 6, TicketStatus = TicketStatus.IN_PROGRESS, TicketUrgencyId = 3, DistrictId = 1, CreatedById = "2", };
             var ticket6 = new Ticket { Id = 6, Title = "VPN qui coupe aux 10 minutes", Description = "Les courtiers en télétravail se font déconnecter du VPN régulièrement, ils perdent l'accès au CRM. Ça touche environ 8 personnes.", CreatedAt = new DateTime(2026, 10, 29, 15, 0, 0, DateTimeKind.Utc), UpdatedAt = new DateTime(2026, 10, 31, 15, 0, 0, DateTimeKind.Utc), Level = 3, ClientId = 7, TicketStatus = TicketStatus.RESOLVED, TicketUrgencyId = 3, DistrictId = 3, AssignedToId = "4", CreatedById = "2", };
             var ticket7 = new Ticket { Id = 7, Title = "Mise à jour Windows bloquée à 35 %", Description = "Le poste de la réceptionniste reste bloqué sur l'écran de mise à jour depuis 2 heures. Je n'ose pas l'éteindre.", CreatedAt = new DateTime(2026, 10, 27, 15, 0, 0, DateTimeKind.Utc), UpdatedAt = new DateTime(2026, 10, 28, 15, 0, 0, DateTimeKind.Utc), Level = 1, ClientId = 8, TicketStatus = TicketStatus.RESOLVED, TicketUrgencyId = 2, DistrictId = 2, AssignedToId = "2", CreatedById = "2", };
             var ticket8 = new Ticket { Id = 8, Title = "Courriels frauduleux reçus (hameçonnage)", Description = "Trois employés ont reçu un courriel qui prétend venir de la banque avec un lien suspect. Un d'eux a cliqué mais n'a rien entré.", CreatedAt = new DateTime(2026, 11, 2, 14, 30, 0, DateTimeKind.Utc), Level = 3, ClientId = 9, TicketStatus = TicketStatus.IN_PROGRESS, TicketUrgencyId = 1, DistrictId = 3, AssignedToId = "4", CreatedById = "2", };
@@ -296,9 +311,9 @@ namespace MainApp.Data.Context
 
         private static void SeedCommentsOnTickets(EntityTypeBuilder<Comment> builder)
         {
-            var comment1 = new Comment { Id = 1, Content = "Nous avons redémarré l'imprimante et vérifié les câbles réseau. Le problème persiste.", PostedAt = new DateTime(2026, 11, 2, 13, 30, 0, DateTimeKind.Utc), TicketId = 1, UserId = "2", IsUseful = true };
-            var comment2 = new Comment { Id = 2, Content = "Nous avons contacté le fournisseur de l'imprimante pour obtenir de l'aide. Ils nous ont demandé de vérifier les paramètres réseau.", PostedAt = new DateTime(2026, 11, 2, 14, 0, 0, DateTimeKind.Utc), TicketId = 1, UserId = "1", IsUseful = false };
-            var comment3 = new Comment { Id = 3, Content = "Le fournisseur a confirmé qu'il y a un problème avec le serveur d'impression. Ils travaillent à le résoudre.", PostedAt = new DateTime(2026, 11, 2, 14, 30, 0, DateTimeKind.Utc), TicketId = 1, UserId = "1", IsUseful = false };
+            var comment1 = new Comment { Id = 1, Content = "Nous avons redémarré l'imprimante et vérifié les câbles réseau. Le problème persiste.", PostedAt = new DateTime(2026, 11, 2, 13, 30, 0, DateTimeKind.Utc), TicketId = 1, UserId = "2", IsUseful = true, CommentTypeId = 1 };
+            var comment2 = new Comment { Id = 2, Content = "Nous avons contacté le fournisseur de l'imprimante pour obtenir de l'aide. Ils nous ont demandé de vérifier les paramètres réseau.", PostedAt = new DateTime(2026, 11, 2, 14, 0, 0, DateTimeKind.Utc), TicketId = 1, UserId = "1", IsUseful = false, CommentTypeId = 1 };
+            var comment3 = new Comment { Id = 3, Content = "Le fournisseur a confirmé qu'il y a un problème avec le serveur d'impression. Ils travaillent à le résoudre.", PostedAt = new DateTime(2026, 11, 2, 14, 30, 0, DateTimeKind.Utc), TicketId = 1, UserId = "1", IsUseful = false, CommentTypeId = 1 };
             builder.HasData(comment1, comment2, comment3);
         }
 

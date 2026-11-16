@@ -53,7 +53,7 @@ namespace MainApp.ViewModels
         #region Visibility (according to role)
 
         // ticket assigned to current user 
-        private bool IsMine => Ticket != null && Ticket.UserId == _session.UserId;
+        private bool IsMine => Ticket != null && Ticket.AssignedToId == _session.UserId;
 
         // show only current N level tickets
         private bool IsAtTicketLevel => Ticket != null && _session.UserLevel == Ticket.Level;
@@ -65,10 +65,10 @@ namespace MainApp.ViewModels
         public bool CanSave => CanEdit || CanChangeStatus;
 
         public bool CanAssign => _session.HasPermission(Permission.ASSIGN_TICKET);
-        public bool CanReturnToPool => CanAssign && Ticket?.Level >= 2 && Ticket?.UserId != null;
+        public bool CanReturnToPool => CanAssign && Ticket?.Level >= 2 && Ticket?.AssignedToId != null;
 
         // N2/N3 take ticket unassigned de n2/n3 (pool)
-        public bool CanTake => _session.HasPermission(Permission.TAKE_TICKET) && IsAtTicketLevel && Ticket?.UserId == null;
+        public bool CanTake => _session.HasPermission(Permission.TAKE_TICKET) && IsAtTicketLevel && Ticket?.AssignedToId == null;
 
         public bool CanResolve => IsMine && Ticket?.TicketStatus != TicketStatus.RESOLVED && Ticket?.TicketStatus != TicketStatus.CLOSED;
 

@@ -211,6 +211,9 @@ namespace MainApp.Migrations
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int>("CommentTypeId")
+                        .HasColumnType("int");
+
                     b.Property<string>("Content")
                         .IsRequired()
                         .HasMaxLength(4000)
@@ -231,6 +234,8 @@ namespace MainApp.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("CommentTypeId");
+
                     b.HasIndex("TicketId");
 
                     b.HasIndex("UserId");
@@ -241,6 +246,7 @@ namespace MainApp.Migrations
                         new
                         {
                             Id = 1,
+                            CommentTypeId = 1,
                             Content = "Nous avons redémarré l'imprimante et vérifié les câbles réseau. Le problème persiste.",
                             IsUseful = true,
                             PostedAt = new DateTime(2026, 11, 2, 13, 30, 0, 0, DateTimeKind.Utc),
@@ -250,6 +256,7 @@ namespace MainApp.Migrations
                         new
                         {
                             Id = 2,
+                            CommentTypeId = 1,
                             Content = "Nous avons contacté le fournisseur de l'imprimante pour obtenir de l'aide. Ils nous ont demandé de vérifier les paramètres réseau.",
                             IsUseful = false,
                             PostedAt = new DateTime(2026, 11, 2, 14, 0, 0, 0, DateTimeKind.Utc),
@@ -259,11 +266,49 @@ namespace MainApp.Migrations
                         new
                         {
                             Id = 3,
+                            CommentTypeId = 1,
                             Content = "Le fournisseur a confirmé qu'il y a un problème avec le serveur d'impression. Ils travaillent à le résoudre.",
                             IsUseful = false,
                             PostedAt = new DateTime(2026, 11, 2, 14, 30, 0, 0, DateTimeKind.Utc),
                             TicketId = 1,
                             UserId = "1"
+                        });
+                });
+
+            modelBuilder.Entity("MainApp.Models.CommentType", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Color")
+                        .IsRequired()
+                        .HasMaxLength(7)
+                        .HasColumnType("varchar(7)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("CommentTypes");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Color = "#00FF00",
+                            Name = "Action"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Color = "#666666",
+                            Name = "Note"
                         });
                 });
 
@@ -1040,17 +1085,17 @@ namespace MainApp.Migrations
                         {
                             Id = "1",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "a23220b9-596d-4624-868d-e307c328782b",
+                            ConcurrencyStamp = "2ddd1bb8-781d-472e-a2ce-b757b0e08ffa",
                             Email = "adminfixit@fix.it",
                             EmailConfirmed = true,
                             IsAdmin = true,
                             LockoutEnabled = false,
                             NormalizedEmail = "ADMINFIXIT@FIX.IT",
                             NormalizedUserName = "ADMIN",
-                            PasswordHash = "AQAAAAIAAYagAAAAEKR5M1k5QIoXUezTYI1h37xiAYJWBSP1LhGyKvbgF1I4JkcRHekJXulv570EcU52VA==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEP25Z8cuMg66QB4kKi1Lc0QNpVpAk1HQdC5NcuDXvZ5R75FvzvoNIDcGbkpZnZpdeA==",
                             PhoneNumberConfirmed = false,
                             RoleId = "1",
-                            SecurityStamp = "acf1d92e-041a-4ff8-9dac-1be77f8e53e5",
+                            SecurityStamp = "64292454-999a-4032-b49d-04ebe4f2cbaa",
                             TwoFactorEnabled = false,
                             UserName = "Admin"
                         },
@@ -1058,17 +1103,17 @@ namespace MainApp.Migrations
                         {
                             Id = "2",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "2c0bae6b-1e22-4149-944a-25a223089ee8",
+                            ConcurrencyStamp = "82ed86ab-620b-44e1-89ec-289246d0f123",
                             Email = "lucie.bergeron@fix.it",
                             EmailConfirmed = true,
                             IsAdmin = false,
                             LockoutEnabled = false,
                             NormalizedEmail = "LUCIE.BERGERON@FIX.IT",
                             NormalizedUserName = "LBERGERON",
-                            PasswordHash = "AQAAAAIAAYagAAAAEKR5M1k5QIoXUezTYI1h37xiAYJWBSP1LhGyKvbgF1I4JkcRHekJXulv570EcU52VA==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEP25Z8cuMg66QB4kKi1Lc0QNpVpAk1HQdC5NcuDXvZ5R75FvzvoNIDcGbkpZnZpdeA==",
                             PhoneNumberConfirmed = false,
                             RoleId = "2",
-                            SecurityStamp = "0fe17ea5-d9e0-43a5-97d2-bc39739aed48",
+                            SecurityStamp = "022e4fd4-757b-476c-b4bc-0e1661266d97",
                             TwoFactorEnabled = false,
                             UserName = "lbergeron"
                         },
@@ -1076,17 +1121,17 @@ namespace MainApp.Migrations
                         {
                             Id = "3",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "fcd366ee-9ede-4c8e-92d1-a147aa96f20f",
+                            ConcurrencyStamp = "d5758d4a-c881-4931-a725-855ea44a8ab0",
                             Email = "marc.carrier@fix.it",
                             EmailConfirmed = true,
                             IsAdmin = false,
                             LockoutEnabled = false,
                             NormalizedEmail = "MARC.CARRIER@FIX.IT",
                             NormalizedUserName = "MCARRIER",
-                            PasswordHash = "AQAAAAIAAYagAAAAEKR5M1k5QIoXUezTYI1h37xiAYJWBSP1LhGyKvbgF1I4JkcRHekJXulv570EcU52VA==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEP25Z8cuMg66QB4kKi1Lc0QNpVpAk1HQdC5NcuDXvZ5R75FvzvoNIDcGbkpZnZpdeA==",
                             PhoneNumberConfirmed = false,
                             RoleId = "3",
-                            SecurityStamp = "1370c3fd-dab6-48d3-a544-aee48800b3ba",
+                            SecurityStamp = "b364f492-a124-4460-9481-65d229801476",
                             TwoFactorEnabled = false,
                             UserName = "mcarrier"
                         },
@@ -1094,17 +1139,17 @@ namespace MainApp.Migrations
                         {
                             Id = "4",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "c5d5ba59-78ee-449b-ab8b-7ad9717f383c",
+                            ConcurrencyStamp = "2627fcc6-cddb-4c6a-904f-1faef0663609",
                             Email = "nadia.desjardins@fix.it",
                             EmailConfirmed = true,
                             IsAdmin = false,
                             LockoutEnabled = false,
                             NormalizedEmail = "NADIA.DESJARDINS@FIX.IT",
                             NormalizedUserName = "NDESJARDINS",
-                            PasswordHash = "AQAAAAIAAYagAAAAEKR5M1k5QIoXUezTYI1h37xiAYJWBSP1LhGyKvbgF1I4JkcRHekJXulv570EcU52VA==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEP25Z8cuMg66QB4kKi1Lc0QNpVpAk1HQdC5NcuDXvZ5R75FvzvoNIDcGbkpZnZpdeA==",
                             PhoneNumberConfirmed = false,
                             RoleId = "4",
-                            SecurityStamp = "c267e54f-2c73-42be-9cc2-554463ae86bb",
+                            SecurityStamp = "40ef06a6-8a2f-446f-aa33-6c2df9062074",
                             TwoFactorEnabled = false,
                             UserName = "ndesjardins"
                         },
@@ -1112,17 +1157,17 @@ namespace MainApp.Migrations
                         {
                             Id = "5",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "d6f68ffa-1ef2-4c2b-a7c8-1361bb0341bd",
+                            ConcurrencyStamp = "debc7512-469f-461d-a223-6075e63c6511",
                             Email = "pascal.tremblay@fix.it",
                             EmailConfirmed = true,
                             IsAdmin = false,
                             LockoutEnabled = false,
                             NormalizedEmail = "PASCAL.TREMBLAY@FIX.IT",
                             NormalizedUserName = "PTREMBLAY",
-                            PasswordHash = "AQAAAAIAAYagAAAAEKR5M1k5QIoXUezTYI1h37xiAYJWBSP1LhGyKvbgF1I4JkcRHekJXulv570EcU52VA==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEP25Z8cuMg66QB4kKi1Lc0QNpVpAk1HQdC5NcuDXvZ5R75FvzvoNIDcGbkpZnZpdeA==",
                             PhoneNumberConfirmed = false,
                             RoleId = "5",
-                            SecurityStamp = "04d81702-13ac-48d9-9ae9-6146ad2c4848",
+                            SecurityStamp = "47c67888-3881-4163-b72f-4ed9a741b8d4",
                             TwoFactorEnabled = false,
                             UserName = "ptremblay"
                         });
@@ -1262,6 +1307,12 @@ namespace MainApp.Migrations
 
             modelBuilder.Entity("MainApp.Models.Comment", b =>
                 {
+                    b.HasOne("MainApp.Models.CommentType", "CommentType")
+                        .WithMany()
+                        .HasForeignKey("CommentTypeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("MainApp.Models.Ticket", "Ticket")
                         .WithMany("Comments")
                         .HasForeignKey("TicketId")
@@ -1273,6 +1324,8 @@ namespace MainApp.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("CommentType");
 
                     b.Navigation("Ticket");
 
