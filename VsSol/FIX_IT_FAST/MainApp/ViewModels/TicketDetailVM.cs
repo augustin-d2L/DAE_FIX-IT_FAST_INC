@@ -18,11 +18,14 @@ namespace MainApp.ViewModels
         private readonly ITicketUrgencyService _ticketUrgencyService;
         private readonly IDisctrictService _districtService;
         private readonly ICommentService _commentService;
+        private readonly ICommentTypeService _commentTypeService;
 
         public IReadOnlyList<TicketUrgency> TicketUrgenciesList { get; }
         public IReadOnlyList<District> DistrictList { get; set; }
         public IReadOnlyList<TicketStatus> TicketStatusList { get; } = Enum.GetValues(typeof(TicketStatus)).Cast<TicketStatus>().ToList();
         public IReadOnlyList<Comment> CommentList { get; set; }
+        public IReadOnlyList<CommentType> CommentTypeList { get; }
+
         #endregion
 
         #region Properties
@@ -58,6 +61,20 @@ namespace MainApp.ViewModels
             set
             {
                 if (SetProperty(ref _commentText, value))
+                {
+                    (AddCommentCommand as RelaisCommande)?.RaiseCanExecuteChanged();
+                }
+            }
+        }
+
+        private CommentType _selectedCommentType;
+
+        public CommentType SelectedCommentType
+        {
+            get => _selectedCommentType; 
+            set
+            {
+                if (SetProperty(ref _selectedCommentType, value))
                 {
                     (AddCommentCommand as RelaisCommande)?.RaiseCanExecuteChanged();
                 }
@@ -103,7 +120,7 @@ namespace MainApp.ViewModels
 
         #region Constructor
 
-        public TicketDetailVM(INavigationService navigation, ITicketService ticketService, UserSession session, ITicketUrgencyService ticketUrgencyService, IDisctrictService disctrictService, ICommentService commentService)
+        public TicketDetailVM(INavigationService navigation, ITicketService ticketService, UserSession session, ITicketUrgencyService ticketUrgencyService, IDisctrictService disctrictService, ICommentService commentService, ICommentTypeService commentTypeService)
             : base(navigation)
         {
             _ticketService = ticketService;
@@ -111,9 +128,11 @@ namespace MainApp.ViewModels
             _ticketUrgencyService = ticketUrgencyService;
             _districtService = disctrictService;
             _commentService = commentService;
+            _commentTypeService = commentTypeService;
 
             TicketUrgenciesList = _ticketUrgencyService.GetAllTicketUrgencies();
             DistrictList = _districtService.GetAllDistricts();
+            CommentTypeList = _commentTypeService.GetAllCommentTypes();
 
             GoToBackCommand = new RelaisCommande(() => _navigation.NavigateTo(_session.HomePage));
             AddCommentCommand = new RelaisCommande(AddComment, CanAddComment);
@@ -123,10 +142,10 @@ namespace MainApp.ViewModels
 
         #region AddCommment
 
-        private bool CanAddComment() => !String.IsNullOrWhiteSpace(CommentText);
+        private bool CanAddComment() => !String.IsNullOrWhiteSpace(CommentText) && SelectedCommentType != null;
         private async void AddComment()
         {
-            await _commentService.AddCommentAsync(new Comment(CommentText, Ticket.Id, _session.CurrentUser.Id));
+            await _commentService.AddCommentAsync(new Comment(CommentText, Ticket.Id, _session.CurrentUser.Id, SelectedCommentType.Id));
             CommentText = String.Empty;
             CommentList = _commentService.GetAllCommentsByTicketId(Ticket.Id);
             OnPropertyChanged(nameof(CommentList));
@@ -147,17 +166,15 @@ namespace MainApp.ViewModels
                 return;
             }
 
-            SelectedUrgency = TicketUrgenciesList.FirstOrDefault(u => u.Id == Ticket.TicketUrgencyId);
-            // DistrictId peut être null (not escalated yet)
-            SelectedDistrict = DistrictList.FirstOrDefault(d => d.Id == Ticket.DistrictId);
-
-            RefreshVisibility();
-        }
-
             CommentList = _commentService.GetAllCommentsByTicketId(Ticket.Id);
 
             SelectedUrgency = TicketUrgenciesList.FirstOrDefault(u => u.Id == Ticket.TicketUrgency.Id);
             SelectedDistrict = DistrictList.FirstOrDefault(d => d.Id == Ticket.District.Id);
+
+            RefreshVisibility();
+        }
+
+            
         private void RefreshVisibility()
         {
             foreach (var name in new[] { nameof(CanEdit), nameof(CanChangeUrgency), nameof(CanChangeStatus), nameof(CanSave),

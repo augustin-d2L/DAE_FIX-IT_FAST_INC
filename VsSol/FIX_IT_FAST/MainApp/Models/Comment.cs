@@ -18,21 +18,22 @@ namespace MainApp.Models
 
         public bool IsUseful { get; set; } = false;
 
+        public int CommentTypeId { get; set; }
+        public CommentType CommentType { get; set; }
+
         public Comment()
         {
         }
 
-        public Comment(string content, int ticketId, string userId)
+        public Comment(string content, int ticketId, string userId, int commentTypeId)
         {
             Content = content;
             TicketId = ticketId;
             UserId = userId;
+            CommentTypeId = commentTypeId;
 
             PostedAt = DateTime.Now;
             IsUseful = false;
         }
-
-        public int CommentTypeId { get; set; }
-        public CommentType CommentType { get; set; }
     }
 }
