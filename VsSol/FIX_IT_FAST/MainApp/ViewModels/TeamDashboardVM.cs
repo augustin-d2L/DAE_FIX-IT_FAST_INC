@@ -97,7 +97,7 @@ namespace MainApp.ViewModels
             FilteredTickets = new ObservableCollection<Ticket>(_allTickets);
 
             CountTotal = _allTickets.Count;
-            CountUnassigned = _allTickets.Count(t => t.UserId == null);
+            CountUnassigned = _allTickets.Count(t => t.AssignedTo == null);
             CountInProgress = _allTickets.Count(t => t.TicketStatus.Equals(TicketStatus.IN_PROGRESS));
             CountLate = 0; // todo correspond à quoi ?
 
