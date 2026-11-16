@@ -334,13 +334,15 @@
                                 DisplayMemberPath="Name"
                                 ItemsSource="{Binding TicketUrgenciesList}"
                                 SelectedItem="{Binding SelectedUrgency}"
-                                Style="{StaticResource In.Combo}" />
+                                Style="{StaticResource In.Combo}"
+                                Visibility="{Binding CanChangeUrgency, Converter={StaticResource BoolToVis}}" />
 
                             <Button
                                 Margin="0,0,0,8"
                                 Command="{Binding SaveCommand}"
                                 Content="{DynamicResource Str.Common.Save}"
-                                Style="{StaticResource Btn.Primary}" />
+                                Style="{StaticResource Btn.Primary}"
+                                Visibility="{Binding CanSave, Converter={StaticResource BoolToVis}}" />
 
                             <!--  tech: take (N2 pool) / resolve  -->
                             <Button
@@ -366,14 +368,6 @@
                                     ItemsSource="{Binding DistrictList}"
                                     SelectedItem="{Binding SelectedDistrict}"
                                     Style="{StaticResource In.Combo}" />
-                                <ComboBox
-                                    materialDesign:HintAssist.HelperText="{DynamicResource Str.Detail.EscalateTechnicianHelp}"
-                                    materialDesign:HintAssist.Hint="{DynamicResource Str.Detail.EscalateTechnician}"
-                                    DisplayMemberPath="UserName"
-                                    ItemsSource="{Binding EscalationTechnicians}"
-                                    SelectedItem="{Binding SelectedEscalationTechnician}"
-                                    Style="{StaticResource In.Combo}"
-                                    Visibility="{Binding CanEscalateToTechnician, Converter={StaticResource BoolToVis}}" />
                                 <Button Command="{Binding EscalateCommand}" Style="{StaticResource Btn.Secondary}">
                                     <StackPanel Orientation="Horizontal">
                                         <materialDesign:PackIcon

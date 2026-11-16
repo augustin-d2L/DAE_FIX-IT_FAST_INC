@@ -19,6 +19,9 @@ namespace MainApp.ViewModels
 
         public bool CanTakeTicket => _session.HasPermission(Permission.TAKE_TICKET);
 
+        // pool = n2 or n3 TODO: Config const
+        public bool HasPool => CanTakeTicket && _session.UserLevel >= 2;
+
         public ObservableCollection<Ticket> MyTickets { get; }
 
         private Ticket? _selectedTicket;
