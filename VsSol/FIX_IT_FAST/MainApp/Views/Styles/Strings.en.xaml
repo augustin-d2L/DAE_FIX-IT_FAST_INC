@@ -61,7 +61,7 @@
     <sys:String x:Key="Str.Detail.Escalate">Escalate</sys:String>
     <sys:String x:Key="Str.Detail.AssignTo">Assign to</sys:String>
     <sys:String x:Key="Str.Detail.Assign">Assign</sys:String>
-    <sys:String x:Key="Str.Detail.Take">Take this ticket</sys:String>
+    <sys:String x:Key="Str.Detail.Take">Take</sys:String>
     <sys:String x:Key="Str.Detail.Resolve">Mark as resolved</sys:String>
     <!--  Workspace  -->
     <sys:String x:Key="Str.Workspace.Title">My tickets</sys:String>

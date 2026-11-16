@@ -4,6 +4,9 @@ using MainApp.ViewModels;
 using System.ComponentModel;
 using System.Text;
 using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Media;
 
 namespace MainApp.Views
 {
@@ -13,6 +16,7 @@ namespace MainApp.Views
         {
             InitializeComponent();
             DataContext = new MainVM(navigationService, userSession);
+            PreviewMouseLeftButtonDown += Window_PreviewMouseLeftButtonDown;
         }
 
         private void Window_Closing(
@@ -25,6 +29,33 @@ namespace MainApp.Views
 
                 if (!canClose)
                     e.Cancel = true;
+            }
+        }
+
+        private void Window_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            Button? button = null;
+            var element = e.OriginalSource as DependencyObject;
+
+            while (element != null)
+            {
+                if (element is Button b)
+                {
+                    button = b;
+                }
+
+                if (element is DataGridRow && button != null)
+                {
+                    e.Handled = true;
+                    if (button.Command?.CanExecute(button.CommandParameter) == true)
+                    {
+                        button.Command.Execute(button.CommandParameter);
+                    }
+                      
+                    return;
+                }
+
+                element = element is Visual ? VisualTreeHelper.GetParent(element) : null;
             }
         }
     }

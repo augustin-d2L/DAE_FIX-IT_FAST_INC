@@ -17,5 +17,8 @@ namespace MainApp.Models
         public User User { get; set; }
 
         public bool IsUseful { get; set; } = false;
+
+        public int CommentTypeId { get; set; }
+        public CommentType CommentType { get; set; }
     }
 }
