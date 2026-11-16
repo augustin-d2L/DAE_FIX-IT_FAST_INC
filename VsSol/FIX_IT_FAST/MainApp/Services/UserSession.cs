@@ -14,6 +14,8 @@ namespace MainApp.Services
 
         public string? UserName => CurrentUser?.UserName;
 
+        public ICollection<string> UserDistricts => CurrentUser?.Districts?.Select(d => d.Name).ToList() ?? [];
+
         public string? Email => CurrentUser?.Email;
 
         public bool IsAdmin => CurrentUser?.IsAdmin ?? false;
@@ -54,9 +56,10 @@ namespace MainApp.Services
             if (CurrentUser.HasPermission(Permission.ALL))
             {
                 return Pages.Employees;
-            } else if (CurrentUser.HasPermission(Permission.ASSIGN_TICKET))
+            }
+            else if (CurrentUser.HasPermission(Permission.ASSIGN_TICKET))
             {
-                return Pages.Dashboard;
+                return Pages.TeamDashboard;
             }
             return Pages.Workspace;
         }

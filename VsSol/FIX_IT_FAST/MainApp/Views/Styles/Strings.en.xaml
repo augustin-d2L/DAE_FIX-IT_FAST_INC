@@ -61,7 +61,7 @@
     <sys:String x:Key="Str.Detail.Escalate">Escalate</sys:String>
     <sys:String x:Key="Str.Detail.AssignTo">Assign to</sys:String>
     <sys:String x:Key="Str.Detail.Assign">Assign</sys:String>
-    <sys:String x:Key="Str.Detail.Take">Take this ticket</sys:String>
+    <sys:String x:Key="Str.Detail.Take">Take</sys:String>
     <sys:String x:Key="Str.Detail.Resolve">Mark as resolved</sys:String>
     <!--  Workspace  -->
     <sys:String x:Key="Str.Workspace.Title">My tickets</sys:String>
@@ -94,6 +94,7 @@
     <sys:String x:Key="Str.Account.TeamLevel">Managed level (team lead)</sys:String>
     <sys:String x:Key="Str.Account.TeamLevelHelp">A team lead manages one level</sys:String>
     <sys:String x:Key="Str.Account.Districts">Departments</sys:String>
+    <sys:String x:Key="Str.Account.PreferredDistrict">Preferred department</sys:String>
     <sys:String x:Key="Str.Account.Save">Create account</sys:String>
     <!--  Clients  -->
     <sys:String x:Key="Str.Clients.Title">Clients and companies</sys:String>
@@ -127,8 +128,6 @@
     <sys:String x:Key="Str.Workspace.NewTicket">New ticket</sys:String>
     <!--  Detail  -->
     <sys:String x:Key="Str.Detail.EscalateTitle">Escalation</sys:String>
-    <sys:String x:Key="Str.Detail.EscalateTechnician">N3 technician (optional)</sys:String>
-    <sys:String x:Key="Str.Detail.EscalateTechnicianHelp">Empty: the ticket goes to the selected department</sys:String>
     <sys:String x:Key="Str.Detail.SendBack">Send back to previous level</sys:String>
     <sys:String x:Key="Str.Detail.AssignTitle">Assignment</sys:String>
     <sys:String x:Key="Str.Detail.ReturnToPool">Return to pool</sys:String>

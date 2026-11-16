@@ -67,6 +67,33 @@ namespace MainApp.ViewModels
 
         #endregion
 
+        #region Visibility (according to role)
+
+        // ticket assigned to current user 
+        private bool IsMine => Ticket != null && Ticket.AssignedToId == _session.UserId;
+
+        // show only current N level tickets
+        private bool IsAtTicketLevel => Ticket != null && _session.UserLevel == Ticket.Level;
+
+        // lead + admin: edit, urgency, assign, back to pool
+        public bool CanEdit => _session.HasPermission(Permission.EDIT_TICKET);
+        public bool CanChangeUrgency => CanEdit;
+        public bool CanChangeStatus => CanEdit || IsMine;
+        public bool CanSave => CanEdit || CanChangeStatus;
+
+        public bool CanAssign => _session.HasPermission(Permission.ASSIGN_TICKET);
+        public bool CanReturnToPool => CanAssign && Ticket?.Level >= 2 && Ticket?.AssignedToId != null;
+
+        // N2/N3 take ticket unassigned de n2/n3 (pool)
+        public bool CanTake => _session.HasPermission(Permission.TAKE_TICKET) && IsAtTicketLevel && Ticket?.AssignedToId == null;
+
+        public bool CanResolve => IsMine && Ticket?.TicketStatus != TicketStatus.RESOLVED && Ticket?.TicketStatus != TicketStatus.CLOSED;
+
+        public bool CanEscalate => Ticket?.Level < 3 && (IsMine || _session.HasPermission(Permission.ESCALATE_TICKET));
+        public bool CanSendBack => Ticket?.Level > 1 && (IsMine || _session.HasPermission(Permission.ESCALATE_TICKET));
+
+        #endregion
+
         #region Commands
 
         public ICommand GoToBackCommand { get; }
@@ -117,12 +144,26 @@ namespace MainApp.ViewModels
             {
                 MessageBox.Show($"Ticket #{ticketId} not found.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 _navigation.NavigateTo(_session.HomePage);
+                return;
             }
+
+            SelectedUrgency = TicketUrgenciesList.FirstOrDefault(u => u.Id == Ticket.TicketUrgencyId);
+            // DistrictId peut être null (not escalated yet)
+            SelectedDistrict = DistrictList.FirstOrDefault(d => d.Id == Ticket.DistrictId);
+
+            RefreshVisibility();
+        }
 
             CommentList = _commentService.GetAllCommentsByTicketId(Ticket.Id);
 
             SelectedUrgency = TicketUrgenciesList.FirstOrDefault(u => u.Id == Ticket.TicketUrgency.Id);
             SelectedDistrict = DistrictList.FirstOrDefault(d => d.Id == Ticket.District.Id);
+        private void RefreshVisibility()
+        {
+            foreach (var name in new[] { nameof(CanEdit), nameof(CanChangeUrgency), nameof(CanChangeStatus), nameof(CanSave),
+                                         nameof(CanAssign), nameof(CanReturnToPool), nameof(CanTake), nameof(CanResolve),
+                                         nameof(CanEscalate), nameof(CanSendBack) })
+                OnPropertyChanged(name);
         }
 
         #endregion

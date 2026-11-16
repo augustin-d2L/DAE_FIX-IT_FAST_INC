@@ -80,7 +80,7 @@
                             <TextBlock
                                 Margin="4,0,0,0"
                                 Style="{StaticResource Text.Muted}"
-                                Text="{Binding Ticket.User.UserName, FallbackValue='—', TargetNullValue='—'}" />
+                                Text="{Binding Ticket.AssignedTo.UserName, FallbackValue='—', TargetNullValue='—'}" />
                         </StackPanel>
                     </StackPanel>
 
@@ -171,7 +171,7 @@
                                                     Header="{DynamicResource Str.Detail.ActionDate}" />
                                                 <DataGridTextColumn
                                                     Width="120"
-                                                    Binding="{Binding User.UserName}"
+                                                    Binding="{Binding AssignedTo.UserName}"
                                                     Header="{DynamicResource Str.Detail.ActionBy}" />
                                                 <DataGridTemplateColumn Width="90" Header="{DynamicResource Str.Detail.ActionType}">
                                                     <DataGridTemplateColumn.CellTemplate>
@@ -335,13 +335,15 @@
                                 DisplayMemberPath="Name"
                                 ItemsSource="{Binding TicketUrgenciesList}"
                                 SelectedItem="{Binding SelectedUrgency}"
-                                Style="{StaticResource In.Combo}" />
+                                Style="{StaticResource In.Combo}"
+                                Visibility="{Binding CanChangeUrgency, Converter={StaticResource BoolToVis}}" />
 
                             <Button
                                 Margin="0,0,0,8"
                                 Command="{Binding SaveCommand}"
                                 Content="{DynamicResource Str.Common.Save}"
-                                Style="{StaticResource Btn.Primary}" />
+                                Style="{StaticResource Btn.Primary}"
+                                Visibility="{Binding CanSave, Converter={StaticResource BoolToVis}}" />
 
                             <!--  tech: take (N2 pool) / resolve  -->
                             <Button
@@ -367,14 +369,6 @@
                                     ItemsSource="{Binding DistrictList}"
                                     SelectedItem="{Binding SelectedDistrict}"
                                     Style="{StaticResource In.Combo}" />
-                                <ComboBox
-                                    materialDesign:HintAssist.HelperText="{DynamicResource Str.Detail.EscalateTechnicianHelp}"
-                                    materialDesign:HintAssist.Hint="{DynamicResource Str.Detail.EscalateTechnician}"
-                                    DisplayMemberPath="UserName"
-                                    ItemsSource="{Binding EscalationTechnicians}"
-                                    SelectedItem="{Binding SelectedEscalationTechnician}"
-                                    Style="{StaticResource In.Combo}"
-                                    Visibility="{Binding CanEscalateToTechnician, Converter={StaticResource BoolToVis}}" />
                                 <Button Command="{Binding EscalateCommand}" Style="{StaticResource Btn.Secondary}">
                                     <StackPanel Orientation="Horizontal">
                                         <materialDesign:PackIcon
