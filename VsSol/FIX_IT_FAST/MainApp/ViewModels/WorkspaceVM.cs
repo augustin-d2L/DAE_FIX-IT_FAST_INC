@@ -23,18 +23,19 @@ namespace MainApp.ViewModels
         public bool CanTakeTicket => _session.HasPermission(Permission.TAKE_TICKET);
 
         public ObservableCollection<Ticket> MyTickets { get; } = new();
-        // pool = n2 or n3 TODO: Config const
-        public bool HasPool => CanTakeTicket && _session.UserLevel >= 2;
-
-        public ObservableCollection<Ticket> MyTickets { get; }
-
         public ObservableCollection<Ticket> PoolTickets { get; } = new();
 
         private Ticket? _selectedTicket;
         public Ticket? SelectedTicket
         {
             get => _selectedTicket;
-            set => SetProperty(ref _selectedTicket, value);
+            set
+            {
+                if (SetProperty(ref _selectedTicket, value) && value != null)
+                {
+                    _navigation.NavigateTo(Pages.TicketDetail, value.Id);
+                }
+            }
         }
 
         #region Commands
@@ -57,6 +58,14 @@ namespace MainApp.ViewModels
 
             CreateTicketCommand = new RelaisCommande(GoToCreateTicket, () => CanCreateTicket);
             LogoutCommand = new RelaisCommande(Logout);
+            TakeTicketCommand = new RelaisCommande(t => TakeTicket(t as Ticket), t => t is Ticket && CanTakeTicket);
+            OpenTicketCommand = new RelaisCommande((p) => {
+                if (p is Ticket t)
+                {
+                    _navigation.NavigateTo(Pages.TicketDetail, t.Id);
+                }
+            },
+            (t) => t is Ticket);
 
             if (string.IsNullOrEmpty(_session.UserId))
             {
@@ -68,15 +77,14 @@ namespace MainApp.ViewModels
                 _navigation.NavigateTo(_session.HomePage);
                 return;
             }
-            TakeTicketCommand = new RelaisCommande(t => TakeTicket((Ticket)t), t => t is Ticket && CanTakeTicket);
-            OpenTicketCommand = new RelaisCommande((p) => { 
-                if (p is Ticket t) { 
-                    _navigation.NavigateTo(Pages.TicketDetail, t.Id); 
-                } 
-            },
-            (t) => t is Ticket);
+            
+            
             MyTickets = new ObservableCollection<Ticket>(ticketService.GetUserTickets(_session.UserId));
-            PoolTickets = GetPoolTickets();
+            if(CanTakeTicket)
+            {
+                PoolTickets = GetPoolTickets();
+            }
+            
         }
 
         private void GoToCreateTicket() => _navigation.NavigateTo(Pages.CreateTicket);
