@@ -259,7 +259,8 @@
                                                 Margin="0"
                                                 materialDesign:HintAssist.Hint="{DynamicResource Str.Detail.NewActionHint}"
                                                 Style="{StaticResource In.Text}"
-                                                Text="{Binding CommentText, UpdateSourceTrigger=PropertyChanged}" />
+                                                Text="{Binding CommentText, UpdateSourceTrigger=PropertyChanged}"
+                                                MaxLength="250"/>
                                             <Button
                                                 Grid.Column="4"
                                                 VerticalAlignment="Center"
