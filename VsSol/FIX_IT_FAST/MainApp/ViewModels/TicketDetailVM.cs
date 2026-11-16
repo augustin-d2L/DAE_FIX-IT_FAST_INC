@@ -96,7 +96,7 @@ namespace MainApp.ViewModels
 
         #region AddCommment
 
-        private bool CanAddComment() => CommentText != null;
+        private bool CanAddComment() => !String.IsNullOrWhiteSpace(CommentText);
         private async void AddComment()
         {
             await _commentService.AddCommentAsync(new Comment(CommentText, Ticket.Id, _session.CurrentUser.Id));
