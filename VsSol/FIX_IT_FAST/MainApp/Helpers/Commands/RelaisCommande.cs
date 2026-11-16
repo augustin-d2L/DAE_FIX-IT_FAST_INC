@@ -11,12 +11,22 @@ namespace MainApp.Helpers.Commands
     {
 
         // Délégués pour l'exécution de la commande et la vérification de l'état exécutable
-        private readonly Action _commande;
+        private readonly Action<object?> _commande;
 
         // Délégué pour vérifier si la commande peut être exécutée
-        private readonly Func<bool>? _executable;
+        private readonly Func<object?, bool>? _executable;
 
         public RelaisCommande(Action commande, Func<bool>? executable = null)
+        {
+            _commande = _ => commande();
+
+            if (executable != null)
+            {
+                _executable = _ => executable();
+            }
+        }
+
+        public RelaisCommande(Action<object?> commande, Func<object?, bool>? executable = null)
         {
             _commande = commande;
             _executable = executable;
@@ -28,10 +38,10 @@ namespace MainApp.Helpers.Commands
         public event EventHandler? CanExecuteChanged;
 
         // Méthode pour vérifier si la commande peut être exécutée
-        public bool CanExecute(object? parameter) => _executable == null || _executable();
+        public bool CanExecute(object? parameter) => _executable == null || _executable(parameter);
 
         // Méthode pour exécuter la commande
-        public void Execute(object? parameter) => _commande();
+        public void Execute(object? parameter) => _commande(parameter);
 
 
         public void RaiseCanExecuteChanged() =>

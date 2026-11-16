@@ -10,6 +10,7 @@ namespace MainApp.Services.navigation
         public const string Dashboard = "dashboard";
         public const string CreateTicket = "create-ticket";
         public const string TicketDetail = "ticket-detail";
+        public const string TicketOnlyViewDetail = "ticket-view-detail";
         public const string CreateAccount = "create-account";
 
         //unimplemented yet mais ready

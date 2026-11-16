@@ -1,5 +1,6 @@
 ﻿using MainApp.Data.Context;
 using MainApp.Models;
+using MainApp.Models.Enums;
 using Microsoft.EntityFrameworkCore;
 
 namespace MainApp.Services
@@ -11,8 +12,9 @@ namespace MainApp.Services
                  .Include(t => t.Client)
                  .Include(t => t.TicketUrgency)
                  .Include(t => t.District)
-                 .Include(t => t.User)
-                 .OrderBy(t => t.User == null ? 0 : 1)
+                 .Include(t => t.CreatedBy)
+                 .Include(t => t.AssignedTo)
+                 .OrderBy(t => t.AssignedTo == null ? 0 : 1)
                  .ThenBy(t => t.TicketUrgency)
                  .ThenBy(t => t.CreatedAt)
                  .ToList();
@@ -22,8 +24,9 @@ namespace MainApp.Services
                  .Include(t => t.Client)
                  .Include(t => t.TicketUrgency)
                  .Include(t => t.District)
-                 .Include(t => t.User)
-                 .OrderBy(t => t.User == null ? 0 : 1)
+                 .Include(t => t.CreatedBy)
+                 .Include(t => t.AssignedTo)
+                 .OrderBy(t => t.AssignedTo == null ? 0 : 1)
                  .ThenBy(t => t.TicketUrgency)
                  .ThenBy(t => t.CreatedAt)
                  .ToList();
@@ -34,32 +37,43 @@ namespace MainApp.Services
         /// <param name="level">Niveau de l'équipe</param>
         /// <param name="districts">Départements des tickets</param>
         /// <returns></returns>
-        public IReadOnlyList<Ticket> GetPoolTickets(int level, IEnumerable<string> districts) =>
-             context.Tickets.Where(t => t.Level == level && t.UserId == null && t.TicketStatus != Models.Enums.TicketStatus.CLOSED && t.TicketStatus != Models.Enums.TicketStatus.RESOLVED && districts.Contains(t.District.Name))
-                 .Include(t => t.Client)
-                 .Include(t => t.TicketUrgency)
-                 .Include(t => t.District)
-                 .Include(t => t.User)
-                 .OrderBy(t => t.User == null ? 0 : 1)
-                 .ThenBy(t => t.TicketUrgency)
-                 .ThenBy(t => t.CreatedAt)
-                 .ToList();
+        public IReadOnlyList<Ticket> GetPoolTickets(int level, IEnumerable<string> districts)
+        {
+            var districtNames = districts.ToList();
+
+            return context.Tickets
+                .Where(t => t.Level == level
+                         && t.AssignedToId == null
+                         && t.TicketStatus != TicketStatus.CLOSED
+                         && t.TicketStatus != TicketStatus.RESOLVED
+                          //&& (t.District == null || districtNames.Contains(t.District.Name)) // todo on filtre par distric ???
+                          )
+                .Include(t => t.Client)
+                .Include(t => t.TicketUrgency)
+                .Include(t => t.District)
+                .Include(t => t.CreatedBy)
+                .OrderBy(t => t.TicketUrgencyId)
+                .ThenBy(t => t.CreatedAt)
+                .ToList();
+        }
 
         public Ticket? GetTicketById(int id) =>
              context.Tickets
                  .Include(t => t.Client)
                  .Include(t => t.TicketUrgency)
                  .Include(t => t.District)
-                 .Include(t => t.User)
+                 .Include(t => t.AssignedTo)
+                 .Include(t => t.CreatedBy)
                  .FirstOrDefault(t => t.Id == id);
 
         public IReadOnlyList<Ticket> GetUserTickets(string userId) =>
                 context.Tickets
-                    .Where(t => t.UserId == userId && t.TicketStatus != Models.Enums.TicketStatus.CLOSED)
+                    .Where(t => t.AssignedToId == userId && t.TicketStatus != Models.Enums.TicketStatus.CLOSED)
                     .Include(t => t.Client)
                     .Include(t => t.TicketUrgency)
                     .Include(t => t.District)
-                    .Include(t => t.User)
+                    .Include(t => t.AssignedTo)
+                    .Include(t => t.CreatedBy)
                     .OrderBy(t => t.TicketUrgency)
                     .ThenBy(t => t.CreatedAt)
                     .ToList();
@@ -69,6 +83,34 @@ namespace MainApp.Services
             context.Tickets.Add(ticket);
             await context.SaveChangesAsync(); // todo try catch
             return ticket.Id;
+        }
+
+        public async Task<bool> AssignTicket(int id, string userId)
+        {
+            await using var transaction = await context.Database.BeginTransactionAsync();
+
+            try
+            {
+                var ticket = await context.Tickets.FirstOrDefaultAsync(t => t.Id == id);
+                if (ticket == null || ticket.AssignedToId != null)
+                {
+                    return false;
+                }
+
+                ticket.AssignedToId = userId;
+                ticket.UpdatedAt = DateTime.UtcNow;
+                ticket.TicketStatus = TicketStatus.IN_PROGRESS;
+
+                await context.SaveChangesAsync();
+                await transaction.CommitAsync();
+
+                return true;
+            } catch (Exception)
+            {
+                await transaction.RollbackAsync();
+                return false;
+            }
+          
         }
     }
 }

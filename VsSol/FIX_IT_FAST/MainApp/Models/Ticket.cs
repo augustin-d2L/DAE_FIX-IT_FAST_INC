@@ -23,13 +23,15 @@ namespace MainApp.Models
         public int TicketUrgencyId { get; set; }
         public TicketUrgency TicketUrgency { get; set; }
 
-        public int? DistrictId { get; set; }
-        public District? District { get; set; }
+        public int DistrictId { get; set; }
+        public District District { get; set; }
 
-        public string? UserId { get; set; }
-        public User? User { get; set; }
+        public string? AssignedToId { get; set; }
+        public User? AssignedTo { get; set; }
 
         public IEnumerable<Comment> Comments { get; set; } = new List<Comment>();
 
+        public string? CreatedById { get; set; }
+        public User? CreatedBy { get; set; }
     }
 }
