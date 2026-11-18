@@ -22,6 +22,8 @@ namespace MainApp.ViewModels
 
         public bool CanTakeTicket => _session.HasPermission(Permission.TAKE_TICKET);
 
+        public bool CanAssignTicket => _session.HasPermission(Permission.ASSIGN_TICKET);
+
         public ObservableCollection<Ticket> MyTickets { get; } = new();
         public ObservableCollection<Ticket> PoolTickets { get; } = new();
 

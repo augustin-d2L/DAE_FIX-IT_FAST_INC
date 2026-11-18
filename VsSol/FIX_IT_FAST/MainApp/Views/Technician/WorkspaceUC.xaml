@@ -155,6 +155,7 @@
                                 Width="280"
                                 HorizontalAlignment="Left"
                                 materialDesign:HintAssist.Hint="{DynamicResource Str.Ticket.District}"
+                                Visibility="{Binding CanAssignTicket, Converter={StaticResource BoolToVis}}"
                                 DisplayMemberPath="Name"
                                 ItemsSource="{Binding PoolDistricts}"
                                 SelectedItem="{Binding SelectedPoolDistrict}"
