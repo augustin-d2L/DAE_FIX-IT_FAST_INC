@@ -176,28 +176,14 @@
                                                 <DataGridTemplateColumn Width="90" Header="{DynamicResource Str.Detail.ActionType}">
                                                     <DataGridTemplateColumn.CellTemplate>
                                                         <DataTemplate>
-                                                            <Border>
-                                                                <Border.Style>
-                                                                    <Style BasedOn="{StaticResource Tag.Status}" TargetType="Border">
-                                                                        <Style.Triggers>
-                                                                            <DataTrigger Binding="{Binding IsNote}" Value="True">
-                                                                                <Setter Property="Background" Value="{StaticResource App.Brush.Tag.Neutral.Bg}" />
-                                                                                <Setter Property="TextElement.Foreground" Value="{StaticResource App.Brush.Tag.Neutral.Fg}" />
-                                                                            </DataTrigger>
-                                                                        </Style.Triggers>
-                                                                    </Style>
-                                                                </Border.Style>
-                                                                <TextBlock>
-                                                                    <TextBlock.Style>
-                                                                        <Style BasedOn="{StaticResource Tag.Text}" TargetType="TextBlock">
-                                                                            <Setter Property="Text" Value="{DynamicResource Str.Detail.TypeAction}" />
-                                                                            <Style.Triggers>
-                                                                                <DataTrigger Binding="{Binding IsNote}" Value="True">
-                                                                                    <Setter Property="Text" Value="{DynamicResource Str.Detail.TypeNote}" />
-                                                                                </DataTrigger>
-                                                                            </Style.Triggers>
-                                                                        </Style>
-                                                                    </TextBlock.Style>
+                                                            <Border Style="{StaticResource Tag.Status}">
+                                                                <Border.Background>
+                                                                    <SolidColorBrush Color="{Binding CommentType.Color}" Opacity="0.15" />
+                                                                </Border.Background>
+                                                                <TextBlock Style="{StaticResource Tag.Text}" Text="{Binding CommentType.Name}">
+                                                                    <TextBlock.Foreground>
+                                                                        <SolidColorBrush Color="Black" />
+                                                                    </TextBlock.Foreground>
                                                                 </TextBlock>
                                                             </Border>
                                                         </DataTemplate>
