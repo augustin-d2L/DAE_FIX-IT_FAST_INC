@@ -11,6 +11,8 @@ namespace MainApp.Data.Context
     {
         public DbSet<Ticket> Tickets { get; set; }
 
+        public DbSet<TicketReferee> TicketReferees { get; set; }
+
         public DbSet<CommentType> CommentTypes { get; set; }
 
         public DbSet<TicketUrgency> TicketUrgencies { get; set; }
@@ -101,6 +103,33 @@ namespace MainApp.Data.Context
                  .HasForeignKey(t => t.DistrictId).IsRequired().OnDelete(DeleteBehavior.Restrict);
 
                 e.HasIndex(t => new { t.DistrictId, t.Level });
+
+                // relation 1 for 1 with TicketReferee. Foreign key is TicketReferee.TicketId
+                // *pas de Referee si pas de ticket
+                // Deleting ticket cascade ticketreferee.
+                e.HasOne(t => t.TicketReferee)
+                 .WithOne(tr => tr.Ticket)
+                 .HasForeignKey<TicketReferee>(tr => tr.TicketId)
+                 .IsRequired()
+                 .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            modelBuilder.Entity<TicketReferee>(e =>
+            {
+                e.HasOne(tr => tr.LevelOneUser).WithMany()
+                 .HasForeignKey(tr => tr.LevelOneUserId)
+                 .IsRequired()
+                 .OnDelete(DeleteBehavior.Restrict);
+
+                e.HasOne(tr => tr.LevelTwoUser).WithMany()
+                 .HasForeignKey(tr => tr.LevelTwoUserId)
+                 .IsRequired(false)
+                 .OnDelete(DeleteBehavior.Restrict);
+
+                e.HasOne(tr => tr.LevelThreeUser).WithMany()
+                 .HasForeignKey(tr => tr.LevelThreeUserId)
+                 .IsRequired(false)
+                 .OnDelete(DeleteBehavior.Restrict);
             });
 
 
