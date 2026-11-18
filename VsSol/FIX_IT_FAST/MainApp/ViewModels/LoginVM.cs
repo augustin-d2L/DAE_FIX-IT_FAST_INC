@@ -178,10 +178,10 @@ namespace MainApp.ViewModels
 
                 _navigation.NavigateTo(_session.HomePage);
             }
-            catch (Exception)
+            catch (Exception ex)
             {
                 ErrorMessage =
-                    "An error occurred while signing in.";
+                    "An error occurred while signing in." + ex.Message;
             }
             finally
             {
