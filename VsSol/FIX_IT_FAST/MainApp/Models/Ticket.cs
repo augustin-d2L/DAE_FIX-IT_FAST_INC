@@ -33,5 +33,8 @@ namespace MainApp.Models
 
         public string? CreatedById { get; set; }
         public User? CreatedBy { get; set; }
+
+        public int? TicketRefereeId { get; set; }
+        public TicketReferee? TicketReferee { get; set; }
     }
 }
