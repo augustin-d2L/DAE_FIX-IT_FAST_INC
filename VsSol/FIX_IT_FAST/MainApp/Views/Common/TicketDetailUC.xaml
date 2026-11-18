@@ -210,7 +210,7 @@
                                                                 <CheckBox.Style>
                                                                     <Style BasedOn="{StaticResource {x:Type CheckBox}}" TargetType="CheckBox">
                                                                         <Style.Triggers>
-                                                                            <DataTrigger Binding="{Binding IsNote}" Value="True">
+                                                                            <DataTrigger Binding="{Binding CommentType.Id}" Value="2">
                                                                                 <Setter Property="Visibility" Value="Collapsed" />
                                                                             </DataTrigger>
                                                                         </Style.Triggers>
