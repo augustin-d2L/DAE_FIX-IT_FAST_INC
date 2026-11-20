@@ -197,11 +197,11 @@ namespace MainApp.Data.Context
             var agent1 = new User()
             {
                 Id = "2",
-                Email = "lucie.bergeron@fix.it",
+                Email = "1@fix.it",
                 EmailConfirmed = true,
-                UserName = "lbergeron",
-                NormalizedUserName = "lbergeron".ToUpper(),
-                NormalizedEmail = "lucie.bergeron@fix.it".ToUpper(),
+                UserName = "1",
+                NormalizedUserName = "1".ToUpper(),
+                NormalizedEmail = "1@fix.it".ToUpper(),
                 IsAdmin = false,
                 RoleId = "2"
 
@@ -209,11 +209,11 @@ namespace MainApp.Data.Context
             var agent2 = new User()
             {
                 Id = "3",
-                Email = "marc.carrier@fix.it",
+                Email = "2@fix.it",
                 EmailConfirmed = true,
-                UserName = "mcarrier",
-                NormalizedUserName = "mcarrier".ToUpper(),
-                NormalizedEmail = "marc.carrier@fix.it".ToUpper(),
+                UserName = "2",
+                NormalizedUserName = "2".ToUpper(),
+                NormalizedEmail = "2@fix.it".ToUpper(),
                 IsAdmin = false,
                 RoleId = "3"
 
@@ -222,11 +222,11 @@ namespace MainApp.Data.Context
             var agent3 = new User()
             {
                 Id = "4",
-                Email = "nadia.desjardins@fix.it",
+                Email = "3@fix.it",
                 EmailConfirmed = true,
-                UserName = "ndesjardins",
-                NormalizedUserName = "ndesjardins".ToUpper(),
-                NormalizedEmail = "nadia.desjardins@fix.it".ToUpper(),
+                UserName = "3",
+                NormalizedUserName = "3".ToUpper(),
+                NormalizedEmail = "3@fix.it".ToUpper(),
                 IsAdmin = false,
                 RoleId = "4"
 
@@ -235,17 +235,22 @@ namespace MainApp.Data.Context
             var agent4 = new User()
             {
                 Id = "5",
-                Email = "pascal.tremblay@fix.it",
+                Email = "t@fix.it",
                 EmailConfirmed = true,
-                UserName = "ptremblay",
-                NormalizedUserName = "ptremblay".ToUpper(),
-                NormalizedEmail = "pascal.tremblay@fix.it".ToUpper(),
+                UserName = "t",
+                NormalizedUserName = "t".ToUpper(),
+                NormalizedEmail = "t@fix.it".ToUpper(),
                 IsAdmin = false,
                 RoleId = "5"
 
             };
 
-            admin.PasswordHash = agent1.PasswordHash = agent2.PasswordHash = agent3.PasswordHash = agent4.PasswordHash = ph.HashPassword(admin, "Qwerty123!");
+            admin.PasswordHash = ph.HashPassword(admin, "admin");
+            agent1.PasswordHash = ph.HashPassword(agent1, "1");
+            agent2.PasswordHash = ph.HashPassword(agent2, "2");
+            agent3.PasswordHash = ph.HashPassword(agent3, "3");
+            agent4.PasswordHash = ph.HashPassword(agent4, "t");
+
             builder.HasData(admin, agent1, agent2, agent3, agent4);
 
         }
