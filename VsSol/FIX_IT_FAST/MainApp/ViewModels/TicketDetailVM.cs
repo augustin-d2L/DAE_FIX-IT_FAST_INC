@@ -20,11 +20,11 @@ namespace MainApp.ViewModels
         private readonly ICommentService _commentService;
         private readonly ICommentTypeService _commentTypeService;
 
-        public IReadOnlyList<TicketUrgency> TicketUrgenciesList { get; }
-        public IReadOnlyList<District> DistrictList { get; set; }
+        public IReadOnlyList<TicketUrgency> TicketUrgenciesList { get; private set; }
+        public IReadOnlyList<District> DistrictList { get; private set; }
         public IReadOnlyList<TicketStatus> TicketStatusList { get; } = Enum.GetValues(typeof(TicketStatus)).Cast<TicketStatus>().ToList();
-        public IReadOnlyList<Comment> CommentList { get; set; }
-        public IReadOnlyList<CommentType> CommentTypeList { get; }
+        public IReadOnlyList<Comment> CommentList { get; private set; }
+        public IReadOnlyList<CommentType> CommentTypeList { get; private set; }
 
         #endregion
 
@@ -41,7 +41,7 @@ namespace MainApp.ViewModels
 
         public TicketUrgency SelectedUrgency
         {
-            get => _selectedUrgency; 
+            get => _selectedUrgency;
             set => SetProperty(ref _selectedUrgency, value);
         }
 
@@ -71,7 +71,7 @@ namespace MainApp.ViewModels
 
         public CommentType SelectedCommentType
         {
-            get => _selectedCommentType; 
+            get => _selectedCommentType;
             set
             {
                 if (SetProperty(ref _selectedCommentType, value))
@@ -98,6 +98,8 @@ namespace MainApp.ViewModels
         public bool CanChangeStatus => CanEdit || IsMine;
         public bool CanSave => CanEdit || CanChangeStatus;
 
+        public bool CanTakeTicket => _session.HasPermission(Permission.TAKE_TICKET) && IsAtTicketLevel && Ticket?.AssignedToId == null;
+
         public bool CanAssign => _session.HasPermission(Permission.ASSIGN_TICKET);
         public bool CanReturnToPool => CanAssign && Ticket?.Level >= 2 && Ticket?.AssignedToId != null;
 
@@ -115,6 +117,7 @@ namespace MainApp.ViewModels
 
         public ICommand GoToBackCommand { get; }
         public ICommand AddCommentCommand { get; }
+        public ICommand TakeTicketCommand { get; }
 
         #endregion
 
@@ -128,14 +131,23 @@ namespace MainApp.ViewModels
             _ticketUrgencyService = ticketUrgencyService;
             _districtService = disctrictService;
             _commentService = commentService;
-            _commentTypeService = commentTypeService;
-
-            TicketUrgenciesList = _ticketUrgencyService.GetAllTicketUrgencies();
-            DistrictList = _districtService.GetAllDistricts();
-            CommentTypeList = _commentTypeService.GetAllCommentTypes();
+            _commentTypeService = commentTypeService;            
 
             GoToBackCommand = new RelaisCommande(() => _navigation.NavigateTo(_session.HomePage));
             AddCommentCommand = new RelaisCommande(AddComment, CanAddComment);
+            TakeTicketCommand = new RelaisCommande(async () =>
+            {
+                if (Ticket != null)
+                {
+                    int id = Ticket.Id;
+                    bool ok = await _ticketService.AssignTicket(id, _session.UserId);
+                    if (!ok)
+                    {
+                        MessageBox.Show("Ce ticket a déjà été pris par quelqu'un d'autre.", "Info", MessageBoxButton.OK, MessageBoxImage.Information);
+                    }
+                    ReloadTicket(id);
+                }
+            }, () => CanTakeTicket);
         }
 
         #endregion
@@ -155,7 +167,18 @@ namespace MainApp.ViewModels
 
         #region Navigation
 
-        protected override void OnNavigatedTo(int ticketId)
+        protected override void OnNavigatedTo(int ticketId)=> ReloadTicket(ticketId);
+
+
+        private void RefreshVisibility()
+        {
+            foreach (var name in new[] { nameof(CanEdit), nameof(CanChangeUrgency), nameof(CanChangeStatus), nameof(CanSave),
+                                         nameof(CanAssign), nameof(CanTakeTicket), nameof(CanReturnToPool), nameof(CanTake), nameof(CanResolve),
+                                         nameof(CanEscalate), nameof(CanSendBack) })
+                OnPropertyChanged(name);
+        }
+
+        private void ReloadTicket(int ticketId)
         {
             Ticket = _ticketService.GetTicketById(ticketId);
 
@@ -165,22 +188,18 @@ namespace MainApp.ViewModels
                 _navigation.NavigateTo(_session.HomePage);
                 return;
             }
+            TicketUrgenciesList = _ticketUrgencyService.GetAllTicketUrgencies();
+            DistrictList = _districtService.GetAllDistricts();
+            CommentTypeList = _commentTypeService.GetAllCommentTypes();
 
             CommentList = _commentService.GetAllCommentsByTicketId(Ticket.Id);
+            OnPropertyChanged(nameof(CommentList));
 
             SelectedUrgency = TicketUrgenciesList.FirstOrDefault(u => u.Id == Ticket.TicketUrgency.Id);
             SelectedDistrict = DistrictList.FirstOrDefault(d => d.Id == Ticket.District.Id);
 
             RefreshVisibility();
-        }
-
-            
-        private void RefreshVisibility()
-        {
-            foreach (var name in new[] { nameof(CanEdit), nameof(CanChangeUrgency), nameof(CanChangeStatus), nameof(CanSave),
-                                         nameof(CanAssign), nameof(CanReturnToPool), nameof(CanTake), nameof(CanResolve),
-                                         nameof(CanEscalate), nameof(CanSendBack) })
-                OnPropertyChanged(name);
+            (TakeTicketCommand as RelaisCommande)?.RaiseCanExecuteChanged();
         }
 
         #endregion
