@@ -101,16 +101,31 @@ namespace MainApp.Services
                 ticket.UpdatedAt = DateTime.UtcNow;
                 ticket.TicketStatus = TicketStatus.IN_PROGRESS;
 
+                switch (ticket.Level)
+                {
+                    case 1:
+                        ticket.TicketReferee.LevelOneUserId = userId;
+                        break;
+                    case 2:
+                        ticket.TicketReferee.LevelTwoUserId = userId;
+                        break;
+                    default:
+                        ticket.TicketReferee.LevelThreeUserId = userId;
+                        break;
+                }
+
+
                 await context.SaveChangesAsync();
                 await transaction.CommitAsync();
 
                 return true;
-            } catch (Exception)
+            }
+            catch (Exception)
             {
                 await transaction.RollbackAsync();
                 return false;
             }
-          
+
         }
 
         public async Task<bool> EscalateTicket(int id, bool isUpper)
@@ -127,10 +142,31 @@ namespace MainApp.Services
                 {
                     return false;
                 }
+                if (isUpper)
+                {
+                    if (ticket.Level >= config.MaxTicketLevel)
+                    {
+                        return false;
+                    }
+                    ticket.AssignedToId = null;
+                    ticket.Level++;
+                }
+                else
+                {
+                    if (ticket.Level <= 1)
+                    {
+                        return false;
+                    }
+                    ticket.Level--;
+                    ticket.AssignedToId = ticket.Level switch
+                    {
+                        1 => ticket.TicketReferee?.LevelOneUserId,
+                        2 => ticket.TicketReferee?.LevelTwoUserId,
+                        _ => ticket.TicketReferee?.LevelThreeUserId
+                    };
+                }
 
-                ticket.AssignedToId = null;
                 ticket.UpdatedAt = DateTime.UtcNow;
-                ticket.Level = Math.Min(Math.Max(ticket.Level + (isUpper ? 1 : -1), 1), config.MaxTicketLevel);
 
                 await context.SaveChangesAsync();
                 await transaction.CommitAsync();
