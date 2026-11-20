@@ -11,6 +11,7 @@ namespace MainApp.Data.Context
     {
         public DbSet<Ticket> Tickets { get; set; }
 
+        public DbSet<Config> Config { get; set; }
         public DbSet<TicketReferee> TicketReferees { get; set; }
 
         public DbSet<CommentType> CommentTypes { get; set; }
@@ -161,6 +162,7 @@ namespace MainApp.Data.Context
 
             SeedTickets(modelBuilder.Entity<Ticket>());
             SeedCommentsOnTickets(modelBuilder.Entity<Comment>());
+            SeedConfig(modelBuilder.Entity<Config>());
 
 
         }
@@ -255,6 +257,11 @@ namespace MainApp.Data.Context
 
         }
 
+        private static void SeedConfig(EntityTypeBuilder<Config> builder)
+        {
+            var config = new Config { Id = 1, MaxTicketLevel = 3 };
+            builder.HasData(config);
+        }
         private static void SeedCommentType(EntityTypeBuilder<CommentType> builder)
         {
             var commentType1 = new CommentType { Id = 1, Name = "Action", Color = "#00FF00" };

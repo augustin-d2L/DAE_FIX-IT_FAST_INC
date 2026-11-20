@@ -112,5 +112,36 @@ namespace MainApp.Services
             }
           
         }
+
+        public async Task<bool> EscalateTicket(int id, bool isUpper)
+        {
+            await using var transaction = await context.Database.BeginTransactionAsync();
+            var config = await context.Config.FirstOrDefaultAsync();
+
+            config.MaxTicketLevel = config.MaxTicketLevel;
+
+            try
+            {
+                var ticket = await context.Tickets.FirstOrDefaultAsync(t => t.Id == id);
+                if (ticket == null)
+                {
+                    return false;
+                }
+
+                ticket.AssignedToId = null;
+                ticket.UpdatedAt = DateTime.UtcNow;
+                ticket.Level = Math.Min(Math.Max(ticket.Level + (isUpper ? 1 : -1), 1), config.MaxTicketLevel);
+
+                await context.SaveChangesAsync();
+                await transaction.CommitAsync();
+
+                return true;
+            }
+            catch (Exception)
+            {
+                await transaction.RollbackAsync();
+                return false;
+            }
+        }
     }
 }

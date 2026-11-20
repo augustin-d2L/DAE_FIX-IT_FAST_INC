@@ -119,6 +119,9 @@ namespace MainApp.ViewModels
         public ICommand AddCommentCommand { get; }
         public ICommand TakeTicketCommand { get; }
 
+        public ICommand EscalateCommand { get; }
+        public ICommand SendBackCommand { get; }
+
         #endregion
 
         #region Constructor
@@ -131,7 +134,7 @@ namespace MainApp.ViewModels
             _ticketUrgencyService = ticketUrgencyService;
             _districtService = disctrictService;
             _commentService = commentService;
-            _commentTypeService = commentTypeService;            
+            _commentTypeService = commentTypeService;
 
             GoToBackCommand = new RelaisCommande(() => _navigation.NavigateTo(_session.HomePage));
             AddCommentCommand = new RelaisCommande(AddComment, CanAddComment);
@@ -148,8 +151,37 @@ namespace MainApp.ViewModels
                     ReloadTicket(id);
                 }
             }, () => CanTakeTicket);
+            SendBackCommand = new RelaisCommande(async () =>
+            {
+                if (Ticket != null)
+                {
+                    EscalateTicket(Ticket.Id, false);
+                }
+            }, () => CanEscalate);
+
+            EscalateCommand = new RelaisCommande(async () =>
+            {
+                if (Ticket != null)
+                {
+                    EscalateTicket(Ticket.Id, true);
+                }
+            }, () => CanEscalate);
         }
 
+        #endregion
+
+        #region Escalate / SendBack
+
+        private async void EscalateTicket(int id, bool escalate)
+        {
+            bool ok = await _ticketService.EscalateTicket(id, escalate);
+            if (!ok)
+            {
+                MessageBox.Show("Ce ticket ne peut pas être escaladé.", "Info", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+            _navigation.NavigateTo(_session.HomePage);
+        }
         #endregion
 
         #region AddCommment
@@ -167,7 +199,7 @@ namespace MainApp.ViewModels
 
         #region Navigation
 
-        protected override void OnNavigatedTo(int ticketId)=> ReloadTicket(ticketId);
+        protected override void OnNavigatedTo(int ticketId) => ReloadTicket(ticketId);
 
 
         private void RefreshVisibility()
