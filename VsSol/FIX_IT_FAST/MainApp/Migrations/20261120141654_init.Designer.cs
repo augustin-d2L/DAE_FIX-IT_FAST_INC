@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace MainApp.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261109143245_addcolorticketstatus")]
-    partial class addcolorticketstatus
+    [Migration("20261120141654_init")]
+    partial class init
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -90,7 +90,7 @@ namespace MainApp.Migrations
 
                     b.Property<string>("Email")
                         .IsRequired()
-                        .HasColumnType("longtext");
+                        .HasColumnType("varchar(255)");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -99,6 +99,9 @@ namespace MainApp.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("CompanyId");
+
+                    b.HasIndex("Email")
+                        .IsUnique();
 
                     b.ToTable("Client");
 
@@ -211,9 +214,13 @@ namespace MainApp.Migrations
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int>("CommentTypeId")
+                        .HasColumnType("int");
+
                     b.Property<string>("Content")
                         .IsRequired()
-                        .HasColumnType("longtext");
+                        .HasMaxLength(250)
+                        .HasColumnType("varchar(250)");
 
                     b.Property<bool>("IsUseful")
                         .HasColumnType("tinyint(1)");
@@ -230,16 +237,19 @@ namespace MainApp.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("CommentTypeId");
+
                     b.HasIndex("TicketId");
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Comment");
+                    b.ToTable("Comments");
 
                     b.HasData(
                         new
                         {
                             Id = 1,
+                            CommentTypeId = 1,
                             Content = "Nous avons redémarré l'imprimante et vérifié les câbles réseau. Le problème persiste.",
                             IsUseful = true,
                             PostedAt = new DateTime(2026, 11, 2, 13, 30, 0, 0, DateTimeKind.Utc),
@@ -249,6 +259,7 @@ namespace MainApp.Migrations
                         new
                         {
                             Id = 2,
+                            CommentTypeId = 1,
                             Content = "Nous avons contacté le fournisseur de l'imprimante pour obtenir de l'aide. Ils nous ont demandé de vérifier les paramètres réseau.",
                             IsUseful = false,
                             PostedAt = new DateTime(2026, 11, 2, 14, 0, 0, 0, DateTimeKind.Utc),
@@ -258,11 +269,49 @@ namespace MainApp.Migrations
                         new
                         {
                             Id = 3,
+                            CommentTypeId = 1,
                             Content = "Le fournisseur a confirmé qu'il y a un problème avec le serveur d'impression. Ils travaillent à le résoudre.",
                             IsUseful = false,
                             PostedAt = new DateTime(2026, 11, 2, 14, 30, 0, 0, DateTimeKind.Utc),
                             TicketId = 1,
                             UserId = "1"
+                        });
+                });
+
+            modelBuilder.Entity("MainApp.Models.CommentType", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Color")
+                        .IsRequired()
+                        .HasMaxLength(7)
+                        .HasColumnType("varchar(7)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("CommentTypes");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Color = "#00FF00",
+                            Name = "Action"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Color = "#666666",
+                            Name = "Note"
                         });
                 });
 
@@ -280,9 +329,12 @@ namespace MainApp.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("longtext");
+                        .HasColumnType("varchar(255)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
 
                     b.ToTable("Company");
 
@@ -344,13 +396,17 @@ namespace MainApp.Migrations
 
                     b.Property<string>("Domain")
                         .IsRequired()
-                        .HasColumnType("longtext");
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
 
                     b.HasKey("Id");
 
                     b.HasIndex("CompanyId");
 
-                    b.ToTable("CompanyDomain");
+                    b.HasIndex("Domain")
+                        .IsUnique();
+
+                    b.ToTable("CompanyDomains");
 
                     b.HasData(
                         new
@@ -413,9 +469,12 @@ namespace MainApp.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("longtext");
+                        .HasColumnType("varchar(255)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
 
                     b.ToTable("District");
 
@@ -447,6 +506,81 @@ namespace MainApp.Migrations
                         });
                 });
 
+            modelBuilder.Entity("MainApp.Models.Role", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("ConcurrencyStamp")
+                        .IsConcurrencyToken()
+                        .HasColumnType("longtext");
+
+                    b.Property<int?>("Level")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(256)
+                        .HasColumnType("varchar(256)");
+
+                    b.Property<string>("NormalizedName")
+                        .HasMaxLength(256)
+                        .HasColumnType("varchar(256)");
+
+                    b.Property<long>("Permissions")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Level");
+
+                    b.HasIndex("NormalizedName")
+                        .IsUnique()
+                        .HasDatabaseName("RoleNameIndex");
+
+                    b.ToTable("AspNetRoles", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = "1",
+                            Name = "admin",
+                            NormalizedName = "ADMIN",
+                            Permissions = 9223372036854775807L
+                        },
+                        new
+                        {
+                            Id = "2",
+                            Level = 1,
+                            Name = "n1",
+                            NormalizedName = "N1",
+                            Permissions = 133L
+                        },
+                        new
+                        {
+                            Id = "3",
+                            Level = 2,
+                            Name = "n2",
+                            NormalizedName = "N2",
+                            Permissions = 140L
+                        },
+                        new
+                        {
+                            Id = "4",
+                            Level = 3,
+                            Name = "n3",
+                            NormalizedName = "N3",
+                            Permissions = 140L
+                        },
+                        new
+                        {
+                            Id = "5",
+                            Name = "Team Lead",
+                            NormalizedName = "TEAM_LEAD",
+                            Permissions = 50L
+                        });
+                });
+
             modelBuilder.Entity("MainApp.Models.Ticket", b =>
                 {
                     b.Property<int>("Id")
@@ -455,17 +589,27 @@ namespace MainApp.Migrations
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("AssignedToId")
+                        .HasColumnType("varchar(255)");
+
                     b.Property<int>("ClientId")
                         .HasColumnType("int");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime(6)");
 
+                    b.Property<string>("CreatedById")
+                        .HasColumnType("varchar(255)");
+
                     b.Property<string>("Description")
                         .IsRequired()
-                        .HasColumnType("longtext");
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
 
-                    b.Property<int?>("DistrictId")
+                    b.Property<int>("DistrictId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("DistrictId1")
                         .HasColumnType("int");
 
                     b.Property<bool>("IsEdited")
@@ -474,7 +618,7 @@ namespace MainApp.Migrations
                     b.Property<int>("Level")
                         .HasColumnType("int");
 
-                    b.Property<int>("TicketStatusId")
+                    b.Property<int>("TicketStatus")
                         .HasColumnType("int");
 
                     b.Property<int>("TicketUrgencyId")
@@ -482,25 +626,25 @@ namespace MainApp.Migrations
 
                     b.Property<string>("Title")
                         .IsRequired()
-                        .HasColumnType("longtext");
+                        .HasMaxLength(250)
+                        .HasColumnType("varchar(250)");
 
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("datetime(6)");
 
-                    b.Property<string>("UserId")
-                        .HasColumnType("varchar(255)");
-
                     b.HasKey("Id");
+
+                    b.HasIndex("AssignedToId");
 
                     b.HasIndex("ClientId");
 
-                    b.HasIndex("DistrictId");
+                    b.HasIndex("CreatedById");
 
-                    b.HasIndex("TicketStatusId");
+                    b.HasIndex("DistrictId1");
 
                     b.HasIndex("TicketUrgencyId");
 
-                    b.HasIndex("UserId");
+                    b.HasIndex("DistrictId", "Level");
 
                     b.ToTable("Tickets");
 
@@ -508,306 +652,322 @@ namespace MainApp.Migrations
                         new
                         {
                             Id = 1,
+                            AssignedToId = "2",
                             ClientId = 2,
                             CreatedAt = new DateTime(2026, 11, 2, 13, 0, 0, 0, DateTimeKind.Utc),
+                            CreatedById = "2",
                             Description = "L'imprimante HP du comptoir n'apparaît plus sur le réseau depuis ce matin. Redémarrage essayé, même résultat. Impossible d'imprimer les bons de commande.",
                             DistrictId = 1,
                             IsEdited = false,
                             Level = 1,
-                            TicketStatusId = 1,
+                            TicketStatus = 1,
                             TicketUrgencyId = 3,
                             Title = "Imprimante réseau hors ligne",
-                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UserId = "1"
+                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
                         new
                         {
                             Id = 2,
                             ClientId = 3,
                             CreatedAt = new DateTime(2026, 11, 2, 14, 0, 0, 0, DateTimeKind.Utc),
+                            CreatedById = "1",
                             Description = "Le POS gèle quand on essaie de payer par carte. Ça arrive depuis hier, surtout entre 11h et 13h. Les clients font la file.",
                             DistrictId = 1,
                             IsEdited = false,
                             Level = 2,
-                            TicketStatusId = 1,
+                            TicketStatus = 1,
                             TicketUrgencyId = 1,
                             Title = "Système de caisse figé pendant le rush",
-                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UserId = "1"
+                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
                         new
                         {
                             Id = 3,
                             ClientId = 5,
                             CreatedAt = new DateTime(2026, 10, 31, 15, 0, 0, 0, DateTimeKind.Utc),
+                            CreatedById = "2",
                             Description = "Message « identifiants invalides » pour toute la réception depuis la mise à jour de lundi. Le mot de passe a pourtant été réinitialisé deux fois.",
                             DistrictId = 1,
                             IsEdited = false,
                             Level = 2,
-                            TicketStatusId = 2,
+                            TicketStatus = 2,
                             TicketUrgencyId = 1,
                             Title = "Impossible de se connecter au logiciel de dossiers patients",
-                            UpdatedAt = new DateTime(2026, 11, 1, 15, 0, 0, 0, DateTimeKind.Utc),
-                            UserId = "2"
+                            UpdatedAt = new DateTime(2026, 11, 1, 15, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             Id = 4,
+                            AssignedToId = "2",
                             ClientId = 4,
                             CreatedAt = new DateTime(2026, 10, 30, 15, 0, 0, 0, DateTimeKind.Utc),
+                            CreatedById = "2",
                             Description = "On a engagé une nouvelle hygiéniste dentaire, il nous faudrait une adresse @cliniquebouchard.com pour elle avant lundi prochain.",
                             DistrictId = 1,
                             IsEdited = false,
                             Level = 1,
-                            TicketStatusId = 1,
+                            TicketStatus = 1,
                             TicketUrgencyId = 4,
                             Title = "Demande d'une nouvelle adresse courriel",
-                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UserId = "3"
+                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
                         new
                         {
                             Id = 5,
                             ClientId = 6,
                             CreatedAt = new DateTime(2026, 11, 1, 15, 0, 0, 0, DateTimeKind.Utc),
+                            CreatedById = "2",
                             Description = "Le capteur fonctionne mais les images n'arrivent plus dans le dossier du patient. Erreur « timeout » après environ 30 secondes.",
                             DistrictId = 1,
                             IsEdited = false,
                             Level = 2,
-                            TicketStatusId = 1,
+                            TicketStatus = 1,
                             TicketUrgencyId = 3,
                             Title = "Radiographie numérique ne s'envoie plus au serveur",
-                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UserId = "3"
+                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
                         new
                         {
                             Id = 6,
+                            AssignedToId = "4",
                             ClientId = 7,
                             CreatedAt = new DateTime(2026, 10, 29, 15, 0, 0, 0, DateTimeKind.Utc),
+                            CreatedById = "2",
                             Description = "Les courtiers en télétravail se font déconnecter du VPN régulièrement, ils perdent l'accès au CRM. Ça touche environ 8 personnes.",
                             DistrictId = 3,
                             IsEdited = false,
                             Level = 3,
-                            TicketStatusId = 2,
+                            TicketStatus = 2,
                             TicketUrgencyId = 3,
                             Title = "VPN qui coupe aux 10 minutes",
-                            UpdatedAt = new DateTime(2026, 10, 31, 15, 0, 0, 0, DateTimeKind.Utc),
-                            UserId = "3"
+                            UpdatedAt = new DateTime(2026, 10, 31, 15, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             Id = 7,
+                            AssignedToId = "2",
                             ClientId = 8,
                             CreatedAt = new DateTime(2026, 10, 27, 15, 0, 0, 0, DateTimeKind.Utc),
+                            CreatedById = "2",
                             Description = "Le poste de la réceptionniste reste bloqué sur l'écran de mise à jour depuis 2 heures. Je n'ose pas l'éteindre.",
                             DistrictId = 2,
                             IsEdited = false,
                             Level = 1,
-                            TicketStatusId = 2,
+                            TicketStatus = 2,
                             TicketUrgencyId = 2,
                             Title = "Mise à jour Windows bloquée à 35 %",
-                            UpdatedAt = new DateTime(2026, 10, 28, 15, 0, 0, 0, DateTimeKind.Utc),
-                            UserId = "1"
+                            UpdatedAt = new DateTime(2026, 10, 28, 15, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             Id = 8,
+                            AssignedToId = "4",
                             ClientId = 9,
                             CreatedAt = new DateTime(2026, 11, 2, 14, 30, 0, 0, DateTimeKind.Utc),
+                            CreatedById = "2",
                             Description = "Trois employés ont reçu un courriel qui prétend venir de la banque avec un lien suspect. Un d'eux a cliqué mais n'a rien entré.",
                             DistrictId = 3,
                             IsEdited = false,
                             Level = 3,
-                            TicketStatusId = 1,
+                            TicketStatus = 1,
                             TicketUrgencyId = 1,
                             Title = "Courriels frauduleux reçus (hameçonnage)",
-                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UserId = "3"
+                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
                         new
                         {
                             Id = 9,
+                            AssignedToId = "3",
                             ClientId = 10,
                             CreatedAt = new DateTime(2026, 11, 3, 10, 0, 0, 0, DateTimeKind.Utc),
+                            CreatedById = "2",
                             Description = "Certains fichiers partagés sur le serveur ne se synchronisent pas correctement entre les différents postes. Les utilisateurs signalent des versions obsolètes.",
                             DistrictId = 2,
                             IsEdited = false,
                             Level = 2,
-                            TicketStatusId = 1,
+                            TicketStatus = 1,
                             TicketUrgencyId = 2,
                             Title = "Problème de synchronisation des fichiers sur le serveur",
-                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UserId = "2"
+                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
                         new
                         {
                             Id = 10,
+                            AssignedToId = "2",
                             ClientId = 11,
                             CreatedAt = new DateTime(2026, 11, 3, 11, 0, 0, 0, DateTimeKind.Utc),
+                            CreatedById = "2",
                             Description = "Les utilisateurs de l'application mobile ne peuvent pas se connecter depuis la dernière mise à jour. Ils reçoivent un message d'erreur indiquant que le serveur est introuvable.",
                             DistrictId = 2,
                             IsEdited = false,
                             Level = 1,
-                            TicketStatusId = 1,
+                            TicketStatus = 1,
                             TicketUrgencyId = 1,
                             Title = "Problème de connexion à l'application mobile",
-                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UserId = "1"
+                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
                         new
                         {
                             Id = 11,
+                            AssignedToId = "3",
                             ClientId = 12,
                             CreatedAt = new DateTime(2026, 11, 3, 12, 0, 0, 0, DateTimeKind.Utc),
+                            CreatedById = "2",
                             Description = "Le site web de l'entreprise est très lent à charger et certains utilisateurs signalent des erreurs 500. Le problème semble affecter tous les navigateurs.",
                             DistrictId = 2,
                             IsEdited = false,
                             Level = 2,
-                            TicketStatusId = 1,
+                            TicketStatus = 1,
                             TicketUrgencyId = 2,
                             Title = "Problème de performance du site web",
-                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UserId = "3"
+                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
                         new
                         {
                             Id = 12,
+                            AssignedToId = "4",
                             ClientId = 13,
                             CreatedAt = new DateTime(2026, 11, 3, 13, 0, 0, 0, DateTimeKind.Utc),
+                            CreatedById = "2",
                             Description = "Le système de sauvegarde automatique ne fonctionne pas correctement. Les dernières sauvegardes datent de plus d'une semaine et certains fichiers sont manquants.",
                             DistrictId = 2,
                             IsEdited = false,
                             Level = 3,
-                            TicketStatusId = 1,
+                            TicketStatus = 1,
                             TicketUrgencyId = 3,
                             Title = "Problème de sauvegarde des données",
-                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UserId = "2"
+                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
                         new
                         {
                             Id = 13,
+                            AssignedToId = "3",
                             ClientId = 14,
                             CreatedAt = new DateTime(2026, 11, 3, 14, 0, 0, 0, DateTimeKind.Utc),
+                            CreatedById = "2",
                             Description = "Certains postes ne peuvent pas accéder à Internet et d'autres ont des problèmes de connexion intermittente. Le problème semble affecter plusieurs sous-réseaux.",
                             DistrictId = 1,
                             IsEdited = false,
                             Level = 2,
-                            TicketStatusId = 1,
+                            TicketStatus = 1,
                             TicketUrgencyId = 2,
                             Title = "Problème de configuration du réseau",
-                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UserId = "3"
+                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
                         new
                         {
                             Id = 14,
+                            AssignedToId = "2",
                             ClientId = 2,
                             CreatedAt = new DateTime(2026, 11, 3, 15, 0, 0, 0, DateTimeKind.Utc),
+                            CreatedById = "2",
                             Description = "Une application métier critique ne fonctionne plus après la dernière mise à jour du système d'exploitation. Les utilisateurs signalent des plantages fréquents.",
                             DistrictId = 2,
                             IsEdited = false,
                             Level = 1,
-                            TicketStatusId = 1,
+                            TicketStatus = 1,
                             TicketUrgencyId = 1,
                             Title = "Problème de compatibilité logicielle",
-                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UserId = "2"
+                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
                         new
                         {
                             Id = 15,
+                            AssignedToId = "4",
                             ClientId = 3,
                             CreatedAt = new DateTime(2026, 11, 3, 16, 0, 0, 0, DateTimeKind.Utc),
+                            CreatedById = "2",
                             Description = "Une vulnérabilité critique a été détectée dans le système. Il est urgent de mettre à jour les logiciels et de vérifier les journaux d'accès.",
                             DistrictId = 4,
                             IsEdited = false,
                             Level = 3,
-                            TicketStatusId = 1,
+                            TicketStatus = 1,
                             TicketUrgencyId = 1,
                             Title = "Problème de sécurité du système",
-                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UserId = "2"
+                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
                         new
                         {
                             Id = 16,
+                            AssignedToId = "4",
                             ClientId = 4,
                             CreatedAt = new DateTime(2026, 11, 3, 17, 0, 0, 0, DateTimeKind.Utc),
+                            CreatedById = "2",
                             Description = "Le serveur principal ne répond plus aux requêtes. Les services hébergés sur ce serveur sont indisponibles.",
                             DistrictId = 1,
                             IsEdited = false,
                             Level = 3,
-                            TicketStatusId = 1,
+                            TicketStatus = 1,
                             TicketUrgencyId = 1,
                             Title = "Problème de configuration du serveur",
-                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UserId = "2"
+                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
                         new
                         {
                             Id = 17,
+                            AssignedToId = "3",
                             ClientId = 5,
                             CreatedAt = new DateTime(2026, 11, 3, 18, 0, 0, 0, DateTimeKind.Utc),
+                            CreatedById = "2",
                             Description = "Le firmware des équipements réseau n'a pas été mis à jour depuis plusieurs mois. Il est nécessaire de planifier une mise à jour pour corriger des bugs connus.",
                             DistrictId = 1,
                             IsEdited = false,
                             Level = 2,
-                            TicketStatusId = 1,
+                            TicketStatus = 1,
                             TicketUrgencyId = 2,
                             Title = "Problème de mise à jour du firmware",
-                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UserId = "2"
+                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
                         new
                         {
                             Id = 18,
+                            AssignedToId = "2",
                             ClientId = 6,
                             CreatedAt = new DateTime(2026, 11, 3, 19, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Certains utilisateurs n'ont pas accès à certaines fonctionnalités de l'application. Il est nécessaire de vérifier et de corriger les permissions.",
                             DistrictId = 2,
                             IsEdited = false,
                             Level = 1,
-                            TicketStatusId = 1,
+                            TicketStatus = 1,
                             TicketUrgencyId = 3,
                             Title = "Problème de configuration des permissions",
-                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UserId = "1"
+                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
                         new
                         {
                             Id = 19,
+                            AssignedToId = "3",
                             ClientId = 7,
                             CreatedAt = new DateTime(2026, 11, 3, 20, 0, 0, 0, DateTimeKind.Utc),
+                            CreatedById = "2",
                             Description = "Les bases de données ne se synchronisent pas correctement entre les différents serveurs. Il est nécessaire de vérifier les logs et de corriger le problème.",
                             DistrictId = 1,
                             IsEdited = false,
                             Level = 2,
-                            TicketStatusId = 1,
+                            TicketStatus = 1,
                             TicketUrgencyId = 2,
                             Title = "Problème de synchronisation des bases de données",
-                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UserId = "1"
+                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
                         new
                         {
                             Id = 20,
+                            AssignedToId = "4",
                             ClientId = 8,
                             CreatedAt = new DateTime(2026, 11, 3, 21, 0, 0, 0, DateTimeKind.Utc),
+                            CreatedById = "2",
                             Description = "Le système de sauvegarde n'est pas configuré correctement. Il est nécessaire de vérifier les paramètres et de corriger la configuration.",
                             DistrictId = 2,
                             IsEdited = false,
                             Level = 3,
-                            TicketStatusId = 1,
+                            TicketStatus = 1,
                             TicketUrgencyId = 1,
                             Title = "Problème de configuration des sauvegardes",
-                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UserId = "4"
+                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         });
                 });
 
-            modelBuilder.Entity("MainApp.Models.TicketStatus", b =>
+            modelBuilder.Entity("MainApp.Models.TicketReferee", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -815,43 +975,34 @@ namespace MainApp.Migrations
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("Color")
+                    b.Property<string>("LevelOneUserId")
                         .IsRequired()
-                        .HasColumnType("longtext");
+                        .HasColumnType("varchar(255)");
 
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("longtext");
+                    b.Property<string>("LevelThreeUserId")
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("LevelTwoUserId")
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<DateTime>("ReferredAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("TicketId")
+                        .HasColumnType("int");
 
                     b.HasKey("Id");
 
-                    b.ToTable("TicketStatuses");
+                    b.HasIndex("LevelOneUserId");
 
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            Color = "Green",
-                            Name = "Ouvert"
-                        },
-                        new
-                        {
-                            Id = 2,
-                            Color = "Yellow",
-                            Name = "En attente"
-                        },
-                        new
-                        {
-                            Id = 3,
-                            Color = "Blue",
-                            Name = "Resolu"
-                        },
-                        new
-                        {
-                            Id = 4,
-                            Color = "Red",
-                            Name = "Ferme"
-                        });
+                    b.HasIndex("LevelThreeUserId");
+
+                    b.HasIndex("LevelTwoUserId");
+
+                    b.HasIndex("TicketId")
+                        .IsUnique();
+
+                    b.ToTable("TicketReferees");
                 });
 
             modelBuilder.Entity("MainApp.Models.TicketUrgency", b =>
@@ -864,9 +1015,16 @@ namespace MainApp.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("longtext");
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)");
+
+                    b.Property<int>("Priority")
+                        .HasColumnType("int");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
 
                     b.ToTable("TicketUrgencies");
 
@@ -874,22 +1032,26 @@ namespace MainApp.Migrations
                         new
                         {
                             Id = 1,
-                            Name = "Urgent"
+                            Name = "Urgent",
+                            Priority = 0
                         },
                         new
                         {
                             Id = 2,
-                            Name = "Moyen"
+                            Name = "Moyen",
+                            Priority = 0
                         },
                         new
                         {
                             Id = 3,
-                            Name = "Eleve"
+                            Name = "Eleve",
+                            Priority = 0
                         },
                         new
                         {
                             Id = 4,
-                            Name = "Faible"
+                            Name = "Faible",
+                            Priority = 0
                         });
                 });
 
@@ -938,10 +1100,7 @@ namespace MainApp.Migrations
                     b.Property<bool>("PhoneNumberConfirmed")
                         .HasColumnType("tinyint(1)");
 
-                    b.Property<int?>("RoleId")
-                        .HasColumnType("int");
-
-                    b.Property<string>("RoleId1")
+                    b.Property<string>("RoleId")
                         .HasColumnType("varchar(255)");
 
                     b.Property<string>("SecurityStamp")
@@ -957,13 +1116,14 @@ namespace MainApp.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("NormalizedEmail")
+                        .IsUnique()
                         .HasDatabaseName("EmailIndex");
 
                     b.HasIndex("NormalizedUserName")
                         .IsUnique()
                         .HasDatabaseName("UserNameIndex");
 
-                    b.HasIndex("RoleId1");
+                    b.HasIndex("RoleId");
 
                     b.ToTable("AspNetUsers", (string)null);
 
@@ -972,16 +1132,17 @@ namespace MainApp.Migrations
                         {
                             Id = "1",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "8747af9d-17bf-4d22-8efd-115732300056",
+                            ConcurrencyStamp = "833ebf8e-94a6-40db-8a85-823d7c07432d",
                             Email = "adminfixit@fix.it",
                             EmailConfirmed = true,
                             IsAdmin = true,
                             LockoutEnabled = false,
                             NormalizedEmail = "ADMINFIXIT@FIX.IT",
                             NormalizedUserName = "ADMIN",
-                            PasswordHash = "AQAAAAIAAYagAAAAEHJMArcCkTKWIbFYw4GW60ROLEXkllXdb2LBWFeQLUN16t3GlInKe1CBMsNPq7g8Gg==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEBlcwG4oV8QkH6hh6blcm0EzUNKuuq0k3oAZ1C1fygqtSd85WubI7ejiIH/fSbjHiQ==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "545513b5-1463-4c35-bb93-2c6828d88743",
+                            RoleId = "1",
+                            SecurityStamp = "3a2e464e-34b7-43ad-baac-9a624ce3c91f",
                             TwoFactorEnabled = false,
                             UserName = "Admin"
                         },
@@ -989,105 +1150,74 @@ namespace MainApp.Migrations
                         {
                             Id = "2",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "443211ba-5308-4b84-b830-b351fa00f79d",
-                            Email = "lucie.bergeron@fix.it",
+                            ConcurrencyStamp = "a92dbe03-8dc0-4200-9792-938b8ffde6f4",
+                            Email = "1@fix.it",
                             EmailConfirmed = true,
                             IsAdmin = false,
                             LockoutEnabled = false,
-                            NormalizedEmail = "LUCIE.BERGERON@FIX.IT",
-                            NormalizedUserName = "LBERGERON",
-                            PasswordHash = "AQAAAAIAAYagAAAAEHJMArcCkTKWIbFYw4GW60ROLEXkllXdb2LBWFeQLUN16t3GlInKe1CBMsNPq7g8Gg==",
+                            NormalizedEmail = "1@FIX.IT",
+                            NormalizedUserName = "1",
+                            PasswordHash = "AQAAAAIAAYagAAAAEJch3Vf6FU5ZLuBUuLTKh4V8aI+XcdiotEUw3Ts/usINhw74a8gBg9hyPD7M0PJG5A==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "c7174534-b381-46f6-a0d4-403ca592a3ec",
+                            RoleId = "2",
+                            SecurityStamp = "d702d4d2-0ac7-40ce-85af-558acadcf6c2",
                             TwoFactorEnabled = false,
-                            UserName = "lbergeron"
+                            UserName = "1"
                         },
                         new
                         {
                             Id = "3",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "b43d19e0-e0a8-4f7b-bb28-c1184bf7229e",
-                            Email = "marc.carrier@fix.it",
+                            ConcurrencyStamp = "d326898f-c7d2-452a-85ad-26684b2178ff",
+                            Email = "2@fix.it",
                             EmailConfirmed = true,
                             IsAdmin = false,
                             LockoutEnabled = false,
-                            NormalizedEmail = "MARC.CARRIER@FIX.IT",
-                            NormalizedUserName = "MCARRIER",
-                            PasswordHash = "AQAAAAIAAYagAAAAEHJMArcCkTKWIbFYw4GW60ROLEXkllXdb2LBWFeQLUN16t3GlInKe1CBMsNPq7g8Gg==",
+                            NormalizedEmail = "2@FIX.IT",
+                            NormalizedUserName = "2",
+                            PasswordHash = "AQAAAAIAAYagAAAAEAwK0Ji2kE6aZAh91YVtD2adpKmARBRv6wOkyFD+8Oi4Fl1Rtu4W8//l7utDNeuDsg==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "cb103517-844d-4715-be27-f491c017e821",
+                            RoleId = "3",
+                            SecurityStamp = "c059973a-84a2-45b7-a74b-15b2a0b685aa",
                             TwoFactorEnabled = false,
-                            UserName = "mcarrier"
+                            UserName = "2"
                         },
                         new
                         {
                             Id = "4",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "ea81b75d-87f6-4365-81c0-b890d40f41a9",
-                            Email = "nadia.desjardins@fix.it",
+                            ConcurrencyStamp = "32bec787-8520-4527-9666-83d406d84daa",
+                            Email = "3@fix.it",
                             EmailConfirmed = true,
                             IsAdmin = false,
                             LockoutEnabled = false,
-                            NormalizedEmail = "NADIA.DESJARDINS@FIX.IT",
-                            NormalizedUserName = "NDESJARDINS",
-                            PasswordHash = "AQAAAAIAAYagAAAAEHJMArcCkTKWIbFYw4GW60ROLEXkllXdb2LBWFeQLUN16t3GlInKe1CBMsNPq7g8Gg==",
+                            NormalizedEmail = "3@FIX.IT",
+                            NormalizedUserName = "3",
+                            PasswordHash = "AQAAAAIAAYagAAAAEG0+4xYmxaT8s0nZh05tohuvbfXtDlgrM1oQt25aXP3M+K4PJ15fgb7xzszUuYKIJw==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "4365d669-1511-4940-b47f-a981bcc4605c",
+                            RoleId = "4",
+                            SecurityStamp = "049d241a-9781-4d62-bbe9-4b0dd1023eae",
                             TwoFactorEnabled = false,
-                            UserName = "ndesjardins"
+                            UserName = "3"
                         },
                         new
                         {
                             Id = "5",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "39dd713c-63d6-42cb-91d2-b62f57404167",
-                            Email = "pascal.tremblay@fix.it",
+                            ConcurrencyStamp = "8b7fd8e9-a9c6-467b-bc08-b61d472dd117",
+                            Email = "t@fix.it",
                             EmailConfirmed = true,
                             IsAdmin = false,
                             LockoutEnabled = false,
-                            NormalizedEmail = "PASCAL.TREMBLAY@FIX.IT",
-                            NormalizedUserName = "PTREMBLAY",
-                            PasswordHash = "AQAAAAIAAYagAAAAEHJMArcCkTKWIbFYw4GW60ROLEXkllXdb2LBWFeQLUN16t3GlInKe1CBMsNPq7g8Gg==",
+                            NormalizedEmail = "T@FIX.IT",
+                            NormalizedUserName = "T",
+                            PasswordHash = "AQAAAAIAAYagAAAAEAmGu+zx1mpDyIFeqPkjekB2PL3/ac2vxmn8YQu3uXaIubOSfzwUJXU7y3MSss0y4A==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "50511dcc-f8d2-4867-a125-621d29a97947",
+                            RoleId = "5",
+                            SecurityStamp = "104b85e6-7dd8-4a0a-96f5-29df97d3e765",
                             TwoFactorEnabled = false,
-                            UserName = "ptremblay"
+                            UserName = "t"
                         });
-                });
-
-            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
-                {
-                    b.Property<string>("Id")
-                        .HasColumnType("varchar(255)");
-
-                    b.Property<string>("ConcurrencyStamp")
-                        .IsConcurrencyToken()
-                        .HasColumnType("longtext");
-
-                    b.Property<string>("Discriminator")
-                        .IsRequired()
-                        .HasMaxLength(13)
-                        .HasColumnType("varchar(13)");
-
-                    b.Property<string>("Name")
-                        .HasMaxLength(256)
-                        .HasColumnType("varchar(256)");
-
-                    b.Property<string>("NormalizedName")
-                        .HasMaxLength(256)
-                        .HasColumnType("varchar(256)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("NormalizedName")
-                        .IsUnique()
-                        .HasDatabaseName("RoleNameIndex");
-
-                    b.ToTable("AspNetRoles", (string)null);
-
-                    b.HasDiscriminator().HasValue("IdentityRole");
-
-                    b.UseTphMappingStrategy();
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -1196,54 +1326,6 @@ namespace MainApp.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
-            modelBuilder.Entity("MainApp.Models.Role", b =>
-                {
-                    b.HasBaseType("Microsoft.AspNetCore.Identity.IdentityRole");
-
-                    b.Property<int?>("Level")
-                        .HasColumnType("int");
-
-                    b.Property<long>("Permissions")
-                        .HasColumnType("bigint");
-
-                    b.HasDiscriminator().HasValue("Role");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = "1",
-                            NormalizedName = "ADMIN",
-                            Permissions = 9223372036854775807L
-                        },
-                        new
-                        {
-                            Id = "2",
-                            NormalizedName = "N1",
-                            Level = 1,
-                            Permissions = 133L
-                        },
-                        new
-                        {
-                            Id = "3",
-                            NormalizedName = "N2",
-                            Level = 2,
-                            Permissions = 140L
-                        },
-                        new
-                        {
-                            Id = "4",
-                            NormalizedName = "N3",
-                            Level = 3,
-                            Permissions = 140L
-                        },
-                        new
-                        {
-                            Id = "5",
-                            NormalizedName = "TEAM_LEAD",
-                            Permissions = 50L
-                        });
-                });
-
             modelBuilder.Entity("DistrictUser", b =>
                 {
                     b.HasOne("MainApp.Models.District", null)
@@ -1264,7 +1346,7 @@ namespace MainApp.Migrations
                     b.HasOne("MainApp.Models.Company", "Company")
                         .WithMany("Clients")
                         .HasForeignKey("CompanyId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Company");
@@ -1272,6 +1354,12 @@ namespace MainApp.Migrations
 
             modelBuilder.Entity("MainApp.Models.Comment", b =>
                 {
+                    b.HasOne("MainApp.Models.CommentType", "CommentType")
+                        .WithMany()
+                        .HasForeignKey("CommentTypeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("MainApp.Models.Ticket", "Ticket")
                         .WithMany("Comments")
                         .HasForeignKey("TicketId")
@@ -1283,6 +1371,8 @@ namespace MainApp.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("CommentType");
 
                     b.Navigation("Ticket");
 
@@ -1302,21 +1392,31 @@ namespace MainApp.Migrations
 
             modelBuilder.Entity("MainApp.Models.Ticket", b =>
                 {
+                    b.HasOne("MainApp.Models.User", "AssignedTo")
+                        .WithMany("Tickets")
+                        .HasForeignKey("AssignedToId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.HasOne("MainApp.Models.Client", "Client")
                         .WithMany("Tickets")
                         .HasForeignKey("ClientId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.HasOne("MainApp.Models.User", "CreatedBy")
+                        .WithMany()
+                        .HasForeignKey("CreatedById")
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("MainApp.Models.District", "District")
-                        .WithMany("Tickets")
-                        .HasForeignKey("DistrictId");
-
-                    b.HasOne("MainApp.Models.TicketStatus", "TicketStatus")
-                        .WithMany("Tickets")
-                        .HasForeignKey("TicketStatusId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .WithMany()
+                        .HasForeignKey("DistrictId")
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.HasOne("MainApp.Models.District", null)
+                        .WithMany("Tickets")
+                        .HasForeignKey("DistrictId1");
 
                     b.HasOne("MainApp.Models.TicketUrgency", "TicketUrgency")
                         .WithMany("Tickets")
@@ -1324,33 +1424,63 @@ namespace MainApp.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("MainApp.Models.User", "User")
-                        .WithMany("Tickets")
-                        .HasForeignKey("UserId");
+                    b.Navigation("AssignedTo");
 
                     b.Navigation("Client");
 
+                    b.Navigation("CreatedBy");
+
                     b.Navigation("District");
 
-                    b.Navigation("TicketStatus");
-
                     b.Navigation("TicketUrgency");
+                });
 
-                    b.Navigation("User");
+            modelBuilder.Entity("MainApp.Models.TicketReferee", b =>
+                {
+                    b.HasOne("MainApp.Models.User", "LevelOneUser")
+                        .WithMany()
+                        .HasForeignKey("LevelOneUserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("MainApp.Models.User", "LevelThreeUser")
+                        .WithMany()
+                        .HasForeignKey("LevelThreeUserId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("MainApp.Models.User", "LevelTwoUser")
+                        .WithMany()
+                        .HasForeignKey("LevelTwoUserId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("MainApp.Models.Ticket", "Ticket")
+                        .WithOne("TicketReferee")
+                        .HasForeignKey("MainApp.Models.TicketReferee", "TicketId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("LevelOneUser");
+
+                    b.Navigation("LevelThreeUser");
+
+                    b.Navigation("LevelTwoUser");
+
+                    b.Navigation("Ticket");
                 });
 
             modelBuilder.Entity("MainApp.Models.User", b =>
                 {
                     b.HasOne("MainApp.Models.Role", "Role")
                         .WithMany("Users")
-                        .HasForeignKey("RoleId1");
+                        .HasForeignKey("RoleId")
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.Navigation("Role");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
-                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
+                    b.HasOne("MainApp.Models.Role", null)
                         .WithMany()
                         .HasForeignKey("RoleId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -1377,7 +1507,7 @@ namespace MainApp.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<string>", b =>
                 {
-                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
+                    b.HasOne("MainApp.Models.Role", null)
                         .WithMany()
                         .HasForeignKey("RoleId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -1416,14 +1546,16 @@ namespace MainApp.Migrations
                     b.Navigation("Tickets");
                 });
 
+            modelBuilder.Entity("MainApp.Models.Role", b =>
+                {
+                    b.Navigation("Users");
+                });
+
             modelBuilder.Entity("MainApp.Models.Ticket", b =>
                 {
                     b.Navigation("Comments");
-                });
 
-            modelBuilder.Entity("MainApp.Models.TicketStatus", b =>
-                {
-                    b.Navigation("Tickets");
+                    b.Navigation("TicketReferee");
                 });
 
             modelBuilder.Entity("MainApp.Models.TicketUrgency", b =>
@@ -1434,11 +1566,6 @@ namespace MainApp.Migrations
             modelBuilder.Entity("MainApp.Models.User", b =>
                 {
                     b.Navigation("Tickets");
-                });
-
-            modelBuilder.Entity("MainApp.Models.Role", b =>
-                {
-                    b.Navigation("Users");
                 });
 #pragma warning restore 612, 618
         }
