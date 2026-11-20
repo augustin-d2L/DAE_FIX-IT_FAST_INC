@@ -9,6 +9,6 @@ namespace MainApp.Services
     public class TicketUrgencyService(AppDbContext context) : ITicketUrgencyService
     {
         public IReadOnlyList<TicketUrgency> GetAllTicketUrgencies() =>
-             context.TicketUrgencies.ToList();
+             context.TicketUrgencies.OrderBy(u => u.Priority).ToList();
     }
 }
