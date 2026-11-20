@@ -165,6 +165,7 @@ namespace MainApp.ViewModels
                 if (SetProperty(ref _selectedCompany, value))
                 {
                     (CreateClientCommand as RelaisCommande)?.RaiseCanExecuteChanged();
+                    SearchClient();
                 }
             }
         }
@@ -180,7 +181,6 @@ namespace MainApp.ViewModels
             {
                 if (SetProperty(ref _clientSearchText, value))
                 {
-                    (SearchClientCommand as RelaisCommande)?.RaiseCanExecuteChanged();
                     SearchClient();
                 }
             }
@@ -191,7 +191,6 @@ namespace MainApp.ViewModels
 
         public ICommand GoToBackCommand { get; }
         public ICommand CreateTicketCommand { get; }
-        public ICommand SearchClientCommand { get; }
         public ICommand CreateClientCommand { get; }
 
         #endregion
@@ -220,7 +219,6 @@ namespace MainApp.ViewModels
             CompaniesList = _companyService.GetAllCompanies();
 
             CreateTicketCommand = new RelaisCommande(CreateTicket, CanCreateTicket);
-            SearchClientCommand = new RelaisCommande(SearchClient, CanSearchClient);
             CreateClientCommand = new RelaisCommande(CreateClient, CanCreateClient);
 
             GoToBackCommand = new RelaisCommande(() =>
@@ -294,15 +292,25 @@ namespace MainApp.ViewModels
             }
         }
 
-        private bool CanSearchClient() => !string.IsNullOrWhiteSpace(ClientSearchText);
         private async void SearchClient()
         {
             try
             {
-                if (!string.IsNullOrWhiteSpace(ClientSearchText))
-                    ClientsListResult = await _clientService.GetClientsByEmailAsync(ClientSearchText);
+                if (SelectedCompany == null)
+                {
+                    if (!string.IsNullOrWhiteSpace(ClientSearchText))
+                        ClientsListResult = await _clientService.GetClientsByEmailAsync(ClientSearchText);
+                    else
+                        ClientsListResult = new List<Client>();//sinon la liste ne se vide pas quand on vide le textbox
+                }
                 else
-                    ClientsListResult = new List<Client>();
+                {
+                    if (!string.IsNullOrWhiteSpace(ClientSearchText))
+                        ClientsListResult = await _clientService.GetClientsByEmailFilteredByCompaniesAsync(SelectedCompany, ClientSearchText);
+                    else
+                        ClientsListResult = new List<Client>();//sinon la liste ne se vide pas quand on vide le textbox
+                }
+
 
                 Notifier();
             }

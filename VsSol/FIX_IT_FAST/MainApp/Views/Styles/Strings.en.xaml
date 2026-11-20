@@ -40,6 +40,7 @@
     <sys:String x:Key="Str.CreateTicket.SectionTicket">Ticket</sys:String>
     <sys:String x:Key="Str.CreateTicket.SectionClient">Client</sys:String>
     <sys:String x:Key="Str.CreateTicket.DistrictHelp">Department that will handle the ticket if escalation is needed</sys:String>
+    <sys:String x:Key="Str.CreateTicket.FilterByCompany">Filter employee search by company</sys:String>
     <sys:String x:Key="Str.CreateTicket.ClientSearch">Search by email</sys:String>
     <sys:String x:Key="Str.CreateTicket.NewClient">Client not found? Create a new client</sys:String>
     <sys:String x:Key="Str.CreateTicket.CreateClient">Create this client</sys:String>
