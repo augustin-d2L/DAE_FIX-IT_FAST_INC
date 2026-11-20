@@ -82,6 +82,14 @@
                         <StackPanel>
                             <TextBlock Style="{StaticResource Text.SectionTitle}" Text="{DynamicResource Str.CreateTicket.SectionClient}" />
 
+                            <ComboBox
+                                materialDesign:HintAssist.Hint="{DynamicResource Str.Client.Company}"
+                                materialDesign:HintAssist.HelperText="{DynamicResource Str.CreateTicket.FilterByCompany}"
+                                DisplayMemberPath="Name"
+                                ItemsSource="{Binding CompaniesList}"
+                                SelectedItem="{Binding SelectedCompany}"
+                                Style="{StaticResource In.Combo}" />
+                            
                             <TextBox
                                 Margin="0,0,0,8"
                                 materialDesign:HintAssist.Hint="{DynamicResource Str.CreateTicket.ClientSearch}"

@@ -9,6 +9,8 @@ namespace MainApp.Services
     {
         public Task<IReadOnlyList<Client>> GetClientsByEmailAsync(string email);
 
+        public Task<IReadOnlyList<Client>> GetClientsByEmailFilteredByCompaniesAsync(Company company, string email);
+
         public Task CreateClientAsync(Client client);
     }
 }
