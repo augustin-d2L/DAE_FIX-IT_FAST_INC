@@ -255,8 +255,13 @@ namespace MainApp.ViewModels
                     Description = TicketDescription,
                     CreatedAt = DateTime.Now,
                     UpdatedAt = DateTime.Now,
-                    Level = 1, //demander ce que c'est (c'est le niveau du ticket N1, N2, etc.)
+                    Level = 1,
                     IsEdited = false,
+                    TicketReferee = new TicketReferee
+                    {
+                        LevelOneUserId = _session.UserId,
+                        ReferredAt = DateTime.UtcNow
+                    },
 
                     ClientId = SelectedClient.Id,
                     TicketStatus  = TicketStatus.OPEN,
