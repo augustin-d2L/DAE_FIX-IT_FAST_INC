@@ -47,7 +47,6 @@ namespace MainApp.ViewModels
 
         public ICommand TakeTicketCommand { get; }
 
-        public ICommand OpenTicketCommand { get; }
 
         #endregion
 
@@ -61,13 +60,9 @@ namespace MainApp.ViewModels
             CreateTicketCommand = new RelaisCommande(GoToCreateTicket, () => CanCreateTicket);
             LogoutCommand = new RelaisCommande(Logout);
             TakeTicketCommand = new RelaisCommande(t => TakeTicket(t as Ticket), t => t is Ticket && CanTakeTicket);
-            OpenTicketCommand = new RelaisCommande((p) => {
-                if (p is Ticket t)
-                {
-                    _navigation.NavigateTo(Pages.TicketDetail, t.Id);
-                }
-            },
-            (t) => t is Ticket);
+           
+
+
 
             if (string.IsNullOrEmpty(_session.UserId))
             {
