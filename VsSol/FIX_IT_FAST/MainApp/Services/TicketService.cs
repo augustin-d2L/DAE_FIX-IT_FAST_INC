@@ -112,5 +112,21 @@ namespace MainApp.Services
             }
           
         }
+
+        public async Task<bool> SaveTicketAsync(Ticket ticket)
+        {
+            Ticket? existing = await context.Tickets.FindAsync(ticket.Id);
+            bool success = false;
+
+            if (existing != null)
+            {
+                if (!ReferenceEquals(existing, ticket))// copie des valeurs
+                    context.Entry(existing).CurrentValues.SetValues(ticket);
+
+                await context.SaveChangesAsync();
+                success = true;
+            }         
+            return true;
+        }
     }
 }
