@@ -88,6 +88,7 @@ namespace MainApp.ViewModels
         public ICommand ResetPasswordCommand { get; }
         public ICommand CancelResetCommand { get; }
         public ICommand ConfirmResetCommand { get; }
+        public ICommand GoToRolePermissionsCommand { get; }
 
         #endregion
 
@@ -126,6 +127,16 @@ namespace MainApp.ViewModels
                 if (parametre is EmployeeListItem user)
                     OpenResetDialog(user);
             });
+            GoToRolePermissionsCommand = new RelaisCommande(
+                () =>
+                {
+                    if (_session.HasPermission(Permission.MANAGE_ROLES))
+                    {
+                        _navigation.NavigateTo(Pages.RolePermissions);
+                    }
+                },
+                () => _session.HasPermission(Permission.MANAGE_ROLES)
+            );
             CancelResetCommand = new RelaisCommande(CloseResetDialog);
             ConfirmResetCommand = new RelaisCommandeParametre(
                 _ => _ = ConfirmResetAsync(),

@@ -14,6 +14,7 @@ namespace MainApp.Services.navigation
 
         public const string Workspace = "workspace";
         public const string Employees = "employees";
+        public const string RolePermissions = "role-permissions";
         public const string ClientsAndCompanies = "clients-and-companies";
         public const string ClientForm = "client-form";
         public const string CompanyForm = "company-form";

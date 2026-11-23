@@ -96,6 +96,8 @@ namespace MainApp
                     services.AddTransient<ICommentService, CommentService>();
                     services.AddTransient<ICommentTypeService, CommentTypeService>();
 
+                    services.AddScoped<RoleService>();
+
                     // Session
                     services.AddSingleton<UserSession>();
 
@@ -111,6 +113,7 @@ namespace MainApp
                     services.AddTransient<CreateAccountVM>();
                     services.AddTransient<EmployeeVM>();
                     services.AddTransient<MainVM>();
+                    services.AddTransient<RolePermissionsVM>();
                 })
                 .Build();
         }
@@ -133,6 +136,7 @@ namespace MainApp
                 navigation.AddPage<CreateAccountVM>(Pages.CreateAccount);
                 navigation.AddPage<EmployeeVM>(Pages.Employees);
                 navigation.AddPage<TeamDashboardVM>(Pages.TeamDashboard);
+                navigation.AddPage<RolePermissionsVM>(Pages.RolePermissions);
 
                 // Une portée gardée pour toute la vie de l'application (services Scoped)
                 var scope = AppHost.Services.CreateScope();
