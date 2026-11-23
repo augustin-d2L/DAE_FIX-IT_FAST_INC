@@ -327,7 +327,7 @@
 
                             <Button
                                 Margin="0,0,0,8"
-                                Command="{Binding SaveCommand}"
+                                Command="{Binding SaveTicketCommand}"
                                 Content="{DynamicResource Str.Common.Save}"
                                 Style="{StaticResource Btn.Primary}"
                                 Visibility="{Binding CanSave, Converter={StaticResource BoolToVis}}" />
