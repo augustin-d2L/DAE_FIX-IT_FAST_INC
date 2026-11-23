@@ -157,7 +157,7 @@ namespace MainApp.ViewModels
                 {
                     EscalateTicket(Ticket.Id, false);
                 }
-            }, () => CanEscalate);
+            }, () => CanSendBack);
 
             EscalateCommand = new RelaisCommande(async () =>
             {
