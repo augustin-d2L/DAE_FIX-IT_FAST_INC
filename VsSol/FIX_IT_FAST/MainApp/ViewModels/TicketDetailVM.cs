@@ -120,7 +120,7 @@ namespace MainApp.ViewModels
         public ICommand AddCommentCommand { get; }
         public ICommand TakeTicketCommand { get; }
         public ICommand SaveTicketCommand { get; }
-
+        public ICommand ResolveTicketCommand { get; }
         public ICommand EscalateCommand { get; }
         public ICommand SendBackCommand { get; }
 
@@ -139,6 +139,7 @@ namespace MainApp.ViewModels
             _commentTypeService = commentTypeService;
 
             GoToBackCommand = new RelaisCommande(GoToBack);
+            ResolveTicketCommand = new RelaisCommande(ResolveTicket);
             AddCommentCommand = new RelaisCommande(AddComment, CanAddComment);
             SaveTicketCommand = new RelaisCommande(SaveTicket, CanSaveTicket);
             TakeTicketCommand = new RelaisCommande(async () =>
@@ -216,6 +217,25 @@ namespace MainApp.ViewModels
 
         #endregion
 
+        #region Resolve Ticket
+
+        private void ResolveTicket()// pour save ticket et reolve ticket il fait une version task et une version qui appelle la version task pour les relaiscommand
+        {
+            bool hasUseful = Ticket.Comments.Any(c => c.IsUseful == true);//verifier qu'au moins une Action  a aidé a la solution si pas popup + pas possible de solve
+            if (hasUseful)
+            {
+                Ticket.TicketStatus = TicketStatus.RESOLVED;
+                SaveTicket();
+                GoToBack();
+            }
+            else
+                MessageBox.Show("sauvegarde impossible du ticket", "Info", MessageBoxButton.OK);
+            //sauvegarder le ticket avec le statut resolved
+            //passer a la vue ticket resolved (uniquement note)
+        }
+
+        #endregion
+
         #region Navigation
 
         protected override void OnNavigatedTo(int ticketId) => ReloadTicket(ticketId);
@@ -245,6 +265,7 @@ namespace MainApp.ViewModels
             CommentTypeList = _commentTypeService.GetAllCommentTypes();
 
             CommentList = _commentService.GetAllCommentsByTicketId(Ticket.Id);
+            Ticket.Comments = CommentList as List<Comment>;
             OnPropertyChanged(nameof(CommentList));
 
             SelectedUrgency = TicketUrgenciesList.FirstOrDefault(u => u.Id == Ticket.TicketUrgency.Id);
