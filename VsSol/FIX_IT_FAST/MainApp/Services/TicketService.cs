@@ -30,7 +30,7 @@ namespace MainApp.Services
                  .ThenBy(t => t.TicketUrgency)
                  .ThenBy(t => t.CreatedAt)
                  .ToList();
-
+        
         /// <summary>
         /// Filtre les tickets ouverts selon le niveau et le district
         /// </summary>
@@ -52,6 +52,7 @@ namespace MainApp.Services
                 .Include(t => t.TicketUrgency)
                 .Include(t => t.District)
                 .Include(t => t.CreatedBy)
+                .Include(t => t.AssignedTo)
                 .OrderBy(t => t.TicketUrgencyId)
                 .ThenBy(t => t.CreatedAt)
                 .ToList();
