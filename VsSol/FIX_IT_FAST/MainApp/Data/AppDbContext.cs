@@ -234,26 +234,55 @@ namespace MainApp.Data.Context
 
             };
 
-            var agent4 = new User()
+            var teamlead1 = new User()
             {
                 Id = "5",
-                Email = "t@fix.it",
+                Email = "t1@fix.it",
                 EmailConfirmed = true,
-                UserName = "t",
-                NormalizedUserName = "t".ToUpper(),
-                NormalizedEmail = "t@fix.it".ToUpper(),
+                UserName = "t1",
+                NormalizedUserName = "t1".ToUpper(),
+                NormalizedEmail = "t1@fix.it".ToUpper(),
                 IsAdmin = false,
                 RoleId = "5"
 
             };
 
+            var teamlead2 = new User()
+            {
+                Id = "6",
+                Email = "t2@fix.it",
+                EmailConfirmed = true,
+                UserName = "t2",
+                NormalizedUserName = "t2".ToUpper(),
+                NormalizedEmail = "t2@fix.it".ToUpper(),
+                IsAdmin = false,
+                RoleId = "6"
+            };
+
+            var teamlead3 = new User()
+            {
+                Id = "7",
+                Email = "t3@fix.it",
+                EmailConfirmed = true,
+                UserName = "t3",
+                NormalizedUserName = "t3".ToUpper(),
+                NormalizedEmail = "t3@fix.it".ToUpper(),
+                IsAdmin = false,
+                RoleId = "7"
+            };
+
+
             admin.PasswordHash = ph.HashPassword(admin, "admin");
+
             agent1.PasswordHash = ph.HashPassword(agent1, "1");
             agent2.PasswordHash = ph.HashPassword(agent2, "2");
             agent3.PasswordHash = ph.HashPassword(agent3, "3");
-            agent4.PasswordHash = ph.HashPassword(agent4, "t");
 
-            builder.HasData(admin, agent1, agent2, agent3, agent4);
+            teamlead1.PasswordHash = ph.HashPassword(teamlead1, "t1");
+            teamlead2.PasswordHash = ph.HashPassword(teamlead2, "t2");
+            teamlead3.PasswordHash = ph.HashPassword(teamlead3, "t3");
+
+            builder.HasData(admin, agent1, agent2, agent3, teamlead1, teamlead2, teamlead3);
 
         }
 
@@ -407,6 +436,7 @@ namespace MainApp.Data.Context
 
             var n1 = new Role()
             {
+                IsTechnician = true,
                 Id = "2",
                 Name = "n1",
                 Level = 1,
@@ -416,6 +446,7 @@ namespace MainApp.Data.Context
 
             var n2 = new Role()
             {
+                IsTechnician = true,
                 Id = "3",
                 Name = "n2",
                 Level = 2,
@@ -425,6 +456,7 @@ namespace MainApp.Data.Context
 
             var n3 = new Role()
             {
+                IsTechnician = true,
                 Id = "4",
                 Name = "n3",
                 Level = 3,
@@ -432,15 +464,36 @@ namespace MainApp.Data.Context
                 Permissions = PermissionExtensions.CombinePermission(new List<Permission> { Permission.TAKE_TICKET, Permission.CREATE_CLIENT, Permission.ADD_COMMENT, Permission.ESCALATE_TICKET })
             };
 
-            var teamLead = new Role()
+            var teamLeadPermission = PermissionExtensions.CombinePermission(new List<Permission> { Permission.ASSIGN_TICKET, Permission.ESCALATE_TICKET, Permission.EDIT_TICKET });
+
+            var teamLead1 = new Role()
             {
                 Id = "5",
-                Name = "Team Lead",
-                NormalizedName = "team_lead".ToUpper(),
-                Permissions = PermissionExtensions.CombinePermission(new List<Permission> { Permission.ASSIGN_TICKET, Permission.ESCALATE_TICKET, Permission.EDIT_TICKET })
+                Name = "Team Lead N1",
+                NormalizedName = "team_lead_n1".ToUpper(),
+                Permissions = teamLeadPermission,
+                Level = 1
             };
 
-            builder.HasData(admin, n1, n2, n3, teamLead);
+            var teamLead2 = new Role()
+            {
+                Id = "6",
+                Name = "Team Lead N2",
+                NormalizedName = "team_lead_n2".ToUpper(),
+                Permissions = teamLeadPermission,
+                Level = 2
+            };
+
+            var teamLead3 = new Role()
+            {
+                Id = "7",
+                Name = "Team Lead N3",
+                NormalizedName = "team_lead_n3".ToUpper(),
+                Permissions = teamLeadPermission,
+                Level = 3
+            };
+
+            builder.HasData(admin, n1, n2, n3, teamLead1, teamLead2, teamLead3);
         }
 
         private void SeedTicketReferee(EntityTypeBuilder<TicketReferee> builder)

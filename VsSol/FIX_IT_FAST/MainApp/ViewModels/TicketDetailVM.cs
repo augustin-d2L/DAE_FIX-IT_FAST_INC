@@ -2,6 +2,7 @@
 using MainApp.Models;
 using MainApp.Models.Enums;
 using MainApp.Services;
+using MainApp.Services.Interfaces;
 using MainApp.Services.navigation;
 using MainApp.ViewModels.@base;
 using System.Windows;
@@ -19,12 +20,14 @@ namespace MainApp.ViewModels
         private readonly IDisctrictService _districtService;
         private readonly ICommentService _commentService;
         private readonly ICommentTypeService _commentTypeService;
+        private readonly IEmployeeService _employeeService;
 
         public IReadOnlyList<TicketUrgency> TicketUrgenciesList { get; private set; }
         public IReadOnlyList<District> DistrictList { get; private set; }
         public IReadOnlyList<TicketStatus> TicketStatusList { get; } = Enum.GetValues(typeof(TicketStatus)).Cast<TicketStatus>().ToList();
         public IReadOnlyList<Comment> CommentList { get; private set; }
         public IReadOnlyList<CommentType> CommentTypeList { get; private set; }
+        public IReadOnlyList<EmployeeListItem> TeamMembers { get; private set; }
 
         #endregion
 
@@ -126,7 +129,7 @@ namespace MainApp.ViewModels
 
         #region Constructor
 
-        public TicketDetailVM(INavigationService navigation, ITicketService ticketService, UserSession session, ITicketUrgencyService ticketUrgencyService, IDisctrictService disctrictService, ICommentService commentService, ICommentTypeService commentTypeService)
+        public TicketDetailVM(INavigationService navigation, ITicketService ticketService, UserSession session, ITicketUrgencyService ticketUrgencyService, IDisctrictService disctrictService, ICommentService commentService, ICommentTypeService commentTypeService, IEmployeeService employeeService)
             : base(navigation)
         {
             _ticketService = ticketService;
@@ -135,6 +138,7 @@ namespace MainApp.ViewModels
             _districtService = disctrictService;
             _commentService = commentService;
             _commentTypeService = commentTypeService;
+            _employeeService = employeeService;
 
             GoToBackCommand = new RelaisCommande(() => _navigation.NavigateTo(_session.HomePage));
             AddCommentCommand = new RelaisCommande(AddComment, CanAddComment);
@@ -229,7 +233,7 @@ namespace MainApp.ViewModels
 
             SelectedUrgency = TicketUrgenciesList.FirstOrDefault(u => u.Id == Ticket.TicketUrgency.Id);
             SelectedDistrict = DistrictList.FirstOrDefault(d => d.Id == Ticket.District.Id);
-
+            TeamMembers = _employeeService.GetTechniansByLevel(Ticket.Level);
             RefreshVisibility();
             (TakeTicketCommand as RelaisCommande)?.RaiseCanExecuteChanged();
         }
