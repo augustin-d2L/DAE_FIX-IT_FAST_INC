@@ -91,10 +91,14 @@ namespace MainApp.Services
 
             try
             {
-                var ticket = await context.Tickets.FirstOrDefaultAsync(t => t.Id == id);
+                var ticket = await context.Tickets.Include(t => t.TicketReferee).FirstOrDefaultAsync(t => t.Id == id);
                 if (ticket == null || ticket.AssignedToId != null)
                 {
                     return false;
+                }
+                if(ticket.TicketReferee == null)
+                {
+                    ticket.TicketReferee = new TicketReferee { TicketId = ticket.Id };
                 }
 
                 ticket.AssignedToId = userId;
@@ -137,11 +141,17 @@ namespace MainApp.Services
 
             try
             {
-                var ticket = await context.Tickets.FirstOrDefaultAsync(t => t.Id == id);
+                var ticket = await context.Tickets.Include(t => t.TicketReferee).FirstOrDefaultAsync(t => t.Id == id);
                 if (ticket == null)
                 {
                     return false;
                 }
+                if (ticket.TicketReferee == null)
+                {
+                    ticket.TicketReferee = new TicketReferee { TicketId = ticket.Id };
+                }
+                 
+
                 if (isUpper)
                 {
                     if (ticket.Level >= config.MaxTicketLevel)

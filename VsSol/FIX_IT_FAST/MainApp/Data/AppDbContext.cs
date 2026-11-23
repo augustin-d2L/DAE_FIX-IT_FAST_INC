@@ -163,7 +163,7 @@ namespace MainApp.Data.Context
             SeedTickets(modelBuilder.Entity<Ticket>());
             SeedCommentsOnTickets(modelBuilder.Entity<Comment>());
             SeedConfig(modelBuilder.Entity<Config>());
-
+            SeedTicketReferee(modelBuilder.Entity<TicketReferee>());
 
         }
 
@@ -330,8 +330,8 @@ namespace MainApp.Data.Context
             var ticket3 = new Ticket { Id = 3, Title = "Impossible de se connecter au logiciel de dossiers patients", Description = "Message « identifiants invalides » pour toute la réception depuis la mise à jour de lundi. Le mot de passe a pourtant été réinitialisé deux fois.", CreatedAt = new DateTime(2026, 10, 31, 15, 0, 0, DateTimeKind.Utc), UpdatedAt = new DateTime(2026, 11, 1, 15, 0, 0, DateTimeKind.Utc), Level = 2, ClientId = 5, TicketStatus = TicketStatus.RESOLVED, TicketUrgencyId = 1, DistrictId = 1, CreatedById = "2", };
             var ticket4 = new Ticket { Id = 4, Title = "Demande d'une nouvelle adresse courriel", Description = "On a engagé une nouvelle hygiéniste dentaire, il nous faudrait une adresse @cliniquebouchard.com pour elle avant lundi prochain.", CreatedAt = new DateTime(2026, 10, 30, 15, 0, 0, DateTimeKind.Utc), Level = 1, ClientId = 4, TicketStatus = TicketStatus.IN_PROGRESS, TicketUrgencyId = 4, DistrictId = 1, AssignedToId = "2", CreatedById = "2", };
             var ticket5 = new Ticket { Id = 5, Title = "Radiographie numérique ne s'envoie plus au serveur", Description = "Le capteur fonctionne mais les images n'arrivent plus dans le dossier du patient. Erreur « timeout » après environ 30 secondes.", CreatedAt = new DateTime(2026, 11, 1, 15, 0, 0, DateTimeKind.Utc), Level = 2, ClientId = 6, TicketStatus = TicketStatus.IN_PROGRESS, TicketUrgencyId = 3, DistrictId = 1, CreatedById = "2", };
-            var ticket6 = new Ticket { Id = 6, Title = "VPN qui coupe aux 10 minutes", Description = "Les courtiers en télétravail se font déconnecter du VPN régulièrement, ils perdent l'accès au CRM. Ça touche environ 8 personnes.", CreatedAt = new DateTime(2026, 10, 29, 15, 0, 0, DateTimeKind.Utc), UpdatedAt = new DateTime(2026, 10, 31, 15, 0, 0, DateTimeKind.Utc), Level = 3, ClientId = 7, TicketStatus = TicketStatus.RESOLVED, TicketUrgencyId = 3, DistrictId = 3, AssignedToId = "4", CreatedById = "2", };
-            var ticket7 = new Ticket { Id = 7, Title = "Mise à jour Windows bloquée à 35 %", Description = "Le poste de la réceptionniste reste bloqué sur l'écran de mise à jour depuis 2 heures. Je n'ose pas l'éteindre.", CreatedAt = new DateTime(2026, 10, 27, 15, 0, 0, DateTimeKind.Utc), UpdatedAt = new DateTime(2026, 10, 28, 15, 0, 0, DateTimeKind.Utc), Level = 1, ClientId = 8, TicketStatus = TicketStatus.RESOLVED, TicketUrgencyId = 2, DistrictId = 2, AssignedToId = "2", CreatedById = "2", };
+            var ticket6 = new Ticket { Id = 6, Title = "VPN qui coupe aux 10 minutes", Description = "Les courtiers en télétravail se font déconnecter du VPN régulièrement, ils perdent l'accès au CRM. Ça touche environ 8 personnes.", CreatedAt = new DateTime(2026, 10, 29, 15, 0, 0, DateTimeKind.Utc), UpdatedAt = new DateTime(2026, 10, 31, 15, 0, 0, DateTimeKind.Utc), Level = 3, ClientId = 7, TicketStatus = TicketStatus.IN_PROGRESS, TicketUrgencyId = 3, DistrictId = 3, AssignedToId = "4", CreatedById = "2", };
+            var ticket7 = new Ticket { Id = 7, Title = "Mise à jour Windows bloquée à 35 %", Description = "Le poste de la réceptionniste reste bloqué sur l'écran de mise à jour depuis 2 heures. Je n'ose pas l'éteindre.", CreatedAt = new DateTime(2026, 10, 27, 15, 0, 0, DateTimeKind.Utc), UpdatedAt = new DateTime(2026, 10, 28, 15, 0, 0, DateTimeKind.Utc), Level = 1, ClientId = 8, TicketStatus = TicketStatus.IN_PROGRESS, TicketUrgencyId = 2, DistrictId = 2, AssignedToId = "2", CreatedById = "2", };
             var ticket8 = new Ticket { Id = 8, Title = "Courriels frauduleux reçus (hameçonnage)", Description = "Trois employés ont reçu un courriel qui prétend venir de la banque avec un lien suspect. Un d'eux a cliqué mais n'a rien entré.", CreatedAt = new DateTime(2026, 11, 2, 14, 30, 0, DateTimeKind.Utc), Level = 3, ClientId = 9, TicketStatus = TicketStatus.IN_PROGRESS, TicketUrgencyId = 1, DistrictId = 3, AssignedToId = "4", CreatedById = "2", };
             var ticket9 = new Ticket { Id = 9, Title = "Problème de synchronisation des fichiers sur le serveur", Description = "Certains fichiers partagés sur le serveur ne se synchronisent pas correctement entre les différents postes. Les utilisateurs signalent des versions obsolètes.", CreatedAt = new DateTime(2026, 11, 3, 10, 0, 0, DateTimeKind.Utc), Level = 2, ClientId = 10, TicketStatus = TicketStatus.IN_PROGRESS, TicketUrgencyId = 2, DistrictId = 2, AssignedToId = "3", CreatedById = "2", };
             var ticket10 = new Ticket { Id = 10, Title = "Problème de connexion à l'application mobile", Description = "Les utilisateurs de l'application mobile ne peuvent pas se connecter depuis la dernière mise à jour. Ils reçoivent un message d'erreur indiquant que le serveur est introuvable.", CreatedAt = new DateTime(2026, 11, 3, 11, 0, 0, DateTimeKind.Utc), Level = 1, ClientId = 11, TicketStatus = TicketStatus.IN_PROGRESS, TicketUrgencyId = 1, DistrictId = 2, AssignedToId = "2", CreatedById = "2", };
@@ -342,7 +342,7 @@ namespace MainApp.Data.Context
             var ticket15 = new Ticket { Id = 15, Title = "Problème de sécurité du système", Description = "Une vulnérabilité critique a été détectée dans le système. Il est urgent de mettre à jour les logiciels et de vérifier les journaux d'accès.", CreatedAt = new DateTime(2026, 11, 3, 16, 0, 0, DateTimeKind.Utc), Level = 3, ClientId = 3, TicketStatus = TicketStatus.IN_PROGRESS, TicketUrgencyId = 1, DistrictId = 4, AssignedToId = "4", CreatedById = "2", };
             var ticket16 = new Ticket { Id = 16, Title = "Problème de configuration du serveur", Description = "Le serveur principal ne répond plus aux requêtes. Les services hébergés sur ce serveur sont indisponibles.", CreatedAt = new DateTime(2026, 11, 3, 17, 0, 0, DateTimeKind.Utc), Level = 3, ClientId = 4, TicketStatus = TicketStatus.IN_PROGRESS, TicketUrgencyId = 1, DistrictId = 1, AssignedToId = "4", CreatedById = "2", };
             var ticket17 = new Ticket { Id = 17, Title = "Problème de mise à jour du firmware", Description = "Le firmware des équipements réseau n'a pas été mis à jour depuis plusieurs mois. Il est nécessaire de planifier une mise à jour pour corriger des bugs connus.", CreatedAt = new DateTime(2026, 11, 3, 18, 0, 0, DateTimeKind.Utc), Level = 2, ClientId = 5, TicketStatus = TicketStatus.IN_PROGRESS, TicketUrgencyId = 2, DistrictId = 1, AssignedToId = "3", CreatedById = "2", };
-            var ticket18 = new Ticket { Id = 18, Title = "Problème de configuration des permissions", Description = "Certains utilisateurs n'ont pas accès à certaines fonctionnalités de l'application. Il est nécessaire de vérifier et de corriger les permissions.", CreatedAt = new DateTime(2026, 11, 3, 19, 0, 0, DateTimeKind.Utc), Level = 1, ClientId = 6, TicketStatus = TicketStatus.IN_PROGRESS, TicketUrgencyId = 3, DistrictId = 2, AssignedToId = "2" };
+            var ticket18 = new Ticket { Id = 18, Title = "Problème de configuration des permissions", Description = "Certains utilisateurs n'ont pas accès à certaines fonctionnalités de l'application. Il est nécessaire de vérifier et de corriger les permissions.", CreatedAt = new DateTime(2026, 11, 3, 19, 0, 0, DateTimeKind.Utc), Level = 1, ClientId = 6, TicketStatus = TicketStatus.IN_PROGRESS, TicketUrgencyId = 3, DistrictId = 2, AssignedToId = "2", CreatedById = "2" };
             var ticket19 = new Ticket { Id = 19, Title = "Problème de synchronisation des bases de données", Description = "Les bases de données ne se synchronisent pas correctement entre les différents serveurs. Il est nécessaire de vérifier les logs et de corriger le problème.", CreatedAt = new DateTime(2026, 11, 3, 20, 0, 0, DateTimeKind.Utc), Level = 2, ClientId = 7, TicketStatus = TicketStatus.IN_PROGRESS, TicketUrgencyId = 2, DistrictId = 1, AssignedToId = "3", CreatedById = "2", };
             var ticket20 = new Ticket { Id = 20, Title = "Problème de configuration des sauvegardes", Description = "Le système de sauvegarde n'est pas configuré correctement. Il est nécessaire de vérifier les paramètres et de corriger la configuration.", CreatedAt = new DateTime(2026, 11, 3, 21, 0, 0, DateTimeKind.Utc), Level = 3, ClientId = 8, TicketStatus = TicketStatus.IN_PROGRESS, TicketUrgencyId = 1, DistrictId = 2, AssignedToId = "4", CreatedById = "2", };
 
@@ -411,7 +411,7 @@ namespace MainApp.Data.Context
                 Name = "n1",
                 Level = 1,
                 NormalizedName = "n1".ToUpper(),
-                Permissions = PermissionExtensions.CombinePermission(new List<Permission> { Permission.CREATE_TICKET, Permission.CREATE_CLIENT, Permission.ADD_COMMENT })
+                Permissions = PermissionExtensions.CombinePermission(new List<Permission> { Permission.CREATE_TICKET, Permission.CREATE_CLIENT, Permission.ADD_COMMENT, Permission.ESCALATE_TICKET })
             };
 
             var n2 = new Role()
@@ -420,7 +420,7 @@ namespace MainApp.Data.Context
                 Name = "n2",
                 Level = 2,
                 NormalizedName = "n2".ToUpper(),
-                Permissions = PermissionExtensions.CombinePermission(new List<Permission> { Permission.TAKE_TICKET, Permission.CREATE_CLIENT, Permission.ADD_COMMENT })
+                Permissions = PermissionExtensions.CombinePermission(new List<Permission> { Permission.TAKE_TICKET, Permission.CREATE_CLIENT, Permission.ADD_COMMENT, Permission.ESCALATE_TICKET })
             };
 
             var n3 = new Role()
@@ -429,7 +429,7 @@ namespace MainApp.Data.Context
                 Name = "n3",
                 Level = 3,
                 NormalizedName = "n3".ToUpper(),
-                Permissions = PermissionExtensions.CombinePermission(new List<Permission> { Permission.TAKE_TICKET, Permission.CREATE_CLIENT, Permission.ADD_COMMENT })
+                Permissions = PermissionExtensions.CombinePermission(new List<Permission> { Permission.TAKE_TICKET, Permission.CREATE_CLIENT, Permission.ADD_COMMENT, Permission.ESCALATE_TICKET })
             };
 
             var teamLead = new Role()
@@ -441,6 +441,32 @@ namespace MainApp.Data.Context
             };
 
             builder.HasData(admin, n1, n2, n3, teamLead);
+        }
+
+        private void SeedTicketReferee(EntityTypeBuilder<TicketReferee> builder)
+        {
+            var ticketReferee1 = new TicketReferee { Id = 1, TicketId = 1, LevelOneUserId = "2" };
+            var ticketReferee2 = new TicketReferee { Id = 2, TicketId = 2, LevelOneUserId = "2", LevelTwoUserId = "3", };
+            var ticketReferee3 = new TicketReferee { Id = 3, TicketId = 3, LevelOneUserId = "2", LevelTwoUserId = "3", };
+            var ticketReferee4 = new TicketReferee { Id = 4, TicketId = 4, LevelOneUserId = "2", };
+            var ticketReferee5 = new TicketReferee { Id = 5, TicketId = 5, LevelOneUserId = "2", LevelTwoUserId = "3", };
+            var ticketReferee6 = new TicketReferee { Id = 6, TicketId = 6, LevelOneUserId = "2" };
+            var ticketReferee7 = new TicketReferee { Id = 7, TicketId = 7, LevelOneUserId = "2", LevelTwoUserId = "3", LevelThreeUserId = "4" };
+            var ticketReferee8 = new TicketReferee { Id = 8, TicketId = 8, LevelOneUserId = "2", LevelTwoUserId = "3" };
+            var ticketReferee9 = new TicketReferee { Id = 9, TicketId = 9, LevelOneUserId = "2", LevelTwoUserId = "3", };
+            var ticketReferee10 = new TicketReferee { Id = 10, TicketId = 10, LevelOneUserId = "2", };
+            var ticketReferee11 = new TicketReferee { Id = 11, TicketId = 11, LevelOneUserId = "2", LevelTwoUserId = "3", };
+            var ticketReferee12 = new TicketReferee { Id = 12, TicketId = 12, LevelOneUserId = "2", LevelTwoUserId = "3", LevelThreeUserId = "4" };
+            var ticketReferee13 = new TicketReferee { Id = 13, TicketId = 13, LevelOneUserId = "2", LevelTwoUserId = "3" };
+            var ticketReferee14 = new TicketReferee { Id = 14, TicketId = 14, LevelOneUserId = "2" };
+            var ticketReferee15 = new TicketReferee { Id = 15, TicketId = 15, LevelOneUserId = "2", LevelTwoUserId = "3", LevelThreeUserId = "4" };
+            var ticketReferee16 = new TicketReferee { Id = 16, TicketId = 16, LevelOneUserId = "2", LevelTwoUserId = "3", LevelThreeUserId = "4" };
+            var ticketReferee17 = new TicketReferee { Id = 17, TicketId = 17, LevelOneUserId = "2", LevelTwoUserId = "3" };
+            var ticketReferee18 = new TicketReferee { Id = 18, TicketId = 18, LevelOneUserId = "2" };
+            var ticketReferee19 = new TicketReferee { Id = 19, TicketId = 19, LevelOneUserId = "2", LevelTwoUserId = "3", };
+            var ticketReferee20 = new TicketReferee { Id = 20, TicketId = 20, LevelOneUserId = "2", LevelTwoUserId = "3", LevelThreeUserId = "4" };
+
+            builder.HasData(ticketReferee1, ticketReferee2, ticketReferee3, ticketReferee4, ticketReferee5, ticketReferee6, ticketReferee7, ticketReferee8, ticketReferee9, ticketReferee10, ticketReferee11, ticketReferee12, ticketReferee13, ticketReferee14, ticketReferee15, ticketReferee16, ticketReferee17, ticketReferee18, ticketReferee19, ticketReferee20);
         }
 
 
