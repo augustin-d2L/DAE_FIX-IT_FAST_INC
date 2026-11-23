@@ -17,5 +17,7 @@ namespace MainApp.Services
         public Task<int> CreateTicketAsync(Ticket ticket);
 
         public Task<bool> AssignTicket(int id, string userId);
+
+        public Task<bool> SaveTicketAsync(Ticket ticket);
     }
 }

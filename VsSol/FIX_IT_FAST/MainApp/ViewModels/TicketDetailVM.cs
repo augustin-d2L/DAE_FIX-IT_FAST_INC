@@ -4,6 +4,7 @@ using MainApp.Models.Enums;
 using MainApp.Services;
 using MainApp.Services.navigation;
 using MainApp.ViewModels.@base;
+using System.Diagnostics;
 using System.Windows;
 using System.Windows.Input;
 
@@ -118,6 +119,7 @@ namespace MainApp.ViewModels
         public ICommand GoToBackCommand { get; }
         public ICommand AddCommentCommand { get; }
         public ICommand TakeTicketCommand { get; }
+        public ICommand SaveTicketCommand { get; }
 
         #endregion
 
@@ -133,8 +135,9 @@ namespace MainApp.ViewModels
             _commentService = commentService;
             _commentTypeService = commentTypeService;            
 
-            GoToBackCommand = new RelaisCommande(() => _navigation.NavigateTo(_session.HomePage));
+            GoToBackCommand = new RelaisCommande(GoToBack);
             AddCommentCommand = new RelaisCommande(AddComment, CanAddComment);
+            SaveTicketCommand = new RelaisCommande(SaveTicket, CanSaveTicket);
             TakeTicketCommand = new RelaisCommande(async () =>
             {
                 if (Ticket != null)
@@ -165,6 +168,22 @@ namespace MainApp.ViewModels
 
         #endregion
 
+        #region SaveTicket
+
+        private bool CanSaveTicket() => Ticket != null;
+        private async void SaveTicket()
+        {
+            Ticket.District = SelectedDistrict;
+            Ticket.DistrictId = SelectedDistrict.Id;
+
+            Ticket.TicketUrgency = SelectedUrgency;
+            Ticket.TicketUrgencyId = SelectedUrgency.Id;
+
+            await _ticketService.SaveTicketAsync(Ticket);
+        }
+
+        #endregion
+
         #region Navigation
 
         protected override void OnNavigatedTo(int ticketId)=> ReloadTicket(ticketId);
@@ -181,6 +200,7 @@ namespace MainApp.ViewModels
         private void ReloadTicket(int ticketId)
         {
             Ticket = _ticketService.GetTicketById(ticketId);
+            Ticket = Ticket.DeepCopy(Ticket);
 
             if (Ticket == null)
             {
@@ -200,6 +220,12 @@ namespace MainApp.ViewModels
 
             RefreshVisibility();
             (TakeTicketCommand as RelaisCommande)?.RaiseCanExecuteChanged();
+        }
+
+        private void GoToBack()
+        {
+            Ticket.Dispose();
+            _navigation.NavigateTo(_session.HomePage);
         }
 
         #endregion
