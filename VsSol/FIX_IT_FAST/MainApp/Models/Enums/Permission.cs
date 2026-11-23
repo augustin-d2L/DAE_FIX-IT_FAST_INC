@@ -5,6 +5,7 @@ using System.Text;
 
 namespace MainApp.Models
 {
+    [Flags]
     public enum Permission : long
     {
         NONE = 0,
