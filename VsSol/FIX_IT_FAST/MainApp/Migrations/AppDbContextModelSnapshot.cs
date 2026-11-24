@@ -535,6 +535,9 @@ namespace MainApp.Migrations
                         .IsConcurrencyToken()
                         .HasColumnType("longtext");
 
+                    b.Property<bool>("IsTechnician")
+                        .HasColumnType("tinyint(1)");
+
                     b.Property<int?>("Level")
                         .HasColumnType("int");
 
@@ -564,7 +567,8 @@ namespace MainApp.Migrations
                         new
                         {
                             Id = "1",
-                            ConcurrencyStamp = "d93d450c-119c-4a98-a44d-95a9cab14394",
+                            ConcurrencyStamp = "0c297f08-ceda-40c5-8676-606abaf5c1cb",
+                            IsTechnician = false,
                             Name = "admin",
                             NormalizedName = "ADMIN",
                             Permissions = 9223372036854775807L
@@ -572,7 +576,8 @@ namespace MainApp.Migrations
                         new
                         {
                             Id = "2",
-                            ConcurrencyStamp = "c6490a80-5207-4da2-8c58-e19cae29c233",
+                            ConcurrencyStamp = "d4ad4b53-9e54-4e92-86b6-018603b4764c",
+                            IsTechnician = true,
                             Level = 1,
                             Name = "n1",
                             NormalizedName = "N1",
@@ -581,7 +586,8 @@ namespace MainApp.Migrations
                         new
                         {
                             Id = "3",
-                            ConcurrencyStamp = "8c75e83d-bf43-4a7c-a806-5f8939576e7e",
+                            ConcurrencyStamp = "7aaf0b88-4d91-451c-8702-d2d5802a0528",
+                            IsTechnician = true,
                             Level = 2,
                             Name = "n2",
                             NormalizedName = "N2",
@@ -590,7 +596,8 @@ namespace MainApp.Migrations
                         new
                         {
                             Id = "4",
-                            ConcurrencyStamp = "b4f0d371-fec3-4580-b632-fb21830e9468",
+                            ConcurrencyStamp = "a34b2da1-58de-41c8-afff-39d4f7e234d8",
+                            IsTechnician = true,
                             Level = 3,
                             Name = "n3",
                             NormalizedName = "N3",
@@ -599,9 +606,31 @@ namespace MainApp.Migrations
                         new
                         {
                             Id = "5",
-                            ConcurrencyStamp = "86bc6529-cd6f-4940-8635-bd7f40eff390",
-                            Name = "Team Lead",
-                            NormalizedName = "TEAM_LEAD",
+                            ConcurrencyStamp = "9cbd8f72-a751-45a7-afd4-f984ec554661",
+                            IsTechnician = false,
+                            Level = 1,
+                            Name = "Team Lead N1",
+                            NormalizedName = "TEAM_LEAD_N1",
+                            Permissions = 50L
+                        },
+                        new
+                        {
+                            Id = "6",
+                            ConcurrencyStamp = "0baeff7d-8cae-463f-85b9-f79af901fd89",
+                            IsTechnician = false,
+                            Level = 2,
+                            Name = "Team Lead N2",
+                            NormalizedName = "TEAM_LEAD_N2",
+                            Permissions = 50L
+                        },
+                        new
+                        {
+                            Id = "7",
+                            ConcurrencyStamp = "73619f0e-91a9-41e2-b214-a7e690d2e060",
+                            IsTechnician = false,
+                            Level = 3,
+                            Name = "Team Lead N3",
+                            NormalizedName = "TEAM_LEAD_N3",
                             Permissions = 50L
                         });
                 });
@@ -1319,17 +1348,17 @@ namespace MainApp.Migrations
                         {
                             Id = "1",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "06ed717a-ab0a-4889-9c20-397536960397",
+                            ConcurrencyStamp = "366c0449-1dd1-4500-a497-b7bdd2cc0168",
                             Email = "adminfixit@fix.it",
                             EmailConfirmed = true,
                             IsAdmin = true,
                             LockoutEnabled = false,
                             NormalizedEmail = "ADMINFIXIT@FIX.IT",
                             NormalizedUserName = "ADMIN",
-                            PasswordHash = "AQAAAAIAAYagAAAAEFMyY5ZZOlVBZ8JKD8XJReKI0lE3Y+eHpEggG6p3Hqv/kNly3CVF0rj5QQWyo5yuBw==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEC7xBpxbIDYeWLG2xrHu2y4CRU5yg09RkD55LchnlxZXormW9tFXJU8LTD9t/iJRDQ==",
                             PhoneNumberConfirmed = false,
                             RoleId = "1",
-                            SecurityStamp = "28ea77c7-d877-47ea-8b4c-0d592675d4bf",
+                            SecurityStamp = "9b16e936-8f5e-4cad-8d2a-d6d19ecd55ab",
                             TwoFactorEnabled = false,
                             UserName = "Admin"
                         },
@@ -1337,17 +1366,17 @@ namespace MainApp.Migrations
                         {
                             Id = "2",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "70ad5108-12aa-470a-98bf-355685dc825e",
+                            ConcurrencyStamp = "d6264010-32ee-47f6-9d63-b5955f3eb69a",
                             Email = "1@fix.it",
                             EmailConfirmed = true,
                             IsAdmin = false,
                             LockoutEnabled = false,
                             NormalizedEmail = "1@FIX.IT",
                             NormalizedUserName = "1",
-                            PasswordHash = "AQAAAAIAAYagAAAAEB4sWcCvEYn4WjyeTZT5YNZ18m2RoHPPSoCwhsDioJ3iE8RduHFhC9DfEeS2xh65Cg==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEOSbvHffngsjuIl7MsDdYmMbCUOmbkfoGrYZWuksTqerc2MvEBIrNe/51ryy37DAjA==",
                             PhoneNumberConfirmed = false,
                             RoleId = "2",
-                            SecurityStamp = "253ba5e8-25fa-4d76-8cc5-8ab94c48c912",
+                            SecurityStamp = "10908a5c-64a6-48f3-9b70-82ec2afbfbaa",
                             TwoFactorEnabled = false,
                             UserName = "1"
                         },
@@ -1355,17 +1384,17 @@ namespace MainApp.Migrations
                         {
                             Id = "3",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "1eb4a4ce-f080-4523-add4-26932d567c69",
+                            ConcurrencyStamp = "6d3b433c-5ff9-440d-9d9f-7168b093fad8",
                             Email = "2@fix.it",
                             EmailConfirmed = true,
                             IsAdmin = false,
                             LockoutEnabled = false,
                             NormalizedEmail = "2@FIX.IT",
                             NormalizedUserName = "2",
-                            PasswordHash = "AQAAAAIAAYagAAAAEBLP4kpJWZ6bKirzNboJ7nN9rD4buKgUKt3JF/bFfFv0fA/TmORXghCH/Z5XeJsjaA==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEKzLR8XeO0+cgbaNSh0pmsQOW3UAp9txBpeoYEPHm0/587hA4+ept20K8Zx6pJMIlg==",
                             PhoneNumberConfirmed = false,
                             RoleId = "3",
-                            SecurityStamp = "9a37a184-bc8a-4394-8f33-1e0844e2e5b0",
+                            SecurityStamp = "2d31d88d-f28b-4968-a74f-8d6f35cf48ce",
                             TwoFactorEnabled = false,
                             UserName = "2"
                         },
@@ -1373,37 +1402,127 @@ namespace MainApp.Migrations
                         {
                             Id = "4",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "6f1c1435-7af2-4322-9dc9-6e4b4a1aebae",
+                            ConcurrencyStamp = "158dda2a-4496-4af6-b5ee-d975606843ac",
                             Email = "3@fix.it",
                             EmailConfirmed = true,
                             IsAdmin = false,
                             LockoutEnabled = false,
                             NormalizedEmail = "3@FIX.IT",
                             NormalizedUserName = "3",
-                            PasswordHash = "AQAAAAIAAYagAAAAEO4INuP+ZC3uQa29SMPJ/wEnH+giZB27gCh/8q5FI/YIQ+X1XL73tihwVpoEWk7lCg==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEP+HKbFQEiVpk7VhwjE1XhPXcZoEk/n8k/nlApcv8QMv5opckjecdFzrooVFUj07Ew==",
                             PhoneNumberConfirmed = false,
                             RoleId = "4",
-                            SecurityStamp = "ef2b13d2-ee1c-4bf8-b39b-ba566258ae33",
+                            SecurityStamp = "7342a423-8aef-476c-8c1a-43fd0f2dc9d0",
                             TwoFactorEnabled = false,
                             UserName = "3"
                         },
                         new
                         {
-                            Id = "5",
+                            Id = "8",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "a692e79b-a29e-4249-aeae-8ea02fa33b36",
-                            Email = "t@fix.it",
+                            ConcurrencyStamp = "4709a800-9af9-4232-9f15-b3ad957b18e6",
+                            Email = "11@fix.it",
                             EmailConfirmed = true,
                             IsAdmin = false,
                             LockoutEnabled = false,
-                            NormalizedEmail = "T@FIX.IT",
-                            NormalizedUserName = "T",
-                            PasswordHash = "AQAAAAIAAYagAAAAEB9dTB4FS7paDkvTdELBD1WrkK8I17nlzf0JKhGplC7bHx7qyR2p0qWe5lQ+9rU5SA==",
+                            NormalizedEmail = "11@FIX.IT",
+                            NormalizedUserName = "11",
+                            PasswordHash = "AQAAAAIAAYagAAAAECHbRzhvwVsuvshYCB+5r/AinL7IwLRYEw6wKEln0ACOnHPtQ9OfmDw8/lyCWZie3g==",
+                            PhoneNumberConfirmed = false,
+                            RoleId = "2",
+                            SecurityStamp = "2233f994-4f41-478d-9b1a-c59d0c0ad885",
+                            TwoFactorEnabled = false,
+                            UserName = "11"
+                        },
+                        new
+                        {
+                            Id = "9",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "76e57395-d8d4-4b98-a595-8f847533b1c9",
+                            Email = "22@fix.it",
+                            EmailConfirmed = true,
+                            IsAdmin = false,
+                            LockoutEnabled = false,
+                            NormalizedEmail = "22@FIX.IT",
+                            NormalizedUserName = "22",
+                            PasswordHash = "AQAAAAIAAYagAAAAEDgHDawM3IpYf2Un7FZWIurm45QDJg0g9IXP6UKtk/vZGFEMb0MCHgLSCtiBPR+dVg==",
+                            PhoneNumberConfirmed = false,
+                            RoleId = "3",
+                            SecurityStamp = "c846fd22-8874-4c78-8b50-87fa764dc19f",
+                            TwoFactorEnabled = false,
+                            UserName = "22"
+                        },
+                        new
+                        {
+                            Id = "10",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "3e5565fe-8bfe-4266-812e-df75af57f62d",
+                            Email = "33@fix.it",
+                            EmailConfirmed = true,
+                            IsAdmin = false,
+                            LockoutEnabled = false,
+                            NormalizedEmail = "33@FIX.IT",
+                            NormalizedUserName = "33",
+                            PasswordHash = "AQAAAAIAAYagAAAAENNgCEdgKsEuRz9tCq7HnMuDMKqZkdwToKsJaoPfvMkQkXmFDW0lDzJRYeNJqv/emQ==",
+                            PhoneNumberConfirmed = false,
+                            RoleId = "4",
+                            SecurityStamp = "914ef827-27bd-4c4b-b909-a145f514e46a",
+                            TwoFactorEnabled = false,
+                            UserName = "33"
+                        },
+                        new
+                        {
+                            Id = "5",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "008b61f1-0429-49b2-820e-f34c204b90be",
+                            Email = "t1@fix.it",
+                            EmailConfirmed = true,
+                            IsAdmin = false,
+                            LockoutEnabled = false,
+                            NormalizedEmail = "T1@FIX.IT",
+                            NormalizedUserName = "T1",
+                            PasswordHash = "AQAAAAIAAYagAAAAENxjudA4xHShUnzNjxT9Fglim2/k54nSuWhnopVxzPKLMl+PMiYNH+cAVK8evjGEpQ==",
                             PhoneNumberConfirmed = false,
                             RoleId = "5",
-                            SecurityStamp = "7e05e0f0-bc79-4240-9e66-37e30b5a8550",
+                            SecurityStamp = "7fe85b7b-0858-4043-8bf1-ab2b749e0fb9",
                             TwoFactorEnabled = false,
-                            UserName = "t"
+                            UserName = "t1"
+                        },
+                        new
+                        {
+                            Id = "6",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "b18c11fb-a69d-4e96-9c61-efe266a270fe",
+                            Email = "t2@fix.it",
+                            EmailConfirmed = true,
+                            IsAdmin = false,
+                            LockoutEnabled = false,
+                            NormalizedEmail = "T2@FIX.IT",
+                            NormalizedUserName = "T2",
+                            PasswordHash = "AQAAAAIAAYagAAAAEG1pVFvVCOh9XB1vFvtHdSYSpLLHIGrMHRbt7U+WwJQkfO63DItFzBqFrkHwDdN9hw==",
+                            PhoneNumberConfirmed = false,
+                            RoleId = "6",
+                            SecurityStamp = "e43bede5-f5eb-4a5f-9567-829184b9b7d8",
+                            TwoFactorEnabled = false,
+                            UserName = "t2"
+                        },
+                        new
+                        {
+                            Id = "7",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "d70a38f4-ec5a-4b2a-a6c6-d008b90ab5e7",
+                            Email = "t3@fix.it",
+                            EmailConfirmed = true,
+                            IsAdmin = false,
+                            LockoutEnabled = false,
+                            NormalizedEmail = "T3@FIX.IT",
+                            NormalizedUserName = "T3",
+                            PasswordHash = "AQAAAAIAAYagAAAAEKKCPKRStbg2OaH39fbUnRiiv8WVD4F2h7NYx7Mlsf/oRGxK4FK4WiujFlKQ9hszjA==",
+                            PhoneNumberConfirmed = false,
+                            RoleId = "7",
+                            SecurityStamp = "9b5c3912-7da2-4d1f-8123-1e2efd9fe986",
+                            TwoFactorEnabled = false,
+                            UserName = "t3"
                         });
                 });
 

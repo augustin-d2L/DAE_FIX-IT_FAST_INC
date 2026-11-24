@@ -113,7 +113,7 @@ namespace MainApp.ViewModels
                 MessageBox.Show($"You don't have permission to take some ticket.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
-            var canAssign = await _ticketService.AssignTicket(ticket.Id, _session.UserId);
+            var canAssign = await _ticketService.AssignTicket(ticket.Id, _session.UserId, false);
 
             if (!canAssign)
             {

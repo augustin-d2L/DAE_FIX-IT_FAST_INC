@@ -52,6 +52,7 @@ namespace MainApp.Services
                 .Include(t => t.TicketUrgency)
                 .Include(t => t.District)
                 .Include(t => t.CreatedBy)
+                .Include(t => t.AssignedTo)
                 .OrderBy(t => t.TicketUrgencyId)
                 .ThenBy(t => t.CreatedAt)
                 .ToList();
@@ -64,6 +65,9 @@ namespace MainApp.Services
                  .Include(t => t.District)
                  .Include(t => t.AssignedTo)
                  .Include(t => t.CreatedBy)
+                 .Include(t => t.TicketReferee).ThenInclude(r => r.LevelOneUser)
+                 .Include(t => t.TicketReferee).ThenInclude(r => r.LevelTwoUser)
+                 .Include(t => t.TicketReferee).ThenInclude(r => r.LevelThreeUser)
                  .FirstOrDefault(t => t.Id == id);
 
         public IReadOnlyList<Ticket> GetUserTickets(string userId) =>
@@ -85,21 +89,23 @@ namespace MainApp.Services
             return ticket.Id;
         }
 
-        public async Task<bool> AssignTicket(int id, string userId)
+        public async Task<bool> AssignTicket(int id, string userId, bool forceAssign = false)
         {
             await using var transaction = await context.Database.BeginTransactionAsync();
 
             try
             {
                 var ticket = await context.Tickets.Include(t => t.TicketReferee).FirstOrDefaultAsync(t => t.Id == id);
-                if (ticket == null || ticket.AssignedToId != null)
+                if (ticket == null)
                 {
                     return false;
                 }
-                if(ticket.TicketReferee == null)
+                if (!forceAssign && ticket.AssignedToId != null)
                 {
-                    ticket.TicketReferee = new TicketReferee { TicketId = ticket.Id };
+                    return false;
                 }
+                  
+                ticket.TicketReferee ??= new TicketReferee { TicketId = ticket.Id };
 
                 ticket.AssignedToId = userId;
                 ticket.UpdatedAt = DateTime.UtcNow;
@@ -150,7 +156,7 @@ namespace MainApp.Services
                 {
                     ticket.TicketReferee = new TicketReferee { TicketId = ticket.Id };
                 }
-                 
+
 
                 if (isUpper)
                 {

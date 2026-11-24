@@ -13,6 +13,7 @@ namespace MainApp.Models
         public List<User> Users { get; set; } = [];
 
         public int? Level { get; set; }
+        public bool IsTechnician { get; set; } = false;
 
         public bool HasPermission(Permission permission) => PermissionExtensions.HasPermission(Permissions, permission);
     }
