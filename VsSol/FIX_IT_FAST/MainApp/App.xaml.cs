@@ -96,7 +96,7 @@ namespace MainApp
                     services.AddTransient<ICompanyService, CompanyService>();
                     services.AddTransient<ICommentService, CommentService>();
                     services.AddTransient<ICommentTypeService, CommentTypeService>();
-                    services.AddSingleton<IEmployeeService, EmployeeService>();
+                    services.AddTransient<IEmployeeService, EmployeeService>();
                     // Session
                     services.AddSingleton<UserSession>();
 

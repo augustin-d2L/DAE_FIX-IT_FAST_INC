@@ -271,18 +271,60 @@ namespace MainApp.Data.Context
                 RoleId = "7"
             };
 
+            var agent11 = new User()
+            {
+                Id = "8",
+                Email = "11@fix.it",
+                EmailConfirmed = true,
+                UserName = "11",
+                NormalizedUserName = "11".ToUpper(),
+                NormalizedEmail = "11@fix.it".ToUpper(),
+                IsAdmin = false,
+                RoleId = "2"
+
+            };
+            var agent22 = new User()
+            {
+                Id = "9",
+                Email = "22@fix.it",
+                EmailConfirmed = true,
+                UserName = "22",
+                NormalizedUserName = "22".ToUpper(),
+                NormalizedEmail = "22@fix.it".ToUpper(),
+                IsAdmin = false,
+                RoleId = "3"
+
+            };
+
+            var agent33 = new User()
+            {
+                Id = "10",
+                Email = "33@fix.it",
+                EmailConfirmed = true,
+                UserName = "33",
+                NormalizedUserName = "33".ToUpper(),
+                NormalizedEmail = "33@fix.it".ToUpper(),
+                IsAdmin = false,
+                RoleId = "4"
+
+            };
+
+
 
             admin.PasswordHash = ph.HashPassword(admin, "admin");
 
             agent1.PasswordHash = ph.HashPassword(agent1, "1");
             agent2.PasswordHash = ph.HashPassword(agent2, "2");
             agent3.PasswordHash = ph.HashPassword(agent3, "3");
+            agent11.PasswordHash = ph.HashPassword(agent11, "11");
+            agent22.PasswordHash = ph.HashPassword(agent22, "22");
+            agent33.PasswordHash = ph.HashPassword(agent33, "33");
 
             teamlead1.PasswordHash = ph.HashPassword(teamlead1, "t1");
             teamlead2.PasswordHash = ph.HashPassword(teamlead2, "t2");
             teamlead3.PasswordHash = ph.HashPassword(teamlead3, "t3");
 
-            builder.HasData(admin, agent1, agent2, agent3, teamlead1, teamlead2, teamlead3);
+            builder.HasData(admin, agent1, agent2, agent3, agent11, agent22, agent33, teamlead1, teamlead2, teamlead3);
 
         }
 
