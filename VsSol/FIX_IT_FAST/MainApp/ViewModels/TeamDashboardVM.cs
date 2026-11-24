@@ -32,6 +32,8 @@ namespace MainApp.ViewModels
             }
         }
 
+        public string CurrentUserName => _session.CurrentUser?.UserName ?? string.Empty;
+
         public ObservableCollection<string> UserName;
 
         public bool CanAssignTicket => _session.HasPermission(Permission.ASSIGN_TICKET);
