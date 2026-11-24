@@ -1,6 +1,7 @@
 ﻿using MainApp.Data.Context;
 using MainApp.Models;
 using MainApp.Services;
+using MainApp.Services.Interfaces;
 using MainApp.Services.navigation;
 using MainApp.ViewModels;
 using MainApp.Views;
@@ -85,17 +86,17 @@ namespace MainApp
                     .AddDefaultTokenProviders();
 
                     // 4. Services
-                    services.AddScoped<AuthService>();
+                    services.AddScoped<AuthService>(); // todo remplacer par interface + service
                     services.AddSingleton<INavigationService, NavigationService>();
                     services.AddTransient<IDisctrictService, DisctrictService>();
                     services.AddTransient<ITicketUrgencyService, TicketUrgencyService>();
                     services.AddTransient<ITicketService, TicketService>();
-                    services.AddScoped<EmployeeService>();
+                    services.AddScoped<EmployeeService>(); // todo supprimer
                     services.AddTransient<IClientService, ClientService>();
                     services.AddTransient<ICompanyService, CompanyService>();
                     services.AddTransient<ICommentService, CommentService>();
                     services.AddTransient<ICommentTypeService, CommentTypeService>();
-
+                    services.AddTransient<IEmployeeService, EmployeeService>();
                     // Session
                     services.AddSingleton<UserSession>();
 

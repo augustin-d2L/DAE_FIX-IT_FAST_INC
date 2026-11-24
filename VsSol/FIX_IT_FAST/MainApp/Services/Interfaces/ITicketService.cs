@@ -16,7 +16,7 @@ namespace MainApp.Services
 
         public Task<int> CreateTicketAsync(Ticket ticket);
 
-        public Task<bool> AssignTicket(int id, string userId);
+        public Task<bool> AssignTicket(int id, string userId, bool forceAssign);
 
         public Task<bool> EscalateTicket(int id, bool isUpper);
 

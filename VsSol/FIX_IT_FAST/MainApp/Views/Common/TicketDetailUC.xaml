@@ -405,7 +405,7 @@
                                     Content="{DynamicResource Str.Detail.Assign}"
                                     Style="{StaticResource Btn.Secondary}" />
                                 <Button
-                                    Command="{Binding ReturnToPoolCommand}"
+                                    Command="{Binding GoToBackCommand}"
                                     Content="{DynamicResource Str.Detail.ReturnToPool}"
                                     Style="{StaticResource Btn.Text}"
                                     Visibility="{Binding CanReturnToPool, Converter={StaticResource BoolToVis}}" />
