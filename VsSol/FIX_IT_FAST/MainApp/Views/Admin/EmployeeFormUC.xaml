@@ -66,7 +66,18 @@
                             Style="{StaticResource In.Text}"
                             Text="{Binding Email, UpdateSourceTrigger=PropertyChanged}" />
 
-                        <Grid Visibility="{Binding IsCreateMode, Converter={StaticResource BoolToVis}}">
+                        <Grid>
+                            <Grid.Style>
+                                <Style TargetType="Grid">
+                                    <Setter Property="Visibility" Value="Visible" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsEditMode}" Value="True">
+                                            <Setter Property="Visibility" Value="Collapsed" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Grid.Style>
+
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="16" />
@@ -91,10 +102,10 @@
                             <TextBlock Style="{StaticResource Text.SectionTitle}" Text="{DynamicResource Str.Account.SectionAccess}" />
 
                             <ComboBox
-        ItemsSource="{Binding RolesList}"
-        SelectedItem="{Binding SelectedRole, Mode=TwoWay}"
-        DisplayMemberPath="Name"
-        IsEnabled="{Binding CanSave}" />    
+                                DisplayMemberPath="Name"
+                                IsEnabled="{Binding CanSave}"
+                                ItemsSource="{Binding RolesList}"
+                                SelectedItem="{Binding SelectedRole, Mode=TwoWay}" />
 
                             <ComboBox
                                 materialDesign:HintAssist.HelperText="{DynamicResource Str.Account.TeamLevelHelp}"
@@ -123,7 +134,7 @@
                             Margin="0,24,0,0"
                             HorizontalAlignment="Right"
                             Orientation="Horizontal">
-                          
+
                             <Button
                                 Margin="0,0,8,0"
                                 Command="{Binding CancelCommand}"
