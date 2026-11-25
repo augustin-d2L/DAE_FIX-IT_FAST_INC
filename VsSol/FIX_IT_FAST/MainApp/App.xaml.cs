@@ -110,7 +110,7 @@ namespace MainApp
                     services.AddTransient<TeamDashboardVM>();
                     services.AddTransient<CreateTicketVM>();
                     services.AddTransient<TicketDetailVM>();
-                    services.AddTransient<CreateAccountVM>();
+                    services.AddTransient<CreateEditAccountVM>();
                     services.AddTransient<EmployeeVM>();
                     services.AddTransient<MainVM>();
                     services.AddTransient<RolePermissionsVM>();
@@ -133,7 +133,7 @@ namespace MainApp
                 navigation.AddPage<WorkspaceVM>(Pages.Workspace);
                 navigation.AddPage<CreateTicketVM>(Pages.CreateTicket);
                 navigation.AddPage<TicketDetailVM>(Pages.TicketDetail);
-                navigation.AddPage<CreateAccountVM>(Pages.CreateAccount);
+                navigation.AddPage<CreateEditAccountVM>(Pages.CreateOrEditAccount);
                 navigation.AddPage<EmployeeVM>(Pages.Employees);
                 navigation.AddPage<TeamDashboardVM>(Pages.TeamDashboard);
                 navigation.AddPage<RolePermissionsVM>(Pages.RolePermissions);
@@ -154,7 +154,7 @@ namespace MainApp
                 nav.AddPage<CreateTicketVM>(Pages.CreateTicket);
                 nav.AddPage<CreateTicketVM>(Pages.CreateTicket);
                 nav.AddPage<TicketDetailVM>(Pages.TicketDetail);
-                nav.AddPage<CreateAccountVM>(Pages.CreateAccount);
+                nav.AddPage<CreateAccountVM>(Pages.CreateOrEditAccount);
                 nav.AddPage<EmployeeVM>(Pages.Employees);
                 */
 

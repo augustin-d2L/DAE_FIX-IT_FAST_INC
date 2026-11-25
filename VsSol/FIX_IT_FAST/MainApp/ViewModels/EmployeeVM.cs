@@ -108,16 +108,21 @@ namespace MainApp.ViewModels
             // était dans le DashboardVM (team lead) avant, c'est une affaire d'admin
             NewUserCommand = new RelaisCommande(() =>
             {
-                _navigation.NavigateTo(Pages.CreateAccount);
+                _navigation.NavigateTo(Pages.CreateOrEditAccount);
             });
 
-            //TODO: page edit employé pas faite encore (CreateAccountVM fait juste du create) - disabled en attendant
-            EditUserCommand = new RelaisCommandeParametre(_ => { }, _ => false);
+            EditUserCommand = new RelaisCommandeParametre(parametre =>
+            {
+                if (parametre is EmployeeListItem user)
+                    _navigation.NavigateTo(Pages.CreateOrEditAccount, parametre);
+            });
 
             //TODO: ClientsAndCompaniesVM + ReferenceListsVM pas register dans la nav -> NavigateTo throw. Enable quand c'est fait
             GoToClientsCommand = new RelaisCommande(
                 () => _navigation.NavigateTo(Pages.ClientsAndCompanies),
                 () => false);
+
+
             GoToReferenceListsCommand = new RelaisCommande(
                 () => _navigation.NavigateTo(Pages.ReferenceLists),
                 () => false);

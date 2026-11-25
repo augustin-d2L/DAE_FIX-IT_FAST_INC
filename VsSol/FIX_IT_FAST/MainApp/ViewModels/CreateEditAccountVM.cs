@@ -14,7 +14,7 @@ using System.Windows.Input;
 
 namespace MainApp.ViewModels
 {
-    public class CreateAccountVM : BaseVM
+    public class CreateEditAccountVM : BaseVM, INavigable
     {
         #region Fields
 
@@ -34,6 +34,8 @@ namespace MainApp.ViewModels
         private int? _teamLeadLevel;
         private bool _isBusy;
         private bool _isLoadingRoles;
+
+        private string? _editedUserId;
 
         private bool CanCreateAccount =>
             _session.HasPermission(Permission.MANAGE_EMPLOYEES);
@@ -176,6 +178,8 @@ namespace MainApp.ViewModels
             !IsLoadingRoles &&
             SelectedRole != null;
 
+        public bool IsEditMode => _editedUserId != null;
+
         #endregion
 
         #region Commands
@@ -187,7 +191,7 @@ namespace MainApp.ViewModels
 
         #region Constructor
 
-        public CreateAccountVM(
+        public CreateEditAccountVM(
             INavigationService navigation,
             EmployeeService employeeService,
             UserSession userSession,
@@ -200,7 +204,7 @@ namespace MainApp.ViewModels
             DistrictsList = districtService.GetAllDistricts();
 
             SaveCommand = new RelaisCommande(
-                () => _ = CreateAccountAsync(),
+                () => _ = IsEditMode ? UpdateAccountAsync() : CreateAccountAsync(),
                 () => !IsBusy
             );
 
@@ -209,55 +213,11 @@ namespace MainApp.ViewModels
                 _navigation.NavigateTo(Pages.Employees);
             });
 
-            // Charger les rôles depuis la base de données
-            _ = LoadRolesAsync();
         }
 
         #endregion
 
-        #region Load Roles
-
-        private async Task LoadRolesAsync()
-        {
-            try
-            {
-                IsLoadingRoles = true;
-                ErrorMessage = string.Empty;
-
-                var roles = await _employeeService.GetAllRolesAsync();
-
-                RolesList.Clear();
-
-                foreach (var role in roles)
-                {
-                    RolesList.Add(role);
-                }
-
-                if (RolesList.Count == 0)
-                {
-                    ErrorMessage =
-                        "Aucun rôle disponible dans la base de données.";
-                    return;
-                }
-
-                // Sélectionner le premier rôle disponible
-                SelectedRole = RolesList.FirstOrDefault();
-                OnPropertyChanged(nameof(CanSave));
-            }
-            catch (Exception ex)
-            {
-                ErrorMessage =
-                    "Impossible de charger les rôles : " + ex.Message;
-            }
-            finally
-            {
-                IsLoadingRoles = false;
-            }
-        }
-
-        #endregion
-
-        #region Create Account
+        #region Creating Mode
 
         private async Task CreateAccountAsync()
         {
@@ -357,6 +317,181 @@ namespace MainApp.ViewModels
                 ErrorMessage =
                     "Une erreur est survenue pendant la création du compte : "
                     + ex.Message;
+            }
+            finally
+            {
+                IsBusy = false;
+            }
+        }
+
+        #endregion
+
+        #region Editing Mode
+
+        private async Task UpdateAccountAsync()
+        {
+            if (IsBusy || IsLoadingRoles || _editedUserId == null)
+            {
+                return;
+            }
+
+            if (!CanCreateAccount)
+            {
+                MessageBox.Show(
+                    "Vous n'avez pas la permission de modifier un compte.",
+                    "Permission refusée",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning
+                );
+
+                return;
+            }
+
+            ErrorMessage = string.Empty;
+
+            if (string.IsNullOrWhiteSpace(UserName) ||
+                string.IsNullOrWhiteSpace(Email) ||
+                SelectedRole == null)
+            {
+                ErrorMessage =
+                    "Veuillez remplir tous les champs obligatoires.";
+
+                return;
+            }
+
+            try
+            {
+                IsBusy = true;
+
+                var result = await _employeeService.UpdateEmployeeAsync(
+                    _editedUserId,
+                    UserName.Trim(),
+                    Email.Trim(),
+                    SelectedRole.Id,
+                    PhoneNumber,
+                    IsN2Selected ? SelectedDistrict : null
+                );
+
+                if (result.Succeeded)
+                {
+                    MessageBox.Show(
+                        "Le compte a été modifié.",
+                        "Modification réussie",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Information
+                    );
+
+                    _navigation.NavigateTo(Pages.Employees);
+                }
+                else
+                {
+                    ErrorMessage = string.Join(
+                        Environment.NewLine,
+                        result.Errors.Select(e => e.Description)
+                    );
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorMessage =
+                    "Une erreur est survenue pendant la modification du compte : "
+                    + ex.Message;
+            }
+            finally
+            {
+                IsBusy = false;
+            }
+        }
+
+        #endregion
+
+        #region Navigation / Load
+
+        void INavigable.OnNavigatedTo(object? parameter)
+        {
+            _editedUserId = (parameter as EmployeeListItem)?.Id;
+            OnPropertyChanged(nameof(IsEditMode));
+
+            _ = LoadAsync();
+        }
+
+        private async Task LoadAsync()
+        {
+            await LoadRolesAsync();
+
+            if (IsEditMode)
+            {
+                await LoadEmployeeAsync(_editedUserId!);
+            }
+        }
+
+        private async Task LoadRolesAsync()
+        {
+            try
+            {
+                IsLoadingRoles = true;
+                ErrorMessage = string.Empty;
+
+                var roles = await _employeeService.GetAllRolesAsync();
+
+                RolesList.Clear();
+
+                foreach (var role in roles)
+                {
+                    RolesList.Add(role);
+                }
+
+                if (RolesList.Count == 0)
+                {
+                    ErrorMessage =
+                        "Aucun rôle disponible dans la base de données.";
+                    return;
+                }
+
+                // Sélectionner le premier rôle disponible
+                SelectedRole = RolesList.FirstOrDefault();
+                OnPropertyChanged(nameof(CanSave));
+            }
+            catch (Exception ex)
+            {
+                ErrorMessage =
+                    "Impossible de charger les rôles : " + ex.Message;
+            }
+            finally
+            {
+                IsLoadingRoles = false;
+            }
+        }
+
+        private async Task LoadEmployeeAsync(string userId)
+        {
+            try
+            {
+                IsBusy = true;
+
+                var user = await _employeeService.GetEmployeeByIdAsync(userId);
+
+                if (user == null)
+                {
+                    ErrorMessage = "Employé introuvable.";
+                    return;
+                }
+
+                UserName = user.UserName ?? string.Empty;
+                Email = user.Email ?? string.Empty;
+                PhoneNumber = user.PhoneNumber ?? string.Empty;
+
+                // rôle avant le district, sinon SelectedRole le remet à null
+                SelectedRole = RolesList.FirstOrDefault(r => r.Id == user.RoleId);
+
+                if (IsN2Selected)
+                {
+                    SelectedDistrict = DistrictsList.FirstOrDefault(d => user.Districts.Any(ud => ud.Id == d.Id));
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorMessage = "Impossible de charger l'employé : " + ex.Message;
             }
             finally
             {
