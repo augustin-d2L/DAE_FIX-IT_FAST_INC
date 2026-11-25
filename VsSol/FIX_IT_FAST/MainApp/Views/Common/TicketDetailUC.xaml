@@ -341,7 +341,7 @@
                                 Visibility="{Binding CanTake, Converter={StaticResource BoolToVis}}" />
                             <Button
                                 Margin="0,0,0,8"
-                                Command="{Binding ResolveCommand}"
+                                Command="{Binding ResolveTicketCommand}"
                                 Content="{DynamicResource Str.Detail.Resolve}"
                                 Style="{StaticResource Btn.Secondary}"
                                 Visibility="{Binding CanResolve, Converter={StaticResource BoolToVis}}" />
