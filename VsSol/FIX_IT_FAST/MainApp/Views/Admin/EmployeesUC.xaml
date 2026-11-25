@@ -80,6 +80,20 @@
 
                         <Button
                             Margin="0,0,8,0"
+                            Command="{Binding GoToStatsCommand}"
+                            Style="{StaticResource Btn.Secondary}">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon
+                                    Width="18"
+                                    Height="18"
+                                    Margin="0,0,8,0"
+                                    VerticalAlignment="Center"
+                                    Kind="ChartBoxOutline" />
+                                <TextBlock Text="{DynamicResource Str.Users.GoToStats}" />
+                            </StackPanel>
+                        </Button>
+                        <Button
+                            Margin="0,0,8,0"
                             Command="{Binding GoToClientsCommand}"
                             Style="{StaticResource Btn.Secondary}">
                             <StackPanel Orientation="Horizontal">
@@ -88,7 +102,7 @@
                                     Height="18"
                                     Margin="0,0,8,0"
                                     VerticalAlignment="Center"
-                                    Kind="CommentPersonOutline" />
+                                    Kind="CallOutline" />
                                 <Label Content="{DynamicResource Str.Users.GoToClients}" />
                             </StackPanel>
 
