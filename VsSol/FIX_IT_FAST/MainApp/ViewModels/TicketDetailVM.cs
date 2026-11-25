@@ -139,7 +139,7 @@ namespace MainApp.ViewModels
         public ICommand AddCommentCommand { get; }
         public ICommand TakeTicketCommand { get; }
         public ICommand SaveTicketCommand { get; }
-
+        public ICommand ResolveTicketCommand { get; }
         public ICommand EscalateCommand { get; }
         public ICommand SendBackCommand { get; }
         public ICommand AssignCommand { get; }
@@ -159,9 +159,10 @@ namespace MainApp.ViewModels
             _commentTypeService = commentTypeService;
             _employeeService = employeeService;
 
-            GoToBackCommand = new RelaisCommande(GoToBack);
+            GoToBackCommand = new AsyncRelayCommand(GoToBack);
+            ResolveTicketCommand = new RelaisCommande(ResolveTicket);
             AddCommentCommand = new RelaisCommande(AddComment, CanAddComment);
-            SaveTicketCommand = new RelaisCommande(SaveTicket, CanSaveTicket);
+            SaveTicketCommand = new AsyncRelayCommand(SaveTicket, CanSaveTicket);
             TakeTicketCommand = new RelaisCommande(async () =>
             {
                 if (Ticket != null)
@@ -226,7 +227,7 @@ namespace MainApp.ViewModels
         #region SaveTicket
 
         private bool CanSaveTicket() => Ticket != null;
-        private async void SaveTicket()
+        private async Task SaveTicket()
         {
             Ticket.District = SelectedDistrict;
             Ticket.DistrictId = SelectedDistrict.Id;
@@ -235,6 +236,24 @@ namespace MainApp.ViewModels
             Ticket.TicketUrgencyId = SelectedUrgency.Id;
 
             await _ticketService.SaveTicketAsync(Ticket);
+            await ReloadTicket(Ticket.Id);
+        }
+
+        #endregion
+
+        #region Resolve Ticket
+
+        private async void ResolveTicket()
+        {
+            bool hasUseful = Ticket.Comments.Any(c => c.IsUseful == true);
+            if (hasUseful)
+            {
+                Ticket.TicketStatus = TicketStatus.RESOLVED;
+                await SaveTicket();
+                await GoToBack();
+            }
+            else
+                MessageBox.Show("sauvegarde impossible du ticket, il faut un minimum d'une infromation pertinente à la résolution pour pouvoir résoudre le ticket", "Info", MessageBoxButton.OK);
         }
 
         #endregion
@@ -252,7 +271,7 @@ namespace MainApp.ViewModels
                 OnPropertyChanged(name);
         }
 
-        private void ReloadTicket(int ticketId)
+        private async Task ReloadTicket(int ticketId)
         {
             Ticket = _ticketService.GetTicketById(ticketId);
             Ticket = Ticket.DeepCopy(Ticket);
@@ -268,6 +287,7 @@ namespace MainApp.ViewModels
             CommentTypeList = _commentTypeService.GetAllCommentTypes();
 
             CommentList = _commentService.GetAllCommentsByTicketId(Ticket.Id);
+            Ticket.Comments = CommentList as List<Comment>;
             OnPropertyChanged(nameof(CommentList));
 
             SelectedUrgency = TicketUrgenciesList.FirstOrDefault(u => u.Id == Ticket.TicketUrgency.Id);
@@ -317,7 +337,8 @@ namespace MainApp.ViewModels
 
             return target?.UserName ?? string.Empty; ;
         }
-        private void GoToBack()
+
+        private async Task GoToBack()
         {
             Ticket.Dispose();
             _navigation.NavigateTo(_session.HomePage);

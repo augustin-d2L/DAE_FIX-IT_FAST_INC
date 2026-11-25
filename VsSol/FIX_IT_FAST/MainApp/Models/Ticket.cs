@@ -30,7 +30,7 @@ namespace MainApp.Models
         public string? AssignedToId { get; set; }
         public User? AssignedTo { get; set; }
 
-        public IEnumerable<Comment> Comments { get; set; } = new List<Comment>();
+        public List<Comment> Comments { get; set; } = new List<Comment>();
 
         public string? CreatedById { get; set; }
         public User? CreatedBy { get; set; }
@@ -95,6 +95,11 @@ namespace MainApp.Models
                 IsAdmin = ticket.CreatedBy.IsAdmin,
                 RoleId = ticket.CreatedBy?.RoleId
             };
+
+            foreach (Comment comment in ticket.Comments)
+            {
+                newTicket.Comments.Add(comment);
+            }
 
             return newTicket;
         }
