@@ -97,6 +97,9 @@
     <sys:String x:Key="Str.Account.Districts">Departments</sys:String>
     <sys:String x:Key="Str.Account.PreferredDistrict">Preferred department</sys:String>
     <sys:String x:Key="Str.Account.Save">Create account</sys:String>
+    <sys:String x:Key="Str.Account.EditTitle">Edit employee account</sys:String>
+    <sys:String x:Key="Str.Account.EditSubtitle">Update the employee's info and role.</sys:String>
+    <sys:String x:Key="Str.Account.SaveEdit">Save changes</sys:String>
     <!--  Clients  -->
     <sys:String x:Key="Str.Clients.Title">Clients and companies</sys:String>
     <sys:String x:Key="Str.Clients.Subtitle">A client belongs to a company based on their email domain.</sys:String>

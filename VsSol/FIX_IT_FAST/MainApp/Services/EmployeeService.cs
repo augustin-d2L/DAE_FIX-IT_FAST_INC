@@ -226,6 +226,90 @@ namespace MainApp.Services
             return IdentityResult.Success;
         }
 
+        #region Employee/Account Editing
+
+        public async Task<User?> GetEmployeeByIdAsync(string userId)
+        {
+            return await _userManager.Users
+                .Include(u => u.Districts)
+                .AsNoTracking()
+                .FirstOrDefaultAsync(u => u.Id == userId);
+        }
+
+        // update everything except pwd (use reset admin instead)
+        public async Task<IdentityResult> UpdateEmployeeAsync(string userId, string username, string email,
+                                            string selectedRoleId, string? phoneNumber = null, District? preferredDistrict = null)
+        {
+            if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(selectedRoleId))
+                return Error("All fields must be filled before updating the employee.");
+
+            username = username.Trim();
+            email = email.Trim();
+
+            //get first employee, and load districts of user too (force refetch from ef core db)
+            User? employee = await _userManager.Users.Include(u => u.Districts).FirstOrDefaultAsync(u => u.Id == userId);
+
+            if (employee == null)
+                return Error("Employee not found.");
+
+            var role = await _roleManager.FindByIdAsync(selectedRoleId);
+
+            if (role == null || string.IsNullOrWhiteSpace(role.Name))
+                return Error("This role does not exist, there must be a mistake.");
+
+            // uniqye, sauf employee
+            User? identicalUser = await _userManager.FindByNameAsync(username);
+
+            if (identicalUser != null && identicalUser.Id != employee.Id)
+                return Error("This username is already used !\nTo switch two usernames, change one of them to a temporary name, then switch the other one !");
+
+            identicalUser = await _userManager.FindByEmailAsync(email);
+
+            if (identicalUser != null && identicalUser.Id != employee.Id)
+                return Error("This email is already used.\nTo switch two values, change one of them to a temporary value, then switch the other one !");
+
+            employee.UserName = username;
+            employee.Email = email;
+            employee.PhoneNumber = phoneNumber;
+            employee.RoleId = role.Id;
+
+            //TODO: Hardening
+            employee.IsAdmin = role.Name.Trim().ToLower() == "admin";
+
+            //departement if n2
+            if (preferredDistrict != null)
+            {
+                District newDistrict = await _context.District.FindAsync(preferredDistrict.Id);
+
+                if (newDistrict == null)
+                    return Error("This district does not exist.");
+
+                employee.Districts.Clear();
+                employee.Districts.Add(newDistrict);
+            }
+
+            var result = await _userManager.UpdateAsync(employee);
+
+            if (!result.Succeeded)
+                return result;
+
+            // update AspNetUserRoles avec RoleId
+            var currentRoles = await _userManager.GetRolesAsync(employee);
+
+            if (!currentRoles.Contains(role.Name))
+            {
+                var removeResult = await _userManager.RemoveFromRolesAsync(employee, currentRoles);
+                if (!removeResult.Succeeded)
+                    return removeResult;
+
+                return await _userManager.AddToRoleAsync(employee, role.Name);
+            }
+
+            return IdentityResult.Success;
+        }
+
+        #endregion
+
         // ==========================================
         // 5. GESTION DES ERREURS
         // ==========================================
