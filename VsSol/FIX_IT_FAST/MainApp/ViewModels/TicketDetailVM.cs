@@ -138,10 +138,10 @@ namespace MainApp.ViewModels
             _commentService = commentService;
             _commentTypeService = commentTypeService;
 
-            GoToBackCommand = new RelaisCommande(GoToBack);
+            GoToBackCommand = new AsyncRelayCommand(GoToBack);
             ResolveTicketCommand = new RelaisCommande(ResolveTicket);
             AddCommentCommand = new RelaisCommande(AddComment, CanAddComment);
-            SaveTicketCommand = new RelaisCommande(SaveTicket, CanSaveTicket);
+            SaveTicketCommand = new AsyncRelayCommand(SaveTicket, CanSaveTicket);
             TakeTicketCommand = new RelaisCommande(async () =>
             {
                 if (Ticket != null)
@@ -204,7 +204,7 @@ namespace MainApp.ViewModels
         #region SaveTicket
 
         private bool CanSaveTicket() => Ticket != null;
-        private async void SaveTicket()
+        private async Task SaveTicket()
         {
             Ticket.District = SelectedDistrict;
             Ticket.DistrictId = SelectedDistrict.Id;
@@ -213,25 +213,24 @@ namespace MainApp.ViewModels
             Ticket.TicketUrgencyId = SelectedUrgency.Id;
 
             await _ticketService.SaveTicketAsync(Ticket);
+            await ReloadTicket(Ticket.Id);
         }
 
         #endregion
 
         #region Resolve Ticket
 
-        private void ResolveTicket()// pour save ticket et reolve ticket il fait une version task et une version qui appelle la version task pour les relaiscommand
+        private async void ResolveTicket()
         {
-            bool hasUseful = Ticket.Comments.Any(c => c.IsUseful == true);//verifier qu'au moins une Action  a aidé a la solution si pas popup + pas possible de solve
+            bool hasUseful = Ticket.Comments.Any(c => c.IsUseful == true);
             if (hasUseful)
             {
                 Ticket.TicketStatus = TicketStatus.RESOLVED;
-                SaveTicket();
-                GoToBack();
+                await SaveTicket();
+                await GoToBack();
             }
             else
-                MessageBox.Show("sauvegarde impossible du ticket", "Info", MessageBoxButton.OK);
-            //sauvegarder le ticket avec le statut resolved
-            //passer a la vue ticket resolved (uniquement note)
+                MessageBox.Show("sauvegarde impossible du ticket, il faut un minimum d'une infromation pertinente à la résolution pour pouvoir résoudre le ticket", "Info", MessageBoxButton.OK);
         }
 
         #endregion
@@ -249,7 +248,7 @@ namespace MainApp.ViewModels
                 OnPropertyChanged(name);
         }
 
-        private void ReloadTicket(int ticketId)
+        private async Task ReloadTicket(int ticketId)
         {
             Ticket = _ticketService.GetTicketById(ticketId);
             Ticket = Ticket.DeepCopy(Ticket);
@@ -275,7 +274,7 @@ namespace MainApp.ViewModels
             (TakeTicketCommand as RelaisCommande)?.RaiseCanExecuteChanged();
         }
 
-        private void GoToBack()
+        private async Task GoToBack()
         {
             Ticket.Dispose();
             _navigation.NavigateTo(_session.HomePage);
