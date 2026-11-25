@@ -52,6 +52,7 @@ namespace MainApp.Services
                 .Include(t => t.TicketUrgency)
                 .Include(t => t.District)
                 .Include(t => t.CreatedBy)
+                .Include(t => t.AssignedTo)
                 .OrderBy(t => t.TicketUrgencyId)
                 .ThenBy(t => t.CreatedAt)
                 .ToList();
@@ -64,6 +65,9 @@ namespace MainApp.Services
                  .Include(t => t.District)
                  .Include(t => t.AssignedTo)
                  .Include(t => t.CreatedBy)
+                 .Include(t => t.TicketReferee).ThenInclude(r => r.LevelOneUser)
+                 .Include(t => t.TicketReferee).ThenInclude(r => r.LevelTwoUser)
+                 .Include(t => t.TicketReferee).ThenInclude(r => r.LevelThreeUser)
                  .FirstOrDefault(t => t.Id == id);
 
         public IReadOnlyList<Ticket> GetUserTickets(string userId) =>
@@ -85,32 +89,127 @@ namespace MainApp.Services
             return ticket.Id;
         }
 
-        public async Task<bool> AssignTicket(int id, string userId)
+        public async Task<bool> AssignTicket(int id, string userId, bool forceAssign = false)
         {
             await using var transaction = await context.Database.BeginTransactionAsync();
 
             try
             {
-                var ticket = await context.Tickets.FirstOrDefaultAsync(t => t.Id == id);
-                if (ticket == null || ticket.AssignedToId != null)
+                var ticket = await context.Tickets.Include(t => t.TicketReferee).FirstOrDefaultAsync(t => t.Id == id);
+                if (ticket == null)
                 {
                     return false;
                 }
+                if (!forceAssign && ticket.AssignedToId != null)
+                {
+                    return false;
+                }
+                  
+                ticket.TicketReferee ??= new TicketReferee { TicketId = ticket.Id };
 
                 ticket.AssignedToId = userId;
                 ticket.UpdatedAt = DateTime.UtcNow;
                 ticket.TicketStatus = TicketStatus.IN_PROGRESS;
 
+                switch (ticket.Level)
+                {
+                    case 1:
+                        ticket.TicketReferee.LevelOneUserId = userId;
+                        break;
+                    case 2:
+                        ticket.TicketReferee.LevelTwoUserId = userId;
+                        break;
+                    default:
+                        ticket.TicketReferee.LevelThreeUserId = userId;
+                        break;
+                }
+
+
                 await context.SaveChangesAsync();
                 await transaction.CommitAsync();
 
                 return true;
-            } catch (Exception)
+            }
+            catch (Exception)
             {
                 await transaction.RollbackAsync();
                 return false;
             }
-          
+
+        }
+
+        public async Task<bool> EscalateTicket(int id, bool isUpper)
+        {
+            await using var transaction = await context.Database.BeginTransactionAsync();
+            var config = await context.Config.FirstOrDefaultAsync();
+
+            config.MaxTicketLevel = config.MaxTicketLevel;
+
+            try
+            {
+                var ticket = await context.Tickets.Include(t => t.TicketReferee).FirstOrDefaultAsync(t => t.Id == id);
+                if (ticket == null)
+                {
+                    return false;
+                }
+                if (ticket.TicketReferee == null)
+                {
+                    ticket.TicketReferee = new TicketReferee { TicketId = ticket.Id };
+                }
+
+
+                if (isUpper)
+                {
+                    if (ticket.Level >= config.MaxTicketLevel)
+                    {
+                        return false;
+                    }
+                    ticket.AssignedToId = null;
+                    ticket.Level++;
+                }
+                else
+                {
+                    if (ticket.Level <= 1)
+                    {
+                        return false;
+                    }
+                    ticket.Level--;
+                    ticket.AssignedToId = ticket.Level switch
+                    {
+                        1 => ticket.TicketReferee?.LevelOneUserId,
+                        2 => ticket.TicketReferee?.LevelTwoUserId,
+                        _ => ticket.TicketReferee?.LevelThreeUserId
+                    };
+                }
+
+                ticket.UpdatedAt = DateTime.UtcNow;
+
+                await context.SaveChangesAsync();
+                await transaction.CommitAsync();
+
+                return true;
+            }
+            catch (Exception)
+            {
+                await transaction.RollbackAsync();
+                return false;
+            }
+        }
+
+        public async Task<bool> SaveTicketAsync(Ticket ticket)
+        {
+            Ticket? existing = await context.Tickets.FindAsync(ticket.Id);
+            bool success = false;
+
+            if (existing != null)
+            {
+                if (!ReferenceEquals(existing, ticket))// copie des valeurs
+                    context.Entry(existing).CurrentValues.SetValues(ticket);
+
+                await context.SaveChangesAsync();
+                success = true;
+            }         
+            return true;
         }
     }
 }
