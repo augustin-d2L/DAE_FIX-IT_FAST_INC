@@ -47,26 +47,7 @@ namespace MainApp.ViewModels
         #region Methods
 
         public bool Close(bool promptToSave)
-        {
-            if (_navigation.CurrentView is LoginVM ||
-                _navigation.CurrentView == null)
-            {
-                var result = MessageBox.Show(
-                    "Do you want to save before quitting?",
-                    "Quit",
-                    MessageBoxButton.YesNoCancel,
-                    MessageBoxImage.Warning
-                );
-
-                if (result == MessageBoxResult.Cancel)
-                    return false;
-
-                if (result == MessageBoxResult.Yes)
-                    return true;
-            }
-
-            return true;
-        }
+            => true;
 
         #endregion
     }

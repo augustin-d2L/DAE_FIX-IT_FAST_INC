@@ -5,6 +5,8 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewModels="clr-namespace:MainApp.ViewModels"
+    d:DataContext="{d:DesignInstance Type=viewModels:ClientFormVM}"
     d:DesignHeight="760"
     d:DesignWidth="1000"
     mc:Ignorable="d">
@@ -22,7 +24,18 @@
                         <materialDesign:PackIcon Kind="ArrowLeft" />
                     </Button>
                     <StackPanel>
-                        <TextBlock Style="{StaticResource Text.PageTitle}" Text="{DynamicResource Str.ClientForm.Title}" />
+                        <TextBlock>
+                            <TextBlock.Style>
+                                <Style BasedOn="{StaticResource Text.PageTitle}" TargetType="TextBlock">
+                                    <Setter Property="Text" Value="{DynamicResource Str.ClientForm.Title}" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsEditMode}" Value="True">
+                                            <Setter Property="Text" Value="{DynamicResource Str.ClientForm.EditTitle}" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
                         <TextBlock Style="{StaticResource Text.PageSubtitle}" Text="{DynamicResource Str.ClientForm.Subtitle}" />
                     </StackPanel>
                 </StackPanel>
@@ -37,9 +50,44 @@
                             Text="{Binding ClientName, UpdateSourceTrigger=PropertyChanged}" />
 
                         <TextBox
+                            x:Name="EmailBox"
                             materialDesign:HintAssist.Hint="{DynamicResource Str.Client.Email}"
+                            LostKeyboardFocus="EmailBox_LostKeyboardFocus"
+                            PreviewKeyDown="EmailBox_PreviewKeyDown"
                             Style="{StaticResource In.Text}"
                             Text="{Binding ClientEmail, UpdateSourceTrigger=PropertyChanged}" />
+
+                        <!--  domain suggestions from the @ (down arrow / Enter / Esc, see code-behind)  -->
+                        <Popup
+                            x:Name="SuggestionsPopup"
+                            Width="{Binding ActualWidth, ElementName=EmailBox}"
+                            AllowsTransparency="True"
+                            IsOpen="{Binding HasDomainSuggestions, Mode=OneWay}"
+                            Placement="Bottom"
+                            PlacementTarget="{Binding ElementName=EmailBox}"
+                            StaysOpen="True"
+                            VerticalOffset="-12">
+                            <materialDesign:Card Margin="0,0,6,6" Padding="0,4">
+                                <ListBox
+                                    x:Name="SuggestionsList"
+                                    ItemsSource="{Binding DomainSuggestions}"
+                                    LostKeyboardFocus="SuggestionsList_LostKeyboardFocus"
+                                    PreviewKeyDown="SuggestionsList_PreviewKeyDown"
+                                    PreviewMouseLeftButtonUp="SuggestionsList_PreviewMouseLeftButtonUp">
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="{Binding Domain, StringFormat='@{0}'}" />
+                                                <TextBlock
+                                                    Margin="10,0,0,0"
+                                                    Style="{StaticResource Text.Muted}"
+                                                    Text="{Binding Company.Name}" />
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                            </materialDesign:Card>
+                        </Popup>
 
                         <StackPanel Margin="0,0,0,16" Orientation="Horizontal">
                             <TextBlock Style="{StaticResource Text.Muted}" Text="{DynamicResource Str.Client.DetectedCompany}" />

@@ -77,30 +77,35 @@
                     </StackPanel>
 
                     <StackPanel Grid.Column="1" Orientation="Horizontal">
+
                         <Button
                             Margin="0,0,8,0"
                             Command="{Binding GoToClientsCommand}"
-                            Content="{DynamicResource Str.Users.GoToClients}"
-                            Style="{StaticResource Btn.Secondary}" />
-                        <Button
-                            Margin="0,0,16,0"
-                            Command="{Binding GoToReferenceListsCommand}"
-                            Content="{DynamicResource Str.Users.GoToLists}"
-                            Style="{StaticResource Btn.Secondary}" />
+                            Style="{StaticResource Btn.Secondary}">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon
+                                    Width="18"
+                                    Height="18"
+                                    Margin="0,0,8,0"
+                                    VerticalAlignment="Center"
+                                    Kind="CommentPersonOutline" />
+                                <Label Content="{DynamicResource Str.Users.GoToClients}" />
+                            </StackPanel>
 
+                        </Button>
                         <Button
                             Margin="0,0,8,0"
                             Command="{Binding GoToRolePermissionsCommand}"
                             Style="{StaticResource Btn.Secondary}">
-                                                    <StackPanel Orientation="Horizontal">
-                                                        <materialDesign:PackIcon
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon
                                     Width="18"
                                     Height="18"
                                     Margin="0,0,8,0"
                                     VerticalAlignment="Center"
                                     Kind="ShieldAccountOutline" />
-                                                        <TextBlock Text="Gérer les rôles" />
-                                                    </StackPanel>
+                                <TextBlock Text="Role Management" />
+                            </StackPanel>
                         </Button>
 
                         <Button

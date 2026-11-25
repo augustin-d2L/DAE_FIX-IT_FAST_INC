@@ -62,6 +62,18 @@
             <DataTemplate DataType="{x:Type viewModels:CreateEditAccountVM}">
                 <views:EmployeeFormUC />
             </DataTemplate>
+            <DataTemplate DataType="{x:Type viewModels:ClientsAndCompaniesVM}">
+                <views:ClientsAndCompaniesUC />
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModels:ClientFormVM}">
+                <views:ClientFormUC />
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModels:CompanyFormVM}">
+                <views:CompanyFormUC />
+            </DataTemplate>
+
             <!--  Gestion des rôles et permissions  -->
             <DataTemplate DataType="{x:Type viewModels:RolePermissionsVM}">
                 <adminViews:RolePermissionsUC />
