@@ -5,6 +5,8 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewModels="clr-namespace:MainApp.ViewModels"
+    d:DataContext="{d:DesignInstance Type=viewModels:CompanyFormVM}"
     d:DesignHeight="700"
     d:DesignWidth="1000"
     mc:Ignorable="d">
@@ -22,7 +24,18 @@
                         <materialDesign:PackIcon Kind="ArrowLeft" />
                     </Button>
                     <StackPanel>
-                        <TextBlock Style="{StaticResource Text.PageTitle}" Text="{DynamicResource Str.CompanyForm.Title}" />
+                        <TextBlock>
+                            <TextBlock.Style>
+                                <Style BasedOn="{StaticResource Text.PageTitle}" TargetType="TextBlock">
+                                    <Setter Property="Text" Value="{DynamicResource Str.CompanyForm.Title}" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsEditMode}" Value="True">
+                                            <Setter Property="Text" Value="{DynamicResource Str.CompanyForm.EditTitle}" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
                         <TextBlock Style="{StaticResource Text.PageSubtitle}" Text="{DynamicResource Str.CompanyForm.Subtitle}" />
                     </StackPanel>
                 </StackPanel>
@@ -73,7 +86,11 @@
                                 Margin="0"
                                 materialDesign:HintAssist.Hint="{DynamicResource Str.Company.DomainHint}"
                                 Style="{StaticResource In.Text}"
-                                Text="{Binding NewDomainText, UpdateSourceTrigger=PropertyChanged}" />
+                                Text="{Binding NewDomainText, UpdateSourceTrigger=PropertyChanged}">
+                                <TextBox.InputBindings>
+                                    <KeyBinding Key="Enter" Command="{Binding AddDomainCommand}" />
+                                </TextBox.InputBindings>
+                            </TextBox>
                             <Button
                                 Grid.Column="2"
                                 VerticalAlignment="Center"
