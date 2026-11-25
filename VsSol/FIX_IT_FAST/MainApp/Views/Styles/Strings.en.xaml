@@ -54,7 +54,7 @@
     <sys:String x:Key="Str.Company.Name">Company name</sys:String>
     <sys:String x:Key="Str.Company.Address">Address</sys:String>
     <sys:String x:Key="Str.Company.Domains">Email domains</sys:String>
-    <sys:String x:Key="Str.Company.DomainHint">Domain (e.g. alpha.com)</sys:String>
+    <sys:String x:Key="Str.Company.DomainHint">Domain (ex. @alphabet.com)</sys:String>
     <!--  Detail  -->
     <sys:String x:Key="Str.Detail.Handling">Handling</sys:String>
     <sys:String x:Key="Str.Detail.Linked">Linked tickets</sys:String>
@@ -108,11 +108,11 @@
     <sys:String x:Key="Str.Clients.TabClients">Clients</sys:String>
     <sys:String x:Key="Str.Clients.TabCompanies">Companies</sys:String>
     <!--  ClientForm  -->
-    <sys:String x:Key="Str.ClientForm.Title">Client</sys:String>
+    <sys:String x:Key="Str.ClientForm.Title">New client</sys:String>
+    <sys:String x:Key="Str.ClientForm.EditTitle">Edit client</sys:String>
     <sys:String x:Key="Str.ClientForm.Subtitle">Client details and linked company.</sys:String>
     <sys:String x:Key="Str.ClientForm.SectionClient">Details</sys:String>
     <!--  Lookups  -->
-    <sys:String x:Key="Str.Lookups.Title">Reference lists</sys:String>
     <sys:String x:Key="Str.Lookups.Subtitle">Statuses, urgency levels and departments, in French and English.</sys:String>
     <sys:String x:Key="Str.Lookups.Statuses">Statuses</sys:String>
     <sys:String x:Key="Str.Lookups.Urgencies">Urgencies</sys:String>
@@ -137,11 +137,11 @@
     <sys:String x:Key="Str.Detail.ReturnToPool">Return to pool</sys:String>
     <!--  Users  -->
     <sys:String x:Key="Str.Users.GoToClients">Clients and companies</sys:String>
-    <sys:String x:Key="Str.Users.GoToLists">Reference lists</sys:String>
     <!--  Clients  -->
     <sys:String x:Key="Str.Clients.NewCompany">New company</sys:String>
     <!--  CompanyForm  -->
-    <sys:String x:Key="Str.CompanyForm.Title">Company</sys:String>
+    <sys:String x:Key="Str.CompanyForm.Title">New company</sys:String>
+    <sys:String x:Key="Str.CompanyForm.EditTitle">Edit company</sys:String>
     <sys:String x:Key="Str.CompanyForm.Subtitle">Clients are linked to the company by their email domain.</sys:String>
     <!--  Detail  -->
     <sys:String x:Key="Str.Detail.Actions">Actions</sys:String>

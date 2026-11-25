@@ -117,10 +117,11 @@ namespace MainApp.ViewModels
                     _navigation.NavigateTo(Pages.CreateOrEditAccount, parametre);
             });
 
-            //TODO: ClientsAndCompaniesVM + ReferenceListsVM pas register dans la nav -> NavigateTo throw. Enable quand c'est fait
             GoToClientsCommand = new RelaisCommande(
                 () => _navigation.NavigateTo(Pages.ClientsAndCompanies),
-                () => false);
+                () => _session.HasPermission(Permission.MANAGE_COMPANY) || _session.HasPermission(Permission.CREATE_CLIENT));
+
+            //TODO: ReferenceListsVM not registered in nav -> NavigateTo throws. Enable when done
 
 
             GoToReferenceListsCommand = new RelaisCommande(
