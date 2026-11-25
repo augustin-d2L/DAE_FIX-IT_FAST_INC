@@ -327,7 +327,7 @@
 
                             <Button
                                 Margin="0,0,0,8"
-                                Command="{Binding SaveCommand}"
+                                Command="{Binding SaveTicketCommand}"
                                 Content="{DynamicResource Str.Common.Save}"
                                 Style="{StaticResource Btn.Primary}"
                                 Visibility="{Binding CanSave, Converter={StaticResource BoolToVis}}" />
@@ -405,7 +405,7 @@
                                     Content="{DynamicResource Str.Detail.Assign}"
                                     Style="{StaticResource Btn.Secondary}" />
                                 <Button
-                                    Command="{Binding ReturnToPoolCommand}"
+                                    Command="{Binding GoToBackCommand}"
                                     Content="{DynamicResource Str.Detail.ReturnToPool}"
                                     Style="{StaticResource Btn.Text}"
                                     Visibility="{Binding CanReturnToPool, Converter={StaticResource BoolToVis}}" />

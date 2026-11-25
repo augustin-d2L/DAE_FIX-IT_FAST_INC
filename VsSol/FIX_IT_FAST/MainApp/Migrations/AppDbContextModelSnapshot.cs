@@ -456,6 +456,29 @@ namespace MainApp.Migrations
                         });
                 });
 
+            modelBuilder.Entity("MainApp.Models.Config", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("MaxTicketLevel")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Config");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            MaxTicketLevel = 3
+                        });
+                });
+
             modelBuilder.Entity("MainApp.Models.District", b =>
                 {
                     b.Property<int>("Id")
@@ -512,6 +535,9 @@ namespace MainApp.Migrations
                         .IsConcurrencyToken()
                         .HasColumnType("longtext");
 
+                    b.Property<bool>("IsTechnician")
+                        .HasColumnType("tinyint(1)");
+
                     b.Property<int?>("Level")
                         .HasColumnType("int");
 
@@ -541,7 +567,8 @@ namespace MainApp.Migrations
                         new
                         {
                             Id = "1",
-                            ConcurrencyStamp = "37a35d49-1067-418e-9292-14314be127d2",
+                            ConcurrencyStamp = "0c297f08-ceda-40c5-8676-606abaf5c1cb",
+                            IsTechnician = false,
                             Name = "admin",
                             NormalizedName = "ADMIN",
                             Permissions = 9223372036854775807L
@@ -549,36 +576,61 @@ namespace MainApp.Migrations
                         new
                         {
                             Id = "2",
-                            ConcurrencyStamp = "6d95dc68-5db3-43dd-bf4a-58a53d458e68",
+                            ConcurrencyStamp = "d4ad4b53-9e54-4e92-86b6-018603b4764c",
+                            IsTechnician = true,
                             Level = 1,
                             Name = "n1",
                             NormalizedName = "N1",
-                            Permissions = 133L
+                            Permissions = 165L
                         },
                         new
                         {
                             Id = "3",
-                            ConcurrencyStamp = "2267ef82-65a4-4b1a-8513-9869acc0ced7",
+                            ConcurrencyStamp = "7aaf0b88-4d91-451c-8702-d2d5802a0528",
+                            IsTechnician = true,
                             Level = 2,
                             Name = "n2",
                             NormalizedName = "N2",
-                            Permissions = 140L
+                            Permissions = 172L
                         },
                         new
                         {
                             Id = "4",
-                            ConcurrencyStamp = "a0952b8b-7920-4b0d-8ab6-da029261f948",
+                            ConcurrencyStamp = "a34b2da1-58de-41c8-afff-39d4f7e234d8",
+                            IsTechnician = true,
                             Level = 3,
                             Name = "n3",
                             NormalizedName = "N3",
-                            Permissions = 140L
+                            Permissions = 172L
                         },
                         new
                         {
                             Id = "5",
-                            ConcurrencyStamp = "8400a903-f98d-4673-8330-4d107d10b5fd",
-                            Name = "Team Lead",
-                            NormalizedName = "TEAM_LEAD",
+                            ConcurrencyStamp = "9cbd8f72-a751-45a7-afd4-f984ec554661",
+                            IsTechnician = false,
+                            Level = 1,
+                            Name = "Team Lead N1",
+                            NormalizedName = "TEAM_LEAD_N1",
+                            Permissions = 50L
+                        },
+                        new
+                        {
+                            Id = "6",
+                            ConcurrencyStamp = "0baeff7d-8cae-463f-85b9-f79af901fd89",
+                            IsTechnician = false,
+                            Level = 2,
+                            Name = "Team Lead N2",
+                            NormalizedName = "TEAM_LEAD_N2",
+                            Permissions = 50L
+                        },
+                        new
+                        {
+                            Id = "7",
+                            ConcurrencyStamp = "73619f0e-91a9-41e2-b214-a7e690d2e060",
+                            IsTechnician = false,
+                            Level = 3,
+                            Name = "Team Lead N3",
+                            NormalizedName = "TEAM_LEAD_N3",
                             Permissions = 50L
                         });
                 });
@@ -739,7 +791,7 @@ namespace MainApp.Migrations
                             DistrictId = 3,
                             IsEdited = false,
                             Level = 3,
-                            TicketStatus = 2,
+                            TicketStatus = 1,
                             TicketUrgencyId = 3,
                             Title = "VPN qui coupe aux 10 minutes",
                             UpdatedAt = new DateTime(2026, 10, 31, 15, 0, 0, 0, DateTimeKind.Utc)
@@ -755,7 +807,7 @@ namespace MainApp.Migrations
                             DistrictId = 2,
                             IsEdited = false,
                             Level = 1,
-                            TicketStatus = 2,
+                            TicketStatus = 1,
                             TicketUrgencyId = 2,
                             Title = "Mise à jour Windows bloquée à 35 %",
                             UpdatedAt = new DateTime(2026, 10, 28, 15, 0, 0, 0, DateTimeKind.Utc)
@@ -926,6 +978,7 @@ namespace MainApp.Migrations
                             AssignedToId = "2",
                             ClientId = 6,
                             CreatedAt = new DateTime(2026, 11, 3, 19, 0, 0, 0, DateTimeKind.Utc),
+                            CreatedById = "2",
                             Description = "Certains utilisateurs n'ont pas accès à certaines fonctionnalités de l'application. Il est nécessaire de vérifier et de corriger les permissions.",
                             DistrictId = 2,
                             IsEdited = false,
@@ -1005,6 +1058,167 @@ namespace MainApp.Migrations
                         .IsUnique();
 
                     b.ToTable("TicketReferees");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            LevelOneUserId = "2",
+                            ReferredAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            TicketId = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            LevelOneUserId = "2",
+                            LevelTwoUserId = "3",
+                            ReferredAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            TicketId = 2
+                        },
+                        new
+                        {
+                            Id = 3,
+                            LevelOneUserId = "2",
+                            LevelTwoUserId = "3",
+                            ReferredAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            TicketId = 3
+                        },
+                        new
+                        {
+                            Id = 4,
+                            LevelOneUserId = "2",
+                            ReferredAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            TicketId = 4
+                        },
+                        new
+                        {
+                            Id = 5,
+                            LevelOneUserId = "2",
+                            LevelTwoUserId = "3",
+                            ReferredAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            TicketId = 5
+                        },
+                        new
+                        {
+                            Id = 6,
+                            LevelOneUserId = "2",
+                            ReferredAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            TicketId = 6
+                        },
+                        new
+                        {
+                            Id = 7,
+                            LevelOneUserId = "2",
+                            LevelThreeUserId = "4",
+                            LevelTwoUserId = "3",
+                            ReferredAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            TicketId = 7
+                        },
+                        new
+                        {
+                            Id = 8,
+                            LevelOneUserId = "2",
+                            LevelTwoUserId = "3",
+                            ReferredAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            TicketId = 8
+                        },
+                        new
+                        {
+                            Id = 9,
+                            LevelOneUserId = "2",
+                            LevelTwoUserId = "3",
+                            ReferredAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            TicketId = 9
+                        },
+                        new
+                        {
+                            Id = 10,
+                            LevelOneUserId = "2",
+                            ReferredAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            TicketId = 10
+                        },
+                        new
+                        {
+                            Id = 11,
+                            LevelOneUserId = "2",
+                            LevelTwoUserId = "3",
+                            ReferredAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            TicketId = 11
+                        },
+                        new
+                        {
+                            Id = 12,
+                            LevelOneUserId = "2",
+                            LevelThreeUserId = "4",
+                            LevelTwoUserId = "3",
+                            ReferredAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            TicketId = 12
+                        },
+                        new
+                        {
+                            Id = 13,
+                            LevelOneUserId = "2",
+                            LevelTwoUserId = "3",
+                            ReferredAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            TicketId = 13
+                        },
+                        new
+                        {
+                            Id = 14,
+                            LevelOneUserId = "2",
+                            ReferredAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            TicketId = 14
+                        },
+                        new
+                        {
+                            Id = 15,
+                            LevelOneUserId = "2",
+                            LevelThreeUserId = "4",
+                            LevelTwoUserId = "3",
+                            ReferredAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            TicketId = 15
+                        },
+                        new
+                        {
+                            Id = 16,
+                            LevelOneUserId = "2",
+                            LevelThreeUserId = "4",
+                            LevelTwoUserId = "3",
+                            ReferredAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            TicketId = 16
+                        },
+                        new
+                        {
+                            Id = 17,
+                            LevelOneUserId = "2",
+                            LevelTwoUserId = "3",
+                            ReferredAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            TicketId = 17
+                        },
+                        new
+                        {
+                            Id = 18,
+                            LevelOneUserId = "2",
+                            ReferredAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            TicketId = 18
+                        },
+                        new
+                        {
+                            Id = 19,
+                            LevelOneUserId = "2",
+                            LevelTwoUserId = "3",
+                            ReferredAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            TicketId = 19
+                        },
+                        new
+                        {
+                            Id = 20,
+                            LevelOneUserId = "2",
+                            LevelThreeUserId = "4",
+                            LevelTwoUserId = "3",
+                            ReferredAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            TicketId = 20
+                        });
                 });
 
             modelBuilder.Entity("MainApp.Models.TicketUrgency", b =>
@@ -1134,17 +1348,17 @@ namespace MainApp.Migrations
                         {
                             Id = "1",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "25c11b51-c6b3-4ed5-93c4-1ed345430c16",
+                            ConcurrencyStamp = "366c0449-1dd1-4500-a497-b7bdd2cc0168",
                             Email = "adminfixit@fix.it",
                             EmailConfirmed = true,
                             IsAdmin = true,
                             LockoutEnabled = false,
                             NormalizedEmail = "ADMINFIXIT@FIX.IT",
                             NormalizedUserName = "ADMIN",
-                            PasswordHash = "AQAAAAIAAYagAAAAEPjrRRDT95OT2Gs3PxDu8RFLzaaddFuFhEEJikYdirBj/xUcTeb9gJ4HN1MAzFNeBA==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEC7xBpxbIDYeWLG2xrHu2y4CRU5yg09RkD55LchnlxZXormW9tFXJU8LTD9t/iJRDQ==",
                             PhoneNumberConfirmed = false,
                             RoleId = "1",
-                            SecurityStamp = "926eaf88-142e-45b0-8cf0-666e61096313",
+                            SecurityStamp = "9b16e936-8f5e-4cad-8d2a-d6d19ecd55ab",
                             TwoFactorEnabled = false,
                             UserName = "Admin"
                         },
@@ -1152,17 +1366,17 @@ namespace MainApp.Migrations
                         {
                             Id = "2",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "af5810b0-7586-4acf-b622-75b8e4389d76",
+                            ConcurrencyStamp = "d6264010-32ee-47f6-9d63-b5955f3eb69a",
                             Email = "1@fix.it",
                             EmailConfirmed = true,
                             IsAdmin = false,
                             LockoutEnabled = false,
                             NormalizedEmail = "1@FIX.IT",
                             NormalizedUserName = "1",
-                            PasswordHash = "AQAAAAIAAYagAAAAEDkM00JdX7gppOqag1G5l/46riVHXQ8E1ZEeiYhfXCRQSzuiiXOL4qGvucqU0n22qw==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEOSbvHffngsjuIl7MsDdYmMbCUOmbkfoGrYZWuksTqerc2MvEBIrNe/51ryy37DAjA==",
                             PhoneNumberConfirmed = false,
                             RoleId = "2",
-                            SecurityStamp = "fae3311f-a28a-4270-a2ba-7cf32eed7edd",
+                            SecurityStamp = "10908a5c-64a6-48f3-9b70-82ec2afbfbaa",
                             TwoFactorEnabled = false,
                             UserName = "1"
                         },
@@ -1170,17 +1384,17 @@ namespace MainApp.Migrations
                         {
                             Id = "3",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "6ac9c817-b95c-4f9d-badf-d8a0b8ff3508",
+                            ConcurrencyStamp = "6d3b433c-5ff9-440d-9d9f-7168b093fad8",
                             Email = "2@fix.it",
                             EmailConfirmed = true,
                             IsAdmin = false,
                             LockoutEnabled = false,
                             NormalizedEmail = "2@FIX.IT",
                             NormalizedUserName = "2",
-                            PasswordHash = "AQAAAAIAAYagAAAAED9Nn/VL/gpCjw+6456R135GQA7LR66xgKTXOaItGWTZmGCv+CstS7jw1u49bA4HZQ==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEKzLR8XeO0+cgbaNSh0pmsQOW3UAp9txBpeoYEPHm0/587hA4+ept20K8Zx6pJMIlg==",
                             PhoneNumberConfirmed = false,
                             RoleId = "3",
-                            SecurityStamp = "2d6c97a2-b58b-452c-88f7-26d3aa879eb7",
+                            SecurityStamp = "2d31d88d-f28b-4968-a74f-8d6f35cf48ce",
                             TwoFactorEnabled = false,
                             UserName = "2"
                         },
@@ -1188,37 +1402,127 @@ namespace MainApp.Migrations
                         {
                             Id = "4",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "cc2ac831-34ea-4255-b8fc-255bb99044da",
+                            ConcurrencyStamp = "158dda2a-4496-4af6-b5ee-d975606843ac",
                             Email = "3@fix.it",
                             EmailConfirmed = true,
                             IsAdmin = false,
                             LockoutEnabled = false,
                             NormalizedEmail = "3@FIX.IT",
                             NormalizedUserName = "3",
-                            PasswordHash = "AQAAAAIAAYagAAAAEFD6VvrI2h2gN1OSP8Hsj80DgIY74yN2P4nL9FQtVLx7Fb9CbGeGnULuiEVABjxkkA==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEP+HKbFQEiVpk7VhwjE1XhPXcZoEk/n8k/nlApcv8QMv5opckjecdFzrooVFUj07Ew==",
                             PhoneNumberConfirmed = false,
                             RoleId = "4",
-                            SecurityStamp = "b36cc92e-a1c9-466a-9af2-bd43034f36e4",
+                            SecurityStamp = "7342a423-8aef-476c-8c1a-43fd0f2dc9d0",
                             TwoFactorEnabled = false,
                             UserName = "3"
                         },
                         new
                         {
-                            Id = "5",
+                            Id = "8",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "d7abcef3-2e15-494e-a1c0-f5b823d9cdc2",
-                            Email = "t@fix.it",
+                            ConcurrencyStamp = "4709a800-9af9-4232-9f15-b3ad957b18e6",
+                            Email = "11@fix.it",
                             EmailConfirmed = true,
                             IsAdmin = false,
                             LockoutEnabled = false,
-                            NormalizedEmail = "T@FIX.IT",
-                            NormalizedUserName = "T",
-                            PasswordHash = "AQAAAAIAAYagAAAAEAV4wF/VkJx+EmuMK+HIAc3Tk8/KftNg0ghaUiafCMFIk2ByvD6MhdwsOA6eV5+5yQ==",
+                            NormalizedEmail = "11@FIX.IT",
+                            NormalizedUserName = "11",
+                            PasswordHash = "AQAAAAIAAYagAAAAECHbRzhvwVsuvshYCB+5r/AinL7IwLRYEw6wKEln0ACOnHPtQ9OfmDw8/lyCWZie3g==",
+                            PhoneNumberConfirmed = false,
+                            RoleId = "2",
+                            SecurityStamp = "2233f994-4f41-478d-9b1a-c59d0c0ad885",
+                            TwoFactorEnabled = false,
+                            UserName = "11"
+                        },
+                        new
+                        {
+                            Id = "9",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "76e57395-d8d4-4b98-a595-8f847533b1c9",
+                            Email = "22@fix.it",
+                            EmailConfirmed = true,
+                            IsAdmin = false,
+                            LockoutEnabled = false,
+                            NormalizedEmail = "22@FIX.IT",
+                            NormalizedUserName = "22",
+                            PasswordHash = "AQAAAAIAAYagAAAAEDgHDawM3IpYf2Un7FZWIurm45QDJg0g9IXP6UKtk/vZGFEMb0MCHgLSCtiBPR+dVg==",
+                            PhoneNumberConfirmed = false,
+                            RoleId = "3",
+                            SecurityStamp = "c846fd22-8874-4c78-8b50-87fa764dc19f",
+                            TwoFactorEnabled = false,
+                            UserName = "22"
+                        },
+                        new
+                        {
+                            Id = "10",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "3e5565fe-8bfe-4266-812e-df75af57f62d",
+                            Email = "33@fix.it",
+                            EmailConfirmed = true,
+                            IsAdmin = false,
+                            LockoutEnabled = false,
+                            NormalizedEmail = "33@FIX.IT",
+                            NormalizedUserName = "33",
+                            PasswordHash = "AQAAAAIAAYagAAAAENNgCEdgKsEuRz9tCq7HnMuDMKqZkdwToKsJaoPfvMkQkXmFDW0lDzJRYeNJqv/emQ==",
+                            PhoneNumberConfirmed = false,
+                            RoleId = "4",
+                            SecurityStamp = "914ef827-27bd-4c4b-b909-a145f514e46a",
+                            TwoFactorEnabled = false,
+                            UserName = "33"
+                        },
+                        new
+                        {
+                            Id = "5",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "008b61f1-0429-49b2-820e-f34c204b90be",
+                            Email = "t1@fix.it",
+                            EmailConfirmed = true,
+                            IsAdmin = false,
+                            LockoutEnabled = false,
+                            NormalizedEmail = "T1@FIX.IT",
+                            NormalizedUserName = "T1",
+                            PasswordHash = "AQAAAAIAAYagAAAAENxjudA4xHShUnzNjxT9Fglim2/k54nSuWhnopVxzPKLMl+PMiYNH+cAVK8evjGEpQ==",
                             PhoneNumberConfirmed = false,
                             RoleId = "5",
-                            SecurityStamp = "5ce91a6e-d5e7-4501-87e5-3f954fc1025b",
+                            SecurityStamp = "7fe85b7b-0858-4043-8bf1-ab2b749e0fb9",
                             TwoFactorEnabled = false,
-                            UserName = "t"
+                            UserName = "t1"
+                        },
+                        new
+                        {
+                            Id = "6",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "b18c11fb-a69d-4e96-9c61-efe266a270fe",
+                            Email = "t2@fix.it",
+                            EmailConfirmed = true,
+                            IsAdmin = false,
+                            LockoutEnabled = false,
+                            NormalizedEmail = "T2@FIX.IT",
+                            NormalizedUserName = "T2",
+                            PasswordHash = "AQAAAAIAAYagAAAAEG1pVFvVCOh9XB1vFvtHdSYSpLLHIGrMHRbt7U+WwJQkfO63DItFzBqFrkHwDdN9hw==",
+                            PhoneNumberConfirmed = false,
+                            RoleId = "6",
+                            SecurityStamp = "e43bede5-f5eb-4a5f-9567-829184b9b7d8",
+                            TwoFactorEnabled = false,
+                            UserName = "t2"
+                        },
+                        new
+                        {
+                            Id = "7",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "d70a38f4-ec5a-4b2a-a6c6-d008b90ab5e7",
+                            Email = "t3@fix.it",
+                            EmailConfirmed = true,
+                            IsAdmin = false,
+                            LockoutEnabled = false,
+                            NormalizedEmail = "T3@FIX.IT",
+                            NormalizedUserName = "T3",
+                            PasswordHash = "AQAAAAIAAYagAAAAEKKCPKRStbg2OaH39fbUnRiiv8WVD4F2h7NYx7Mlsf/oRGxK4FK4WiujFlKQ9hszjA==",
+                            PhoneNumberConfirmed = false,
+                            RoleId = "7",
+                            SecurityStamp = "9b5c3912-7da2-4d1f-8123-1e2efd9fe986",
+                            TwoFactorEnabled = false,
+                            UserName = "t3"
                         });
                 });
 

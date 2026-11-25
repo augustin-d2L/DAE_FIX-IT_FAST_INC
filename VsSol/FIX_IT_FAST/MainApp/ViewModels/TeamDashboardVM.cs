@@ -19,12 +19,22 @@ namespace MainApp.ViewModels
         private readonly ITicketService _ticketService;
         private readonly UserSession _session;
 
-        private Ticket? _ticket;
-        public Ticket? Ticket
+        private Ticket? _selectedTicket;
+        public Ticket? SelectedTicket
         {
-            get => _ticket;
-            private set => SetProperty(ref _ticket, value);
+            get => _selectedTicket;
+            set
+            {
+                if (SetProperty(ref _selectedTicket, value) && value != null)
+                {
+                    _navigation.NavigateTo(Pages.TicketDetail, value.Id);
+                }
+            }
         }
+
+        public string CurrentUserName => _session.CurrentUser?.UserName ?? string.Empty;
+
+        public ObservableCollection<string> UserName;
 
         public bool CanAssignTicket => _session.HasPermission(Permission.ASSIGN_TICKET);
 
@@ -86,14 +96,14 @@ namespace MainApp.ViewModels
                 MessageBox.Show("You don't have permission to access this page.", "Access Denied", MessageBoxButton.OK, MessageBoxImage.Warning);
                 _navigation.NavigateTo(_session.HomePage);
             }
+
+            LoadData();
         }
 
 
         private async Task LoadData()
         {
-            // adapt to your service: tickets visible at the lead's level
-            var level = _session.UserLevel ?? 0 ;
-            _allTickets = _ticketService.GetLevelTickets(level);
+            _allTickets = _ticketService.GetLevelTickets(_session.UserLevel.Value);
             FilteredTickets = new ObservableCollection<Ticket>(_allTickets);
 
             CountTotal = _allTickets.Count;
