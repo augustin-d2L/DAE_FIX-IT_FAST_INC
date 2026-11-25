@@ -78,6 +78,11 @@
             <DataTemplate DataType="{x:Type viewModels:RolePermissionsVM}">
                 <adminViews:RolePermissionsUC />
             </DataTemplate>
+
+            <!--  Statistiques (mockup)  -->
+            <DataTemplate DataType="{x:Type viewModels:StatsVM}">
+                <views:StatsUC />
+            </DataTemplate>
             <!--#endregion-->
         </ResourceDictionary>
     </Application.Resources>
