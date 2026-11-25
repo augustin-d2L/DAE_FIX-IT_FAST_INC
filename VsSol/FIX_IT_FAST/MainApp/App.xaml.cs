@@ -116,6 +116,9 @@ namespace MainApp
                     services.AddTransient<EmployeeVM>();
                     services.AddTransient<MainVM>();
                     services.AddTransient<RolePermissionsVM>();
+                    services.AddTransient<ClientsAndCompaniesVM>();
+                    services.AddTransient<ClientFormVM>();
+                    services.AddTransient<CompanyFormVM>();
                 })
                 .Build();
         }
@@ -139,6 +142,9 @@ namespace MainApp
                 navigation.AddPage<EmployeeVM>(Pages.Employees);
                 navigation.AddPage<TeamDashboardVM>(Pages.TeamDashboard);
                 navigation.AddPage<RolePermissionsVM>(Pages.RolePermissions);
+                navigation.AddPage<ClientsAndCompaniesVM>(Pages.ClientsAndCompanies);
+                navigation.AddPage<ClientFormVM>(Pages.ClientForm);
+                navigation.AddPage<CompanyFormVM>(Pages.CompanyForm);
 
                 // Une portée gardée pour toute la vie de l'application (services Scoped)
                 var scope = AppHost.Services.CreateScope();
