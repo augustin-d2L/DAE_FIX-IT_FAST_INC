@@ -1,6 +1,7 @@
 ﻿
 using MainApp.Data.Context;
 using MainApp.Models;
+using MainApp.Services.Interfaces;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using System;
@@ -10,7 +11,7 @@ using System.Threading.Tasks;
 
 namespace MainApp.Services
 {
-    public class EmployeeService
+    public class EmployeeService : IEmployeeService
     {
         private readonly UserManager<User> _userManager;
         private readonly RoleManager<Role> _roleManager;
@@ -321,6 +322,25 @@ namespace MainApp.Services
                 {
                     Description = message
                 });
+        }
+
+        public IReadOnlyList<EmployeeListItem> GetTechniansByLevel(int level)
+        {
+            return _userManager.Users
+                .Include(u => u.Districts)
+                .Include(u => u.Role)
+                .AsNoTracking()
+                .Where(u => u.Role.Level.Equals(level) && u.Role.IsTechnician)
+                .OrderBy(u => u.UserName)
+                .ToList()
+                .Select(u => new EmployeeListItem(
+                    u.Id,
+                    u.UserName ?? string.Empty,
+                    u.Email ?? string.Empty,
+                    u.Role?.Name.ToUpperInvariant() ?? "AUCUN",
+                    u.Districts.Any()  ? string.Join(", ",   u.Districts.Select(d => d.Name))  : "—"
+                ))
+                .ToList();
         }
     }
 }

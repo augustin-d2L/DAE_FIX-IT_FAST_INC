@@ -2,8 +2,10 @@
 using MainApp.Models;
 using MainApp.Models.Enums;
 using MainApp.Services;
+using MainApp.Services.Interfaces;
 using MainApp.Services.navigation;
 using MainApp.ViewModels.@base;
+using System.Diagnostics;
 using System.Windows;
 using System.Windows.Input;
 
@@ -19,12 +21,14 @@ namespace MainApp.ViewModels
         private readonly IDisctrictService _districtService;
         private readonly ICommentService _commentService;
         private readonly ICommentTypeService _commentTypeService;
+        private readonly IEmployeeService _employeeService;
 
         public IReadOnlyList<TicketUrgency> TicketUrgenciesList { get; private set; }
         public IReadOnlyList<District> DistrictList { get; private set; }
         public IReadOnlyList<TicketStatus> TicketStatusList { get; } = Enum.GetValues(typeof(TicketStatus)).Cast<TicketStatus>().ToList();
         public IReadOnlyList<Comment> CommentList { get; private set; }
         public IReadOnlyList<CommentType> CommentTypeList { get; private set; }
+        public IReadOnlyList<EmployeeListItem> TeamMembers { get; private set; }
 
         #endregion
 
@@ -52,6 +56,20 @@ namespace MainApp.ViewModels
             get => _selectedDistrict;
             set => SetProperty(ref _selectedDistrict, value);
         }
+        private EmployeeListItem? _selectedTeamMember;
+
+        public EmployeeListItem? SelectedTeamMember
+        {
+            get => _selectedTeamMember;
+            set
+            {
+                if (SetProperty(ref _selectedTeamMember, value))
+                {
+                    (AssignCommand as RelaisCommande)?.RaiseCanExecuteChanged();
+                }
+            }
+        }
+        public string SendBackToName { get; private set; } = string.Empty;
 
         private string _commentText;
 
@@ -98,6 +116,8 @@ namespace MainApp.ViewModels
         public bool CanChangeStatus => CanEdit || IsMine;
         public bool CanSave => CanEdit || CanChangeStatus;
 
+        public bool CanAssignTicket => _session.HasPermission(Permission.ASSIGN_TICKET) && SelectedTeamMember != null && Ticket != null && SelectedTeamMember.Id != Ticket.AssignedToId;
+
         public bool CanTakeTicket => _session.HasPermission(Permission.TAKE_TICKET) && IsAtTicketLevel && Ticket?.AssignedToId == null;
 
         public bool CanAssign => _session.HasPermission(Permission.ASSIGN_TICKET);
@@ -118,12 +138,17 @@ namespace MainApp.ViewModels
         public ICommand GoToBackCommand { get; }
         public ICommand AddCommentCommand { get; }
         public ICommand TakeTicketCommand { get; }
+        public ICommand SaveTicketCommand { get; }
+
+        public ICommand EscalateCommand { get; }
+        public ICommand SendBackCommand { get; }
+        public ICommand AssignCommand { get; }
 
         #endregion
 
         #region Constructor
 
-        public TicketDetailVM(INavigationService navigation, ITicketService ticketService, UserSession session, ITicketUrgencyService ticketUrgencyService, IDisctrictService disctrictService, ICommentService commentService, ICommentTypeService commentTypeService)
+        public TicketDetailVM(INavigationService navigation, ITicketService ticketService, UserSession session, ITicketUrgencyService ticketUrgencyService, IDisctrictService disctrictService, ICommentService commentService, ICommentTypeService commentTypeService, IEmployeeService employeeService)
             : base(navigation)
         {
             _ticketService = ticketService;
@@ -131,16 +156,18 @@ namespace MainApp.ViewModels
             _ticketUrgencyService = ticketUrgencyService;
             _districtService = disctrictService;
             _commentService = commentService;
-            _commentTypeService = commentTypeService;            
+            _commentTypeService = commentTypeService;
+            _employeeService = employeeService;
 
-            GoToBackCommand = new RelaisCommande(() => _navigation.NavigateTo(_session.HomePage));
+            GoToBackCommand = new RelaisCommande(GoToBack);
             AddCommentCommand = new RelaisCommande(AddComment, CanAddComment);
+            SaveTicketCommand = new RelaisCommande(SaveTicket, CanSaveTicket);
             TakeTicketCommand = new RelaisCommande(async () =>
             {
                 if (Ticket != null)
                 {
                     int id = Ticket.Id;
-                    bool ok = await _ticketService.AssignTicket(id, _session.UserId);
+                    bool ok = await _ticketService.AssignTicket(id, _session.UserId, false);
                     if (!ok)
                     {
                         MessageBox.Show("Ce ticket a déjà été pris par quelqu'un d'autre.", "Info", MessageBoxButton.OK, MessageBoxImage.Information);
@@ -148,8 +175,39 @@ namespace MainApp.ViewModels
                     ReloadTicket(id);
                 }
             }, () => CanTakeTicket);
+            SendBackCommand = new RelaisCommande(async () =>
+            {
+                if (Ticket != null)
+                {
+                    EscalateTicket(Ticket.Id, false);
+                }
+            }, () => CanSendBack);
+
+            EscalateCommand = new RelaisCommande(async () =>
+           {
+               if (Ticket != null)
+               {
+                   EscalateTicket(Ticket.Id, true);
+               }
+           }, () => CanEscalate);
+
+            AssignCommand = new RelaisCommande(AssignTicket, () => CanAssignTicket);
         }
 
+        #endregion
+
+        #region Escalate / SendBack
+
+        private async void EscalateTicket(int id, bool escalate)
+        {
+            bool ok = await _ticketService.EscalateTicket(id, escalate);
+            if (!ok)
+            {
+                MessageBox.Show("Ce ticket ne peut pas être escaladé.", "Info", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+            _navigation.NavigateTo(_session.HomePage);
+        }
         #endregion
 
         #region AddCommment
@@ -165,22 +223,39 @@ namespace MainApp.ViewModels
 
         #endregion
 
+        #region SaveTicket
+
+        private bool CanSaveTicket() => Ticket != null;
+        private async void SaveTicket()
+        {
+            Ticket.District = SelectedDistrict;
+            Ticket.DistrictId = SelectedDistrict.Id;
+
+            Ticket.TicketUrgency = SelectedUrgency;
+            Ticket.TicketUrgencyId = SelectedUrgency.Id;
+
+            await _ticketService.SaveTicketAsync(Ticket);
+        }
+
+        #endregion
+
         #region Navigation
 
-        protected override void OnNavigatedTo(int ticketId)=> ReloadTicket(ticketId);
+        protected override void OnNavigatedTo(int ticketId) => ReloadTicket(ticketId);
 
 
         private void RefreshVisibility()
         {
             foreach (var name in new[] { nameof(CanEdit), nameof(CanChangeUrgency), nameof(CanChangeStatus), nameof(CanSave),
                                          nameof(CanAssign), nameof(CanTakeTicket), nameof(CanReturnToPool), nameof(CanTake), nameof(CanResolve),
-                                         nameof(CanEscalate), nameof(CanSendBack) })
+                                         nameof(CanEscalate), nameof(CanSendBack), nameof(SelectedTeamMember) })
                 OnPropertyChanged(name);
         }
 
         private void ReloadTicket(int ticketId)
         {
             Ticket = _ticketService.GetTicketById(ticketId);
+            Ticket = Ticket.DeepCopy(Ticket);
 
             if (Ticket == null)
             {
@@ -197,11 +272,56 @@ namespace MainApp.ViewModels
 
             SelectedUrgency = TicketUrgenciesList.FirstOrDefault(u => u.Id == Ticket.TicketUrgency.Id);
             SelectedDistrict = DistrictList.FirstOrDefault(d => d.Id == Ticket.District.Id);
-
+            TeamMembers = _employeeService.GetTechniansByLevel(Ticket.Level);
+            SelectedTeamMember = TeamMembers.FirstOrDefault(m => m.Id == Ticket.AssignedToId);
+            SendBackToName = LastUserName();
             RefreshVisibility();
             (TakeTicketCommand as RelaisCommande)?.RaiseCanExecuteChanged();
         }
 
+        private async void AssignTicket()
+        {
+            if (Ticket == null || SelectedTeamMember == null)
+                return;
+
+            int id = Ticket.Id;
+            bool ok = await _ticketService.AssignTicket(id, SelectedTeamMember.Id, true);
+
+            if (!ok)
+            {
+                MessageBox.Show("Impossible d'assigner ce ticket.", "Info", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+            else
+            {
+                MessageBox.Show($"Ticket #{id} assigné avec succès à {SelectedTeamMember.UserName}.", "Info", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+
+            ReloadTicket(id);
+        }
+        private string LastUserName()
+        {
+            var referee = Ticket?.TicketReferee;
+            if (referee == null)
+            {
+                return string.Empty;
+            }
+
+
+            User? target = Ticket!.Level switch
+            {
+                2 => referee.LevelOneUser,
+                3 => referee.LevelTwoUser,
+                _ => null
+            };
+
+            return target?.UserName ?? string.Empty; ;
+        }
+        private void GoToBack()
+        {
+            Ticket.Dispose();
+            _navigation.NavigateTo(_session.HomePage);
+        }
         #endregion
     }
 }

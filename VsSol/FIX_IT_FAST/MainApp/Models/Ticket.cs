@@ -1,11 +1,12 @@
 ﻿using MainApp.Models.Enums;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Text;
 
 namespace MainApp.Models
 {
-    public class Ticket
+    public class Ticket: IDisposable
     {
         public int Id { get; set; }
         public string Title { get; set; }
@@ -35,5 +36,76 @@ namespace MainApp.Models
         public User? CreatedBy { get; set; }
 
         public TicketReferee? TicketReferee { get; set; }
+
+        [NotMapped]
+        private bool _disposed = true;
+
+        public static Ticket DeepCopy(Ticket ticket)
+        {
+            Ticket newTicket = new Ticket();
+
+            newTicket.Id = ticket.Id;
+            newTicket.Title = ticket.Title;
+            newTicket.Description = ticket.Description;
+            newTicket.CreatedAt = ticket.CreatedAt;
+            newTicket.UpdatedAt = ticket.UpdatedAt;
+            newTicket.Level = ticket.Level;
+            newTicket.IsEdited = ticket.IsEdited;
+
+            newTicket.ClientId = ticket.ClientId;
+            newTicket.TicketStatus = ticket.TicketStatus;
+            newTicket.TicketUrgencyId = ticket.TicketUrgencyId;
+            newTicket.DistrictId = ticket.DistrictId;
+            newTicket.AssignedToId = ticket.AssignedToId;
+            newTicket.CreatedById = ticket.CreatedById;
+
+            newTicket.Client = new Client()
+            {
+                Id = ticket.Client.Id,
+                Name = ticket.Client.Name,
+                Email = ticket.Client.Email,
+                CompanyId = ticket.Client.CompanyId
+
+            };
+
+            newTicket.TicketUrgency = new TicketUrgency()
+            {
+                Id = ticket.TicketUrgency.Id,
+                Name = ticket.TicketUrgency.Name,
+                Priority = ticket.TicketUrgency.Priority
+            };
+
+            newTicket.District = new District()
+            {
+                Id = ticket.District.Id,
+                Name = ticket.District.Name
+            };
+
+            if(ticket.AssignedTo != null)
+            {
+                newTicket.AssignedTo = new User()
+                {
+                    IsAdmin = ticket.AssignedTo.IsAdmin,
+                    RoleId = ticket.AssignedTo.RoleId
+                };
+            }
+            
+            newTicket.CreatedBy = new User()
+            {
+                IsAdmin = ticket.CreatedBy.IsAdmin,
+                RoleId = ticket.CreatedBy?.RoleId
+            };
+
+            return newTicket;
+        }
+
+        public void Dispose()
+        {
+            if( !_disposed)
+            {
+                _disposed = true;
+                GC.SuppressFinalize(this);
+            }
+        }
     }
 }
