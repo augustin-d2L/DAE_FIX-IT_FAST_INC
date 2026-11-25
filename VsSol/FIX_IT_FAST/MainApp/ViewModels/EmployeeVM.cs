@@ -89,6 +89,7 @@ namespace MainApp.ViewModels
         public ICommand CancelResetCommand { get; }
         public ICommand ConfirmResetCommand { get; }
         public ICommand GoToRolePermissionsCommand { get; }
+        public ICommand GoToStatsCommand { get; }
 
         #endregion
 
@@ -133,6 +134,8 @@ namespace MainApp.ViewModels
                 if (parametre is EmployeeListItem user)
                     OpenResetDialog(user);
             });
+            GoToStatsCommand = new RelaisCommande(() => _navigation.NavigateTo(Pages.Stats));
+
             GoToRolePermissionsCommand = new RelaisCommande(
                 () =>
                 {
