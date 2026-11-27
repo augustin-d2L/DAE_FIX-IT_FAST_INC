@@ -14,7 +14,7 @@ namespace MainApp.Services
 
         public string? UserName => CurrentUser?.UserName;
 
-        public ICollection<string> UserDistricts => CurrentUser?.Districts?.Select(d => d.Name).ToList() ?? [];
+        public ICollection<int> UserDistrictIds => CurrentUser?.Districts?.Select(d => d.Id).ToList() ?? [];
 
         public string? Email => CurrentUser?.Email;
 
