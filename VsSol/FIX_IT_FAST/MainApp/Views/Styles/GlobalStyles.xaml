@@ -11,6 +11,7 @@
     <SolidColorBrush x:Key="App.Brush.Text" Color="#23281F" />
     <SolidColorBrush x:Key="App.Brush.TextMuted" Color="#6A6E64" />
     <SolidColorBrush x:Key="App.Brush.Primary" Color="#1E4D3A" />
+    <SolidColorBrush x:Key="App.Brush.Secondary" Color="#bef7bf" />
     <SolidColorBrush x:Key="App.Brush.Divider" Color="#E1DFD8" />
     <SolidColorBrush x:Key="App.Brush.Danger" Color="#A13A2C" />
 

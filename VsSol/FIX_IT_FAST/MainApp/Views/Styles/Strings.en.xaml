@@ -59,6 +59,12 @@
     <sys:String x:Key="Str.Detail.Handling">Handling</sys:String>
     <sys:String x:Key="Str.Detail.Linked">Linked tickets</sys:String>
     <sys:String x:Key="Str.Detail.LinkTicket">Link a ticket</sys:String>
+    <sys:String x:Key="Str.Detail.LinkedFilter">Linked</sys:String>
+    <sys:String x:Key="Str.Detail.IsLinked">Linked to this ticket</sys:String>
+    <sys:String x:Key="Str.Detail.LinkSearchHint">Search by #, title or client…</sys:String>
+    <sys:String x:Key="Str.Detail.LinkNoResult">No ticket to display.</sys:String>
+    <sys:String x:Key="Str.Detail.Link">Link</sys:String>
+    <sys:String x:Key="Str.Detail.Unlink">Unlink😢😢😢😢😢😢😢</sys:String>
     <sys:String x:Key="Str.Detail.Escalate">Escalate</sys:String>
     <sys:String x:Key="Str.Detail.AssignTo">Assign to</sys:String>
     <sys:String x:Key="Str.Detail.Assign">Assign</sys:String>
