@@ -35,19 +35,18 @@ namespace MainApp.Services
         /// Filtre les tickets ouverts selon le niveau et le district
         /// </summary>
         /// <param name="level">Niveau de l'équipe</param>
-        /// <param name="districts">Départements des tickets</param>
+        /// <param name="userDistrictIds">Identifiants des départements des tickets</param>
         /// <returns></returns>
-        public IReadOnlyList<Ticket> GetPoolTickets(int level, IEnumerable<string> districts)
+        public IReadOnlyList<Ticket> GetPoolTickets(int level, IEnumerable<int> userDistrictIds)
         {
-            var districtNames = districts.ToList();
+            var ids = userDistrictIds.ToList();
 
             return context.Tickets
                 .Where(t => t.Level == level
                          && t.AssignedToId == null
                          && t.TicketStatus != TicketStatus.CLOSED
                          && t.TicketStatus != TicketStatus.RESOLVED
-                          //&& (t.District == null || districtNames.Contains(t.District.Name)) // todo on filtre par distric ???
-                          )
+                         && (t.DistrictId == null || ids.Contains(t.DistrictId)))
                 .Include(t => t.Client)
                 .Include(t => t.TicketUrgency)
                 .Include(t => t.District)
