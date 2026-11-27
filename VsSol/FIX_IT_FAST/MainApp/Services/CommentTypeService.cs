@@ -10,5 +10,10 @@ namespace MainApp.Services
     {
         public IReadOnlyList<CommentType> GetAllCommentTypes() =>
             context.CommentTypes.ToList();
+
+        public IReadOnlyList<CommentType> GetNoteType() =>
+            context.CommentTypes
+                .Where(ct => ct.Name == "Note")
+            .ToList();
     }
 }
