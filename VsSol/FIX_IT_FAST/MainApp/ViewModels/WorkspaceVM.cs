@@ -97,7 +97,7 @@ namespace MainApp.ViewModels
                 return new ObservableCollection<Ticket>(_ticketService.GetAllTickets());
             }
 
-            return new ObservableCollection<Ticket>(_ticketService.GetPoolTickets(_session.UserLevel.Value, _session.UserDistricts));
+            return new ObservableCollection<Ticket>(_ticketService.GetPoolTickets(_session.UserLevel.Value, _session.UserDistrictIds));
         }
 
         private void Logout()
