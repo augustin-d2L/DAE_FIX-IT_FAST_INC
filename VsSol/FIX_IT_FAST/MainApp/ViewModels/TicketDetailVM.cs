@@ -34,6 +34,8 @@ namespace MainApp.ViewModels
 
         #region Properties
 
+        public Ticket TicketCopy { get; private set; }
+
         private Ticket? _ticket;
         public Ticket? Ticket
         {
@@ -274,6 +276,7 @@ namespace MainApp.ViewModels
         private async Task ReloadTicket(int ticketId)
         {
             Ticket = _ticketService.GetTicketById(ticketId);
+            TicketCopy = Ticket.DeepCopy(Ticket);
             Ticket = Ticket.DeepCopy(Ticket);
 
             if (Ticket == null)
@@ -284,7 +287,14 @@ namespace MainApp.ViewModels
             }
             TicketUrgenciesList = _ticketUrgencyService.GetAllTicketUrgencies();
             DistrictList = _districtService.GetAllDistricts();
-            CommentTypeList = _commentTypeService.GetAllCommentTypes();
+
+
+            if (Ticket.TicketStatus == TicketStatus.RESOLVED || Ticket.TicketStatus == TicketStatus.CLOSED)
+            {
+                CommentTypeList = _commentTypeService.GetNoteType();
+            }
+            else
+                CommentTypeList = _commentTypeService.GetAllCommentTypes();
 
             CommentList = _commentService.GetAllCommentsByTicketId(Ticket.Id);
             Ticket.Comments = CommentList as List<Comment>;
