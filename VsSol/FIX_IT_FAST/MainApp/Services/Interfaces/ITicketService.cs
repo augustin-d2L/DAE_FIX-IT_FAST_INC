@@ -10,7 +10,7 @@ namespace MainApp.Services
 
         public IReadOnlyList<Ticket> GetLevelTickets(int level);
 
-        public IReadOnlyList<Ticket> GetPoolTickets(int level, IEnumerable<string> districts);
+        public IReadOnlyList<Ticket> GetPoolTickets(int level, IEnumerable<int> userDistricts);
 
         public Ticket? GetTicketById(int id);
 

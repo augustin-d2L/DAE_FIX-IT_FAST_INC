@@ -57,7 +57,13 @@ namespace MainApp.ViewModels
         public District SelectedDistrict
         {
             get => _selectedDistrict;
-            set => SetProperty(ref _selectedDistrict, value);
+            set
+            {
+                if (SetProperty(ref _selectedDistrict, value))
+                {
+                    (ChangeTicketDistrict as RelaisCommande)?.RaiseCanExecuteChanged();
+                }
+            }
         }
         private EmployeeListItem? _selectedTeamMember;
 
@@ -193,6 +199,7 @@ namespace MainApp.ViewModels
         public ICommand AssignCommand { get; }
         public ICommand LinkTicketCommand { get; }
         public ICommand UnlinkTicketCommand { get; }
+        public ICommand ChangeTicketDistrict { get; }
 
         #endregion
 
@@ -249,6 +256,23 @@ namespace MainApp.ViewModels
             LinkableTicketsView.Filter = FilterLinkableTicket;
             LinkTicketCommand = new RelaisCommandeParametre(p => LinkTicket(p as LinkableTicketItem), p => p is LinkableTicketItem && CanLinkTickets);
             UnlinkTicketCommand = new RelaisCommandeParametre(p => UnlinkTicket(p as LinkableTicketItem), p => p is LinkableTicketItem && CanLinkTickets);
+            ChangeTicketDistrict = new RelaisCommande(async () =>
+            {
+
+                if (Ticket != null && SelectedDistrict != null)
+                {
+                    await SaveTicketDistrict();
+                    if (_session.UserDistrictIds.Contains(SelectedDistrict.Id))
+                    {
+                        await ReloadTicket(Ticket.Id);
+                    }
+                    else
+                    {
+                        MessageBox.Show("Le district du ticket a été modifié.", "Info", MessageBoxButton.OK, MessageBoxImage.Information);
+                        _navigation.NavigateTo(_session.HomePage);
+                    }
+                }
+            }, () => CanEscalate && SelectedDistrict.Id != Ticket.DistrictId);
         }
 
         #endregion
@@ -399,14 +423,26 @@ namespace MainApp.ViewModels
         private bool CanSaveTicket() => Ticket != null;
         private async Task SaveTicket()
         {
-            Ticket.District = SelectedDistrict;
-            Ticket.DistrictId = SelectedDistrict.Id;
 
             Ticket.TicketUrgency = SelectedUrgency;
             Ticket.TicketUrgencyId = SelectedUrgency.Id;
+            Ticket.TicketReferee.LevelTwoUserId = null;
 
             await _ticketService.SaveTicketAsync(Ticket);
             await ReloadTicket(Ticket.Id);
+        }
+
+        private async Task SaveTicketDistrict()
+        {
+            Ticket.District = SelectedDistrict;
+            Ticket.DistrictId = SelectedDistrict.Id;
+            if(Ticket.Level !=1)
+            {
+                Ticket.AssignedToId = null;
+            }
+            
+
+            await _ticketService.SaveTicketAsync(Ticket);
         }
 
         #endregion
@@ -449,7 +485,7 @@ namespace MainApp.ViewModels
         private async Task ReloadTicket(int ticketId)
         {
             Ticket = _ticketService.GetTicketById(ticketId);
-            Ticket = Ticket.DeepCopy(Ticket);
+          
 
             if (Ticket == null)
             {
@@ -457,13 +493,26 @@ namespace MainApp.ViewModels
                 _navigation.NavigateTo(_session.HomePage);
                 return;
             }
+            Ticket = Ticket.DeepCopy(Ticket);
             TicketUrgenciesList = _ticketUrgencyService.GetAllTicketUrgencies();
             DistrictList = _districtService.GetAllDistricts();
-            CommentTypeList = _commentTypeService.GetAllCommentTypes();
+
+
+            if (Ticket.TicketStatus == TicketStatus.RESOLVED || Ticket.TicketStatus == TicketStatus.CLOSED)
+            {
+                CommentTypeList = _commentTypeService.GetNoteType();
+            }
+            else
+                CommentTypeList = _commentTypeService.GetAllCommentTypes();
 
             CommentList = _commentService.GetAllCommentsByTicketId(Ticket.Id);
             Ticket.Comments = CommentList as List<Comment>;
             OnPropertyChanged(nameof(CommentList));
+            OnPropertyChanged(nameof(DistrictList));
+            OnPropertyChanged(nameof(TicketUrgenciesList));
+            OnPropertyChanged(nameof(CommentTypeList));
+            OnPropertyChanged(nameof(TeamMembers));
+            OnPropertyChanged(nameof(SendBackToName));
 
             SelectedUrgency = TicketUrgenciesList.FirstOrDefault(u => u.Id == Ticket.TicketUrgency.Id);
             SelectedDistrict = DistrictList.FirstOrDefault(d => d.Id == Ticket.District.Id);

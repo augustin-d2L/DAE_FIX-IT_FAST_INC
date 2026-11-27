@@ -32,11 +32,15 @@ namespace MainApp.Services
 
             if (identifier.Contains('@'))
             {
-                user = await _userManager.Users.Include(u => u.Role).FirstOrDefaultAsync(u => u.NormalizedEmail == _userManager.NormalizeEmail(identifier));
+                user = await _userManager.Users.Include(u => u.Role)
+                    .Include(u => u.Districts)
+                    .FirstOrDefaultAsync(u => u.NormalizedEmail == _userManager.NormalizeEmail(identifier));
             }
             else
             {
-                user = await _userManager.Users.Include(u => u.Role).FirstOrDefaultAsync(u => u.NormalizedUserName == _userManager.NormalizeName(identifier));
+                user = await _userManager.Users.Include(u => u.Role)
+                    .Include(u => u.Districts)
+                    .FirstOrDefaultAsync(u => u.NormalizedUserName == _userManager.NormalizeName(identifier));
             }
 
             if (user == null)

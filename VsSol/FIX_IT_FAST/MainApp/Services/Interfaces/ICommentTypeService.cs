@@ -8,5 +8,7 @@ namespace MainApp.Services
     internal interface ICommentTypeService
     {
         public IReadOnlyList<CommentType> GetAllCommentTypes();
+
+        public IReadOnlyList<CommentType> GetNoteType();
     }
 }
