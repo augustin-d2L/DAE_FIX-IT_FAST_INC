@@ -81,15 +81,18 @@ namespace MainApp.Models
                 Name = ticket.District.Name
             };
 
-            if(ticket.AssignedTo != null)
+            if (ticket.AssignedTo != null)
             {
                 newTicket.AssignedTo = new User()
                 {
+                    Id = ticket.AssignedTo.Id,
+                    UserName = ticket.AssignedTo.UserName,
+                    Email = ticket.AssignedTo.Email,
                     IsAdmin = ticket.AssignedTo.IsAdmin,
                     RoleId = ticket.AssignedTo.RoleId
                 };
             }
-            
+
             newTicket.CreatedBy = new User()
             {
                 IsAdmin = ticket.CreatedBy.IsAdmin,
