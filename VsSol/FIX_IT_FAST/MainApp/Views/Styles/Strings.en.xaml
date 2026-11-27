@@ -21,6 +21,7 @@
     <sys:String x:Key="Str.Ticket.CreatedBy">Created by</sys:String>
     <sys:String x:Key="Str.Ticket.Description">Description</sys:String>
     <sys:String x:Key="Str.Ticket.District">Department</sys:String>
+    <sys:String x:Key="Str.Ticket.ChangeDistrict">Change the district</sys:String>
     <sys:String x:Key="Str.Ticket.Edited">Edited</sys:String>
     <sys:String x:Key="Str.Ticket.Level">Level</sys:String>
     <sys:String x:Key="Str.Ticket.Status">Status</sys:String>

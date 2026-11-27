@@ -501,16 +501,24 @@
                                 Style="{StaticResource Btn.Secondary}"
                                 Visibility="{Binding CanResolve, Converter={StaticResource BoolToVis}}" />
 
-                            <!--  escalate: N1 -> N2 dept pool, N2 -> specific N3 or N3 dept  -->
+                            <!--  change district -->
+                            <StackPanel Visibility="{Binding CanEscalate, Converter={StaticResource BoolToVis}}">
+                                <Separator Style="{StaticResource Divider}" />
+                                <TextBlock Style="{StaticResource Text.SectionTitle}" Text="{DynamicResource Str.Ticket.District}" />
+                                <ComboBox materialDesign:HintAssist.Hint="{DynamicResource Str.Ticket.District}"
+                                          DisplayMemberPath="Name"
+                                          ItemsSource="{Binding DistrictList}"
+                                          SelectedItem="{Binding SelectedDistrict}"
+                                          Style="{StaticResource In.Combo}" />
+                                <Button
+                                    Command="{Binding ChangeTicketDistrict}"
+                                    Content="{DynamicResource Str.Ticket.ChangeDistrict}"
+                                    Style="{StaticResource Btn.Secondary}" />
+                            </StackPanel>
+                            <!--  escalate: N1 -> N2 N2 -> specific N3 or N3 dept  -->
                             <StackPanel Visibility="{Binding CanEscalate, Converter={StaticResource BoolToVis}}">
                                 <Separator Style="{StaticResource Divider}" />
                                 <TextBlock Style="{StaticResource Text.SectionTitle}" Text="{DynamicResource Str.Detail.EscalateTitle}" />
-                                <ComboBox
-                                    materialDesign:HintAssist.Hint="{DynamicResource Str.Ticket.District}"
-                                    DisplayMemberPath="Name"
-                                    ItemsSource="{Binding DistrictList}"
-                                    SelectedItem="{Binding SelectedDistrict}"
-                                    Style="{StaticResource In.Combo}" />
                                 <Button Command="{Binding EscalateCommand}" Style="{StaticResource Btn.Secondary}">
                                     <StackPanel Orientation="Horizontal">
                                         <materialDesign:PackIcon
