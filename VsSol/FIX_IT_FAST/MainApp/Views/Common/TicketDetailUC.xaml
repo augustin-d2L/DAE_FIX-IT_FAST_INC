@@ -328,6 +328,15 @@
                                                         <DataTrigger Binding="{Binding IsLinked}" Value="True">
                                                             <Setter Property="Background" Value="{StaticResource App.Brush.Secondary}" />
                                                         </DataTrigger>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter Property="Background"
+                                                                Value="{StaticResource App.Brush.Secondary}" />
+                                                        </Trigger>
+                                                        <Trigger Property="IsSelected" Value="True">
+                                                            <Setter Property="Background"
+                        Value="{StaticResource App.Brush.Secondary}" />
+                                                        </Trigger>
+
                                                     </Style.Triggers>
                                                 </Style>
                                             </DataGrid.RowStyle>
