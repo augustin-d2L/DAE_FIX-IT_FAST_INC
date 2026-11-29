@@ -13,6 +13,7 @@ namespace MainApp.Data.Context
 
         public DbSet<Config> Config { get; set; }
         public DbSet<TicketReferee> TicketReferees { get; set; }
+        public DbSet<TicketRelated> TicketRelateds { get; set; }
 
         public DbSet<CommentType> CommentTypes { get; set; }
 
@@ -133,6 +134,18 @@ namespace MainApp.Data.Context
                  .OnDelete(DeleteBehavior.Restrict);
             });
 
+            modelBuilder.Entity<TicketRelated>(e =>
+            {
+                e.HasKey(r => new { r.TicketId, r.TicketLinkId });
+
+                e.HasOne(r => r.Ticket)
+                 .WithMany(t => t.TicketRelated)
+                 .HasForeignKey(r => r.TicketId)
+                 .OnDelete(DeleteBehavior.Cascade);
+
+                e.ToTable(t => t.HasCheckConstraint("CK_TicketRelated_NoSelf", "TicketId <> TicketLinkId"));
+            });
+
 
             modelBuilder.Entity<Comment>(e =>
             {
@@ -160,6 +173,7 @@ namespace MainApp.Data.Context
             SeedCompanies(modelBuilder.Entity<Company>());
             SeedClients(modelBuilder.Entity<Client>());
 
+            SeedTicketRelated(modelBuilder.Entity<TicketRelated>());
             SeedTickets(modelBuilder.Entity<Ticket>());
             SeedCommentsOnTickets(modelBuilder.Entity<Comment>());
             SeedConfig(modelBuilder.Entity<Config>());
@@ -564,6 +578,11 @@ namespace MainApp.Data.Context
             builder.HasData(ticketReferee1, ticketReferee2, ticketReferee3, ticketReferee4, ticketReferee5, ticketReferee6, ticketReferee7, ticketReferee8, ticketReferee9, ticketReferee10, ticketReferee11, ticketReferee12, ticketReferee13, ticketReferee14, ticketReferee15, ticketReferee16, ticketReferee17, ticketReferee18, ticketReferee19, ticketReferee20);
         }
 
+
+        private static void SeedTicketRelated(EntityTypeBuilder<TicketRelated> builder)
+        {
+            builder.HasData(new TicketRelated { TicketId = 1, TicketLinkId = 2 });
+        }
 
 
     }

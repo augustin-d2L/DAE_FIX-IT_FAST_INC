@@ -20,5 +20,9 @@ namespace MainApp.Models
         public User LevelThreeUser { get; set; }
 
         public DateTime ReferredAt { get; set; }
+
+        public List<Ticket> RelatedTickets = new List<Ticket>();
+
+
     }
 }
