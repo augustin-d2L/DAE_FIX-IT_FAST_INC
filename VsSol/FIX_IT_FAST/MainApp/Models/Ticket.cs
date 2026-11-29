@@ -36,6 +36,7 @@ namespace MainApp.Models
         public User? CreatedBy { get; set; }
 
         public TicketReferee? TicketReferee { get; set; }
+        public List<TicketRelated> TicketRelated { get; set; } = new List<TicketRelated>();
 
         [NotMapped]
         private bool _disposed = true;
