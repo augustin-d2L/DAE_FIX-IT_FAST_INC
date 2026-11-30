@@ -13,6 +13,7 @@ namespace MainApp.Models
         public string Description { get; set; }
         public DateTime CreatedAt { get; set; }
         public DateTime UpdatedAt { get; set; }
+        public DateTime? ResolvedAt { get; set; }
         public int Level { get; set; }
         public bool IsEdited { get; set; }
 
