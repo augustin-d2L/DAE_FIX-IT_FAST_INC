@@ -10,7 +10,7 @@ namespace MainApp.Data.Context
     public class AppDbContext : IdentityDbContext<User, Role, string>
     {
         public DbSet<Ticket> Tickets { get; set; }
-
+        public DbSet<TicketHistory> TicketHistories { get; set; }
         public DbSet<Config> Config { get; set; }
         public DbSet<TicketReferee> TicketReferees { get; set; }
 
@@ -114,6 +114,30 @@ namespace MainApp.Data.Context
                  .IsRequired()
                  .OnDelete(DeleteBehavior.Cascade);
             });
+
+            modelBuilder.Entity<TicketHistory>(e =>
+            {
+                e.Property(h => h.FieldName)
+                    .IsRequired()
+                    .HasMaxLength(100);
+
+                e.Property(h => h.ChangedAt)
+                    .IsRequired();
+
+                e.HasOne(h => h.Ticket)
+                    .WithMany(t => t.Histories)
+                    .HasForeignKey(h => h.TicketId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                e.HasOne(h => h.User)
+                    .WithMany()
+                    .HasForeignKey(h => h.UserId)
+                    .IsRequired()
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                e.HasIndex(h => new { h.TicketId, h.ChangedAt });
+            });
+
 
             modelBuilder.Entity<TicketReferee>(e =>
             {

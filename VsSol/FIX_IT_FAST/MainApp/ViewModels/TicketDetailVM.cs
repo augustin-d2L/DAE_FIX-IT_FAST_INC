@@ -29,6 +29,11 @@ namespace MainApp.ViewModels
         public IReadOnlyList<Comment> CommentList { get; private set; }
         public IReadOnlyList<CommentType> CommentTypeList { get; private set; }
         public IReadOnlyList<EmployeeListItem> TeamMembers { get; private set; }
+        public IReadOnlyList<TicketHistory> TicketHistoryList
+        {
+            get;
+            private set;
+        } = new List<TicketHistory>();
 
         #endregion
 
@@ -289,6 +294,10 @@ namespace MainApp.ViewModels
             CommentList = _commentService.GetAllCommentsByTicketId(Ticket.Id);
             Ticket.Comments = CommentList as List<Comment>;
             OnPropertyChanged(nameof(CommentList));
+
+            TicketHistoryList = await _ticketService.GetTicketHistoryAsync(Ticket.Id);
+
+            OnPropertyChanged(nameof(TicketHistoryList));
 
             SelectedUrgency = TicketUrgenciesList.FirstOrDefault(u => u.Id == Ticket.TicketUrgency.Id);
             SelectedDistrict = DistrictList.FirstOrDefault(d => d.Id == Ticket.District.Id);

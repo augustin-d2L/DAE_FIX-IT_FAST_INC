@@ -31,7 +31,7 @@ namespace MainApp.Models
         public User? AssignedTo { get; set; }
 
         public List<Comment> Comments { get; set; } = new List<Comment>();
-
+        public List<TicketHistory> Histories { get; set; } = new();
         public string? CreatedById { get; set; }
         public User? CreatedBy { get; set; }
 
