@@ -12,6 +12,8 @@ namespace MainApp.Models
 
         public int Priority { get; set; }
 
+        public int DelayInHours { get; set; }
+
         public IEnumerable<Ticket> Tickets { get; set; } = new List<Ticket>();
     }
 }

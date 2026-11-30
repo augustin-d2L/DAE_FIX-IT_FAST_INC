@@ -183,10 +183,10 @@ namespace MainApp.Data.Context
 
         private static void SeedTicketUrgency(EntityTypeBuilder<TicketUrgency> builder)
         {
-            var urgency1 = new TicketUrgency { Id = 1, Name = "Urgent", Priority = 4 };
-            var urgency2 = new TicketUrgency { Id = 2, Name = "Moyen", Priority = 2 };
-            var urgency3 = new TicketUrgency { Id = 3, Name = "Eleve", Priority = 3 };
-            var urgency4 = new TicketUrgency { Id = 4, Name = "Faible", Priority = 1 };
+            var urgency1 = new TicketUrgency { Id = 1, Name = "Urgent", Priority = 4, DelayInHours = 2 };
+            var urgency2 = new TicketUrgency { Id = 2, Name = "Moyen", Priority = 2,  DelayInHours = 4 };
+            var urgency3 = new TicketUrgency { Id = 3, Name = "Eleve", Priority = 3,  DelayInHours = 8 };
+            var urgency4 = new TicketUrgency { Id = 4, Name = "Faible", Priority = 1, DelayInHours = 48 };
             builder.HasData(urgency1, urgency2, urgency3, urgency4);
         }
 
