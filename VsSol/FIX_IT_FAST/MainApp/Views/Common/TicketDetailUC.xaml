@@ -283,6 +283,43 @@
                                             Style="{StaticResource Btn.Secondary}" />
                                     </StackPanel>
                                 </TabItem>
+
+                                <!-- Ticket History -->
+                                <TabItem Header="History">
+                                    <Grid Margin="0,16,0,0">
+                                        <DataGrid
+                                            MaxHeight="360"
+                                            ItemsSource="{Binding TicketHistoryList}"
+                                            Style="{StaticResource Table}"
+                                            AutoGenerateColumns="False"
+                                            IsReadOnly="True"
+                                            CanUserAddRows="False"
+                                            CanUserDeleteRows="False">
+                                            <DataGrid.Columns>
+                                                <DataGridTextColumn
+                                                    Width="145"
+                                                    Header="Date (UTC)"
+                                                    Binding="{Binding ChangedAt, StringFormat='{}{0:yyyy-MM-dd HH:mm:ss}'}" />
+                                                <DataGridTextColumn
+                                                    Width="110"
+                                                    Header="Modified by"
+                                                    Binding="{Binding User.UserName}" />
+                                                <DataGridTextColumn
+                                                    Width="120"
+                                                    Header="Field"
+                                                    Binding="{Binding FieldName}" />
+                                                <DataGridTextColumn
+                                                    Width="*"
+                                                    Header="Old value"
+                                                    Binding="{Binding OldValue, TargetNullValue='—'}" />
+                                                <DataGridTextColumn
+                                                    Width="*"
+                                                    Header="New value"
+                                                    Binding="{Binding NewValue, TargetNullValue='—'}" />
+                                            </DataGrid.Columns>
+                                        </DataGrid>
+                                    </Grid>
+                                </TabItem>
                             </TabControl>
                         </materialDesign:Card>
                     </StackPanel>
