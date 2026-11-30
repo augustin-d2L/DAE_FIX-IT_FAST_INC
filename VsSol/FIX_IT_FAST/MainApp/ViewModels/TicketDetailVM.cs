@@ -5,8 +5,11 @@ using MainApp.Services;
 using MainApp.Services.Interfaces;
 using MainApp.Services.navigation;
 using MainApp.ViewModels.@base;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Windows;
+using System.Windows.Data;
 using System.Windows.Input;
 
 namespace MainApp.ViewModels
@@ -54,13 +57,7 @@ namespace MainApp.ViewModels
         public District SelectedDistrict
         {
             get => _selectedDistrict;
-            set
-            {
-                if (SetProperty(ref _selectedDistrict, value))
-                {
-                    (ChangeTicketDistrict as RelaisCommande)?.RaiseCanExecuteChanged();
-                }
-            }
+            set => SetProperty(ref _selectedDistrict, value);
         }
         private EmployeeListItem? _selectedTeamMember;
 
@@ -104,7 +101,51 @@ namespace MainApp.ViewModels
                 }
             }
         }
+        #endregion
 
+        #region Linked tickets
+
+        private static readonly Dictionary<int, HashSet<int>> _ticketLinks = new();
+
+        public ObservableCollection<LinkableTicketItem> LinkableTickets { get; } = new();
+
+        //filter
+        public ICollectionView LinkableTicketsView { get; }
+
+        public int LinkedCount => LinkableTickets.Count(t => t.IsLinked);
+        public bool HasNoVisibleLinkableTickets => !LinkableTicketsView.Cast<object>().Any();
+
+        private string _linkSearchText = string.Empty;
+        public string LinkSearchText
+        {
+            get => _linkSearchText;
+            set
+            {
+                if (SetProperty(ref _linkSearchText, value ?? string.Empty))
+                    RefreshLinkFilter();
+            }
+        }
+
+        // show all / filter by linked
+        private bool _showOnlyLinked;
+        public bool ShowOnlyLinked
+        {
+            get => _showOnlyLinked;
+            set
+            {
+                if (SetProperty(ref _showOnlyLinked, value))
+                {
+                    OnPropertyChanged(nameof(ShowAllTickets));
+                    RefreshLinkFilter();
+                }
+            }
+        }
+
+        public bool ShowAllTickets
+        {
+            get => !_showOnlyLinked;
+            set => ShowOnlyLinked = !value;
+        }
 
         #endregion
 
@@ -136,6 +177,7 @@ namespace MainApp.ViewModels
 
         public bool CanEscalate => Ticket?.Level < 3 && (IsMine || _session.HasPermission(Permission.ESCALATE_TICKET));
         public bool CanSendBack => Ticket?.Level > 1 && (IsMine || _session.HasPermission(Permission.ESCALATE_TICKET));
+        public bool CanLinkTickets => CanEdit || IsMine;
 
         #endregion
 
@@ -149,7 +191,8 @@ namespace MainApp.ViewModels
         public ICommand EscalateCommand { get; }
         public ICommand SendBackCommand { get; }
         public ICommand AssignCommand { get; }
-        public ICommand ChangeTicketDistrict { get; }
+        public ICommand LinkTicketCommand { get; }
+        public ICommand UnlinkTicketCommand { get; }
 
         #endregion
 
@@ -200,23 +243,12 @@ namespace MainApp.ViewModels
            }, () => CanEscalate);
 
             AssignCommand = new RelaisCommande(AssignTicket, () => CanAssignTicket);
-            ChangeTicketDistrict = new RelaisCommande(async () =>
-            {
 
-                if (Ticket != null && SelectedDistrict != null)
-                {
-                    await SaveTicketDistrict();
-                    if (_session.UserDistrictIds.Contains(SelectedDistrict.Id))
-                    {
-                        await ReloadTicket(Ticket.Id);
-                    }
-                    else
-                    {
-                        MessageBox.Show("Le district du ticket a été modifié.", "Info", MessageBoxButton.OK, MessageBoxImage.Information);
-                        _navigation.NavigateTo(_session.HomePage);
-                    }
-                }
-            }, () => CanEscalate && SelectedDistrict.Id != Ticket.DistrictId);
+            // linked tickets (CommandParameter =LinkableTicketItem)
+            LinkableTicketsView = CollectionViewSource.GetDefaultView(LinkableTickets);
+            LinkableTicketsView.Filter = FilterLinkableTicket;
+            LinkTicketCommand = new RelaisCommandeParametre(p => LinkTicket(p as LinkableTicketItem), p => p is LinkableTicketItem && CanLinkTickets);
+            UnlinkTicketCommand = new RelaisCommandeParametre(p => UnlinkTicket(p as LinkableTicketItem), p => p is LinkableTicketItem && CanLinkTickets);
         }
 
         #endregion
@@ -233,6 +265,120 @@ namespace MainApp.ViewModels
             }
             _navigation.NavigateTo(_session.HomePage);
         }
+        #endregion
+
+        #region Linked tickets
+
+        // permissions from workspace
+        private IEnumerable<Ticket> GetAccessibleTickets()
+        {
+            if (_session.UserLevel == null)
+                return _ticketService.GetAllTickets();
+
+            int level = _session.UserLevel.Value;
+
+            if (_session.HasPermission(Permission.ASSIGN_TICKET))
+                return _ticketService.GetLevelTickets(level);
+
+            // tech = ticket + ses pool
+            var tickets = new List<Ticket>();
+            if (_session.UserId != null)
+                tickets.AddRange(_ticketService.GetUserTickets(_session.UserId));
+            if (_session.HasPermission(Permission.TAKE_TICKET))
+                tickets.AddRange(_ticketService.GetPoolTickets(level, _session.UserDistrictIds));
+
+            return tickets;
+        }
+
+        private void LoadLinkableTickets()
+        {
+            if (Ticket == null)
+                return;
+
+            var linkedIds = GetLinks(Ticket.Id);
+
+            var tickets = GetAccessibleTickets()
+                .Where(t => t.Id != Ticket.Id)
+                .ToList();
+
+            foreach (int id in linkedIds.Where(id => !tickets.Any(t => t.Id == id)))
+            {
+                var extra = _ticketService.GetTicketById(id);
+                if (extra != null)
+                    tickets.Add(extra);
+            }
+
+            LinkableTickets.Clear();
+            // show linked first order
+            foreach (var t in tickets.DistinctBy(t => t.Id)
+                                     .OrderByDescending(t => linkedIds.Contains(t.Id))
+                                     .ThenByDescending(t => t.CreatedAt))
+            {
+                LinkableTickets.Add(new LinkableTicketItem(t, linkedIds.Contains(t.Id)));
+            }
+
+            RefreshLinkFilter();
+        }
+
+        private bool FilterLinkableTicket(object obj)
+        {
+            if (obj is not LinkableTicketItem item)
+                return false;
+
+            if (ShowOnlyLinked && !item.IsLinked)
+                return false;
+
+            string s = LinkSearchText.Trim().TrimStart('#');
+            if (s.Length == 0)
+                return true;
+
+            var t = item.Ticket;
+            return t.Id.ToString().Contains(s)
+                || (t.Title?.Contains(s, StringComparison.OrdinalIgnoreCase) ?? false)
+                || (t.Client?.Name?.Contains(s, StringComparison.OrdinalIgnoreCase) ?? false);
+        }
+
+        private void RefreshLinkFilter()
+        {
+            LinkableTicketsView.Refresh();
+            OnPropertyChanged(nameof(LinkedCount));
+            OnPropertyChanged(nameof(HasNoVisibleLinkableTickets));
+        }
+
+        private static HashSet<int> GetLinks(int ticketId)
+        {
+            if (!_ticketLinks.TryGetValue(ticketId, out var ids))
+            {
+                ids = new HashSet<int>();
+                _ticketLinks[ticketId] = ids;
+            }
+            return ids;
+        }
+
+        private void LinkTicket(LinkableTicketItem? item)
+        {
+            if (Ticket == null || item == null || item.Ticket.Id == Ticket.Id)
+                return;
+
+            GetLinks(Ticket.Id).Add(item.Ticket.Id);
+            GetLinks(item.Ticket.Id).Add(Ticket.Id); // lien dans les 2 sens
+
+            item.IsLinked = true;
+            RefreshLinkFilter();
+        }
+
+        private void UnlinkTicket(LinkableTicketItem? item)
+        {
+            if (Ticket == null || item == null)
+                return;
+
+            GetLinks(Ticket.Id).Remove(item.Ticket.Id);
+            GetLinks(item.Ticket.Id).Remove(Ticket.Id);
+
+            item.IsLinked = false;
+            RefreshLinkFilter(); //reshow ordered list if unlinked
+        }
+
         #endregion
 
         #region AddCommment
@@ -253,26 +399,14 @@ namespace MainApp.ViewModels
         private bool CanSaveTicket() => Ticket != null;
         private async Task SaveTicket()
         {
+            Ticket.District = SelectedDistrict;
+            Ticket.DistrictId = SelectedDistrict.Id;
 
             Ticket.TicketUrgency = SelectedUrgency;
             Ticket.TicketUrgencyId = SelectedUrgency.Id;
-            Ticket.TicketReferee.LevelTwoUserId = null;
 
             await _ticketService.SaveTicketAsync(Ticket);
             await ReloadTicket(Ticket.Id);
-        }
-
-        private async Task SaveTicketDistrict()
-        {
-            Ticket.District = SelectedDistrict;
-            Ticket.DistrictId = SelectedDistrict.Id;
-            if(Ticket.Level !=1)
-            {
-                Ticket.AssignedToId = null;
-            }
-            
-
-            await _ticketService.SaveTicketAsync(Ticket);
         }
 
         #endregion
@@ -296,21 +430,26 @@ namespace MainApp.ViewModels
 
         #region Navigation
 
-        protected override void OnNavigatedTo(int ticketId) => ReloadTicket(ticketId);
+        protected override void OnNavigatedTo(int ticketId)
+        {
+            ShowOnlyLinked = false;
+            LinkSearchText = string.Empty;
+            ReloadTicket(ticketId);
+        }
 
 
         private void RefreshVisibility()
         {
             foreach (var name in new[] { nameof(CanEdit), nameof(CanChangeUrgency), nameof(CanChangeStatus), nameof(CanSave),
                                          nameof(CanAssign), nameof(CanTakeTicket), nameof(CanReturnToPool), nameof(CanTake), nameof(CanResolve),
-                                         nameof(CanEscalate), nameof(CanSendBack), nameof(SelectedTeamMember) })
+                                         nameof(CanEscalate), nameof(CanSendBack), nameof(CanLinkTickets), nameof(SelectedTeamMember) })
                 OnPropertyChanged(name);
         }
 
         private async Task ReloadTicket(int ticketId)
         {
             Ticket = _ticketService.GetTicketById(ticketId);
-          
+            Ticket = Ticket.DeepCopy(Ticket);
 
             if (Ticket == null)
             {
@@ -318,32 +457,20 @@ namespace MainApp.ViewModels
                 _navigation.NavigateTo(_session.HomePage);
                 return;
             }
-            Ticket = Ticket.DeepCopy(Ticket);
             TicketUrgenciesList = _ticketUrgencyService.GetAllTicketUrgencies();
             DistrictList = _districtService.GetAllDistricts();
-
-
-            if (Ticket.TicketStatus == TicketStatus.RESOLVED || Ticket.TicketStatus == TicketStatus.CLOSED)
-            {
-                CommentTypeList = _commentTypeService.GetNoteType();
-            }
-            else
-                CommentTypeList = _commentTypeService.GetAllCommentTypes();
+            CommentTypeList = _commentTypeService.GetAllCommentTypes();
 
             CommentList = _commentService.GetAllCommentsByTicketId(Ticket.Id);
             Ticket.Comments = CommentList as List<Comment>;
             OnPropertyChanged(nameof(CommentList));
-            OnPropertyChanged(nameof(DistrictList));
-            OnPropertyChanged(nameof(TicketUrgenciesList));
-            OnPropertyChanged(nameof(CommentTypeList));
-            OnPropertyChanged(nameof(TeamMembers));
-            OnPropertyChanged(nameof(SendBackToName));
 
             SelectedUrgency = TicketUrgenciesList.FirstOrDefault(u => u.Id == Ticket.TicketUrgency.Id);
             SelectedDistrict = DistrictList.FirstOrDefault(d => d.Id == Ticket.District.Id);
             TeamMembers = _employeeService.GetTechniansByLevel(Ticket.Level);
             SelectedTeamMember = TeamMembers.FirstOrDefault(m => m.Id == Ticket.AssignedToId);
             SendBackToName = LastUserName();
+            LoadLinkableTickets();
             RefreshVisibility();
             (TakeTicketCommand as RelaisCommande)?.RaiseCanExecuteChanged();
         }
