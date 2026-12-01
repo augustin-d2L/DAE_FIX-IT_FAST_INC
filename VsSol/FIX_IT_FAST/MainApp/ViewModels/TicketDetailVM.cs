@@ -198,8 +198,8 @@ namespace MainApp.ViewModels
 
         #region Constructor
 
-        public TicketDetailVM(INavigationService navigation, ITicketService ticketService, UserSession session, ITicketUrgencyService ticketUrgencyService, IDisctrictService disctrictService, ICommentService commentService, ICommentTypeService commentTypeService, IEmployeeService employeeService, ILinkedTicketService linkedTicketService)
-            : base(navigation)
+        public TicketDetailVM(INavigationService navigation, ITicketService ticketService, UserSession session, ITicketUrgencyService ticketUrgencyService, IDisctrictService disctrictService, ICommentService commentService, ICommentTypeService commentTypeService, IEmployeeService employeeService, ILinkedTicketService linkedTicketService, ITranslateService translateService)
+            : base(navigation, translateService)
         {
             _ticketService = ticketService;
             _session = session;

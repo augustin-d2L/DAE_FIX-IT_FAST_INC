@@ -2,6 +2,7 @@
 using MainApp.Models;
 using MainApp.Models.Enums;
 using MainApp.Services;
+using MainApp.Services.Interfaces;
 using MainApp.Services.navigation;
 using MainApp.ViewModels.@base;
 using MainApp.Views;
@@ -204,8 +205,9 @@ namespace MainApp.ViewModels
             ITicketUrgencyService ticketUrgencyService,
             ITicketService ticketService,
             IClientService clientService,
-            ICompanyService companyService
-            ) : base(navigation)
+            ICompanyService companyService,
+            ITranslateService translateService
+            ) : base(navigation, translateService)
         {
             _districtService = districtService;
             _ticketUrgencyService = ticketUrgencyService;

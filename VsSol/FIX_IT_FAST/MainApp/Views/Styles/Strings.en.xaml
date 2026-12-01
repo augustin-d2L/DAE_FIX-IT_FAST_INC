@@ -12,6 +12,8 @@
     <sys:String x:Key="Str.Common.Quit">Quit</sys:String>
     <sys:String x:Key="Str.Common.Remove">Remove</sys:String>
     <sys:String x:Key="Str.Common.Save">Save</sys:String>
+    <sys:String x:Key="Str.Common.Error">An error occurred.</sys:String>
+
     <!--  Filter  -->
     <sys:String x:Key="Str.Filter.All">All</sys:String>
     <!--  Ticket  -->
@@ -35,6 +37,7 @@
     <sys:String x:Key="Str.Login.User">Username or email</sys:String>
     <sys:String x:Key="Str.Login.Password">Password</sys:String>
     <sys:String x:Key="Str.Login.Submit">Sign in</sys:String>
+    <sys:String x:Key="Str.Login.InvalidCredentials">Incorrect username or password.</sys:String>
     <!--  CreateTicket  -->
     <sys:String x:Key="Str.CreateTicket.Title">New ticket</sys:String>
     <sys:String x:Key="Str.CreateTicket.Subtitle">Describe the issue and link it to a client.</sys:String>
@@ -75,6 +78,8 @@
     <sys:String x:Key="Str.Workspace.Title">My tickets</sys:String>
     <sys:String x:Key="Str.Workspace.Mine">My tickets</sys:String>
     <sys:String x:Key="Str.Workspace.Pool">Pool</sys:String>
+    <sys:String x:Key="Str.Workspace.MissingTakeTicketPermission">You don't have permission to take some ticket.</sys:String>
+    <sys:String x:Key="Str.Workspace.TicketAlreadyAssigned">The ticket is already assigned.</sys:String>
     <!--  Team  -->
     <sys:String x:Key="Str.Team.Unassigned">Unassigned</sys:String>
     <sys:String x:Key="Str.Team.InProgress">In progress</sys:String>
@@ -191,4 +196,7 @@
     <sys:String x:Key="Str.Stats.Oldest">Oldest Open Tickets</sys:String>
     <sys:String x:Key="Str.Stats.Number">#</sys:String>
     <sys:String x:Key="Str.Stats.Age">Age</sys:String>
+    
+    
+    
 </ResourceDictionary>

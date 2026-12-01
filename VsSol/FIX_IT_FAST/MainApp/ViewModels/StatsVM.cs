@@ -1,5 +1,6 @@
 ﻿using MainApp.Helpers.Commands;
 using MainApp.Services;
+using MainApp.Services.Interfaces;
 using MainApp.Services.navigation;
 using MainApp.ViewModels.@base;
 using System.Windows.Input;
@@ -13,7 +14,7 @@ namespace MainApp.ViewModels
 
         public ICommand GoToBackCommand { get; }
 
-        public StatsVM(INavigationService navigation, UserSession session) : base(navigation)
+        public StatsVM(INavigationService navigation, UserSession session, ITranslateService translateService) : base(navigation, translateService)
         {
             _session = session;
 

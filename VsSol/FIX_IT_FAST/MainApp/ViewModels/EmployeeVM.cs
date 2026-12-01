@@ -1,6 +1,7 @@
 ﻿using MainApp.Helpers.Commands;
 using MainApp.Models;
 using MainApp.Services;
+using MainApp.Services.Interfaces;
 using MainApp.Services.navigation;
 using MainApp.ViewModels.@base;
 using System.Collections.ObjectModel;
@@ -95,7 +96,7 @@ namespace MainApp.ViewModels
 
         #endregion
 
-        public EmployeeVM(INavigationService navigation, EmployeeService employeeService, UserSession session) : base(navigation)
+        public EmployeeVM(INavigationService navigation, EmployeeService employeeService, UserSession session, ITranslateService translateService) : base(navigation, translateService)
         {
             _session = session;
             _employeeService = employeeService;

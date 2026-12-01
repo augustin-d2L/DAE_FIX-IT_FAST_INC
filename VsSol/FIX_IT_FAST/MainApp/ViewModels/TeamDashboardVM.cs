@@ -2,6 +2,7 @@
 using MainApp.Models;
 using MainApp.Models.Enums;
 using MainApp.Services;
+using MainApp.Services.Interfaces;
 using MainApp.Services.navigation;
 using MainApp.ViewModels.@base;
 using Microsoft.AspNetCore.Http;
@@ -83,7 +84,7 @@ namespace MainApp.ViewModels
 
         #endregion
 
-        public TeamDashboardVM(INavigationService navigation, ITicketService ticketService, UserSession session) : base(navigation)
+        public TeamDashboardVM(INavigationService navigation, ITicketService ticketService, UserSession session, ITranslateService translateService) : base(navigation, translateService)
         {
             _ticketService = ticketService;
             _session = session;

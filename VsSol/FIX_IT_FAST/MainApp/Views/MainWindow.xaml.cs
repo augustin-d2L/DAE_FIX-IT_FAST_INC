@@ -1,4 +1,5 @@
 ﻿using MainApp.Services;
+using MainApp.Services.Interfaces;
 using MainApp.Services.navigation;
 using MainApp.ViewModels;
 using System.ComponentModel;
@@ -12,10 +13,10 @@ namespace MainApp.Views
 {
     public partial class MainWindow : Window
     {
-        public MainWindow(UserSession userSession, INavigationService navigationService)
+        public MainWindow(UserSession userSession, INavigationService navigationService, ITranslateService translateService)
         {
             InitializeComponent();
-            DataContext = new MainVM(navigationService, userSession);
+            DataContext = new MainVM(navigationService, userSession, translateService);
             PreviewMouseLeftButtonDown += Window_PreviewMouseLeftButtonDown;
         }
 

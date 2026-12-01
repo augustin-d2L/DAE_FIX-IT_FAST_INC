@@ -2,6 +2,7 @@
 using MainApp.Helpers.Commands;
 using MainApp.Models;
 using MainApp.Services;
+using MainApp.Services.Interfaces;
 using MainApp.Services.navigation;
 using MainApp.ViewModels.@base;
 using System;
@@ -52,7 +53,7 @@ namespace MainApp.ViewModels
 
         public RolePermissionsVM(
             INavigationService navigation,
-            RoleService roleService) : base(navigation)
+            RoleService roleService, ITranslateService translateService) : base(navigation,translateService)
         {
             _roleService = roleService;
 

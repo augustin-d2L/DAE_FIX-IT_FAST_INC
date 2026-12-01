@@ -1,6 +1,7 @@
 ﻿
 using MainApp.Helpers.Commands;
 using MainApp.Services;
+using MainApp.Services.Interfaces;
 using MainApp.Services.navigation;
 using MainApp.ViewModels.@base;
 using System.Windows;
@@ -27,7 +28,7 @@ namespace MainApp.ViewModels
         #region Constructor
 
         //authService, userSession, districtService, ticketUrgencyService, ticketService
-        public MainVM(INavigationService navigationService, UserSession session) : base(navigationService)
+        public MainVM(INavigationService navigationService, UserSession session, ITranslateService translateService) : base(navigationService, translateService)
         {
 
             _navigation.CurrentViewChanged += () =>

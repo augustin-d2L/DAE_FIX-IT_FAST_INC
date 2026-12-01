@@ -4,6 +4,7 @@ using MainApp.Services;
 using MainApp.Services.Interfaces;
 using MainApp.Services.navigation;
 using MainApp.ViewModels;
+using MainApp.ViewModels.components;
 using MainApp.Views;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Identity;
@@ -86,6 +87,7 @@ namespace MainApp
                     .AddDefaultTokenProviders();
 
                     // 4. Services
+                    services.AddSingleton<ITranslateService, TranslateService>();
                     services.AddScoped<AuthService>(); // todo remplacer par interface + service
                     services.AddSingleton<INavigationService, NavigationService>();
                     services.AddTransient<IDisctrictService, DisctrictService>();
@@ -108,6 +110,7 @@ namespace MainApp
                     services.AddTransient<MainWindow>();
 
                     // 6. ViewModels
+                    services.AddTransient<LanguageToggleVM>();
                     services.AddTransient<LoginVM>();
                     services.AddTransient<WorkspaceVM>();
                     services.AddTransient<TeamDashboardVM>();
@@ -157,17 +160,8 @@ namespace MainApp
 
                 PreloadDatabase(sp);
 
-                /*
-                var nav = sp.GetRequiredService<INavigationService>();
-
-                nav.AddPage<LoginVM>(Pages.Login);
-                nav.AddPage<DashboardVM>(Pages.Dashboard);
-                nav.AddPage<CreateTicketVM>(Pages.CreateTicket);
-                nav.AddPage<CreateTicketVM>(Pages.CreateTicket);
-                nav.AddPage<TicketDetailVM>(Pages.TicketDetail);
-                nav.AddPage<CreateAccountVM>(Pages.CreateOrEditAccount);
-                nav.AddPage<EmployeeVM>(Pages.Employees);
-                */
+                var translate = AppHost.Services.GetRequiredService<ITranslateService>();
+                translate.SetLanguage("en");
 
                 // Résoudre MainWindow avec ses dépendances et l'afficher (une seule fois)
                 var mainWindow = _applicationScope.ServiceProvider.GetRequiredService<MainWindow>();

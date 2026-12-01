@@ -6,6 +6,7 @@
     xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:viewModels="clr-namespace:MainApp.ViewModels"
+    xmlns:ctrl="clr-namespace:MainApp.Views.Controls"
     d:DataContext="{d:DesignInstance Type=viewModels:LoginVM}"
     d:DesignHeight="650"
     d:DesignWidth="1000"
@@ -17,16 +18,14 @@
 
     <Grid Background="{StaticResource App.Brush.Page}">
 
-        <!--  actions transalte / quit etc  -->
+        <!--  actions translate / quit etc  -->
         <StackPanel
             Margin="24"
             HorizontalAlignment="Right"
             VerticalAlignment="Top"
             Orientation="Horizontal">
-            <Button
-                Command="{Binding ToggleLanguageCommand}"
-                Content="{DynamicResource Str.Lang.Switch}"
-                Style="{StaticResource Btn.Text}" />
+
+            <ctrl:LanguageToggle />
             <Button
                 Margin="8,0,0,0"
                 Command="{Binding QuitCommand}"

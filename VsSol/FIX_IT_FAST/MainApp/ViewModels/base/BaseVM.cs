@@ -1,4 +1,6 @@
-﻿using MainApp.Services.navigation;
+﻿using MainApp.Services;
+using MainApp.Services.Interfaces;
+using MainApp.Services.navigation;
 using System.ComponentModel;
 
 namespace MainApp.ViewModels.@base
@@ -7,12 +9,21 @@ namespace MainApp.ViewModels.@base
     /// Fournit une classe de base pour les modèles de vue prenant en charge la notification des modifications de
     /// propriétés.
     /// </summary>
-    public abstract class BaseVM : INotifyPropertyChanged
+    public abstract class BaseVM : INotifyPropertyChanged, IDisposable
     {
         protected readonly INavigationService _navigation;
-        protected BaseVM(INavigationService navigation)
+        protected readonly ITranslateService _translateService;
+        protected BaseVM(INavigationService navigation, ITranslateService translateService)
         {
             _navigation = navigation;
+            _translateService = translateService;
+            _translateService.LanguageChanged += HandleLanguageChanged;
+        }
+
+        private void HandleLanguageChanged()
+        {
+            OnPropertyChanged(string.Empty);
+            OnLanguageChanged();
         }
 
         public event PropertyChangedEventHandler PropertyChanged;
@@ -30,5 +41,10 @@ namespace MainApp.ViewModels.@base
             OnPropertyChanged(propertyName);
             return true;
         }
+        protected virtual void OnLanguageChanged() { }
+
+        protected string T(string key) => _translateService.T(key);
+
+        public virtual void Dispose() => _translateService.LanguageChanged -= HandleLanguageChanged;
     }
 }

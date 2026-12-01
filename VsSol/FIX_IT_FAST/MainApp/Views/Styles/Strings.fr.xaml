@@ -1,0 +1,194 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+    <!--  Common  -->
+    <sys:String x:Key="Str.Common.Add">Ajouter</sys:String>
+    <sys:String x:Key="Str.Common.Back">Retour</sys:String>
+    <sys:String x:Key="Str.Common.Cancel">Annuler</sys:String>
+    <sys:String x:Key="Str.Common.Edit">Modifier</sys:String>
+    <sys:String x:Key="Str.Common.Logout">Se déconnecter</sys:String>
+    <sys:String x:Key="Str.Common.Quit">Quitter</sys:String>
+    <sys:String x:Key="Str.Common.Remove">Retirer</sys:String>
+    <sys:String x:Key="Str.Common.Save">Enregistrer</sys:String>
+    <sys:String x:Key="Str.Common.Error">Une erreur s'est produite.</sys:String>
+    
+    <!--  Filter  -->
+    <sys:String x:Key="Str.Filter.All">Tous</sys:String>
+    <!--  Ticket  -->
+    <sys:String x:Key="Str.Ticket.AssignedTo">Assigné à</sys:String>
+    <sys:String x:Key="Str.Ticket.Client">Client</sys:String>
+    <sys:String x:Key="Str.Ticket.CreatedAt">Créé le</sys:String>
+    <sys:String x:Key="Str.Ticket.CreatedBy">Créé par</sys:String>
+    <sys:String x:Key="Str.Ticket.Description">Description</sys:String>
+    <sys:String x:Key="Str.Ticket.District">Département</sys:String>
+    <sys:String x:Key="Str.Ticket.ChangeDistrict">Changer de département</sys:String>
+    <sys:String x:Key="Str.Ticket.Edited">Modifié</sys:String>
+    <sys:String x:Key="Str.Ticket.Level">Niveau</sys:String>
+    <sys:String x:Key="Str.Ticket.Status">Statut</sys:String>
+    <sys:String x:Key="Str.Ticket.Title">Titre</sys:String>
+    <sys:String x:Key="Str.Ticket.Urgency">Urgence</sys:String>
+    <!--  Main  -->
+    <sys:String x:Key="Str.Main.Subtitle">Centre d'appels et gestion des tickets</sys:String>
+    <sys:String x:Key="Str.Main.GoToLogin">Se connecter</sys:String>
+    <!--  Login  -->
+    <sys:String x:Key="Str.Login.Subtitle">Connectez-vous pour accéder aux tickets</sys:String>
+    <sys:String x:Key="Str.Login.User">Nom d'utilisateur ou courriel</sys:String>
+    <sys:String x:Key="Str.Login.Password">Mot de passe</sys:String>
+    <sys:String x:Key="Str.Login.Submit">Se connecter</sys:String>
+    <sys:String x:Key="Str.Login.InvalidCredentials">Nom d'utilisateur ou mot de passe incorrect.</sys:String>
+    <!--  CreateTicket  -->
+    <sys:String x:Key="Str.CreateTicket.Title">Nouveau ticket</sys:String>
+    <sys:String x:Key="Str.CreateTicket.Subtitle">Décrivez le problème et associez-le à un client.</sys:String>
+    <sys:String x:Key="Str.CreateTicket.SectionTicket">Ticket</sys:String>
+    <sys:String x:Key="Str.CreateTicket.SectionClient">Client</sys:String>
+    <sys:String x:Key="Str.CreateTicket.DistrictHelp">Département qui traitera le ticket en cas d'escalade</sys:String>
+    <sys:String x:Key="Str.CreateTicket.FilterByCompany">Filtrer la recherche d'employés par entreprise</sys:String>
+    <sys:String x:Key="Str.CreateTicket.ClientSearch">Rechercher par courriel</sys:String>
+    <sys:String x:Key="Str.CreateTicket.NewClient">Client introuvable ? Créer un nouveau client</sys:String>
+    <sys:String x:Key="Str.CreateTicket.CreateClient">Créer ce client</sys:String>
+    <sys:String x:Key="Str.CreateTicket.Submit">Créer le ticket</sys:String>
+    <!--  Client  -->
+    <sys:String x:Key="Str.Client.Name">Nom du client</sys:String>
+    <sys:String x:Key="Str.Client.Email">Courriel</sys:String>
+    <sys:String x:Key="Str.Client.Company">Entreprise</sys:String>
+    <sys:String x:Key="Str.Client.DetectedCompany">Entreprise détectée :</sys:String>
+    <!--  Company  -->
+    <sys:String x:Key="Str.Company.Name">Nom de l'entreprise</sys:String>
+    <sys:String x:Key="Str.Company.Address">Adresse</sys:String>
+    <sys:String x:Key="Str.Company.Domains">Domaines de courriel</sys:String>
+    <sys:String x:Key="Str.Company.DomainHint">Domaine (ex. @alphabet.com)</sys:String>
+    <!--  Detail  -->
+    <sys:String x:Key="Str.Detail.Handling">Traitement</sys:String>
+    <sys:String x:Key="Str.Detail.Linked">Tickets liés</sys:String>
+    <sys:String x:Key="Str.Detail.LinkTicket">Lier un ticket</sys:String>
+    <sys:String x:Key="Str.Detail.Escalate">Escalader</sys:String>
+    <sys:String x:Key="Str.Detail.AssignTo">Assigner à</sys:String>
+    <sys:String x:Key="Str.Detail.Assign">Assigner</sys:String>
+    <sys:String x:Key="Str.Detail.Take">Prendre</sys:String>
+    <sys:String x:Key="Str.Detail.Resolve">Marquer comme résolu</sys:String>
+    <!--  Workspace  -->
+    <sys:String x:Key="Str.Workspace.Title">Mes tickets</sys:String>
+    <sys:String x:Key="Str.Workspace.Mine">Mes tickets</sys:String>
+    <sys:String x:Key="Str.Workspace.Pool">Réserve</sys:String>
+    <sys:String x:Key="Str.Workspace.Missing">Rechercher des tickets, des clients…</sys:String>
+    <sys:String x:Key="Str.Workspace.MissingTakeTicketPermission">Vous n'avez pas la permission de prendre des tickets.</sys:String>
+    <sys:String x:Key="Str.Workspace.TicketAlreadyAssigned">Le ticket est déjà assigné.</sys:String>
+    <!--  Team  -->
+    <sys:String x:Key="Str.Team.Unassigned">Non assignés</sys:String>
+    <sys:String x:Key="Str.Team.InProgress">En cours</sys:String>
+    <sys:String x:Key="Str.Team.Late">En retard</sys:String>
+    <!--  Users  -->
+    <sys:String x:Key="Str.Users.Title">Employés</sys:String>
+    <sys:String x:Key="Str.Users.Subtitle">Comptes des employés et des administrateurs.</sys:String>
+    <sys:String x:Key="Str.Users.New">Nouvel employé</sys:String>
+    <sys:String x:Key="Str.Users.Search">Rechercher des employés</sys:String>
+    <sys:String x:Key="Str.Users.Reset">Réinitialiser le mot de passe</sys:String>
+    <sys:String x:Key="Str.Users.ResetTitle">Réinitialiser le mot de passe</sys:String>
+    <sys:String x:Key="Str.Users.ResetConfirm">Réinitialiser</sys:String>
+    <!--  Account  -->
+    <sys:String x:Key="Str.Account.Title">Nouveau compte employé</sys:String>
+    <sys:String x:Key="Str.Account.Subtitle">Créez un compte et attribuez un rôle.</sys:String>
+    <sys:String x:Key="Str.Account.SectionIdentity">Identifiants</sys:String>
+    <sys:String x:Key="Str.Account.SectionAccess">Rôle et accès</sys:String>
+    <sys:String x:Key="Str.Account.UserName">Nom d'utilisateur</sys:String>
+    <sys:String x:Key="Str.Account.Email">Courriel</sys:String>
+    <sys:String x:Key="Str.Account.Password">Mot de passe</sys:String>
+    <sys:String x:Key="Str.Account.NewPassword">Nouveau mot de passe</sys:String>
+    <sys:String x:Key="Str.Account.ConfirmPassword">Confirmer le mot de passe</sys:String>
+    <sys:String x:Key="Str.Account.PasswordRules">8 caractères ou plus, majuscules et minuscules, chiffre et symbole</sys:String>
+    <sys:String x:Key="Str.Account.Role">Rôle</sys:String>
+    <sys:String x:Key="Str.Account.TeamLevel">Niveau géré (chef d'équipe)</sys:String>
+    <sys:String x:Key="Str.Account.TeamLevelHelp">Un chef d'équipe gère un niveau</sys:String>
+    <sys:String x:Key="Str.Account.Districts">Départements</sys:String>
+    <sys:String x:Key="Str.Account.PreferredDistrict">Département préféré</sys:String>
+    <sys:String x:Key="Str.Account.Save">Créer le compte</sys:String>
+    <sys:String x:Key="Str.Account.EditTitle">Modifier le compte employé</sys:String>
+    <sys:String x:Key="Str.Account.EditSubtitle">Mettez à jour les informations et le rôle de l'employé.</sys:String>
+    <sys:String x:Key="Str.Account.SaveEdit">Enregistrer les modifications</sys:String>
+    <!--  Clients  -->
+    <sys:String x:Key="Str.Clients.Title">Clients et entreprises</sys:String>
+    <sys:String x:Key="Str.Clients.Subtitle">Un client appartient à une entreprise selon le domaine de son courriel.</sys:String>
+    <sys:String x:Key="Str.Clients.New">Nouveau client</sys:String>
+    <sys:String x:Key="Str.Clients.Search">Rechercher des clients ou des entreprises</sys:String>
+    <sys:String x:Key="Str.Clients.TabClients">Clients</sys:String>
+    <sys:String x:Key="Str.Clients.TabCompanies">Entreprises</sys:String>
+    <!--  ClientForm  -->
+    <sys:String x:Key="Str.ClientForm.Title">Nouveau client</sys:String>
+    <sys:String x:Key="Str.ClientForm.EditTitle">Modifier le client</sys:String>
+    <sys:String x:Key="Str.ClientForm.Subtitle">Détails du client et entreprise associée.</sys:String>
+    <sys:String x:Key="Str.ClientForm.SectionClient">Détails</sys:String>
+    <!--  Lookups  -->
+    <sys:String x:Key="Str.Lookups.Subtitle">Statuts, niveaux d'urgence et départements, en français et en anglais.</sys:String>
+    <sys:String x:Key="Str.Lookups.Statuses">Statuts</sys:String>
+    <sys:String x:Key="Str.Lookups.Urgencies">Urgences</sys:String>
+    <sys:String x:Key="Str.Lookups.Districts">Départements</sys:String>
+    <sys:String x:Key="Str.Lookups.NameFr">Nom (français)</sys:String>
+    <sys:String x:Key="Str.Lookups.NameEn">Nom (anglais)</sys:String>
+    <sys:String x:Key="Str.Lookups.Form">Ajouter ou modifier</sys:String>
+    <sys:String x:Key="Str.Lookups.New">Nouveau</sys:String>
+    <!--  Common  -->
+    <sys:String x:Key="Str.Common.Account">Compte</sys:String>
+    <!--  Team  -->
+    <sys:String x:Key="Str.Team.Title">Tableau de bord de l'équipe</sys:String>
+    <sys:String x:Key="Str.Team.Total">Total</sys:String>
+    <sys:String x:Key="Str.Team.Search">Rechercher des tickets, des clients…</sys:String>
+    <sys:String x:Key="Str.Team.Empty">Aucun ticket à afficher.</sys:String>
+    <!--  Workspace  -->
+    <sys:String x:Key="Str.Workspace.NewTicket">Nouveau ticket</sys:String>
+    <!--  Detail  -->
+    <sys:String x:Key="Str.Detail.EscalateTitle">Escalade</sys:String>
+    <sys:String x:Key="Str.Detail.SendBack">Renvoyer au niveau précédent</sys:String>
+    <sys:String x:Key="Str.Detail.AssignTitle">Assignation</sys:String>
+    <sys:String x:Key="Str.Detail.ReturnToPool">Remettre dans la réserve</sys:String>
+    <!--  Users  -->
+    <sys:String x:Key="Str.Users.GoToClients">Clients et entreprises</sys:String>
+    <!--  Clients  -->
+    <sys:String x:Key="Str.Clients.NewCompany">Nouvelle entreprise</sys:String>
+    <!--  CompanyForm  -->
+    <sys:String x:Key="Str.CompanyForm.Title">Nouvelle entreprise</sys:String>
+    <sys:String x:Key="Str.CompanyForm.EditTitle">Modifier l'entreprise</sys:String>
+    <sys:String x:Key="Str.CompanyForm.Subtitle">Les clients sont associés à l'entreprise selon le domaine de leur courriel.</sys:String>
+    <!--  Detail  -->
+    <sys:String x:Key="Str.Detail.Actions">Actions</sys:String>
+    <sys:String x:Key="Str.Detail.ActionDate">Date</sys:String>
+    <sys:String x:Key="Str.Detail.ActionBy">Par</sys:String>
+    <sys:String x:Key="Str.Detail.ActionType">Type</sys:String>
+    <sys:String x:Key="Str.Detail.ActionDescription">Description</sys:String>
+    <sys:String x:Key="Str.Detail.IsSolution">Solution</sys:String>
+    <sys:String x:Key="Str.Detail.TypeAction">Action</sys:String>
+    <sys:String x:Key="Str.Detail.TypeNote">Note</sys:String>
+    <sys:String x:Key="Str.Detail.NewActionHint">Décrivez ce que vous avez fait ou ajoutez une note…</sys:String>
+
+    <!--  Stats  -->
+    <sys:String x:Key="Str.Users.GoToStats">Statistiques</sys:String>
+    <sys:String x:Key="Str.Stats.Title">Statistiques</sys:String>
+    <sys:String x:Key="Str.Stats.Period7">7 jours</sys:String>
+    <sys:String x:Key="Str.Stats.Period30">30 jours</sys:String>
+    <sys:String x:Key="Str.Stats.SectionNow">En ce moment, au centre d'appels :</sys:String>
+    <sys:String x:Key="Str.Stats.Open">Tickets ouverts</sys:String>
+    <sys:String x:Key="Str.Stats.SolvedAtN1">Résolus par le N1</sys:String>
+    <sys:String x:Key="Str.Stats.AvgResolution">Temps moyen de résolution</sys:String>
+    <sys:String x:Key="Str.Stats.Backlog">Tendance de l'arriéré</sys:String>
+    <sys:String x:Key="Str.Stats.SectionFlow">Flux</sys:String>
+    <sys:String x:Key="Str.Stats.CreatedVsResolved">Créés vs résolus</sys:String>
+    <sys:String x:Key="Str.Stats.ByStatus">Par statut</sys:String>
+    <sys:String x:Key="Str.Stats.SectionEscalation">Escalade et âge des tickets</sys:String>
+    <sys:String x:Key="Str.Stats.Funnel">Tendance des montées et descentes de niveau</sys:String>
+    <sys:String x:Key="Str.Stats.TicketAge">Âge des tickets ouverts</sys:String>
+    <sys:String x:Key="Str.Stats.SectionWhen">Pics de création de tickets</sys:String>
+    <sys:String x:Key="Str.Stats.Heatmap">Tickets créés par jour de la semaine et par heure</sys:String>
+    <sys:String x:Key="Str.Stats.SectionBreakdown">Sommaire des tickets ouverts</sys:String>
+    <sys:String x:Key="Str.Stats.ByDistrict">Tickets ouverts par département</sys:String>
+    <sys:String x:Key="Str.Stats.ByUrgency">Tickets ouverts par urgence</sys:String>
+    <sys:String x:Key="Str.Stats.SectionPeople">Personnes et clients</sys:String>
+    <sys:String x:Key="Str.Stats.TechLoad">Charge de travail des techniciens</sys:String>
+    <sys:String x:Key="Str.Stats.Technician">Technicien</sys:String>
+    <sys:String x:Key="Str.Stats.Level">Niveau</sys:String>
+    <sys:String x:Key="Str.Stats.Resolved">Résolus</sys:String>
+    <sys:String x:Key="Str.Stats.TopCompanies">Entreprises les plus demandeuses</sys:String>
+    <sys:String x:Key="Str.Stats.Oldest">Tickets ouverts les plus anciens</sys:String>
+    <sys:String x:Key="Str.Stats.Number">#</sys:String>
+    <sys:String x:Key="Str.Stats.Age">Âge</sys:String>
+</ResourceDictionary>
