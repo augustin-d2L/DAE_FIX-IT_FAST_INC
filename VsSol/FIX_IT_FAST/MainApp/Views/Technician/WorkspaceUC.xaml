@@ -45,7 +45,7 @@
                 </StackPanel>
 
                 <StackPanel Grid.Column="1" Orientation="Horizontal">
-                    <ctrl:LanguageToggle />
+                    
                     <Button
                         Margin="0,0,8,0"
                         Command="{Binding CreateTicketCommand}"
@@ -61,7 +61,7 @@
                             <TextBlock Text="{DynamicResource Str.Workspace.NewTicket}" />
                         </StackPanel>
                     </Button>
-
+                    <ctrl:LanguageToggle />
                     <materialDesign:PopupBox
                         PlacementMode="BottomAndAlignRightEdges"
                         StaysOpen="False"
