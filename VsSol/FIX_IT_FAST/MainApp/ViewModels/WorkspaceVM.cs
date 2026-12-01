@@ -110,14 +110,14 @@ namespace MainApp.ViewModels
         {
             if (!CanTakeTicket || _session.UserId == null)
             {
-                MessageBox.Show(T("Str.Common.MissingTakeTicketPermission"), T("Str.Common.Error"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(T("Str.Workspace.MissingTakeTicketPermission"), T("Str.Common.Error"), MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
             var canAssign = await _ticketService.AssignTicket(ticket.Id, _session.UserId, false);
 
             if (!canAssign)
             {
-                MessageBox.Show(T("Str.Common.TicketAlreadyAssigned"), T("Str.Common.Error"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(T("Str.Workspace.TicketAlreadyAssigned"), T("Str.Common.Error"), MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
 

@@ -63,6 +63,12 @@
     <sys:String x:Key="Str.Detail.Handling">Traitement</sys:String>
     <sys:String x:Key="Str.Detail.Linked">Tickets liés</sys:String>
     <sys:String x:Key="Str.Detail.LinkTicket">Lier un ticket</sys:String>
+    <sys:String x:Key="Str.Detail.LinkedFilter">Liés</sys:String>
+    <sys:String x:Key="Str.Detail.IsLinked">Lié à ce ticket</sys:String>
+    <sys:String x:Key="Str.Detail.LinkSearchHint">Rechercher par #, titre ou client…</sys:String>
+    <sys:String x:Key="Str.Detail.LinkNoResult">Aucun ticket à afficher.</sys:String>
+    <sys:String x:Key="Str.Detail.Link">Lier</sys:String>
+    <sys:String x:Key="Str.Detail.Unlink">Délier</sys:String>
     <sys:String x:Key="Str.Detail.Escalate">Escalader</sys:String>
     <sys:String x:Key="Str.Detail.AssignTo">Assigner à</sys:String>
     <sys:String x:Key="Str.Detail.Assign">Assigner</sys:String>
@@ -72,7 +78,6 @@
     <sys:String x:Key="Str.Workspace.Title">Mes tickets</sys:String>
     <sys:String x:Key="Str.Workspace.Mine">Mes tickets</sys:String>
     <sys:String x:Key="Str.Workspace.Pool">Réserve</sys:String>
-    <sys:String x:Key="Str.Workspace.Missing">Rechercher des tickets, des clients…</sys:String>
     <sys:String x:Key="Str.Workspace.MissingTakeTicketPermission">Vous n'avez pas la permission de prendre des tickets.</sys:String>
     <sys:String x:Key="Str.Workspace.TicketAlreadyAssigned">Le ticket est déjà assigné.</sys:String>
     <!--  Team  -->
