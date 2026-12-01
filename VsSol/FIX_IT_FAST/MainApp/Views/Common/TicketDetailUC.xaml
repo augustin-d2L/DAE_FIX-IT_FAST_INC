@@ -259,9 +259,9 @@
 
                                 <!--
                                     linked tickets (global issue -> main ticket)
-                                    Liste de tous les tickets accessibles par l'utilisateur connecté (mêmes règles que Workspace/TeamDashboard).
+                                    Liste de tous les tickets non fermés (+ les tickets déjà liés).
                                     Icone de lien + fond vert = lié au ticket ouvert. Chip "Linked" = juste les liés.
-                                    Boutons lier/délier seulement si CanLinkTickets. Les liens sont en mémoire dans la VM (TODO backend)
+                                    Boutons lier/délier seulement si CanLinkTickets. Les liens sont en BD (table TicketRelateds, via LinkedTicketService)
                                 -->
                                 <TabItem Header="{DynamicResource Str.Detail.Linked}">
                                     <Grid Margin="0,16,0,0">
@@ -279,11 +279,11 @@
                                             </Grid.ColumnDefinitions>
 
                                             <TextBox
-                                                materialDesign:HintAssist.Hint="{DynamicResource Str.Team.Search}"                                                
+                                                materialDesign:HintAssist.Hint="{DynamicResource Str.Detail.LinkSearchHint}"
                                                 materialDesign:TextFieldAssist.HasLeadingIcon="True"
                                                 materialDesign:TextFieldAssist.LeadingIcon="Magnify"
                                                 Style="{StaticResource In.Search}"
-                                                Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
+                                                Text="{Binding LinkSearchText, UpdateSourceTrigger=PropertyChanged}" />
 
                                             <StackPanel
                                                 Grid.Column="2"
@@ -387,36 +387,14 @@
                                                     </DataGridTemplateColumn.CellTemplate>
                                                 </DataGridTemplateColumn>
                                                 <!--  lier (+) si pas lié, croix rouge si lié  -->
-                                                <DataGridTemplateColumn Width="Auto">
+                                                <DataGridTemplateColumn Width="150">
                                                     <DataGridTemplateColumn.CellTemplate>
                                                         <DataTemplate>
-                                                            <Grid HorizontalAlignment="Right" Visibility="{Binding DataContext.CanLinkTickets, RelativeSource={RelativeSource AncestorType=UserControl}, Converter={StaticResource BoolToVis}}">
+                                                            <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
                                                                 <Button
-                                                                    Command="{Binding DataContext.LinkTicketCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                                                                    CommandParameter="{Binding}">
-                                                                    <Button.Style>
-                                                                        <Style BasedOn="{StaticResource Btn.Text}" TargetType="Button">
-                                                                            <Style.Triggers>
-                                                                                <DataTrigger Binding="{Binding IsLinked}" Value="True">
-                                                                                    <Setter Property="Visibility" Value="Collapsed" />
-                                                                                </DataTrigger>
-                                                                            </Style.Triggers>
-                                                                        </Style>
-                                                                    </Button.Style>
-                                                                    <StackPanel Orientation="Horizontal">
-                                                                        <materialDesign:PackIcon
-                                                                            Width="16"
-                                                                            Height="16"
-                                                                            Margin="0,0,4,0"
-                                                                            VerticalAlignment="Center"
-                                                                            Kind="Plus" />
-                                                                        <TextBlock Text="{DynamicResource Str.Detail.Link}" />
-                                                                    </StackPanel>
-                                                                </Button>
-                                                                <Button
-                                                                    Command="{Binding DataContext.UnlinkTicketCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                                    Command="{Binding DataContext.OpenLinkedTicketCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                                                     CommandParameter="{Binding}"
-                                                                    Foreground="{StaticResource App.Brush.Danger}">
+                                                                    ToolTip="Consulter le ticket">
                                                                     <Button.Style>
                                                                         <Style BasedOn="{StaticResource Btn.Text}" TargetType="Button">
                                                                             <Setter Property="Visibility" Value="Collapsed" />
@@ -427,17 +405,59 @@
                                                                             </Style.Triggers>
                                                                         </Style>
                                                                     </Button.Style>
-                                                                    <StackPanel Orientation="Horizontal">
-                                                                        <materialDesign:PackIcon
-        Width="16"
-        Height="16"
-        Margin="0,0,4,0"
-        VerticalAlignment="Center"
-        Kind="Close" />
-                                                                        <TextBlock Text="{DynamicResource Str.Detail.Unlink}" />
-                                                                    </StackPanel>
+                                                                    <materialDesign:PackIcon Width="16" Height="16" Kind="OpenInNew" />
                                                                 </Button>
-                                                            </Grid>
+
+                                                                <Grid HorizontalAlignment="Right" Visibility="{Binding DataContext.CanLinkTickets, RelativeSource={RelativeSource AncestorType=UserControl}, Converter={StaticResource BoolToVis}}">
+                                                                    <Button
+                                                                        Command="{Binding DataContext.LinkTicketCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                                        CommandParameter="{Binding}">
+                                                                        <Button.Style>
+                                                                            <Style BasedOn="{StaticResource Btn.Text}" TargetType="Button">
+                                                                                <Style.Triggers>
+                                                                                    <DataTrigger Binding="{Binding IsLinked}" Value="True">
+                                                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                                                    </DataTrigger>
+                                                                                </Style.Triggers>
+                                                                            </Style>
+                                                                        </Button.Style>
+                                                                        <StackPanel Orientation="Horizontal">
+                                                                            <materialDesign:PackIcon
+                                                                                Width="16"
+                                                                                Height="16"
+                                                                                Margin="0,0,4,0"
+                                                                                VerticalAlignment="Center"
+                                                                                Kind="Plus" />
+                                                                            <TextBlock Text="{DynamicResource Str.Detail.Link}" />
+                                                                        </StackPanel>
+                                                                    </Button>
+                                                                    <Button
+                                                                        Command="{Binding DataContext.UnlinkTicketCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                                        CommandParameter="{Binding}"
+                                                                        Foreground="{StaticResource App.Brush.Danger}">
+                                                                        <Button.Style>
+                                                                            <Style BasedOn="{StaticResource Btn.Text}" TargetType="Button">
+                                                                                <Setter Property="Visibility" Value="Collapsed" />
+                                                                                <Style.Triggers>
+                                                                                    <DataTrigger Binding="{Binding IsLinked}" Value="True">
+                                                                                        <Setter Property="Visibility" Value="Visible" />
+                                                                                    </DataTrigger>
+                                                                                </Style.Triggers>
+                                                                            </Style>
+                                                                        </Button.Style>
+                                                                        <StackPanel Orientation="Horizontal">
+                                                                            <materialDesign:PackIcon
+                                                                                Width="16"
+                                                                                Height="16"
+                                                                                Margin="0,0,4,0"
+                                                                                VerticalAlignment="Center"
+                                                                                Kind="Close" />
+                                                                            <TextBlock Text="{DynamicResource Str.Detail.Unlink}" />
+                                                                        </StackPanel>
+                                                                    </Button>
+                                                                </Grid>
+                                                            </StackPanel>
+
                                                         </DataTemplate>
                                                     </DataGridTemplateColumn.CellTemplate>
                                                 </DataGridTemplateColumn>

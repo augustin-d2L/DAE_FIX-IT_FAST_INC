@@ -96,6 +96,7 @@ namespace MainApp
                     services.AddTransient<ICompanyService, CompanyService>();
                     services.AddTransient<ICommentService, CommentService>();
                     services.AddTransient<ICommentTypeService, CommentTypeService>();
+                    services.AddTransient<ILinkedTicketService, LinkedTicketService>();
 
                     services.AddScoped<RoleService>();
                     services.AddTransient<IEmployeeService, EmployeeService>();
