@@ -1,6 +1,7 @@
 ﻿using MainApp.Helpers.Commands;
 using MainApp.Models;
 using MainApp.Services;
+using MainApp.Services.Interfaces;
 using MainApp.Services.navigation;
 using MainApp.ViewModels.@base;
 using System.Collections.ObjectModel;
@@ -79,7 +80,7 @@ namespace MainApp.ViewModels
 
         #endregion
 
-        public CompanyFormVM(INavigationService navigation, ICompanyService companyService, UserSession session) : base(navigation)
+        public CompanyFormVM(INavigationService navigation, ICompanyService companyService, UserSession session, ITranslateService translateService) : base(navigation, translateService)
         {
             _companyService = companyService;
             _session = session;

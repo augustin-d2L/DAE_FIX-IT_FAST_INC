@@ -2,6 +2,7 @@
 using MainApp.Helpers.Commands;
 using MainApp.Models;
 using MainApp.Services;
+using MainApp.Services.Interfaces;
 using MainApp.Services.navigation;
 using MainApp.ViewModels.@base;
 using System;
@@ -195,8 +196,9 @@ namespace MainApp.ViewModels
             INavigationService navigation,
             EmployeeService employeeService,
             UserSession userSession,
-            IDisctrictService districtService)
-            : base(navigation)
+            IDisctrictService districtService,
+            ITranslateService translateService)
+            : base(navigation, translateService)
         {
             _employeeService = employeeService;
             _session = userSession;

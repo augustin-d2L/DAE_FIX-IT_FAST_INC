@@ -2,6 +2,7 @@
 using MainApp.Helpers.Commands;
 using MainApp.Models;
 using MainApp.Services;
+using MainApp.Services.Interfaces;
 using MainApp.Services.navigation;
 using MainApp.ViewModels.@base;
 using System;
@@ -117,7 +118,7 @@ namespace MainApp.ViewModels
 
         #region Constructor
 
-        public LoginVM(INavigationService navigation, UserSession session, AuthService authService) : base(navigation)
+        public LoginVM(INavigationService navigation, UserSession session, AuthService authService, ITranslateService translateService) : base(navigation, translateService)
         {
             _session = session;
             _authService = authService;
@@ -161,8 +162,7 @@ namespace MainApp.ViewModels
 
                 if (user == null)
                 {
-                    ErrorMessage =
-                        "Incorrect username or password.";
+                    ErrorMessage = T("Str.Login.InvalidCredentials");
 
                     return;
                 }
@@ -180,8 +180,7 @@ namespace MainApp.ViewModels
             }
             catch (Exception ex)
             {
-                ErrorMessage =
-                    "An error occurred while signing in." + ex.Message;
+                ErrorMessage = T("Str.Common.Error");
             }
             finally
             {

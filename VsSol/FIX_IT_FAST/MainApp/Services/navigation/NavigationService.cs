@@ -56,8 +56,13 @@ namespace MainApp.Services.navigation
             {
                 navigable.OnNavigatedTo(parameter);
             }
-
+            var previousVM = CurrentView;
             CurrentView = vm;
+
+            if (previousVM is not null && !ReferenceEquals(previousVM, vm))
+            {
+                previousVM.Dispose();
+            }
         }
 
     }

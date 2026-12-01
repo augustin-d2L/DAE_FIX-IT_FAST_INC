@@ -4,6 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+    xmlns:ctrl="clr-namespace:MainApp.Views.Controls"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     d:DesignHeight="650"
     d:DesignWidth="1100"
@@ -44,6 +45,7 @@
                 </StackPanel>
 
                 <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <ctrl:LanguageToggle />
                     <Button
                         Margin="0,0,8,0"
                         Command="{Binding CreateTicketCommand}"
@@ -99,16 +101,20 @@
                                     Width="64"
                                     Binding="{Binding Id}"
                                     Header="#" />
-                                <DataGridTextColumn
-                                    Width="*"
-                                    MinWidth="220"
-                                    Binding="{Binding Title}"
-                                    Header="{DynamicResource Str.Ticket.Title}" />
-                                <DataGridTextColumn
-                                    Width="170"
-                                    Binding="{Binding Client.Name}"
-                                    Header="{DynamicResource Str.Ticket.Client}" />
-                                <DataGridTemplateColumn Width="90" Header="{DynamicResource Str.Ticket.Level}">
+                                <DataGridTextColumn Width="*" MinWidth="220" Binding="{Binding Title}">
+                                    <DataGridTextColumn.Header>
+                                        <TextBlock Text="{DynamicResource Str.Ticket.Title}" />
+                                    </DataGridTextColumn.Header>
+                                </DataGridTextColumn>
+                                <DataGridTextColumn Width="*" MinWidth="220" Binding="{Binding Client.Name}">
+                                    <DataGridTextColumn.Header>
+                                        <TextBlock Text="{DynamicResource Str.Ticket.Client}" />
+                                    </DataGridTextColumn.Header>
+                                </DataGridTextColumn>
+                                <DataGridTemplateColumn Width="90">
+                                    <DataGridTemplateColumn.Header>
+                                        <TextBlock Text="{DynamicResource Str.Ticket.Level}" />
+                                    </DataGridTemplateColumn.Header>
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
                                             <Border Style="{StaticResource Tag.Level}">
@@ -117,7 +123,10 @@
                                         </DataTemplate>
                                     </DataGridTemplateColumn.CellTemplate>
                                 </DataGridTemplateColumn>
-                                <DataGridTemplateColumn Width="120" Header="{DynamicResource Str.Ticket.Urgency}">
+                                <DataGridTemplateColumn Width="120">
+                                    <DataGridTemplateColumn.Header>
+                                        <TextBlock Text="{DynamicResource Str.Ticket.Urgency}" />
+                                    </DataGridTemplateColumn.Header>
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
                                             <Border Style="{StaticResource Tag.Urgency}">
@@ -126,25 +135,31 @@
                                         </DataTemplate>
                                     </DataGridTemplateColumn.CellTemplate>
                                 </DataGridTemplateColumn>
-                                <DataGridTemplateColumn Width="130" Header="{DynamicResource Str.Ticket.Status}">
+                                <DataGridTemplateColumn Width="130">
+                                    <DataGridTemplateColumn.Header>
+                                        <TextBlock Text="{DynamicResource Str.Ticket.Status}" />
+                                    </DataGridTemplateColumn.Header>
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
                                             <Border Padding="8,4" CornerRadius="10" Background="{Binding TicketStatus, Converter={StaticResource TicketStatusColorConverter}}">
-                                                <TextBlock HorizontalAlignment="Center"  Style="{StaticResource Tag.Text}"  Foreground="White"   Text="{Binding TicketStatus, Converter={StaticResource TicketStatusConverter}}" />
+                                                <TextBlock HorizontalAlignment="Center" Style="{StaticResource Tag.Text}" Foreground="White" Text="{Binding TicketStatus, Converter={StaticResource TicketStatusConverter}}" />
                                             </Border>
                                         </DataTemplate>
                                     </DataGridTemplateColumn.CellTemplate>
                                 </DataGridTemplateColumn>
                                 <DataGridTextColumn
                                     Width="150"
-                                    Binding="{Binding CreatedAt, StringFormat='{}{0:yyyy-MM-dd HH:mm}'}"
-                                    Header="{DynamicResource Str.Ticket.CreatedAt}" />
+                                    Binding="{Binding CreatedAt, StringFormat='{}{0:yyyy-MM-dd HH:mm}'}">
+                                    <DataGridTextColumn.Header>
+                                        <TextBlock Text="{DynamicResource Str.Ticket.CreatedAt}" />
+                                    </DataGridTextColumn.Header>
+                                </DataGridTextColumn>
                             </DataGrid.Columns>
                         </DataGrid>
                     </TabItem>
 
                     <!--  pool: N2 only  -->
-                    <TabItem Header="{DynamicResource Str.Workspace.Pool}" Visibility="{Binding CanTakeTicket , Converter={StaticResource BoolToVis}}">
+                    <TabItem Header="{DynamicResource Str.Workspace.Pool}" Visibility="{Binding CanTakeTicket, Converter={StaticResource BoolToVis}}">
                         <Grid Margin="0,16,0,0">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto" />
@@ -160,7 +175,6 @@
                                 ItemsSource="{Binding PoolDistricts}"
                                 SelectedItem="{Binding SelectedPoolDistrict}"
                                 Style="{StaticResource In.Combo}" />
-
                             <DataGrid
                                 Grid.Row="1"
                                 ItemsSource="{Binding PoolTickets}"
@@ -174,13 +188,22 @@
                                     <DataGridTextColumn
                                         Width="*"
                                         MinWidth="220"
-                                        Binding="{Binding Title}"
-                                        Header="{DynamicResource Str.Ticket.Title}" />
+                                        Binding="{Binding Title}">
+                                        <DataGridTextColumn.Header>
+                                            <TextBlock Text="{DynamicResource Str.Ticket.Title}" />
+                                        </DataGridTextColumn.Header>
+                                    </DataGridTextColumn>
                                     <DataGridTextColumn
                                         Width="170"
-                                        Binding="{Binding District.Name}"
-                                        Header="{DynamicResource Str.Ticket.District}" />
-                                    <DataGridTemplateColumn Width="120" Header="{DynamicResource Str.Ticket.Urgency}">
+                                        Binding="{Binding District.Name}">
+                                        <DataGridTextColumn.Header>
+                                            <TextBlock Text="{DynamicResource Str.Ticket.District}" />
+                                        </DataGridTextColumn.Header>
+                                    </DataGridTextColumn>
+                                    <DataGridTemplateColumn Width="120">
+                                        <DataGridTemplateColumn.Header>
+                                            <TextBlock Text="{DynamicResource Str.Ticket.Urgency}" />
+                                        </DataGridTemplateColumn.Header>
                                         <DataGridTemplateColumn.CellTemplate>
                                             <DataTemplate>
                                                 <Border Style="{StaticResource Tag.Urgency}">
@@ -191,16 +214,19 @@
                                     </DataGridTemplateColumn>
                                     <DataGridTextColumn
                                         Width="150"
-                                        Binding="{Binding CreatedAt, StringFormat='{}{0:yyyy-MM-dd HH:mm}'}"
-                                        Header="{DynamicResource Str.Ticket.CreatedAt}" />
+                                        Binding="{Binding CreatedAt, StringFormat='{}{0:yyyy-MM-dd HH:mm}'}">
+                                        <DataGridTextColumn.Header>
+                                            <TextBlock Text="{DynamicResource Str.Ticket.CreatedAt}" />
+                                        </DataGridTextColumn.Header>
+                                    </DataGridTextColumn>
                                     <DataGridTemplateColumn Width="140">
                                         <DataGridTemplateColumn.CellTemplate>
                                             <DataTemplate>
                                                 <Button
-                                                    Command="{Binding DataContext.TakeTicketCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
-                                                    CommandParameter="{Binding}"
-                                                    Content="{DynamicResource Str.Detail.Take}"
-                                                    Style="{StaticResource Btn.Secondary}" />
+                                Command="{Binding DataContext.TakeTicketCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                CommandParameter="{Binding}"
+                                Content="{DynamicResource Str.Detail.Take}"
+                                Style="{StaticResource Btn.Secondary}" />
                                             </DataTemplate>
                                         </DataGridTemplateColumn.CellTemplate>
                                     </DataGridTemplateColumn>

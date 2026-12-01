@@ -1,6 +1,7 @@
 ﻿using MainApp.Helpers.Commands;
 using MainApp.Models;
 using MainApp.Services;
+using MainApp.Services.Interfaces;
 using MainApp.Services.navigation;
 using MainApp.ViewModels.@base;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
@@ -10,7 +11,6 @@ using System.Windows.Input;
 
 namespace MainApp.ViewModels
 {
-    // page d'accueil du technicien. TODO: pool N2 + prendre un ticket (sprint 2)
     internal class WorkspaceVM : BaseVM
     {
         #region Fields
@@ -52,7 +52,7 @@ namespace MainApp.ViewModels
 
         #endregion
 
-        public WorkspaceVM(INavigationService navigation, ITicketService ticketService, UserSession session) : base(navigation)
+        public WorkspaceVM(INavigationService navigation, ITicketService ticketService, UserSession session, ITranslateService translateService) : base(navigation, translateService)
         {
             _session = session;
             _ticketService = ticketService;
@@ -60,7 +60,7 @@ namespace MainApp.ViewModels
             CreateTicketCommand = new RelaisCommande(GoToCreateTicket, () => CanCreateTicket);
             LogoutCommand = new RelaisCommande(Logout);
             TakeTicketCommand = new RelaisCommande(t => TakeTicket(t as Ticket), t => t is Ticket && CanTakeTicket);
-           
+
 
 
 
@@ -69,14 +69,14 @@ namespace MainApp.ViewModels
                 _navigation.NavigateTo(Pages.Login);
                 return;
             }
-            
-            
+
+
             MyTickets = new ObservableCollection<Ticket>(ticketService.GetUserTickets(_session.UserId));
-            if(CanTakeTicket)
+            if (CanTakeTicket)
             {
                 PoolTickets = GetPoolTickets();
             }
-            
+
         }
 
         private void GoToCreateTicket() => _navigation.NavigateTo(Pages.CreateTicket);
@@ -110,14 +110,14 @@ namespace MainApp.ViewModels
         {
             if (!CanTakeTicket || _session.UserId == null)
             {
-                MessageBox.Show($"You don't have permission to take some ticket.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(T("Str.Common.MissingTakeTicketPermission"), T("Str.Common.Error"), MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
             var canAssign = await _ticketService.AssignTicket(ticket.Id, _session.UserId, false);
 
             if (!canAssign)
             {
-                MessageBox.Show($"The ticket is already assigned.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(T("Str.Common.TicketAlreadyAssigned"), T("Str.Common.Error"), MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
 
