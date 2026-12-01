@@ -264,10 +264,11 @@ namespace MainApp.ViewModels
                     },
 
                     ClientId = SelectedClient.Id,
-                    TicketStatus  = TicketStatus.OPEN,
+                    TicketStatus = TicketStatus.OPEN,
                     TicketUrgencyId = SelectedUrgency.Id,
                     DistrictId = SelectedDistrict.Id,
-                    CreatedBy = _session.CurrentUser
+                    CreatedBy = _session.CurrentUser,
+                    AssignedToId = _session.UserId
                 };
 
                 int newTicketId = await _ticketService.CreateTicketAsync(newTicket);
