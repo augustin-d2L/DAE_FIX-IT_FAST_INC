@@ -8,9 +8,6 @@ namespace MainApp.Services.Interfaces
     {
         public IReadOnlyList<Ticket> GetLinkedTickets(int ticketId);
 
-        // tickets qu'on peut lier : pas le ticket lui-même, pas ceux déjà liés
-        public IReadOnlyList<Ticket> SearchLinkableTickets(int ticketId, string search);
-
         public Task<bool> LinkTicketAsync(int ticketId, int linkedTicketId);
 
         public Task<bool> UnlinkTicketAsync(int ticketId, int linkedTicketId);

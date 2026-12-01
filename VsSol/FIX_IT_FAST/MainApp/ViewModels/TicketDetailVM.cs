@@ -25,6 +25,7 @@ namespace MainApp.ViewModels
         private readonly ICommentService _commentService;
         private readonly ICommentTypeService _commentTypeService;
         private readonly IEmployeeService _employeeService;
+        private readonly ILinkedTicketService _linkedTicketService;
 
         public IReadOnlyList<TicketUrgency> TicketUrgenciesList { get; private set; }
         public IReadOnlyList<District> DistrictList { get; private set; }
@@ -104,8 +105,6 @@ namespace MainApp.ViewModels
         #endregion
 
         #region Linked tickets
-
-        private static readonly Dictionary<int, HashSet<int>> _ticketLinks = new();
 
         public ObservableCollection<LinkableTicketItem> LinkableTickets { get; } = new();
 
@@ -193,12 +192,13 @@ namespace MainApp.ViewModels
         public ICommand AssignCommand { get; }
         public ICommand LinkTicketCommand { get; }
         public ICommand UnlinkTicketCommand { get; }
+        public ICommand OpenLinkedTicketCommand { get; }
 
         #endregion
 
         #region Constructor
 
-        public TicketDetailVM(INavigationService navigation, ITicketService ticketService, UserSession session, ITicketUrgencyService ticketUrgencyService, IDisctrictService disctrictService, ICommentService commentService, ICommentTypeService commentTypeService, IEmployeeService employeeService)
+        public TicketDetailVM(INavigationService navigation, ITicketService ticketService, UserSession session, ITicketUrgencyService ticketUrgencyService, IDisctrictService disctrictService, ICommentService commentService, ICommentTypeService commentTypeService, IEmployeeService employeeService, ILinkedTicketService linkedTicketService)
             : base(navigation)
         {
             _ticketService = ticketService;
@@ -208,6 +208,7 @@ namespace MainApp.ViewModels
             _commentService = commentService;
             _commentTypeService = commentTypeService;
             _employeeService = employeeService;
+            _linkedTicketService = linkedTicketService;
 
             GoToBackCommand = new AsyncRelayCommand(GoToBack);
             ResolveTicketCommand = new RelaisCommande(ResolveTicket);
@@ -247,8 +248,15 @@ namespace MainApp.ViewModels
             // linked tickets (CommandParameter =LinkableTicketItem)
             LinkableTicketsView = CollectionViewSource.GetDefaultView(LinkableTickets);
             LinkableTicketsView.Filter = FilterLinkableTicket;
-            LinkTicketCommand = new RelaisCommandeParametre(p => LinkTicket(p as LinkableTicketItem), p => p is LinkableTicketItem && CanLinkTickets);
-            UnlinkTicketCommand = new RelaisCommandeParametre(p => UnlinkTicket(p as LinkableTicketItem), p => p is LinkableTicketItem && CanLinkTickets);
+            LinkTicketCommand = new AsyncRelayCommand(p => LinkTicketAsync(p as LinkableTicketItem),
+                                          p => p is LinkableTicketItem && CanLinkTickets);
+            UnlinkTicketCommand = new AsyncRelayCommand(p => UnlinkTicketAsync(p as LinkableTicketItem),
+                                                        p => p is LinkableTicketItem && CanLinkTickets);
+            OpenLinkedTicketCommand = new RelaisCommandeParametre(p =>
+            {
+                if (p is LinkableTicketItem item)
+                    _navigation.NavigateTo(Pages.TicketDetail, item.Ticket.Id);
+            });
         }
 
         #endregion
@@ -270,54 +278,27 @@ namespace MainApp.ViewModels
         #region Linked tickets
 
         // permissions from workspace
-        private IEnumerable<Ticket> GetAccessibleTickets()
-        {
-            if (_session.UserLevel == null)
-                return _ticketService.GetAllTickets();
-
-            int level = _session.UserLevel.Value;
-
-            if (_session.HasPermission(Permission.ASSIGN_TICKET))
-                return _ticketService.GetLevelTickets(level);
-
-            // tech = ticket + ses pool
-            var tickets = new List<Ticket>();
-            if (_session.UserId != null)
-                tickets.AddRange(_ticketService.GetUserTickets(_session.UserId));
-            if (_session.HasPermission(Permission.TAKE_TICKET))
-                tickets.AddRange(_ticketService.GetPoolTickets(level, _session.UserDistrictIds));
-
-            return tickets;
-        }
-
         private void LoadLinkableTickets()
         {
             if (Ticket == null)
                 return;
 
-            var linkedIds = GetLinks(Ticket.Id);
+            var linkedTickets = _linkedTicketService.GetLinkedTickets(Ticket.Id);
+            var linkedIds = linkedTickets.Select(t => t.Id).ToHashSet();
 
-            var tickets = GetAccessibleTickets()
+            var tickets = _ticketService.GetAllTickets()
                 .Where(t => t.Id != Ticket.Id)
-                .ToList();
-
-            foreach (int id in linkedIds.Where(id => !tickets.Any(t => t.Id == id)))
-            {
-                var extra = _ticketService.GetTicketById(id);
-                if (extra != null)
-                    tickets.Add(extra);
-            }
+                .Concat(linkedTickets) // les tickets liés s'affichent même hors de mon niveau/pool
+                .DistinctBy(t => t.Id)
+                .OrderByDescending(t => linkedIds.Contains(t.Id))
+                .ThenByDescending(t => t.CreatedAt);
 
             LinkableTickets.Clear();
-            // show linked first order
-            foreach (var t in tickets.DistinctBy(t => t.Id)
-                                     .OrderByDescending(t => linkedIds.Contains(t.Id))
-                                     .ThenByDescending(t => t.CreatedAt))
-            {
+            foreach (var t in tickets)
                 LinkableTickets.Add(new LinkableTicketItem(t, linkedIds.Contains(t.Id)));
-            }
 
             RefreshLinkFilter();
+            RefreshVisibility();
         }
 
         private bool FilterLinkableTicket(object obj)
@@ -345,38 +326,32 @@ namespace MainApp.ViewModels
             OnPropertyChanged(nameof(HasNoVisibleLinkableTickets));
         }
 
-        private static HashSet<int> GetLinks(int ticketId)
-        {
-            if (!_ticketLinks.TryGetValue(ticketId, out var ids))
-            {
-                ids = new HashSet<int>();
-                _ticketLinks[ticketId] = ids;
-            }
-            return ids;
-        }
-
-        private void LinkTicket(LinkableTicketItem? item)
+        private async Task LinkTicketAsync(LinkableTicketItem? item)
         {
             if (Ticket == null || item == null || item.Ticket.Id == Ticket.Id)
                 return;
 
-            GetLinks(Ticket.Id).Add(item.Ticket.Id);
-            GetLinks(item.Ticket.Id).Add(Ticket.Id); // lien dans les 2 sens
-
+            if (!await _linkedTicketService.LinkTicketAsync(Ticket.Id, item.Ticket.Id))
+            {
+                MessageBox.Show("Impossible de lier ce ticket.", "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
             item.IsLinked = true;
             RefreshLinkFilter();
         }
 
-        private void UnlinkTicket(LinkableTicketItem? item)
+        private async Task UnlinkTicketAsync(LinkableTicketItem? item)
         {
             if (Ticket == null || item == null)
                 return;
 
-            GetLinks(Ticket.Id).Remove(item.Ticket.Id);
-            GetLinks(item.Ticket.Id).Remove(Ticket.Id);
-
+            if (!await _linkedTicketService.UnlinkTicketAsync(Ticket.Id, item.Ticket.Id))
+            {
+                MessageBox.Show("Impossible de délier ce ticket.", "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
             item.IsLinked = false;
-            RefreshLinkFilter(); //reshow ordered list if unlinked
+            RefreshLinkFilter();
         }
 
         #endregion
@@ -419,6 +394,7 @@ namespace MainApp.ViewModels
             if (hasUseful)
             {
                 Ticket.TicketStatus = TicketStatus.RESOLVED;
+                Ticket.ResolvedAt = DateTime.Now;
                 await SaveTicket();
                 await GoToBack();
             }
