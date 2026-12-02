@@ -567,7 +567,7 @@ namespace MainApp.Migrations
                         new
                         {
                             Id = "1",
-                            ConcurrencyStamp = "5d271faf-9c17-4de2-adf4-f1c139fcd587",
+                            ConcurrencyStamp = "195cb433-8e2f-4138-9590-07aa86a715bb",
                             IsTechnician = false,
                             Name = "admin",
                             NormalizedName = "ADMIN",
@@ -576,7 +576,7 @@ namespace MainApp.Migrations
                         new
                         {
                             Id = "2",
-                            ConcurrencyStamp = "4758888b-08a4-46ba-a8fd-0b0a7fb7ec6b",
+                            ConcurrencyStamp = "28405a79-ea98-4d44-b7d2-62e6c3fa6ce4",
                             IsTechnician = true,
                             Level = 1,
                             Name = "n1",
@@ -586,7 +586,7 @@ namespace MainApp.Migrations
                         new
                         {
                             Id = "3",
-                            ConcurrencyStamp = "a34937d5-4495-43f2-aa30-1e16b5f6a4bb",
+                            ConcurrencyStamp = "e50bc0bf-4b60-4e55-abd6-1c13f16fa392",
                             IsTechnician = true,
                             Level = 2,
                             Name = "n2",
@@ -596,7 +596,7 @@ namespace MainApp.Migrations
                         new
                         {
                             Id = "4",
-                            ConcurrencyStamp = "99acb236-a7ef-4bbb-96fd-1c0c8f3380f1",
+                            ConcurrencyStamp = "1f01f78a-fb33-4893-8018-ea597900e03d",
                             IsTechnician = true,
                             Level = 3,
                             Name = "n3",
@@ -606,7 +606,7 @@ namespace MainApp.Migrations
                         new
                         {
                             Id = "5",
-                            ConcurrencyStamp = "6f928585-afc4-4e92-a0a0-944da6d44872",
+                            ConcurrencyStamp = "a19de9f0-11f0-43c9-816f-21fce60b9dcd",
                             IsTechnician = false,
                             Level = 1,
                             Name = "Team Lead N1",
@@ -616,7 +616,7 @@ namespace MainApp.Migrations
                         new
                         {
                             Id = "6",
-                            ConcurrencyStamp = "603bb5a1-9dc2-4a2a-95b8-1074ea6f4bdc",
+                            ConcurrencyStamp = "9348296b-2efe-4586-8c51-1d24b54727e9",
                             IsTechnician = false,
                             Level = 2,
                             Name = "Team Lead N2",
@@ -626,7 +626,7 @@ namespace MainApp.Migrations
                         new
                         {
                             Id = "7",
-                            ConcurrencyStamp = "24e17ad0-6ff1-4a9f-9003-539d8b50533f",
+                            ConcurrencyStamp = "545b5d45-f8a5-4c70-a6a6-6d1580236bce",
                             IsTechnician = false,
                             Level = 3,
                             Name = "Team Lead N3",
@@ -1025,6 +1025,44 @@ namespace MainApp.Migrations
                         });
                 });
 
+            modelBuilder.Entity("MainApp.Models.TicketHistory", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("ChangedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("FieldName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("NewValue")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("OldValue")
+                        .HasColumnType("longtext");
+
+                    b.Property<int>("TicketId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("varchar(255)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.HasIndex("TicketId", "ChangedAt");
+
+                    b.ToTable("TicketHistories");
+                });
+
             modelBuilder.Entity("MainApp.Models.TicketReferee", b =>
                 {
                     b.Property<int>("Id")
@@ -1383,17 +1421,17 @@ namespace MainApp.Migrations
                         {
                             Id = "1",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "b9cd8e1c-7231-4d85-baab-8debee6b0601",
+                            ConcurrencyStamp = "56e500b5-5a1e-4850-9b0f-56c2f1afb253",
                             Email = "adminfixit@fix.it",
                             EmailConfirmed = true,
                             IsAdmin = true,
                             LockoutEnabled = false,
                             NormalizedEmail = "ADMINFIXIT@FIX.IT",
                             NormalizedUserName = "ADMIN",
-                            PasswordHash = "AQAAAAIAAYagAAAAEKrFtUYCA3axUT95TCGayqpNUEuSWbq+58u9axOkxjhFuSY2fPWlx48UzaPpiGddZg==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEGcsZuHz8Hflv03ypOmg64hzyHeNTwWGQ/qrxr7tfnGnMGyMH3qwTiUaBb3Cu4Os3A==",
                             PhoneNumberConfirmed = false,
                             RoleId = "1",
-                            SecurityStamp = "5d9990bb-c7fc-434d-8f2a-65604f57a966",
+                            SecurityStamp = "79229387-1e72-4225-b16b-a541e2dbafd5",
                             TwoFactorEnabled = false,
                             UserName = "Admin"
                         },
@@ -1401,17 +1439,17 @@ namespace MainApp.Migrations
                         {
                             Id = "2",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "46ccff02-d4ba-4d60-9478-1b2db7c53113",
+                            ConcurrencyStamp = "d3c573b2-cbcd-4b93-81a6-1c55d9711375",
                             Email = "1@fix.it",
                             EmailConfirmed = true,
                             IsAdmin = false,
                             LockoutEnabled = false,
                             NormalizedEmail = "1@FIX.IT",
                             NormalizedUserName = "1",
-                            PasswordHash = "AQAAAAIAAYagAAAAECyhbYVzCLMpQ6YShJIbYGFEx/bEuLW10OaeZQN04J6RyYtW45ER++4g0i908UTLmA==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEPsD2cdta/J5z3voxEDNTO+qEwS6G5SWM6yhb/q05jijCCrmJJRftXVYPT/mOMY0TQ==",
                             PhoneNumberConfirmed = false,
                             RoleId = "2",
-                            SecurityStamp = "68c2d2c6-8c12-4541-8d8a-86cb0b9a8abd",
+                            SecurityStamp = "580ac450-9012-4dcb-8d8c-7fee90eb9808",
                             TwoFactorEnabled = false,
                             UserName = "1"
                         },
@@ -1419,17 +1457,17 @@ namespace MainApp.Migrations
                         {
                             Id = "3",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "9c20ba3e-9831-4519-be4f-580b9fdc354e",
+                            ConcurrencyStamp = "52ddcfae-a6db-4bc1-9ece-1be7fe226dab",
                             Email = "2@fix.it",
                             EmailConfirmed = true,
                             IsAdmin = false,
                             LockoutEnabled = false,
                             NormalizedEmail = "2@FIX.IT",
                             NormalizedUserName = "2",
-                            PasswordHash = "AQAAAAIAAYagAAAAEIksmDOYyCNfXwFj5zbz6sNZvn55Fs+YWutzmia4SKW3TjXUinnc53fMj97ojVBFjw==",
+                            PasswordHash = "AQAAAAIAAYagAAAAECm9vb5HCTsANOIhrcZIsLnmEMeA/5Y4W5H2KjGBgP8NDURaAjWBd6YeCIxNnrAfUA==",
                             PhoneNumberConfirmed = false,
                             RoleId = "3",
-                            SecurityStamp = "72c539b1-7fad-4297-b8aa-f46189e4844d",
+                            SecurityStamp = "f3c85cdc-90f6-4156-a8bf-bf012bd5df8d",
                             TwoFactorEnabled = false,
                             UserName = "2"
                         },
@@ -1437,17 +1475,17 @@ namespace MainApp.Migrations
                         {
                             Id = "4",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "e4884cce-53dd-4167-9bb9-77a43bd7e957",
+                            ConcurrencyStamp = "8d25d530-60a3-440f-ad01-83a526314330",
                             Email = "3@fix.it",
                             EmailConfirmed = true,
                             IsAdmin = false,
                             LockoutEnabled = false,
                             NormalizedEmail = "3@FIX.IT",
                             NormalizedUserName = "3",
-                            PasswordHash = "AQAAAAIAAYagAAAAEM9eRjBZg4X7jlwyCVw94OAE4LjBO6ct5Gyu63JxOEUNVdWqJ8uGCe0t7oKyltF+mw==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEE0GmqjZ00wJTHubSxBuuAE+Ql6ibZCJKhwvp/SCjl6/nfc8I2Ut6xLcXJRDAttzDA==",
                             PhoneNumberConfirmed = false,
                             RoleId = "4",
-                            SecurityStamp = "49abd007-9c74-4e84-8bf0-833f4f2fb5e9",
+                            SecurityStamp = "c7973a98-f5f4-49a4-99c2-12002e6850ef",
                             TwoFactorEnabled = false,
                             UserName = "3"
                         },
@@ -1455,17 +1493,17 @@ namespace MainApp.Migrations
                         {
                             Id = "8",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "25068e16-870e-4ea8-952e-1f38991f92fe",
+                            ConcurrencyStamp = "8068d7dd-dc0e-4b65-b9f2-70bca95a6986",
                             Email = "11@fix.it",
                             EmailConfirmed = true,
                             IsAdmin = false,
                             LockoutEnabled = false,
                             NormalizedEmail = "11@FIX.IT",
                             NormalizedUserName = "11",
-                            PasswordHash = "AQAAAAIAAYagAAAAEI02uzIuBYkjp1AyYTHpJkpluZOyN4wWl3OLwhUxBo/4P9LxvOWdot9NMQxDlwBaGg==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEPdL2/YH/vXN5cr3/qqngUcrRI/DHFd6IJ/NUNoENBVhcHkWaCFH/XpmgmGt4Ldxmg==",
                             PhoneNumberConfirmed = false,
                             RoleId = "2",
-                            SecurityStamp = "97c21478-96e6-44e5-83a8-4d863e5bdf9a",
+                            SecurityStamp = "e942b4f7-d82f-4e59-aa20-5a1d4e67c179",
                             TwoFactorEnabled = false,
                             UserName = "11"
                         },
@@ -1473,17 +1511,17 @@ namespace MainApp.Migrations
                         {
                             Id = "9",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "8f34f7e9-a306-44d2-a7fb-57ccf78cc955",
+                            ConcurrencyStamp = "3d9a678e-81cd-45e9-93e1-ae05e1c95b84",
                             Email = "22@fix.it",
                             EmailConfirmed = true,
                             IsAdmin = false,
                             LockoutEnabled = false,
                             NormalizedEmail = "22@FIX.IT",
                             NormalizedUserName = "22",
-                            PasswordHash = "AQAAAAIAAYagAAAAEFxRv9pqYMvRZaKe4jlOl6wOKhSplog1P3u6nd71vZWMEhyTNBcJ+b8PkXm4Z4ggog==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEFOUSIcaeVyadA71EL1mTa7qzBmUlgbtt19okLiaCCEjI1wRIIvdMdTnbcORZrdesQ==",
                             PhoneNumberConfirmed = false,
                             RoleId = "3",
-                            SecurityStamp = "e14f1253-5f73-4e35-a068-c76ef997ef7f",
+                            SecurityStamp = "3eca5258-1e1a-48ea-ac42-6fe8d8388ccf",
                             TwoFactorEnabled = false,
                             UserName = "22"
                         },
@@ -1491,17 +1529,17 @@ namespace MainApp.Migrations
                         {
                             Id = "10",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "b9b57329-4046-4759-8176-9ada2039a88a",
+                            ConcurrencyStamp = "8670b4ed-8a84-4cc7-ab69-63a05c9ce036",
                             Email = "33@fix.it",
                             EmailConfirmed = true,
                             IsAdmin = false,
                             LockoutEnabled = false,
                             NormalizedEmail = "33@FIX.IT",
                             NormalizedUserName = "33",
-                            PasswordHash = "AQAAAAIAAYagAAAAEOMzNXRL97qdfIv/rbA+uFCkLupZ9LViZWr/br/x8+bUGQ/XAhMyyk2IGpdsJQ8dpQ==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEGnwCnRllZyrXn5KMDaP+QtM3QiNOSBOq2Y0UqwIxUAkjaQ2ueoGpAaGykUK4qMKsA==",
                             PhoneNumberConfirmed = false,
                             RoleId = "4",
-                            SecurityStamp = "4d9d2dcd-aa38-4cdd-a472-bbde6a147651",
+                            SecurityStamp = "11b3c509-7677-4ef2-9090-f58e8450b489",
                             TwoFactorEnabled = false,
                             UserName = "33"
                         },
@@ -1509,17 +1547,17 @@ namespace MainApp.Migrations
                         {
                             Id = "5",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "78ff8aa7-6ce1-4749-9758-a2e3ee7e2d31",
+                            ConcurrencyStamp = "1635af08-620e-457a-808b-db2ca0940360",
                             Email = "t1@fix.it",
                             EmailConfirmed = true,
                             IsAdmin = false,
                             LockoutEnabled = false,
                             NormalizedEmail = "T1@FIX.IT",
                             NormalizedUserName = "T1",
-                            PasswordHash = "AQAAAAIAAYagAAAAEIfkNZCQ745kUxPKTm9+9lOQwoQPpUnSkKrTsONNaUNvGaIpRGMFWMdDnGEpLGm5rg==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEOQD6KXZfWxC/b6B3toj2+EiUWdcqinmi/EKEHQESdsIif8HwYnhIAbuduA91qBruA==",
                             PhoneNumberConfirmed = false,
                             RoleId = "5",
-                            SecurityStamp = "7130933c-125a-4a34-acac-94205ee31761",
+                            SecurityStamp = "02429e1f-7c36-4a86-b426-bb690519b14d",
                             TwoFactorEnabled = false,
                             UserName = "t1"
                         },
@@ -1527,17 +1565,17 @@ namespace MainApp.Migrations
                         {
                             Id = "6",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "31da801d-51b2-4c37-b2b0-df96dbc2cf70",
+                            ConcurrencyStamp = "46c075c1-c1e3-4ad0-9593-0653b46541a1",
                             Email = "t2@fix.it",
                             EmailConfirmed = true,
                             IsAdmin = false,
                             LockoutEnabled = false,
                             NormalizedEmail = "T2@FIX.IT",
                             NormalizedUserName = "T2",
-                            PasswordHash = "AQAAAAIAAYagAAAAEHopB7yDJxEKPfQ5Mm3IERHSP65oCqzVZt3qgsL8qBw3IB7rMf7Sc/huZfYu7VH/YA==",
+                            PasswordHash = "AQAAAAIAAYagAAAAECIZlQQCjl1zeZsOusCN8vLWeU9Ev6ow1OHxgWrVFnKiS+hdvcXyu2TcVmWnmmB27w==",
                             PhoneNumberConfirmed = false,
                             RoleId = "6",
-                            SecurityStamp = "dae18c0c-bc91-4c46-837b-80ab0e3cbcba",
+                            SecurityStamp = "0cc7403e-f5e4-4974-88f8-310ae8364c14",
                             TwoFactorEnabled = false,
                             UserName = "t2"
                         },
@@ -1545,17 +1583,17 @@ namespace MainApp.Migrations
                         {
                             Id = "7",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "dcdad8dd-f173-4b19-b4a7-5ec94e3c3213",
+                            ConcurrencyStamp = "ccb93602-6155-4c8d-9d96-99059c299752",
                             Email = "t3@fix.it",
                             EmailConfirmed = true,
                             IsAdmin = false,
                             LockoutEnabled = false,
                             NormalizedEmail = "T3@FIX.IT",
                             NormalizedUserName = "T3",
-                            PasswordHash = "AQAAAAIAAYagAAAAEHltA5vnBzLrD7cjnjIihfdTKjpuUpvEOV8+XZSw9i0/50g29uLh3PKMlglYhc4w4w==",
+                            PasswordHash = "AQAAAAIAAYagAAAAELyX7zGUAH3M0hH/SmXaurMcxOWD4/lYbs4Mk2US48RTUaGb6wUnHT8rNc7r7jqxJg==",
                             PhoneNumberConfirmed = false,
                             RoleId = "7",
-                            SecurityStamp = "d25c57f6-6338-4a36-9340-28ddb121d047",
+                            SecurityStamp = "1d57f7a9-a817-4e7c-ad32-fd2baede71e2",
                             TwoFactorEnabled = false,
                             UserName = "t3"
                         });
@@ -1776,6 +1814,25 @@ namespace MainApp.Migrations
                     b.Navigation("TicketUrgency");
                 });
 
+            modelBuilder.Entity("MainApp.Models.TicketHistory", b =>
+                {
+                    b.HasOne("MainApp.Models.Ticket", "Ticket")
+                        .WithMany("Histories")
+                        .HasForeignKey("TicketId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("MainApp.Models.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Ticket");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("MainApp.Models.TicketReferee", b =>
                 {
                     b.HasOne("MainApp.Models.User", "LevelOneUser")
@@ -1914,6 +1971,8 @@ namespace MainApp.Migrations
             modelBuilder.Entity("MainApp.Models.Ticket", b =>
                 {
                     b.Navigation("Comments");
+
+                    b.Navigation("Histories");
 
                     b.Navigation("TicketReferee");
 

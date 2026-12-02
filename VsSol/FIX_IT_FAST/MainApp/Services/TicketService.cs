@@ -5,7 +5,9 @@ using Microsoft.EntityFrameworkCore;
 
 namespace MainApp.Services
 {
-    public class TicketService(AppDbContext context) : ITicketService
+    public class TicketService(
+    AppDbContext context,
+    UserSession session) : ITicketService
     {
         public IReadOnlyList<Ticket> GetAllTickets() =>
              context.Tickets.Where(t => t.TicketStatus != Models.Enums.TicketStatus.CLOSED) // todo ticket resolved ???
@@ -56,7 +58,17 @@ namespace MainApp.Services
                 .ThenBy(t => t.CreatedAt)
                 .ToList();
         }
-
+        private static readonly HashSet<string> TrackedFields = new()
+        {
+            nameof(Ticket.Title),
+            nameof(Ticket.Description),
+            nameof(Ticket.Level),
+            nameof(Ticket.ClientId),
+            nameof(Ticket.TicketStatus),
+            nameof(Ticket.TicketUrgencyId),
+            nameof(Ticket.DistrictId),
+            nameof(Ticket.AssignedToId)
+        };
         public Ticket? GetTicketById(int id) =>
              context.Tickets
                  .Include(t => t.Client)
@@ -124,6 +136,8 @@ namespace MainApp.Services
                 }
 
 
+                TrackTicketChanges(ticket.Id);
+
                 await context.SaveChangesAsync();
                 await transaction.CommitAsync();
 
@@ -135,6 +149,55 @@ namespace MainApp.Services
                 return false;
             }
 
+        }
+
+
+        private void TrackTicketChanges(int ticketId)
+        {
+            context.ChangeTracker.DetectChanges();
+
+            var entry = context.ChangeTracker
+                .Entries<Ticket>()
+                .FirstOrDefault(e =>
+                    e.Entity.Id == ticketId &&
+                    e.State == EntityState.Modified);
+
+            if (entry == null)
+                return;
+
+            var userId = session.UserId;
+
+            if (string.IsNullOrWhiteSpace(userId))
+            {
+                throw new InvalidOperationException(
+                    "No authenticated user.");
+            }
+
+            var changedAt = DateTime.UtcNow;
+
+            foreach (var property in entry.Properties)
+            {
+                if (!property.IsModified)
+                    continue;
+
+                if (!TrackedFields.Contains(property.Metadata.Name))
+                    continue;
+
+                if (Equals(property.OriginalValue, property.CurrentValue))
+                    continue;
+
+                var history = new TicketHistory
+                {
+                    TicketId = entry.Entity.Id,
+                    UserId = userId,
+                    ChangedAt = changedAt,
+                    FieldName = property.Metadata.Name,
+                    OldValue = property.OriginalValue?.ToString(),
+                    NewValue = property.CurrentValue?.ToString()
+                };
+
+                context.TicketHistories.Add(history);
+            }
         }
 
         public async Task<bool> EscalateTicket(int id, bool isUpper)
@@ -183,6 +246,8 @@ namespace MainApp.Services
 
                 ticket.UpdatedAt = DateTime.UtcNow;
 
+                TrackTicketChanges(ticket.Id);
+
                 await context.SaveChangesAsync();
                 await transaction.CommitAsync();
 
@@ -195,19 +260,32 @@ namespace MainApp.Services
             }
         }
 
+        public async Task<List<TicketHistory>> GetTicketHistoryAsync(int ticketId)
+        {
+            return await context.TicketHistories
+                .AsNoTracking()
+                .Include(h => h.User)
+                .Where(h => h.TicketId == ticketId)
+                .OrderByDescending(h => h.ChangedAt)
+                .ThenByDescending(h => h.Id)
+                .ToListAsync();
+        }
         public async Task<bool> SaveTicketAsync(Ticket ticket)
         {
             Ticket? existing = await context.Tickets.FindAsync(ticket.Id);
-            bool success = false;
 
-            if (existing != null)
+            if (existing == null)
+                return false;
+
+            if (!ReferenceEquals(existing, ticket))
             {
-                if (!ReferenceEquals(existing, ticket))// copie des valeurs
-                    context.Entry(existing).CurrentValues.SetValues(ticket);
+                context.Entry(existing).CurrentValues.SetValues(ticket);
+            }
 
-                await context.SaveChangesAsync();
-                success = true;
-            }         
+            TrackTicketChanges(existing.Id);
+
+            await context.SaveChangesAsync();
+
             return true;
         }
     }
