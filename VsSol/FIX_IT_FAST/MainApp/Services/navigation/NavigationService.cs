@@ -17,7 +17,6 @@ namespace MainApp.Services.navigation
         private readonly Dictionary<string, Type> _routes = [];
         private BaseVM? _currentView;
 
-        // pages qui demandent une permission
         private static readonly Dictionary<string, Permission> _pagePermissions = new()
         {
             [Pages.Stats] = Permission.VIEW_STATS,
