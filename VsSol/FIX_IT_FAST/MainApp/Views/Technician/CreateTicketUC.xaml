@@ -128,9 +128,48 @@
                                         Text="{Binding NewClientName, UpdateSourceTrigger=PropertyChanged}" />
 
                                     <TextBox
-                                        materialDesign:HintAssist.Hint="{DynamicResource Str.Client.Email}"
-                                        Style="{StaticResource In.Text}"
-                                        Text="{Binding NewClientEmail, UpdateSourceTrigger=PropertyChanged}" />
+    x:Name="EmailBox"
+    materialDesign:HintAssist.Hint="{DynamicResource Str.Client.Email}"
+    LostKeyboardFocus="EmailBox_LostKeyboardFocus"
+    PreviewKeyDown="EmailBox_PreviewKeyDown"
+    Style="{StaticResource In.Text}"
+    Text="{Binding NewClientEmail, UpdateSourceTrigger=PropertyChanged}" />
+
+                                    <!-- Domain suggestions -->
+                                    <Popup
+    x:Name="SuggestionsPopup"
+    Width="{Binding ActualWidth, ElementName=EmailBox}"
+    AllowsTransparency="True"
+    IsOpen="{Binding HasDomainSuggestions, Mode=OneWay}"
+    Placement="Bottom"
+    PlacementTarget="{Binding ElementName=EmailBox}"
+    StaysOpen="True"
+    VerticalOffset="-12">
+
+                                        <materialDesign:Card Margin="0,0,6,6" Padding="0,4">
+                                            <ListBox
+            x:Name="SuggestionsList"
+            ItemsSource="{Binding DomainSuggestions}"
+            LostKeyboardFocus="SuggestionsList_LostKeyboardFocus"
+            PreviewKeyDown="SuggestionsList_PreviewKeyDown"
+            PreviewMouseLeftButtonUp="SuggestionsList_PreviewMouseLeftButtonUp">
+
+                                                <ListBox.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <TextBlock Text="{Binding Domain, StringFormat='@{0}'}" />
+
+                                                            <TextBlock
+                            Margin="10,0,0,0"
+                            Style="{StaticResource Text.Muted}"
+                            Text="{Binding Company.Name}" />
+                                                        </StackPanel>
+                                                    </DataTemplate>
+                                                </ListBox.ItemTemplate>
+
+                                            </ListBox>
+                                        </materialDesign:Card>
+                                    </Popup>
 
                                     <!--  company auto-detected from email domain, sinon pick it  -->
                                     <StackPanel Margin="0,0,0,16" Orientation="Horizontal">
@@ -147,6 +186,12 @@
                                         ItemsSource="{Binding CompaniesList}"
                                         SelectedItem="{Binding SelectedCompany}"
                                         Style="{StaticResource In.Combo}" />
+                                    <TextBlock
+    Margin="0,0,0,12"
+    Style="{StaticResource Text.Error}"
+    Text="{Binding EmailErrorMessage}"
+    TextWrapping="Wrap"
+    Visibility="{Binding HasEmailError, Converter={StaticResource BoolToVis}}" />
 
                                     <Button
                                         HorizontalAlignment="Left"
