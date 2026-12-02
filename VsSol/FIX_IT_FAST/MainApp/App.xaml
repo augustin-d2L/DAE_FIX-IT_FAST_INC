@@ -83,7 +83,16 @@
             <DataTemplate DataType="{x:Type viewModels:StatsVM}">
                 <views:StatsUC />
             </DataTemplate>
+            
+            <!-- Gestion des criticités -->
+            <DataTemplate DataType="{x:Type viewModels:TicketUrgencyVM}">
+                <adminViews:TicketUrgencyUC />
+            </DataTemplate>
+            
+            
             <!--#endregion-->
+            
+            
         </ResourceDictionary>
     </Application.Resources>
 </Application>

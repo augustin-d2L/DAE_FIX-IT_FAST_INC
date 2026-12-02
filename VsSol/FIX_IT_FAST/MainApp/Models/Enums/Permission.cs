@@ -27,6 +27,7 @@ namespace MainApp.Models
         MANAGE_ROLES = 1L << 11,
         MANAGE_DISTRICTS = 1L << 12,
         MANAGE_TICKETS = 1L << 13,
+        MANAGE_TICKET_URGENCIES = 1L << 14,
 
         ALL = long.MaxValue
     }

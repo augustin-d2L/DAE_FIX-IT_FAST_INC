@@ -20,7 +20,7 @@ namespace MainApp.Services.navigation
         public const string ClientForm = "client-form";
         public const string CompanyForm = "company-form";
         public const string ReferenceLists = "reference-lists";
-
+        public const string TicketUrgencies = "ticket-urgencies";
         public const string TeamDashboard = "team-dashboard";
     }
 }

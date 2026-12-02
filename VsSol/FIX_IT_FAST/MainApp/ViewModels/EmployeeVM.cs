@@ -35,7 +35,8 @@ namespace MainApp.ViewModels
                     ApplyFilter();
             }
         }
-
+        public bool CanManageTicketUrgencies =>
+            _session.HasPermission(Permission.MANAGE_TICKET_URGENCIES);
         #region Reset password dialog
 
         private bool _isResetDialogOpen;
@@ -90,6 +91,7 @@ namespace MainApp.ViewModels
         public ICommand CancelResetCommand { get; }
         public ICommand ConfirmResetCommand { get; }
         public ICommand GoToRolePermissionsCommand { get; }
+        public ICommand GoToTicketUrgenciesCommand { get; }
         public ICommand GoToStatsCommand { get; }
 
         #endregion
@@ -118,6 +120,16 @@ namespace MainApp.ViewModels
                 if (parametre is EmployeeListItem user)
                     _navigation.NavigateTo(Pages.CreateOrEditAccount, parametre);
             });
+            GoToTicketUrgenciesCommand = new RelaisCommande(
+                    () =>
+                    {
+                        if (CanManageTicketUrgencies)
+                        {
+                            _navigation.NavigateTo(Pages.TicketUrgencies);
+                        }
+                    },
+                    () => CanManageTicketUrgencies
+                );
 
             GoToClientsCommand = new RelaisCommande(
                 () => _navigation.NavigateTo(Pages.ClientsAndCompanies),
