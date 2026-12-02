@@ -35,43 +35,6 @@ namespace MainApp.Migrations
                     b.HasIndex("UsersId");
 
                     b.ToTable("DistrictUser");
-
-                    b.HasData(
-                        new
-                        {
-                            DistrictsId = 1,
-                            UsersId = "2"
-                        },
-                        new
-                        {
-                            DistrictsId = 2,
-                            UsersId = "2"
-                        },
-                        new
-                        {
-                            DistrictsId = 3,
-                            UsersId = "3"
-                        },
-                        new
-                        {
-                            DistrictsId = 5,
-                            UsersId = "3"
-                        },
-                        new
-                        {
-                            DistrictsId = 4,
-                            UsersId = "4"
-                        },
-                        new
-                        {
-                            DistrictsId = 3,
-                            UsersId = "4"
-                        },
-                        new
-                        {
-                            DistrictsId = 1,
-                            UsersId = "5"
-                        });
                 });
 
             modelBuilder.Entity("MainApp.Models.Client", b =>
@@ -101,106 +64,6 @@ namespace MainApp.Migrations
                         .IsUnique();
 
                     b.ToTable("Client");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            CompanyId = 1,
-                            Email = "client.test@example.com",
-                            Name = "Client Test"
-                        },
-                        new
-                        {
-                            Id = 2,
-                            CompanyId = 2,
-                            Email = "thomas.thomas@example.com",
-                            Name = "Thomas Thomas"
-                        },
-                        new
-                        {
-                            Id = 3,
-                            CompanyId = 2,
-                            Email = "marie-eve.tremblay@example.com",
-                            Name = "Marie-Ève Tremblay"
-                        },
-                        new
-                        {
-                            Id = 4,
-                            CompanyId = 2,
-                            Email = "jean-philippe.gagnon@example.com",
-                            Name = "Jean-Philippe Gagnon"
-                        },
-                        new
-                        {
-                            Id = 5,
-                            CompanyId = 3,
-                            Email = "sylvain.bouchard@example.com",
-                            Name = "Dr Sylvain Bouchard"
-                        },
-                        new
-                        {
-                            Id = 6,
-                            CompanyId = 3,
-                            Email = "isabelle.lavoie@example.com",
-                            Name = "Isabelle Lavoie"
-                        },
-                        new
-                        {
-                            Id = 7,
-                            CompanyId = 3,
-                            Email = "kevin.simard@example.com",
-                            Name = "Kevin Simard"
-                        },
-                        new
-                        {
-                            Id = 8,
-                            CompanyId = 4,
-                            Email = "philippe.roy@example.com",
-                            Name = "Philippe Roy"
-                        },
-                        new
-                        {
-                            Id = 9,
-                            CompanyId = 4,
-                            Email = "sophie.cloutier@example.com",
-                            Name = "Sophie Cloutier"
-                        },
-                        new
-                        {
-                            Id = 10,
-                            CompanyId = 5,
-                            Email = "nathalie.fortin@example.com",
-                            Name = "Nathalie Fortin"
-                        },
-                        new
-                        {
-                            Id = 11,
-                            CompanyId = 5,
-                            Email = "eric.belanger@example.com",
-                            Name = "Éric Bélanger"
-                        },
-                        new
-                        {
-                            Id = 12,
-                            CompanyId = 6,
-                            Email = "caroline.morin@example.com",
-                            Name = "Caroline Morin"
-                        },
-                        new
-                        {
-                            Id = 13,
-                            CompanyId = 6,
-                            Email = "alexandre.cote@example.com",
-                            Name = "Alexandre Côté"
-                        },
-                        new
-                        {
-                            Id = 14,
-                            CompanyId = 7,
-                            Email = "rejean.ouellet@example.com",
-                            Name = "Réjean Ouellet"
-                        });
                 });
 
             modelBuilder.Entity("MainApp.Models.Comment", b =>
@@ -241,38 +104,6 @@ namespace MainApp.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("Comments");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            CommentTypeId = 1,
-                            Content = "Nous avons redémarré l'imprimante et vérifié les câbles réseau. Le problème persiste.",
-                            IsUseful = true,
-                            PostedAt = new DateTime(2026, 11, 2, 13, 30, 0, 0, DateTimeKind.Utc),
-                            TicketId = 1,
-                            UserId = "2"
-                        },
-                        new
-                        {
-                            Id = 2,
-                            CommentTypeId = 1,
-                            Content = "Nous avons contacté le fournisseur de l'imprimante pour obtenir de l'aide. Ils nous ont demandé de vérifier les paramètres réseau.",
-                            IsUseful = false,
-                            PostedAt = new DateTime(2026, 11, 2, 14, 0, 0, 0, DateTimeKind.Utc),
-                            TicketId = 1,
-                            UserId = "1"
-                        },
-                        new
-                        {
-                            Id = 3,
-                            CommentTypeId = 1,
-                            Content = "Le fournisseur a confirmé qu'il y a un problème avec le serveur d'impression. Ils travaillent à le résoudre.",
-                            IsUseful = false,
-                            PostedAt = new DateTime(2026, 11, 2, 14, 30, 0, 0, DateTimeKind.Utc),
-                            TicketId = 1,
-                            UserId = "1"
-                        });
                 });
 
             modelBuilder.Entity("MainApp.Models.CommentType", b =>
@@ -334,50 +165,6 @@ namespace MainApp.Migrations
                         .IsUnique();
 
                     b.ToTable("Company");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            Address = "123 rue de test",
-                            Name = "Entreprise test"
-                        },
-                        new
-                        {
-                            Id = 2,
-                            Address = "412 rue Racine Est, Chicoutimi, QC G7H 1S8",
-                            Name = "Boulangerie Le Fournil inc."
-                        },
-                        new
-                        {
-                            Id = 3,
-                            Address = "1250 boulevard Talbot, Saguenay, QC G7H 4B6",
-                            Name = "Clinique Dentaire Bouchard"
-                        },
-                        new
-                        {
-                            Id = 4,
-                            Address = "800 boulevard René-Lévesque Ouest, Montréal, QC H3B 1X9",
-                            Name = "Groupe Immobilier Laurentide"
-                        },
-                        new
-                        {
-                            Id = 5,
-                            Address = "95 rue des Forges, Sherbrooke, QC J1H 2C4",
-                            Name = "Transport Boréal ltée"
-                        },
-                        new
-                        {
-                            Id = 6,
-                            Address = "233 rue Saint-Joseph, Québec, QC G1K 3A9",
-                            Name = "Cabinet Comptable Morin & Associés"
-                        },
-                        new
-                        {
-                            Id = 7,
-                            Address = "57 rue Lafontaine, Gatineau, QC J8P 3N5",
-                            Name = "Quincaillerie Rivière-du-Loup"
-                        });
                 });
 
             modelBuilder.Entity("MainApp.Models.CompanyDomain", b =>
@@ -404,56 +191,6 @@ namespace MainApp.Migrations
                         .IsUnique();
 
                     b.ToTable("CompanyDomains");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            CompanyId = 1,
-                            Domain = "test.test"
-                        },
-                        new
-                        {
-                            Id = 2,
-                            CompanyId = 2,
-                            Domain = "fournil.ca"
-                        },
-                        new
-                        {
-                            Id = 3,
-                            CompanyId = 3,
-                            Domain = "cliniquebouchard.com"
-                        },
-                        new
-                        {
-                            Id = 4,
-                            CompanyId = 4,
-                            Domain = "laurentide-immo.ca"
-                        },
-                        new
-                        {
-                            Id = 5,
-                            CompanyId = 4,
-                            Domain = "gilaurentide.com"
-                        },
-                        new
-                        {
-                            Id = 6,
-                            CompanyId = 5,
-                            Domain = "transportboreal.qc.ca"
-                        },
-                        new
-                        {
-                            Id = 7,
-                            CompanyId = 6,
-                            Domain = "morincpa.ca"
-                        },
-                        new
-                        {
-                            Id = 8,
-                            CompanyId = 7,
-                            Domain = "quincaillerierdl.ca"
-                        });
                 });
 
             modelBuilder.Entity("MainApp.Models.Config", b =>
@@ -567,7 +304,7 @@ namespace MainApp.Migrations
                         new
                         {
                             Id = "1",
-                            ConcurrencyStamp = "8ab61ff6-4cd5-4961-a0f0-0762bd52592e",
+                            ConcurrencyStamp = "role-1",
                             IsTechnician = false,
                             Name = "admin",
                             NormalizedName = "ADMIN",
@@ -576,7 +313,7 @@ namespace MainApp.Migrations
                         new
                         {
                             Id = "2",
-                            ConcurrencyStamp = "44a9a46a-1ead-47bd-9c92-4887c0bc44b4",
+                            ConcurrencyStamp = "role-2",
                             IsTechnician = true,
                             Level = 1,
                             Name = "n1",
@@ -586,7 +323,7 @@ namespace MainApp.Migrations
                         new
                         {
                             Id = "3",
-                            ConcurrencyStamp = "7b6b63df-01d1-451c-ae71-abd9f588ec89",
+                            ConcurrencyStamp = "role-3",
                             IsTechnician = true,
                             Level = 2,
                             Name = "n2",
@@ -596,7 +333,7 @@ namespace MainApp.Migrations
                         new
                         {
                             Id = "4",
-                            ConcurrencyStamp = "f2eadaab-2810-4b71-823a-53525434e5b7",
+                            ConcurrencyStamp = "role-4",
                             IsTechnician = true,
                             Level = 3,
                             Name = "n3",
@@ -606,7 +343,7 @@ namespace MainApp.Migrations
                         new
                         {
                             Id = "5",
-                            ConcurrencyStamp = "e1f798c0-01ae-4b16-a7c6-16f6acef8c1b",
+                            ConcurrencyStamp = "role-5",
                             IsTechnician = false,
                             Level = 1,
                             Name = "Team Lead N1",
@@ -616,7 +353,7 @@ namespace MainApp.Migrations
                         new
                         {
                             Id = "6",
-                            ConcurrencyStamp = "4d73858d-4a02-458a-98c6-bf8b54cd3044",
+                            ConcurrencyStamp = "role-6",
                             IsTechnician = false,
                             Level = 2,
                             Name = "Team Lead N2",
@@ -626,7 +363,7 @@ namespace MainApp.Migrations
                         new
                         {
                             Id = "7",
-                            ConcurrencyStamp = "38656174-2ecd-4454-92bd-a348cb68b9e6",
+                            ConcurrencyStamp = "role-7",
                             IsTechnician = false,
                             Level = 3,
                             Name = "Team Lead N3",
@@ -636,7 +373,7 @@ namespace MainApp.Migrations
                         new
                         {
                             Id = "8",
-                            ConcurrencyStamp = "e44734b5-ef4e-4ed0-a67a-402b60601131",
+                            ConcurrencyStamp = "role-8",
                             IsTechnician = false,
                             Name = "Display",
                             NormalizedName = "DISPLAY",
@@ -713,325 +450,6 @@ namespace MainApp.Migrations
                     b.HasIndex("DistrictId", "Level");
 
                     b.ToTable("Tickets");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            AssignedToId = "2",
-                            ClientId = 2,
-                            CreatedAt = new DateTime(2026, 11, 2, 13, 0, 0, 0, DateTimeKind.Utc),
-                            CreatedById = "2",
-                            Description = "L'imprimante HP du comptoir n'apparaît plus sur le réseau depuis ce matin. Redémarrage essayé, même résultat. Impossible d'imprimer les bons de commande.",
-                            DistrictId = 1,
-                            IsEdited = false,
-                            Level = 1,
-                            TicketStatus = 1,
-                            TicketUrgencyId = 3,
-                            Title = "Imprimante réseau hors ligne",
-                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            Id = 2,
-                            ClientId = 3,
-                            CreatedAt = new DateTime(2026, 11, 2, 14, 0, 0, 0, DateTimeKind.Utc),
-                            CreatedById = "1",
-                            Description = "Le POS gèle quand on essaie de payer par carte. Ça arrive depuis hier, surtout entre 11h et 13h. Les clients font la file.",
-                            DistrictId = 1,
-                            IsEdited = false,
-                            Level = 2,
-                            TicketStatus = 1,
-                            TicketUrgencyId = 1,
-                            Title = "Système de caisse figé pendant le rush",
-                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            Id = 3,
-                            ClientId = 5,
-                            CreatedAt = new DateTime(2026, 10, 31, 15, 0, 0, 0, DateTimeKind.Utc),
-                            CreatedById = "2",
-                            Description = "Message « identifiants invalides » pour toute la réception depuis la mise à jour de lundi. Le mot de passe a pourtant été réinitialisé deux fois.",
-                            DistrictId = 1,
-                            IsEdited = false,
-                            Level = 2,
-                            TicketStatus = 2,
-                            TicketUrgencyId = 1,
-                            Title = "Impossible de se connecter au logiciel de dossiers patients",
-                            UpdatedAt = new DateTime(2026, 11, 1, 15, 0, 0, 0, DateTimeKind.Utc)
-                        },
-                        new
-                        {
-                            Id = 4,
-                            AssignedToId = "2",
-                            ClientId = 4,
-                            CreatedAt = new DateTime(2026, 10, 30, 15, 0, 0, 0, DateTimeKind.Utc),
-                            CreatedById = "2",
-                            Description = "On a engagé une nouvelle hygiéniste dentaire, il nous faudrait une adresse @cliniquebouchard.com pour elle avant lundi prochain.",
-                            DistrictId = 1,
-                            IsEdited = false,
-                            Level = 1,
-                            TicketStatus = 1,
-                            TicketUrgencyId = 4,
-                            Title = "Demande d'une nouvelle adresse courriel",
-                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            Id = 5,
-                            ClientId = 6,
-                            CreatedAt = new DateTime(2026, 11, 1, 15, 0, 0, 0, DateTimeKind.Utc),
-                            CreatedById = "2",
-                            Description = "Le capteur fonctionne mais les images n'arrivent plus dans le dossier du patient. Erreur « timeout » après environ 30 secondes.",
-                            DistrictId = 1,
-                            IsEdited = false,
-                            Level = 2,
-                            TicketStatus = 1,
-                            TicketUrgencyId = 3,
-                            Title = "Radiographie numérique ne s'envoie plus au serveur",
-                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            Id = 6,
-                            AssignedToId = "4",
-                            ClientId = 7,
-                            CreatedAt = new DateTime(2026, 10, 29, 15, 0, 0, 0, DateTimeKind.Utc),
-                            CreatedById = "2",
-                            Description = "Les courtiers en télétravail se font déconnecter du VPN régulièrement, ils perdent l'accès au CRM. Ça touche environ 8 personnes.",
-                            DistrictId = 3,
-                            IsEdited = false,
-                            Level = 3,
-                            TicketStatus = 1,
-                            TicketUrgencyId = 3,
-                            Title = "VPN qui coupe aux 10 minutes",
-                            UpdatedAt = new DateTime(2026, 10, 31, 15, 0, 0, 0, DateTimeKind.Utc)
-                        },
-                        new
-                        {
-                            Id = 7,
-                            AssignedToId = "2",
-                            ClientId = 8,
-                            CreatedAt = new DateTime(2026, 10, 27, 15, 0, 0, 0, DateTimeKind.Utc),
-                            CreatedById = "2",
-                            Description = "Le poste de la réceptionniste reste bloqué sur l'écran de mise à jour depuis 2 heures. Je n'ose pas l'éteindre.",
-                            DistrictId = 2,
-                            IsEdited = false,
-                            Level = 1,
-                            TicketStatus = 1,
-                            TicketUrgencyId = 2,
-                            Title = "Mise à jour Windows bloquée à 35 %",
-                            UpdatedAt = new DateTime(2026, 10, 28, 15, 0, 0, 0, DateTimeKind.Utc)
-                        },
-                        new
-                        {
-                            Id = 8,
-                            AssignedToId = "4",
-                            ClientId = 9,
-                            CreatedAt = new DateTime(2026, 11, 2, 14, 30, 0, 0, DateTimeKind.Utc),
-                            CreatedById = "2",
-                            Description = "Trois employés ont reçu un courriel qui prétend venir de la banque avec un lien suspect. Un d'eux a cliqué mais n'a rien entré.",
-                            DistrictId = 3,
-                            IsEdited = false,
-                            Level = 3,
-                            TicketStatus = 1,
-                            TicketUrgencyId = 1,
-                            Title = "Courriels frauduleux reçus (hameçonnage)",
-                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            Id = 9,
-                            AssignedToId = "3",
-                            ClientId = 10,
-                            CreatedAt = new DateTime(2026, 11, 3, 10, 0, 0, 0, DateTimeKind.Utc),
-                            CreatedById = "2",
-                            Description = "Certains fichiers partagés sur le serveur ne se synchronisent pas correctement entre les différents postes. Les utilisateurs signalent des versions obsolètes.",
-                            DistrictId = 2,
-                            IsEdited = false,
-                            Level = 2,
-                            TicketStatus = 1,
-                            TicketUrgencyId = 2,
-                            Title = "Problème de synchronisation des fichiers sur le serveur",
-                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            Id = 10,
-                            AssignedToId = "2",
-                            ClientId = 11,
-                            CreatedAt = new DateTime(2026, 11, 3, 11, 0, 0, 0, DateTimeKind.Utc),
-                            CreatedById = "2",
-                            Description = "Les utilisateurs de l'application mobile ne peuvent pas se connecter depuis la dernière mise à jour. Ils reçoivent un message d'erreur indiquant que le serveur est introuvable.",
-                            DistrictId = 2,
-                            IsEdited = false,
-                            Level = 1,
-                            TicketStatus = 1,
-                            TicketUrgencyId = 1,
-                            Title = "Problème de connexion à l'application mobile",
-                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            Id = 11,
-                            AssignedToId = "3",
-                            ClientId = 12,
-                            CreatedAt = new DateTime(2026, 11, 3, 12, 0, 0, 0, DateTimeKind.Utc),
-                            CreatedById = "2",
-                            Description = "Le site web de l'entreprise est très lent à charger et certains utilisateurs signalent des erreurs 500. Le problème semble affecter tous les navigateurs.",
-                            DistrictId = 2,
-                            IsEdited = false,
-                            Level = 2,
-                            TicketStatus = 1,
-                            TicketUrgencyId = 2,
-                            Title = "Problème de performance du site web",
-                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            Id = 12,
-                            AssignedToId = "4",
-                            ClientId = 13,
-                            CreatedAt = new DateTime(2026, 11, 3, 13, 0, 0, 0, DateTimeKind.Utc),
-                            CreatedById = "2",
-                            Description = "Le système de sauvegarde automatique ne fonctionne pas correctement. Les dernières sauvegardes datent de plus d'une semaine et certains fichiers sont manquants.",
-                            DistrictId = 2,
-                            IsEdited = false,
-                            Level = 3,
-                            TicketStatus = 1,
-                            TicketUrgencyId = 3,
-                            Title = "Problème de sauvegarde des données",
-                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            Id = 13,
-                            AssignedToId = "3",
-                            ClientId = 14,
-                            CreatedAt = new DateTime(2026, 11, 3, 14, 0, 0, 0, DateTimeKind.Utc),
-                            CreatedById = "2",
-                            Description = "Certains postes ne peuvent pas accéder à Internet et d'autres ont des problèmes de connexion intermittente. Le problème semble affecter plusieurs sous-réseaux.",
-                            DistrictId = 1,
-                            IsEdited = false,
-                            Level = 2,
-                            TicketStatus = 1,
-                            TicketUrgencyId = 2,
-                            Title = "Problème de configuration du réseau",
-                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            Id = 14,
-                            AssignedToId = "2",
-                            ClientId = 2,
-                            CreatedAt = new DateTime(2026, 11, 3, 15, 0, 0, 0, DateTimeKind.Utc),
-                            CreatedById = "2",
-                            Description = "Une application métier critique ne fonctionne plus après la dernière mise à jour du système d'exploitation. Les utilisateurs signalent des plantages fréquents.",
-                            DistrictId = 2,
-                            IsEdited = false,
-                            Level = 1,
-                            TicketStatus = 1,
-                            TicketUrgencyId = 1,
-                            Title = "Problème de compatibilité logicielle",
-                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            Id = 15,
-                            AssignedToId = "4",
-                            ClientId = 3,
-                            CreatedAt = new DateTime(2026, 11, 3, 16, 0, 0, 0, DateTimeKind.Utc),
-                            CreatedById = "2",
-                            Description = "Une vulnérabilité critique a été détectée dans le système. Il est urgent de mettre à jour les logiciels et de vérifier les journaux d'accès.",
-                            DistrictId = 4,
-                            IsEdited = false,
-                            Level = 3,
-                            TicketStatus = 1,
-                            TicketUrgencyId = 1,
-                            Title = "Problème de sécurité du système",
-                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            Id = 16,
-                            AssignedToId = "4",
-                            ClientId = 4,
-                            CreatedAt = new DateTime(2026, 11, 3, 17, 0, 0, 0, DateTimeKind.Utc),
-                            CreatedById = "2",
-                            Description = "Le serveur principal ne répond plus aux requêtes. Les services hébergés sur ce serveur sont indisponibles.",
-                            DistrictId = 1,
-                            IsEdited = false,
-                            Level = 3,
-                            TicketStatus = 1,
-                            TicketUrgencyId = 1,
-                            Title = "Problème de configuration du serveur",
-                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            Id = 17,
-                            AssignedToId = "3",
-                            ClientId = 5,
-                            CreatedAt = new DateTime(2026, 11, 3, 18, 0, 0, 0, DateTimeKind.Utc),
-                            CreatedById = "2",
-                            Description = "Le firmware des équipements réseau n'a pas été mis à jour depuis plusieurs mois. Il est nécessaire de planifier une mise à jour pour corriger des bugs connus.",
-                            DistrictId = 1,
-                            IsEdited = false,
-                            Level = 2,
-                            TicketStatus = 1,
-                            TicketUrgencyId = 2,
-                            Title = "Problème de mise à jour du firmware",
-                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            Id = 18,
-                            AssignedToId = "2",
-                            ClientId = 6,
-                            CreatedAt = new DateTime(2026, 11, 3, 19, 0, 0, 0, DateTimeKind.Utc),
-                            CreatedById = "2",
-                            Description = "Certains utilisateurs n'ont pas accès à certaines fonctionnalités de l'application. Il est nécessaire de vérifier et de corriger les permissions.",
-                            DistrictId = 2,
-                            IsEdited = false,
-                            Level = 1,
-                            TicketStatus = 1,
-                            TicketUrgencyId = 3,
-                            Title = "Problème de configuration des permissions",
-                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            Id = 19,
-                            AssignedToId = "3",
-                            ClientId = 7,
-                            CreatedAt = new DateTime(2026, 11, 3, 20, 0, 0, 0, DateTimeKind.Utc),
-                            CreatedById = "2",
-                            Description = "Les bases de données ne se synchronisent pas correctement entre les différents serveurs. Il est nécessaire de vérifier les logs et de corriger le problème.",
-                            DistrictId = 1,
-                            IsEdited = false,
-                            Level = 2,
-                            TicketStatus = 1,
-                            TicketUrgencyId = 2,
-                            Title = "Problème de synchronisation des bases de données",
-                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            Id = 20,
-                            AssignedToId = "4",
-                            ClientId = 8,
-                            CreatedAt = new DateTime(2026, 11, 3, 21, 0, 0, 0, DateTimeKind.Utc),
-                            CreatedById = "2",
-                            Description = "Le système de sauvegarde n'est pas configuré correctement. Il est nécessaire de vérifier les paramètres et de corriger la configuration.",
-                            DistrictId = 2,
-                            IsEdited = false,
-                            Level = 3,
-                            TicketStatus = 1,
-                            TicketUrgencyId = 1,
-                            Title = "Problème de configuration des sauvegardes",
-                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
-                        });
                 });
 
             modelBuilder.Entity("MainApp.Models.TicketHistory", b =>
@@ -1108,167 +526,6 @@ namespace MainApp.Migrations
                         .IsUnique();
 
                     b.ToTable("TicketReferees");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            LevelOneUserId = "2",
-                            ReferredAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            TicketId = 1
-                        },
-                        new
-                        {
-                            Id = 2,
-                            LevelOneUserId = "2",
-                            LevelTwoUserId = "3",
-                            ReferredAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            TicketId = 2
-                        },
-                        new
-                        {
-                            Id = 3,
-                            LevelOneUserId = "2",
-                            LevelTwoUserId = "3",
-                            ReferredAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            TicketId = 3
-                        },
-                        new
-                        {
-                            Id = 4,
-                            LevelOneUserId = "2",
-                            ReferredAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            TicketId = 4
-                        },
-                        new
-                        {
-                            Id = 5,
-                            LevelOneUserId = "2",
-                            LevelTwoUserId = "3",
-                            ReferredAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            TicketId = 5
-                        },
-                        new
-                        {
-                            Id = 6,
-                            LevelOneUserId = "2",
-                            ReferredAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            TicketId = 6
-                        },
-                        new
-                        {
-                            Id = 7,
-                            LevelOneUserId = "2",
-                            LevelThreeUserId = "4",
-                            LevelTwoUserId = "3",
-                            ReferredAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            TicketId = 7
-                        },
-                        new
-                        {
-                            Id = 8,
-                            LevelOneUserId = "2",
-                            LevelTwoUserId = "3",
-                            ReferredAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            TicketId = 8
-                        },
-                        new
-                        {
-                            Id = 9,
-                            LevelOneUserId = "2",
-                            LevelTwoUserId = "3",
-                            ReferredAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            TicketId = 9
-                        },
-                        new
-                        {
-                            Id = 10,
-                            LevelOneUserId = "2",
-                            ReferredAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            TicketId = 10
-                        },
-                        new
-                        {
-                            Id = 11,
-                            LevelOneUserId = "2",
-                            LevelTwoUserId = "3",
-                            ReferredAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            TicketId = 11
-                        },
-                        new
-                        {
-                            Id = 12,
-                            LevelOneUserId = "2",
-                            LevelThreeUserId = "4",
-                            LevelTwoUserId = "3",
-                            ReferredAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            TicketId = 12
-                        },
-                        new
-                        {
-                            Id = 13,
-                            LevelOneUserId = "2",
-                            LevelTwoUserId = "3",
-                            ReferredAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            TicketId = 13
-                        },
-                        new
-                        {
-                            Id = 14,
-                            LevelOneUserId = "2",
-                            ReferredAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            TicketId = 14
-                        },
-                        new
-                        {
-                            Id = 15,
-                            LevelOneUserId = "2",
-                            LevelThreeUserId = "4",
-                            LevelTwoUserId = "3",
-                            ReferredAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            TicketId = 15
-                        },
-                        new
-                        {
-                            Id = 16,
-                            LevelOneUserId = "2",
-                            LevelThreeUserId = "4",
-                            LevelTwoUserId = "3",
-                            ReferredAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            TicketId = 16
-                        },
-                        new
-                        {
-                            Id = 17,
-                            LevelOneUserId = "2",
-                            LevelTwoUserId = "3",
-                            ReferredAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            TicketId = 17
-                        },
-                        new
-                        {
-                            Id = 18,
-                            LevelOneUserId = "2",
-                            ReferredAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            TicketId = 18
-                        },
-                        new
-                        {
-                            Id = 19,
-                            LevelOneUserId = "2",
-                            LevelTwoUserId = "3",
-                            ReferredAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            TicketId = 19
-                        },
-                        new
-                        {
-                            Id = 20,
-                            LevelOneUserId = "2",
-                            LevelThreeUserId = "4",
-                            LevelTwoUserId = "3",
-                            ReferredAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            TicketId = 20
-                        });
                 });
 
             modelBuilder.Entity("MainApp.Models.TicketRelated", b =>
@@ -1286,13 +543,6 @@ namespace MainApp.Migrations
                     b.ToTable("TicketRelateds", t =>
                         {
                             t.HasCheckConstraint("CK_TicketRelated_NoSelf", "TicketId <> TicketLinkId");
-                        });
-
-                    b.HasData(
-                        new
-                        {
-                            TicketId = 1,
-                            TicketLinkId = 2
                         });
                 });
 
@@ -1326,14 +576,14 @@ namespace MainApp.Migrations
                         new
                         {
                             Id = 1,
-                            DelayInHours = 2,
+                            DelayInHours = 4,
                             Name = "Urgent",
                             Priority = 4
                         },
                         new
                         {
                             Id = 2,
-                            DelayInHours = 4,
+                            DelayInHours = 24,
                             Name = "Moyen",
                             Priority = 2
                         },
@@ -1341,13 +591,13 @@ namespace MainApp.Migrations
                         {
                             Id = 3,
                             DelayInHours = 8,
-                            Name = "Eleve",
+                            Name = "Élevé",
                             Priority = 3
                         },
                         new
                         {
                             Id = 4,
-                            DelayInHours = 48,
+                            DelayInHours = 72,
                             Name = "Faible",
                             Priority = 1
                         });
@@ -1424,206 +674,6 @@ namespace MainApp.Migrations
                     b.HasIndex("RoleId");
 
                     b.ToTable("AspNetUsers", (string)null);
-
-                    b.HasData(
-                        new
-                        {
-                            Id = "1",
-                            AccessFailedCount = 0,
-                            ConcurrencyStamp = "2d770468-732e-4f82-93eb-058fe2ca4643",
-                            Email = "adminfixit@fix.it",
-                            EmailConfirmed = true,
-                            IsAdmin = true,
-                            LockoutEnabled = false,
-                            NormalizedEmail = "ADMINFIXIT@FIX.IT",
-                            NormalizedUserName = "ADMIN",
-                            PasswordHash = "AQAAAAIAAYagAAAAEGmaRZUnGscUsyplw0O2cIJECkYBTI2sD0Kcysbzhq1XHEvF8Hb8hgnX4JWMF8t3/w==",
-                            PhoneNumberConfirmed = false,
-                            RoleId = "1",
-                            SecurityStamp = "15164363-ea34-4962-9fb2-48bbc8cb1162",
-                            TwoFactorEnabled = false,
-                            UserName = "Admin"
-                        },
-                        new
-                        {
-                            Id = "2",
-                            AccessFailedCount = 0,
-                            ConcurrencyStamp = "b30b6af4-dc16-46d7-bf0e-3359075ee0b8",
-                            Email = "1@fix.it",
-                            EmailConfirmed = true,
-                            IsAdmin = false,
-                            LockoutEnabled = false,
-                            NormalizedEmail = "1@FIX.IT",
-                            NormalizedUserName = "1",
-                            PasswordHash = "AQAAAAIAAYagAAAAEKGSkON524Ns5+Y8kNmr0ykuUhEkv0hASDZRvWuGBhp4oqLtnVnPs01ZM1z3Q75OnA==",
-                            PhoneNumberConfirmed = false,
-                            RoleId = "2",
-                            SecurityStamp = "7311c77f-aed1-4cc6-949a-2560bc1bf046",
-                            TwoFactorEnabled = false,
-                            UserName = "1"
-                        },
-                        new
-                        {
-                            Id = "3",
-                            AccessFailedCount = 0,
-                            ConcurrencyStamp = "440df18c-2171-4716-b8fb-70f4a9fb7737",
-                            Email = "2@fix.it",
-                            EmailConfirmed = true,
-                            IsAdmin = false,
-                            LockoutEnabled = false,
-                            NormalizedEmail = "2@FIX.IT",
-                            NormalizedUserName = "2",
-                            PasswordHash = "AQAAAAIAAYagAAAAEOZUO/CA6dcz4w03rrH6RavbFr+paUe0edDogaLxaifqndPsns31HRT3P/L2v9iYPQ==",
-                            PhoneNumberConfirmed = false,
-                            RoleId = "3",
-                            SecurityStamp = "fe27a71d-7e37-4203-97db-8a6f80a6129b",
-                            TwoFactorEnabled = false,
-                            UserName = "2"
-                        },
-                        new
-                        {
-                            Id = "4",
-                            AccessFailedCount = 0,
-                            ConcurrencyStamp = "d95539fc-25ce-44d0-b31f-36ad9f7eed57",
-                            Email = "3@fix.it",
-                            EmailConfirmed = true,
-                            IsAdmin = false,
-                            LockoutEnabled = false,
-                            NormalizedEmail = "3@FIX.IT",
-                            NormalizedUserName = "3",
-                            PasswordHash = "AQAAAAIAAYagAAAAELqUu1qsvSvhlvnf+9/OXNI4FMFBryBLOSRyolwg8ZNUOTMnVGL6R9fDNmz6vPpsSg==",
-                            PhoneNumberConfirmed = false,
-                            RoleId = "4",
-                            SecurityStamp = "265e9f54-cdf9-436e-b51e-21a63eb1229e",
-                            TwoFactorEnabled = false,
-                            UserName = "3"
-                        },
-                        new
-                        {
-                            Id = "8",
-                            AccessFailedCount = 0,
-                            ConcurrencyStamp = "a60447d6-e906-45b3-9672-e73efc1dfea1",
-                            Email = "11@fix.it",
-                            EmailConfirmed = true,
-                            IsAdmin = false,
-                            LockoutEnabled = false,
-                            NormalizedEmail = "11@FIX.IT",
-                            NormalizedUserName = "11",
-                            PasswordHash = "AQAAAAIAAYagAAAAEIB2Fxun5juogd26Wd71rKeseL802Y4gOrlbiG25uAnW9cScEbYv6lSwepd/mlBdaQ==",
-                            PhoneNumberConfirmed = false,
-                            RoleId = "2",
-                            SecurityStamp = "af053051-3868-4318-8648-cae6ea73ead3",
-                            TwoFactorEnabled = false,
-                            UserName = "11"
-                        },
-                        new
-                        {
-                            Id = "9",
-                            AccessFailedCount = 0,
-                            ConcurrencyStamp = "f30c8a8d-4650-42d2-bca6-6edf025ba686",
-                            Email = "22@fix.it",
-                            EmailConfirmed = true,
-                            IsAdmin = false,
-                            LockoutEnabled = false,
-                            NormalizedEmail = "22@FIX.IT",
-                            NormalizedUserName = "22",
-                            PasswordHash = "AQAAAAIAAYagAAAAEBHni2gzQOUCJ1VpXa96xmC4b3NgOFQWZdznJvcThZlcVfyotbUsto5eo01InTe6vA==",
-                            PhoneNumberConfirmed = false,
-                            RoleId = "3",
-                            SecurityStamp = "d0ff3ede-e3fc-48cd-8864-32c3f81b33da",
-                            TwoFactorEnabled = false,
-                            UserName = "22"
-                        },
-                        new
-                        {
-                            Id = "10",
-                            AccessFailedCount = 0,
-                            ConcurrencyStamp = "57107370-6cdb-4515-ab86-74cc73f2916f",
-                            Email = "33@fix.it",
-                            EmailConfirmed = true,
-                            IsAdmin = false,
-                            LockoutEnabled = false,
-                            NormalizedEmail = "33@FIX.IT",
-                            NormalizedUserName = "33",
-                            PasswordHash = "AQAAAAIAAYagAAAAEGmlCBMBPllwdm/vFlxtpJZg9nfIV4Y7+TYEo2bbVpf5jCkvxw4SZYMzGrEpmS4Ldg==",
-                            PhoneNumberConfirmed = false,
-                            RoleId = "4",
-                            SecurityStamp = "e187d1d4-15c9-4197-868b-7a1c0ec8e02b",
-                            TwoFactorEnabled = false,
-                            UserName = "33"
-                        },
-                        new
-                        {
-                            Id = "5",
-                            AccessFailedCount = 0,
-                            ConcurrencyStamp = "54b81959-a386-4825-9e9c-b7e232b6038d",
-                            Email = "t1@fix.it",
-                            EmailConfirmed = true,
-                            IsAdmin = false,
-                            LockoutEnabled = false,
-                            NormalizedEmail = "T1@FIX.IT",
-                            NormalizedUserName = "T1",
-                            PasswordHash = "AQAAAAIAAYagAAAAENv2TELqG0JP8Fl1iD4vsrzgkJ8Cy+j48irNjeK/bCuqhX1niIrn++E2jz232KOUTA==",
-                            PhoneNumberConfirmed = false,
-                            RoleId = "5",
-                            SecurityStamp = "818917ee-32c2-440f-ad04-a166eaadb126",
-                            TwoFactorEnabled = false,
-                            UserName = "t1"
-                        },
-                        new
-                        {
-                            Id = "6",
-                            AccessFailedCount = 0,
-                            ConcurrencyStamp = "19ca5133-954e-41f2-8769-63740e554211",
-                            Email = "t2@fix.it",
-                            EmailConfirmed = true,
-                            IsAdmin = false,
-                            LockoutEnabled = false,
-                            NormalizedEmail = "T2@FIX.IT",
-                            NormalizedUserName = "T2",
-                            PasswordHash = "AQAAAAIAAYagAAAAELqZFWMnJJbIsojGlJDoiU5QbSoz8G2PZSyrV2o9aSQewKU6uYnAJroYiUv4TmPzvQ==",
-                            PhoneNumberConfirmed = false,
-                            RoleId = "6",
-                            SecurityStamp = "0a7ef32f-b4c6-414f-ac4c-f4172916c284",
-                            TwoFactorEnabled = false,
-                            UserName = "t2"
-                        },
-                        new
-                        {
-                            Id = "7",
-                            AccessFailedCount = 0,
-                            ConcurrencyStamp = "f2a6e95b-1eb3-4aa5-ac62-e3ddd865a3f4",
-                            Email = "t3@fix.it",
-                            EmailConfirmed = true,
-                            IsAdmin = false,
-                            LockoutEnabled = false,
-                            NormalizedEmail = "T3@FIX.IT",
-                            NormalizedUserName = "T3",
-                            PasswordHash = "AQAAAAIAAYagAAAAED9iXvaOq1GddNDfz8zdgSOdcZ29L5YBnM5YA9crUOViLO665MMIJ6v/Z/b/d99uhQ==",
-                            PhoneNumberConfirmed = false,
-                            RoleId = "7",
-                            SecurityStamp = "b7f0d2d6-5097-43d2-95e9-6a970fd7f2bc",
-                            TwoFactorEnabled = false,
-                            UserName = "t3"
-                        },
-                        new
-                        {
-                            Id = "11",
-                            AccessFailedCount = 0,
-                            ConcurrencyStamp = "00e6348f-48b6-48ea-9115-7aed97ffc311",
-                            Email = "display@fix.it",
-                            EmailConfirmed = true,
-                            IsAdmin = false,
-                            LockoutEnabled = false,
-                            NormalizedEmail = "DISPLAY@FIX.IT",
-                            NormalizedUserName = "DISPLAY",
-                            PasswordHash = "AQAAAAIAAYagAAAAEI1yzLAbsVHC6USfZD+Vd/POZI8ZvgB7KcR03IdzSfINZAMvs+BwSCVvXrm31JhZSw==",
-                            PhoneNumberConfirmed = false,
-                            RoleId = "8",
-                            SecurityStamp = "8ce235a9-5d9a-4355-a28e-8a6e4d7fe7d5",
-                            TwoFactorEnabled = false,
-                            UserName = "display"
-                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>

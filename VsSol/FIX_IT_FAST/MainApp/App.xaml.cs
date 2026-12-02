@@ -165,6 +165,11 @@ namespace MainApp
 
                 var sp = scope.ServiceProvider;
 
+                using (var seedScope = AppHost.Services.CreateScope())
+                {
+                    DemoSeeder.SeedIfEmpty(seedScope.ServiceProvider.GetRequiredService<AppDbContext>());
+                }
+
                 PreloadDatabase(sp);
 
                 var translate = AppHost.Services.GetRequiredService<ITranslateService>();
