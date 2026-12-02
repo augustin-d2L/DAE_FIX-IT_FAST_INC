@@ -29,6 +29,9 @@ namespace MainApp.Models
         MANAGE_TICKETS = 1L << 13,
         MANAGE_TICKET_URGENCIES = 1L << 14,
 
+        VIEW_STATS = 1L << 14,
+        VIEW_WALLBOARD = 1L << 15,
+
         ALL = long.MaxValue
     }
     public static class PermissionExtensions

@@ -93,6 +93,7 @@ namespace MainApp.ViewModels
         public ICommand GoToRolePermissionsCommand { get; }
         public ICommand GoToTicketUrgenciesCommand { get; }
         public ICommand GoToStatsCommand { get; }
+        public ICommand EmployeeStatsCommand { get; }
 
         #endregion
 
@@ -147,7 +148,17 @@ namespace MainApp.ViewModels
                 if (parametre is EmployeeListItem user)
                     OpenResetDialog(user);
             });
-            GoToStatsCommand = new RelaisCommande(() => _navigation.NavigateTo(Pages.Stats));
+            GoToStatsCommand = new RelaisCommande(
+                () => _navigation.NavigateTo(Pages.Stats),
+                () => _session.HasPermission(Permission.VIEW_STATS));
+
+            EmployeeStatsCommand = new RelaisCommandeParametre(
+                parametre =>
+                {
+                    if (parametre is EmployeeListItem user)
+                        _navigation.NavigateTo(Pages.EmployeeStats, (user.Id, Pages.Employees));
+                },
+                _ => _session.HasPermission(Permission.VIEW_STATS));
 
             GoToRolePermissionsCommand = new RelaisCommande(
                 () =>

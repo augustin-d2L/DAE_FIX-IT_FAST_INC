@@ -362,7 +362,21 @@ namespace MainApp.Data.Context
             teamlead2.PasswordHash = ph.HashPassword(teamlead2, "t2");
             teamlead3.PasswordHash = ph.HashPassword(teamlead3, "t3");
 
-            builder.HasData(admin, agent1, agent2, agent3, agent11, agent22, agent33, teamlead1, teamlead2, teamlead3);
+            // compte pour l'écran stats dans le call center
+            var display = new User()
+            {
+                Id = "11",
+                Email = "display@fix.it",
+                EmailConfirmed = true,
+                UserName = "display",
+                NormalizedUserName = "display".ToUpper(),
+                NormalizedEmail = "display@fix.it".ToUpper(),
+                IsAdmin = false,
+                RoleId = "8"
+            };
+            display.PasswordHash = ph.HashPassword(display, "display");
+
+            builder.HasData(admin, agent1, agent2, agent3, agent11, agent22, agent33, teamlead1, teamlead2, teamlead3, display);
 
         }
 
@@ -573,7 +587,15 @@ namespace MainApp.Data.Context
                 Level = 3
             };
 
-            builder.HasData(admin, n1, n2, n3, teamLead1, teamLead2, teamLead3);
+            var display = new Role()
+            {
+                Id = "8",
+                Name = "Display",
+                NormalizedName = "display".ToUpper(),
+                Permissions = Permission.VIEW_WALLBOARD
+            };
+
+            builder.HasData(admin, n1, n2, n3, teamLead1, teamLead2, teamLead3, display);
         }
 
         private void SeedTicketReferee(EntityTypeBuilder<TicketReferee> builder)
