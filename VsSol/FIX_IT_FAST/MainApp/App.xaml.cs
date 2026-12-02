@@ -123,6 +123,7 @@ namespace MainApp
                     services.AddTransient<StatsVM>();
                     services.AddTransient<ClientsAndCompaniesVM>();
                     services.AddTransient<ClientFormVM>();
+                    services.AddTransient<TicketUrgencyVM>();
                     services.AddTransient<CompanyFormVM>();
                 })
                 .Build();
@@ -151,6 +152,7 @@ namespace MainApp
                 navigation.AddPage<ClientsAndCompaniesVM>(Pages.ClientsAndCompanies);
                 navigation.AddPage<ClientFormVM>(Pages.ClientForm);
                 navigation.AddPage<CompanyFormVM>(Pages.CompanyForm);
+                navigation.AddPage<TicketUrgencyVM>(Pages.TicketUrgencies);
 
                 // Une portée gardée pour toute la vie de l'application (services Scoped)
                 var scope = AppHost.Services.CreateScope();

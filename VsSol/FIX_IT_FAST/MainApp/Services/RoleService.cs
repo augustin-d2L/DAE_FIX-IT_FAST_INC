@@ -80,7 +80,8 @@ namespace MainApp.Services
                 Permission.MANAGE_COMPANY |
                 Permission.MANAGE_ROLES |
                 Permission.MANAGE_DISTRICTS |
-                Permission.MANAGE_TICKETS;
+                Permission.MANAGE_TICKETS |
+                Permission.MANAGE_TICKET_URGENCIES;
 
             if ((permissions & ~allowedPermissions) != Permission.NONE)
             {
@@ -125,10 +126,21 @@ namespace MainApp.Services
                 }
             }
 
-            // 6. Enregistrer les nouvelles permissions
+            if (permissions == allowedPermissions)
+            {
+                permissions = Permission.ALL;
+            }
+
             role.Permissions = permissions;
 
-            return await _roleManager.UpdateAsync(role);
+            var result = await _roleManager.UpdateAsync(role);
+
+            if (result.Succeeded)
+            {
+                _session.RefreshRolePermissions(roleId, permissions);
+            }
+
+            return result;
         }
 
         private static IdentityResult Failure(string message)

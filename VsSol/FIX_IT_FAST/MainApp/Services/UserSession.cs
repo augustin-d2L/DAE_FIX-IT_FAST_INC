@@ -29,7 +29,17 @@ namespace MainApp.Services
         {
             CurrentUser = user;
         }
+        public void RefreshRolePermissions(
+    string roleId, Permission permissions)
+        {
+            if (CurrentUser?.Role == null)
+                return;
 
+            if (CurrentUser.Role.Id == roleId)
+            {
+                CurrentUser.Role.Permissions = permissions;
+            }
+        }
         public bool HasPermission(Permission permission)
         {
             if (CurrentUser == null)
