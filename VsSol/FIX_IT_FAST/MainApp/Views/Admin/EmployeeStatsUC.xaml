@@ -1,0 +1,249 @@
+<UserControl
+    x:Class="MainApp.Views.EmployeeStatsUC"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF"
+    xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewModels="clr-namespace:MainApp.ViewModels"
+    d:DataContext="{d:DesignInstance Type=viewModels:EmployeeStatsVM}"
+    mc:Ignorable="d">
+
+    <Grid Background="{StaticResource App.Brush.Page}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="32,24">
+
+                <!--#region header-->
+                <Grid Margin="0,0,0,24">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Orientation="Horizontal">
+                        <Button
+                            Margin="0,0,12,0"
+                            Command="{Binding GoToBackCommand}"
+                            Style="{StaticResource Btn.Icon}"
+                            ToolTip="{DynamicResource Str.Common.Back}">
+                            <materialDesign:PackIcon Kind="ArrowLeft" />
+                        </Button>
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource Text.PageTitle}" Text="{Binding UserName}" />
+                                <Border
+                                    Margin="12,0,0,0"
+                                    VerticalAlignment="Center"
+                                    Style="{StaticResource Tag.Level}"
+                                    Visibility="{Binding HasLevel, Converter={StaticResource BoolToVis}}">
+                                    <TextBlock Style="{StaticResource Tag.Text}" Text="{Binding Level, StringFormat='N{0}'}" />
+                                </Border>
+                            </StackPanel>
+                            <TextBlock Style="{StaticResource Text.PageSubtitle}">
+                                <Run Text="{Binding RoleName, Mode=OneWay}" />
+                                <Run Text=" · " />
+                                <Run Text="{Binding Email, Mode=OneWay}" />
+                                <Run Text=" · " />
+                                <Run Text="{Binding DistrictsText, Mode=OneWay}" />
+                            </TextBlock>
+                        </StackPanel>
+                    </StackPanel>
+                    <StackPanel
+                        Grid.Column="1"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal">
+                        <RadioButton
+                            Command="{Binding SetPeriodCommand}"
+                            CommandParameter="7"
+                            Content="{DynamicResource Str.Stats.Period7}"
+                            GroupName="EmployeePeriod"
+                            Style="{StaticResource MaterialDesignChoiceChipPrimaryOutlineRadioButton}" />
+                        <RadioButton
+                            Margin="8,0,0,0"
+                            Command="{Binding SetPeriodCommand}"
+                            CommandParameter="30"
+                            Content="{DynamicResource Str.Stats.Period30}"
+                            GroupName="EmployeePeriod"
+                            IsChecked="True"
+                            Style="{StaticResource MaterialDesignChoiceChipPrimaryOutlineRadioButton}" />
+                        <RadioButton
+                            Margin="8,0,0,0"
+                            Command="{Binding SetPeriodCommand}"
+                            CommandParameter="0"
+                            Content="{DynamicResource Str.Filter.All}"
+                            GroupName="EmployeePeriod"
+                            Style="{StaticResource MaterialDesignChoiceChipPrimaryOutlineRadioButton}" />
+                    </StackPanel>
+                </Grid>
+                <!--#endregion-->
+
+                <!--#region kpis-->
+                <UniformGrid Margin="0,0,-12,24" Columns="6">
+                    <materialDesign:Card
+                        Margin="0,0,12,0"
+                        Padding="16,12"
+                        Style="{StaticResource Surface}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource Text.Caption}" Text="{DynamicResource Str.Team.InProgress}" />
+                            <TextBlock Style="{StaticResource Text.Metric}" Text="{Binding InProgress}" />
+                        </StackPanel>
+                    </materialDesign:Card>
+                    <materialDesign:Card
+                        Margin="0,0,12,0"
+                        Padding="16,12"
+                        Style="{StaticResource Surface}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource Text.Caption}" Text="{DynamicResource Str.Stats.Resolved}" />
+                            <TextBlock Style="{StaticResource Text.Metric}" Text="{Binding Resolved}" />
+                        </StackPanel>
+                    </materialDesign:Card>
+                    <materialDesign:Card
+                        Margin="0,0,12,0"
+                        Padding="16,12"
+                        Style="{StaticResource Surface}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource Text.Caption}" Text="{DynamicResource Str.Stats.AvgResolution}" />
+                            <TextBlock Style="{StaticResource Text.Metric}" Text="{Binding AvgResolution}" />
+                        </StackPanel>
+                    </materialDesign:Card>
+                    <materialDesign:Card
+                        Margin="0,0,12,0"
+                        Padding="16,12"
+                        Style="{StaticResource Surface}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource Text.Caption}" Text="{DynamicResource Str.Stats.OnTime}" />
+                            <TextBlock Style="{StaticResource Text.Metric}" Text="{Binding OnTimeRate}" />
+                        </StackPanel>
+                    </materialDesign:Card>
+                    <materialDesign:Card
+                        Margin="0,0,12,0"
+                        Padding="16,12"
+                        Style="{StaticResource Surface}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource Text.Caption}" Text="{DynamicResource Str.Stats.Escalated}" />
+                            <TextBlock Style="{StaticResource Text.Metric}" Text="{Binding Escalated}" />
+                        </StackPanel>
+                    </materialDesign:Card>
+                    <materialDesign:Card
+                        Margin="0,0,12,0"
+                        Padding="16,12"
+                        Style="{StaticResource Surface}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource Text.Caption}" Text="{DynamicResource Str.Stats.SentBack}" />
+                            <TextBlock Style="{StaticResource Text.Metric}" Text="{Binding SentBack}" />
+                        </StackPanel>
+                    </materialDesign:Card>
+                </UniformGrid>
+                <!--#endregion-->
+
+                <!--#region chart + current tickets-->
+                <Grid Margin="0,0,0,24">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="3*" />
+                        <ColumnDefinition Width="16" />
+                        <ColumnDefinition Width="2*" />
+                    </Grid.ColumnDefinitions>
+                    <materialDesign:Card Padding="20,16" Style="{StaticResource Surface}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource Text.SectionTitle}" Text="{DynamicResource Str.EmpStats.ResolvedPerDay}" />
+                            <lvc:CartesianChart
+                                Height="240"
+                                XAxes="{Binding DayXAxes}"
+                                YAxes="{Binding DayYAxes}">
+                                <lvc:CartesianChart.Series>
+                                    <lvc:SeriesCollection>
+                                        <lvc:XamlColumnSeries
+                                            Fill="{lvc:SolidColorPaint Color='#2E8B57'}"
+                                            MaxBarWidth="30"
+                                            Values="{Binding ResolvedPerDay}" />
+                                    </lvc:SeriesCollection>
+                                </lvc:CartesianChart.Series>
+                            </lvc:CartesianChart>
+                        </StackPanel>
+                    </materialDesign:Card>
+                    <materialDesign:Card
+                        Grid.Column="2"
+                        Padding="20,16"
+                        Style="{StaticResource Surface}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource Text.SectionTitle}" Text="{DynamicResource Str.EmpStats.CurrentTickets}" />
+                            <DataGrid
+                                MaxHeight="240"
+                                ItemsSource="{Binding CurrentTickets}"
+                                Style="{StaticResource Table}">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn
+                                        Width="60"
+                                        Binding="{Binding Id, StringFormat='#{0}'}"
+                                        Header="{DynamicResource Str.Stats.Number}" />
+                                    <DataGridTextColumn
+                                        Width="*"
+                                        Binding="{Binding Title}"
+                                        Header="{DynamicResource Str.Ticket.Title}" />
+                                    <DataGridTextColumn
+                                        Width="90"
+                                        Binding="{Binding TicketUrgency.Name}"
+                                        Header="{DynamicResource Str.Ticket.Urgency}" />
+                                    <DataGridTemplateColumn Width="50">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Button
+                                                    Command="{Binding DataContext.OpenTicketCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                                    CommandParameter="{Binding}"
+                                                    Style="{StaticResource Btn.Icon}">
+                                                    <materialDesign:PackIcon Kind="OpenInNew" />
+                                                </Button>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </StackPanel>
+                    </materialDesign:Card>
+                </Grid>
+                <!--#endregion-->
+
+                <!--#region activity (logs)-->
+                <materialDesign:Card Padding="20,16" Style="{StaticResource Surface}">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Text.SectionTitle}" Text="{DynamicResource Str.EmpStats.Activity}" />
+                        <TextBlock
+                            Style="{StaticResource Text.Muted}"
+                            Text="{DynamicResource Str.EmpStats.NoActivity}"
+                            Visibility="{Binding IsActivityEmpty, Converter={StaticResource BoolToVis}}" />
+                        <DataGrid ItemsSource="{Binding Activity}" Style="{StaticResource Table}">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn
+                                    Width="150"
+                                    Binding="{Binding Date, StringFormat='yyyy-MM-dd HH:mm'}"
+                                    Header="{DynamicResource Str.Detail.ActionDate}" />
+                                <DataGridTextColumn
+                                    Width="70"
+                                    Binding="{Binding TicketId, StringFormat='#{0}'}"
+                                    Header="{DynamicResource Str.Stats.Number}" />
+                                <DataGridTextColumn
+                                    Width="*"
+                                    Binding="{Binding Text}"
+                                    Header="{DynamicResource Str.Detail.ActionDescription}" />
+                                <DataGridTemplateColumn Width="50">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Button
+                                                Command="{Binding DataContext.OpenTicketCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                                CommandParameter="{Binding}"
+                                                Style="{StaticResource Btn.Icon}">
+                                                <materialDesign:PackIcon Kind="OpenInNew" />
+                                            </Button>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </materialDesign:Card>
+                <!--#endregion-->
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

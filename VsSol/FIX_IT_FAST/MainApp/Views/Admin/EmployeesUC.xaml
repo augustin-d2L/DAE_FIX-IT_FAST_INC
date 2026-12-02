@@ -194,10 +194,17 @@
                                 Width="220"
                                 Binding="{Binding DistrictsText}"
                                 Header="{DynamicResource Str.Account.Districts}" />
-                            <DataGridTemplateColumn Width="110">
+                            <DataGridTemplateColumn Width="150">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal">
+                                            <Button
+                                                Command="{Binding DataContext.EmployeeStatsCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                                CommandParameter="{Binding}"
+                                                Style="{StaticResource Btn.Icon}"
+                                                ToolTip="{DynamicResource Str.Users.ViewStats}">
+                                                <materialDesign:PackIcon Kind="ChartLine" />
+                                            </Button>
                                             <Button
                                                 Command="{Binding DataContext.EditUserCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
                                                 CommandParameter="{Binding}"

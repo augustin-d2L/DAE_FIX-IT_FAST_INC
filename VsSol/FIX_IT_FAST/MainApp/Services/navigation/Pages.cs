@@ -22,5 +22,7 @@ namespace MainApp.Services.navigation
         public const string ReferenceLists = "reference-lists";
 
         public const string TeamDashboard = "team-dashboard";
+        public const string Wallboard = "wallboard";
+        public const string EmployeeStats = "employee-stats";
     }
 }

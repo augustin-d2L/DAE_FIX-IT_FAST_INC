@@ -28,6 +28,7 @@
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
 
                 <StackPanel>
@@ -41,9 +42,28 @@
                     <TextBlock Style="{StaticResource Text.PageSubtitle}" Text="{Binding CurrentUserName}" />
                 </StackPanel>
 
+                <!--  stats si le rôle a VIEW_STATS  -->
+                <Button
+                    Grid.Column="1"
+                    Margin="0,0,8,0"
+                    VerticalAlignment="Center"
+                    Command="{Binding GoToStatsCommand}"
+                    Style="{StaticResource Btn.Secondary}"
+                    Visibility="{Binding CanViewStats, Converter={StaticResource BoolToVis}}">
+                    <StackPanel Orientation="Horizontal">
+                        <materialDesign:PackIcon
+                            Width="18"
+                            Height="18"
+                            Margin="0,0,8,0"
+                            VerticalAlignment="Center"
+                            Kind="ChartBoxOutline" />
+                        <TextBlock Text="{DynamicResource Str.Users.GoToStats}" />
+                    </StackPanel>
+                </Button>
+
                 <!--  account  -->
                 <materialDesign:PopupBox
-                    Grid.Column="1"
+                    Grid.Column="2"
                     PlacementMode="BottomAndAlignRightEdges"
                     StaysOpen="False"
                     ToolTip="{DynamicResource Str.Common.Account}">

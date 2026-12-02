@@ -24,6 +24,9 @@ namespace MainApp.Services
 
         public string HomePage => GetHomePageForRole();
 
+        // compte d'affichage : barré sur le wallboard (ALL = admin, lui il passe)
+        public bool IsWallboardOnly => HasPermission(Permission.VIEW_WALLBOARD) && !HasPermission(Permission.ALL);
+
         // Enregistrer l'utilisateur connecté
         public void Login(User user)
         {
@@ -56,6 +59,10 @@ namespace MainApp.Services
             if (CurrentUser.HasPermission(Permission.ALL))
             {
                 return Pages.Employees;
+            }
+            else if (IsWallboardOnly)
+            {
+                return Pages.Wallboard;
             }
             else if (CurrentUser.HasPermission(Permission.ASSIGN_TICKET))
             {
