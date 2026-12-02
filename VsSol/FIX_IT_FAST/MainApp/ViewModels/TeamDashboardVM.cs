@@ -42,6 +42,8 @@ namespace MainApp.ViewModels
         #region Commands
 
         public ICommand GoToBackCommand { get; }
+        public ICommand GoToStatsCommand { get; }
+        public bool CanViewStats => _session.HasPermission(Permission.VIEW_STATS);
 
         #endregion
 
@@ -91,6 +93,7 @@ namespace MainApp.ViewModels
 
             GoToBackCommand = new RelaisCommande(() => _navigation.NavigateTo(_session.HomePage));
             LogoutCommand = new RelaisCommande(Logout);
+            GoToStatsCommand = new RelaisCommande(() => _navigation.NavigateTo(Pages.Stats));
 
             if (!CanAssignTicket)
             {

@@ -99,6 +99,7 @@ namespace MainApp
                     services.AddTransient<ICommentService, CommentService>();
                     services.AddTransient<ICommentTypeService, CommentTypeService>();
                     services.AddTransient<ILinkedTicketService, LinkedTicketService>();
+                    services.AddTransient<IStatsService, StatsService>();
 
                     services.AddScoped<RoleService>();
                     services.AddTransient<IEmployeeService, EmployeeService>();
@@ -121,6 +122,8 @@ namespace MainApp
                     services.AddTransient<MainVM>();
                     services.AddTransient<RolePermissionsVM>();
                     services.AddTransient<StatsVM>();
+                    services.AddTransient<EmployeeStatsVM>();
+                    services.AddTransient<WallboardVM>();
                     services.AddTransient<ClientsAndCompaniesVM>();
                     services.AddTransient<ClientFormVM>();
                     services.AddTransient<CompanyFormVM>();
@@ -148,6 +151,8 @@ namespace MainApp
                 navigation.AddPage<TeamDashboardVM>(Pages.TeamDashboard);
                 navigation.AddPage<RolePermissionsVM>(Pages.RolePermissions);
                 navigation.AddPage<StatsVM>(Pages.Stats);
+                navigation.AddPage<EmployeeStatsVM>(Pages.EmployeeStats);
+                navigation.AddPage<WallboardVM>(Pages.Wallboard);
                 navigation.AddPage<ClientsAndCompaniesVM>(Pages.ClientsAndCompanies);
                 navigation.AddPage<ClientFormVM>(Pages.ClientForm);
                 navigation.AddPage<CompanyFormVM>(Pages.CompanyForm);
