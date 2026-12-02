@@ -44,11 +44,11 @@ namespace MainApp.Services
             var ids = userDistrictIds.ToList();
 
             return context.Tickets
-                .Where(t => t.Level == level
-                         && t.AssignedToId == null
-                         && t.TicketStatus != TicketStatus.CLOSED
-                         && t.TicketStatus != TicketStatus.RESOLVED
-                         && (t.DistrictId == null || ids.Contains(t.DistrictId)))
+                    .Where(t => t.Level == level
+             && t.AssignedToId == null
+             && t.TicketStatus != TicketStatus.CLOSED
+             && t.TicketStatus != TicketStatus.RESOLVED
+             && (level != 2 || t.DistrictId == null || ids.Contains(t.DistrictId)))
                 .Include(t => t.Client)
                 .Include(t => t.TicketUrgency)
                 .Include(t => t.District)
@@ -115,7 +115,7 @@ namespace MainApp.Services
                 {
                     return false;
                 }
-                  
+
                 ticket.TicketReferee ??= new TicketReferee { TicketId = ticket.Id };
 
                 ticket.AssignedToId = userId;
