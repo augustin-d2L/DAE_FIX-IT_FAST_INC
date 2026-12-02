@@ -26,7 +26,7 @@ namespace MainApp.ViewModels
         private readonly IClientService _clientService;
         private readonly ICompanyService _companyService;
         private bool PermissionCanCreateTicket => _session.HasPermission(Permission.CREATE_TICKET);
-
+        private readonly IReadOnlyList<CompanyDomain> _allDomains;
         public IReadOnlyList<District> DistrictsList { get; }
         public IReadOnlyList<TicketUrgency> TicketUrgenciesList { get; }
         public IReadOnlyList<Client> ClientsListResult { get; private set; } = new List<Client>();
@@ -128,6 +128,9 @@ namespace MainApp.ViewModels
 
         #region Create Client Properties
 
+        public ObservableCollection<CompanyDomain> DomainSuggestions { get; } = new();
+
+        public bool HasDomainSuggestions => DomainSuggestions.Count > 0;
         private string _newClientName;
 
         public string NewClientName
@@ -142,16 +145,22 @@ namespace MainApp.ViewModels
             }
         }
 
-        private string _newClientEmail;
+
+        private string _newClientEmail = string.Empty;
 
         public string NewClientEmail
         {
-            get => _newClientEmail; 
+            get => _newClientEmail;
             set
             {
-                if(SetProperty(ref _newClientEmail, value))
+                if (SetProperty(ref _newClientEmail, value))
                 {
-                    (CreateClientCommand as RelaisCommande)?.RaiseCanExecuteChanged();
+                    DetectCompany();
+                    UpdateDomainSuggestions();
+                    ValidateEmailCompany();
+
+                    (CreateClientCommand as RelaisCommande)?
+                        .RaiseCanExecuteChanged();
                 }
             }
         }
@@ -165,7 +174,11 @@ namespace MainApp.ViewModels
             {
                 if (SetProperty(ref _selectedCompany, value))
                 {
-                    (CreateClientCommand as RelaisCommande)?.RaiseCanExecuteChanged();
+                    ValidateEmailCompany();
+
+                    (CreateClientCommand as RelaisCommande)?
+                        .RaiseCanExecuteChanged();
+
                     SearchClient();
                 }
             }
@@ -186,7 +199,29 @@ namespace MainApp.ViewModels
                 }
             }
         }
+        private string _emailErrorMessage = string.Empty;
 
+        public string EmailErrorMessage
+        {
+            get => _emailErrorMessage;
+            private set
+            {
+                if (SetProperty(ref _emailErrorMessage, value))
+                {
+                    OnPropertyChanged(nameof(HasEmailError));
+                }
+            }
+        }
+
+        public bool HasEmailError =>
+            !string.IsNullOrWhiteSpace(EmailErrorMessage);
+        private string _detectedCompanyName = "—";
+
+        public string DetectedCompanyName
+        {
+            get => _detectedCompanyName;
+            private set => SetProperty(ref _detectedCompanyName, value);
+        }
 
         #region Commands
 
@@ -219,7 +254,7 @@ namespace MainApp.ViewModels
             DistrictsList = _districtService.GetAllDistricts();
             TicketUrgenciesList = _ticketUrgencyService.GetAllTicketUrgencies();
             CompaniesList = _companyService.GetAllCompanies();
-
+            _allDomains = _companyService.GetAllDomains();
             CreateTicketCommand = new RelaisCommande(CreateTicket, CanCreateTicket);
             CreateClientCommand = new RelaisCommande(CreateClient, CanCreateClient);
 
@@ -335,31 +370,105 @@ namespace MainApp.ViewModels
 
         private bool CanCreateClient()
         {
-            return 
-                NewClientName != null && 
-                NewClientEmail != null &&
+            return
+                !string.IsNullOrWhiteSpace(NewClientName) &&
+                !string.IsNullOrWhiteSpace(NewClientEmail) &&
                 SelectedCompany != null &&
-                IsValidEmail(NewClientEmail);
+                IsEmailCompanyValid();
         }
         private async void CreateClient()
         {
-            Client newClient = new() {
-                Name = NewClientName,
-                Email = NewClientEmail,
-                CompanyId = SelectedCompany.Id
-            };
-            await _clientService.CreateClientAsync(newClient);
+            if (!_session.HasPermission(Permission.CREATE_CLIENT))
+            {
+                MessageBox.Show("You don't have permission to create a client.");
+                return;
+            }
 
-            ClientSearchText = newClient.Email;
-            ClientsListResult = new List<Client> { newClient };
-            SelectedClient = newClient;
+            if (string.IsNullOrWhiteSpace(NewClientName))
+            {
+                MessageBox.Show("Client name is required.");
+                return;
+            }
+
+            if (!IsValidEmail(NewClientEmail))
+            {
+                MessageBox.Show("The email is not valid.");
+                return;
+            }
+
+            if (SelectedCompany == null)
+            {
+                MessageBox.Show("Please choose a company.");
+                return;
+            }
+
+            try
+            {
+                if (_companyService.FindCompanyIdByEmail(NewClientEmail.Trim())
+                    != SelectedCompany.Id)
+                {
+                    MessageBox.Show("The email domain does not match the selected company.");
+                    return;
+                }
+
+                if (_clientService.EmailExists(NewClientEmail.Trim()))
+                {
+                    MessageBox.Show("This email is already used by another client.");
+                    return;
+                }
+
+                Client newClient = new()
+                {
+                    Name = NewClientName.Trim(),
+                    Email = NewClientEmail.Trim(),
+                    CompanyId = SelectedCompany.Id
+                };
+
+                await _clientService.CreateClientAsync(newClient);
+
+                ClientSearchText = newClient.Email;
+                ClientsListResult = new List<Client> { newClient };
+                SelectedClient = newClient;
+
+                OnPropertyChanged(nameof(ClientsListResult));
+            }
+            catch (Exception)
+            {
+                MessageBox.Show(
+                    "An error occurred while creating the client.",
+                    "Error",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }
         }
 
 
         #endregion
 
         #region Private Methods
+        private void UpdateDomainSuggestions()
+        {
+            DomainSuggestions.Clear();
 
+            var at = NewClientEmail.IndexOf('@');
+
+            if (at >= 0 && NewClientEmail.IndexOf('@', at + 1) < 0)
+            {
+                var typed = NewClientEmail[(at + 1)..].Trim().ToLowerInvariant();
+
+                var matches = _allDomains
+                    .Where(d => d.Domain.StartsWith(typed, StringComparison.OrdinalIgnoreCase)
+                             && !d.Domain.Equals(typed, StringComparison.OrdinalIgnoreCase))
+                    .Take(6);
+
+                foreach (var domain in matches)
+                {
+                    DomainSuggestions.Add(domain);
+                }
+            }
+
+            OnPropertyChanged(nameof(HasDomainSuggestions));
+        }
         private void Notifier()
         {
             OnPropertyChanged(nameof(TicketTitle));
@@ -367,7 +476,67 @@ namespace MainApp.ViewModels
             OnPropertyChanged(nameof(SelectedDistrict));
             OnPropertyChanged(nameof(ClientsListResult));
         }
+        public void ApplySuggestion(CompanyDomain domain)
+        {
+            var at = NewClientEmail.IndexOf('@');
 
+            NewClientEmail = $"{NewClientEmail[..Math.Max(at, 0)]}@{domain.Domain}";
+
+            ClearDomainSuggestions();
+        }
+
+        public void ClearDomainSuggestions()
+        {
+            if (DomainSuggestions.Count == 0)
+                return;
+
+            DomainSuggestions.Clear();
+
+            OnPropertyChanged(nameof(HasDomainSuggestions));
+        }
+        private void DetectCompany()
+        {
+            int? companyId = FindCompanyIdByEmail(NewClientEmail);
+            var company = CompaniesList.FirstOrDefault(c => c.Id == companyId);
+
+            DetectedCompanyName = company?.Name ?? "—";
+
+            if (company != null)
+            {
+                SelectedCompany = company;
+            }
+        }
+        private bool IsEmailCompanyValid()
+        {
+            if (SelectedCompany == null || !IsValidEmail(NewClientEmail))
+            {
+                return false;
+            }
+
+            int? companyId = _companyService.FindCompanyIdByEmail(NewClientEmail);
+
+            return companyId == SelectedCompany.Id;
+        }
+        private int? FindCompanyIdByEmail(string email)
+        {
+            int at = email.LastIndexOf('@');
+
+            if (at < 0 || at == email.Length - 1)
+                return null;
+
+            string domain = email[(at + 1)..].Trim();
+
+            foreach (var companyDomain in _allDomains)
+            {
+                if (companyDomain.Domain.Equals(
+                    domain, StringComparison.OrdinalIgnoreCase))
+                {
+                    return companyDomain.CompanyId;
+                }
+            }
+
+            return null;
+        }
         private void ResetForm()
         {
             TicketTitle = string.Empty;
@@ -375,6 +544,32 @@ namespace MainApp.ViewModels
             SelectedDistrict = null;
             SelectedUrgency = null;
             Notifier();
+        }
+        private void ValidateEmailCompany()
+        {
+            EmailErrorMessage = string.Empty;
+
+            if (string.IsNullOrWhiteSpace(NewClientEmail))
+                return;
+
+            if (!IsValidEmail(NewClientEmail))
+            {
+                EmailErrorMessage = "Invalid email address.";
+                return;
+            }
+
+            int? companyId = _companyService.FindCompanyIdByEmail(NewClientEmail);
+
+            if (companyId == null)
+            {
+                EmailErrorMessage = "Unknown company email domain.";
+                return;
+            }
+
+            if (SelectedCompany == null || SelectedCompany.Id != companyId)
+            {
+                EmailErrorMessage = "The email does not match the selected company.";
+            }
         }
 
         private bool IsValidEmail(string email)
