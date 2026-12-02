@@ -47,8 +47,9 @@ namespace MainApp.ViewModels
 
         #region Methods
 
+        // wallboard: on ferme pas (alt+f4), faut sortir avec ctrl+shift+q avant
         public bool Close(bool promptToSave)
-            => true;
+            => CurrentView is not WallboardVM;
 
         #endregion
     }

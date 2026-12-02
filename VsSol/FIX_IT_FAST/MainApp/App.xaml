@@ -79,7 +79,7 @@
                 <adminViews:RolePermissionsUC />
             </DataTemplate>
 
-            <!--  Statistiques (mockup)  -->
+            <!--  Statistiques  -->
             <DataTemplate DataType="{x:Type viewModels:StatsVM}">
                 <views:StatsUC />
             </DataTemplate>
@@ -89,7 +89,15 @@
                 <adminViews:TicketUrgencyUC />
             </DataTemplate>
             
-            
+
+            <DataTemplate DataType="{x:Type viewModels:EmployeeStatsVM}">
+                <views:EmployeeStatsUC />
+            </DataTemplate>
+
+            <!--  écran d'affichage call center  -->
+            <DataTemplate DataType="{x:Type viewModels:WallboardVM}">
+                <views:WallboardUC />
+            </DataTemplate>
             <!--#endregion-->
             
             

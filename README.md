@@ -14,3 +14,5 @@ t2, t2 team lead n2
 
 t3, t3 team lead n3
 
+display, display écran stats (wallboard)
+

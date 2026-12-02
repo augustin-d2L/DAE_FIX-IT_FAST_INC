@@ -186,7 +186,7 @@
     <sys:String x:Key="Str.Stats.Heatmap">Tickets created by weekday and hour</sys:String>
     <sys:String x:Key="Str.Stats.SectionBreakdown">Opened Summary</sys:String>
     <sys:String x:Key="Str.Stats.ByDistrict">Open tickets by department</sys:String>
-    <sys:String x:Key="Str.Stats.ByUrgency">Open tickets by urgency</sys:String>
+    <sys:String x:Key="Str.Stats.ByUrgency">Resolved on time by urgency (%)</sys:String>
     <sys:String x:Key="Str.Stats.SectionPeople">People and clients</sys:String>
     <sys:String x:Key="Str.Stats.TechLoad">Technician work amount</sys:String>
     <sys:String x:Key="Str.Stats.Technician">Technician</sys:String>
@@ -196,6 +196,58 @@
     <sys:String x:Key="Str.Stats.Oldest">Oldest Open Tickets</sys:String>
     <sys:String x:Key="Str.Stats.Number">#</sys:String>
     <sys:String x:Key="Str.Stats.Age">Age</sys:String>
+    <sys:String x:Key="Str.Stats.OnTime">Resolved on time</sys:String>
+    <sys:String x:Key="Str.Stats.OnTimeShort">On time</sys:String>
+    <sys:String x:Key="Str.Stats.AvgTimeShort">Avg time</sys:String>
+    <sys:String x:Key="Str.Stats.StatusOpen">Open</sys:String>
+    <sys:String x:Key="Str.Stats.StatusInProgress">In progress</sys:String>
+    <sys:String x:Key="Str.Stats.StatusResolved">Resolved</sys:String>
+    <sys:String x:Key="Str.Stats.StatusClosed">Closed</sys:String>
+    <sys:String x:Key="Str.Stats.ByStatusHelp">Tickets created in the period</sys:String>
+    <sys:String x:Key="Str.Stats.Escalated">Escalated</sys:String>
+    <sys:String x:Key="Str.Stats.SentBack">Sent back</sys:String>
+    <sys:String x:Key="Str.Stats.Age1">&lt; 1 d</sys:String>
+    <sys:String x:Key="Str.Stats.Age2">1-3 d</sys:String>
+    <sys:String x:Key="Str.Stats.Age3">3-7 d</sys:String>
+    <sys:String x:Key="Str.Stats.Age4">7 d +</sys:String>
+    <sys:String x:Key="Str.Stats.DayUnit">d</sys:String>
+    <sys:String x:Key="Str.Users.ViewStats">Employee statistics</sys:String>
+
+    <!--  Employee stats  -->
+    <sys:String x:Key="Str.EmpStats.ResolvedPerDay">Resolved per day</sys:String>
+    <sys:String x:Key="Str.EmpStats.CurrentTickets">Current tickets</sys:String>
+    <sys:String x:Key="Str.EmpStats.Activity">Activity (logs)</sys:String>
+    <sys:String x:Key="Str.EmpStats.NoActivity">No activity yet.</sys:String>
+    <sys:String x:Key="Str.EmpStats.Created">Created the ticket</sys:String>
+    <sys:String x:Key="Str.EmpStats.Commented">Comment: {0}</sys:String>
+    <sys:String x:Key="Str.EmpStats.EscalatedTo">Escalated to N{0}</sys:String>
+    <sys:String x:Key="Str.EmpStats.SentBackTo">Sent back to N{0}</sys:String>
+    <sys:String x:Key="Str.EmpStats.Took">Took the ticket</sys:String>
+    <sys:String x:Key="Str.EmpStats.ToPool">Put the ticket back in the pool</sys:String>
+    <sys:String x:Key="Str.EmpStats.AssignedTo">Assigned the ticket to {0}</sys:String>
+    <sys:String x:Key="Str.EmpStats.Status">Changed status: {0}</sys:String>
+    <sys:String x:Key="Str.EmpStats.Edited">Edited: {0}</sys:String>
+
+    <!--  Wallboard (display screen)  -->
+    <sys:String x:Key="Str.Wall.LastUpdate">Updated at {0}</sys:String>
+    <sys:String x:Key="Str.Wall.ConnectionLost">Connection lost, showing last data</sys:String>
+    <sys:String x:Key="Str.Wall.ResolvedToday">Resolved today</sys:String>
+    <sys:String x:Key="Str.Wall.Yesterday">Yesterday:</sys:String>
+    <sys:String x:Key="Str.Wall.CreatedToday">New tickets today</sys:String>
+    <sys:String x:Key="Str.Wall.OpenNow">Open right now</sys:String>
+    <sys:String x:Key="Str.Wall.InPools">Waiting in pools</sys:String>
+    <sys:String x:Key="Str.Wall.ToRescue">To rescue</sys:String>
+    <sys:String x:Key="Str.Wall.ToRescueHelp">Past their urgency deadline</sys:String>
+    <sys:String x:Key="Str.Wall.ThisWeek">This week</sys:String>
+    <sys:String x:Key="Str.Wall.Resolved">Resolved</sys:String>
+    <sys:String x:Key="Str.Wall.Created">Created</sys:String>
+    <sys:String x:Key="Str.Wall.ResolvedWeek">Resolved this week</sys:String>
+    <sys:String x:Key="Str.Wall.Top3">Top 3 of the week</sys:String>
+    <sys:String x:Key="Str.Wall.Top3Empty">No ticket resolved yet this week. Who's first?</sys:String>
+    <sys:String x:Key="Str.Wall.Latest">Latest resolved</sys:String>
+    <sys:String x:Key="Str.Wall.ExitHint">Ctrl + Shift + Q : exit the display (demo)</sys:String>
+    <sys:String x:Key="Str.Wall.ExitTitle">Exit the display</sys:String>
+    <sys:String x:Key="Str.Wall.ExitHelp">Enter the display account password to log out.</sys:String>
     
     
     

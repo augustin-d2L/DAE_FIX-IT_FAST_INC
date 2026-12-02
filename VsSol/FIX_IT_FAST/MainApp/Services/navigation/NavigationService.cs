@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using MainApp.ViewModels.@base;
+using MainApp.Models;
 using System.Diagnostics;
 
 namespace MainApp.Services.navigation
@@ -15,6 +16,13 @@ namespace MainApp.Services.navigation
         private readonly IServiceProvider _provider;
         private readonly Dictionary<string, Type> _routes = [];
         private BaseVM? _currentView;
+
+        private static readonly Dictionary<string, Permission> _pagePermissions = new()
+        {
+            [Pages.Stats] = Permission.VIEW_STATS,
+            [Pages.EmployeeStats] = Permission.VIEW_STATS,
+            [Pages.Wallboard] = Permission.VIEW_WALLBOARD
+        };
 
         public NavigationService(IServiceProvider provider)
         {
@@ -39,6 +47,18 @@ namespace MainApp.Services.navigation
             if (!_routes.TryGetValue(pageName, out var vmType))
             {
                 throw new ArgumentException($"The page {pageName} does not exist");
+            }
+
+            var session = _provider.GetRequiredService<UserSession>();
+
+            // le compte affichage peut juste aller au wallboard ou se déconnecter
+            if (session.IsWallboardOnly && pageName != Pages.Wallboard && pageName != Pages.Login)
+                return;
+
+            if (_pagePermissions.TryGetValue(pageName, out var permission) && !session.HasPermission(permission))
+            {
+                Debug.WriteLine("access denied to {0}", pageName);
+                return;
             }
 
             Debug.WriteLine("navigating to {0}", pageName);
