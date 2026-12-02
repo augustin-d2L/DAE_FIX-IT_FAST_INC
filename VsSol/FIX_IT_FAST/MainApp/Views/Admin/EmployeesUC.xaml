@@ -123,6 +123,26 @@
                         </Button>
 
                         <Button
+    Margin="0,0,8,0"
+    Command="{Binding GoToTicketUrgenciesCommand}"
+            Visibility="{Binding CanManageTicketUrgencies,
+                         Converter={StaticResource BoolConverter}}"
+            Style="{StaticResource Btn.Secondary}">
+
+                                    <StackPanel Orientation="Horizontal">
+                                        <materialDesign:PackIcon
+                    Width="18"
+                    Height="18"
+                    Margin="0,0,8,0"
+                    VerticalAlignment="Center"
+                    Kind="AlertCircleOutline" />
+
+                                        <TextBlock Text="Gérer les criticités" />
+                                    </StackPanel>
+
+                         </Button>
+
+                        <Button
                             Margin="0,0,8,0"
                             Command="{Binding NewUserCommand}"
                             Style="{StaticResource Btn.Primary}">
