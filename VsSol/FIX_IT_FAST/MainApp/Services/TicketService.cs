@@ -134,9 +134,16 @@ namespace MainApp.Services
                         ticket.TicketReferee.LevelThreeUserId = userId;
                         break;
                 }
+                try
+                {
+                    TrackTicketChanges(ticket.Id);
+                }
+                catch (Exception ex)
+                {
+                    // Log the exception or handle it as needed
+                    Console.WriteLine($"Error tracking ticket changes: {ex.Message}");
+                }
 
-
-                TrackTicketChanges(ticket.Id);
 
                 await context.SaveChangesAsync();
                 await transaction.CommitAsync();
