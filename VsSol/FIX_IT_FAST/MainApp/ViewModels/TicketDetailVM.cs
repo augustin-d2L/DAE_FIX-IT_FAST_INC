@@ -423,8 +423,6 @@ namespace MainApp.ViewModels
             Ticket.TicketUrgency = SelectedUrgency;
             Ticket.TicketUrgencyId = SelectedUrgency.Id;
 
-            Ticket.TicketReferee.LevelTwoUserId = null;//TODO
-
             await _ticketService.SaveTicketAsync(Ticket);
             await ReloadTicket(Ticket.Id);
         }
