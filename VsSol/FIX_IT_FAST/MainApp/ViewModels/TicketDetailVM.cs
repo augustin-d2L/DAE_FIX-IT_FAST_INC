@@ -423,8 +423,15 @@ namespace MainApp.ViewModels
             Ticket.TicketUrgency = SelectedUrgency;
             Ticket.TicketUrgencyId = SelectedUrgency.Id;
 
-            await _ticketService.SaveTicketAsync(Ticket);
-            await ReloadTicket(Ticket.Id);
+            if(Ticket.TicketStatus == TicketStatus.RESOLVED)
+            {
+                ResolveTicket();
+            }
+            else
+            {
+                await _ticketService.SaveTicketAsync(Ticket);
+                await ReloadTicket(Ticket.Id);
+            }
         }
 
         private async Task SaveTicketDistrict()
