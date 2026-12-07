@@ -446,7 +446,8 @@ namespace MainApp.ViewModels
 
         private async void ResolveTicket()
         {
-            bool hasUseful = Ticket.Comments.Any(c => c.IsUseful == true);
+            ReloadTicket(Ticket.Id);
+            bool hasUseful = Ticket?.Comments?.Any(c => c.IsUseful == true) ?? false;
             if (hasUseful)
             {
                 Ticket.TicketStatus = TicketStatus.RESOLVED;
@@ -493,6 +494,7 @@ namespace MainApp.ViewModels
             TicketUrgenciesList = _ticketUrgencyService.GetAllTicketUrgencies();
             DistrictList = _districtService.GetAllDistricts();
             CommentTypeList = _commentTypeService.GetAllCommentTypes();
+            CommentList = _commentService.GetAllCommentsByTicketId(Ticket.Id);
 
             if (Ticket.TicketStatus == TicketStatus.RESOLVED || Ticket.TicketStatus == TicketStatus.CLOSED)
             {
@@ -511,6 +513,7 @@ namespace MainApp.ViewModels
             TeamMembers = _employeeService.GetTechniansByLevel(Ticket.Level);
             SelectedTeamMember = TeamMembers.FirstOrDefault(m => m.Id == Ticket.AssignedToId);
             SendBackToName = LastUserName();
+
             LoadLinkableTickets();
             RefreshVisibility();
             (TakeTicketCommand as RelaisCommande)?.RaiseCanExecuteChanged();
