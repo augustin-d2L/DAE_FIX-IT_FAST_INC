@@ -26,7 +26,7 @@ namespace MainApp.ViewModels
         private readonly ICommentTypeService _commentTypeService;
         private readonly IEmployeeService _employeeService;
         private readonly ILinkedTicketService _linkedTicketService;
-
+        private readonly ITicketImageService _ticketImageService;
         public IReadOnlyList<TicketUrgency> TicketUrgenciesList { get; private set; }
         public IReadOnlyList<District> DistrictList { get; private set; }
         public IReadOnlyList<TicketStatus> TicketStatusList { get; } = Enum.GetValues(typeof(TicketStatus)).Cast<TicketStatus>().ToList();
@@ -107,6 +107,82 @@ namespace MainApp.ViewModels
                 }
             }
         }
+        #endregion
+        #region Ticket Images
+
+        public ObservableCollection<TicketImage> TicketImages { get; } = new();
+
+        public int ImageCount => TicketImages.Count;
+
+        public int MaxImages => TicketImageService.MaxImagesPerTicket;
+
+        public bool HasImages => TicketImages.Count > 0;
+
+        private TicketImage? _selectedImage;
+
+        public TicketImage? SelectedImage
+        {
+            get => _selectedImage;
+            set => SetProperty(ref _selectedImage, value);
+        }
+
+        private bool _isLoadingImages;
+
+        public bool IsLoadingImages
+        {
+            get => _isLoadingImages;
+            private set => SetProperty(ref _isLoadingImages, value);
+        }
+
+        private string _imageError = string.Empty;
+
+        public string ImageError
+        {
+            get => _imageError;
+            private set => SetProperty(ref _imageError, value);
+        }
+        private async Task LoadTicketImagesAsync(int ticketId)
+        {
+            IsLoadingImages = true;
+            ImageError = string.Empty;
+
+            SelectedImage = null;
+            TicketImages.Clear();
+
+            try
+            {
+                var images = await _ticketImageService
+                    .GetByTicketIdAsync(ticketId);
+
+                if (Ticket?.Id != ticketId)
+                    return;
+
+                foreach (var image in images)
+                {
+                    TicketImages.Add(image);
+                }
+
+                SelectedImage = TicketImages.FirstOrDefault();
+            }
+            catch (UnauthorizedAccessException)
+            {
+                ImageError = "You do not have permission to view these images.";
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine(ex);
+
+                ImageError = "Unable to load ticket images.";
+            }
+            finally
+            {
+                IsLoadingImages = false;
+
+                OnPropertyChanged(nameof(ImageCount));
+                OnPropertyChanged(nameof(HasImages));
+            }
+        }
+
         #endregion
 
         #region Linked tickets
@@ -203,7 +279,9 @@ namespace MainApp.ViewModels
 
         #region Constructor
 
-        public TicketDetailVM(INavigationService navigation, ITicketService ticketService, UserSession session, ITicketUrgencyService ticketUrgencyService, IDisctrictService disctrictService, ICommentService commentService, ICommentTypeService commentTypeService, IEmployeeService employeeService, ILinkedTicketService linkedTicketService, ITranslateService translateService)
+        public TicketDetailVM(INavigationService navigation, ITicketService ticketService, UserSession session, ITicketUrgencyService ticketUrgencyService, IDisctrictService disctrictService, ICommentService commentService, ICommentTypeService commentTypeService, 
+            IEmployeeService employeeService, ILinkedTicketService linkedTicketService,
+            ITranslateService translateService, ITicketImageService ticketImageService)
             : base(navigation, translateService)
         {
             _ticketService = ticketService;
@@ -214,6 +292,7 @@ namespace MainApp.ViewModels
             _commentTypeService = commentTypeService;
             _employeeService = employeeService;
             _linkedTicketService = linkedTicketService;
+            _ticketImageService = ticketImageService;
 
             GoToBackCommand = new AsyncRelayCommand(GoToBack);
             ResolveTicketCommand = new RelaisCommande(ResolveTicket);
@@ -449,6 +528,7 @@ namespace MainApp.ViewModels
             TicketHistoryList = await _ticketService.GetTicketHistoryAsync(Ticket.Id);
 
             OnPropertyChanged(nameof(TicketHistoryList));
+            await LoadTicketImagesAsync(ticketId);
 
             SelectedUrgency = TicketUrgenciesList.FirstOrDefault(u => u.Id == Ticket.TicketUrgency.Id);
             SelectedDistrict = DistrictList.FirstOrDefault(d => d.Id == Ticket.District.Id);

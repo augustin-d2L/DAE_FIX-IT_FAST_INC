@@ -3,6 +3,7 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:converters="clr-namespace:MainApp.Helpers.Converters"
     xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:scm="clr-namespace:System.ComponentModel;assembly=WindowsBase"
@@ -27,6 +28,8 @@
                 <scm:SortDescription Direction="Ascending" PropertyName="CreatedAt" />
             </CollectionViewSource.SortDescriptions>
         </CollectionViewSource>
+        <converters:ByteArrayToImageConverter
+    x:Key="ByteArrayToImageConverter" />
     </UserControl.Resources>
 
     <Grid Background="{StaticResource App.Brush.Page}">
@@ -503,6 +506,231 @@
                                             </DataGrid.Columns>
                                         </DataGrid>
                                     </Grid>
+                                </TabItem>
+                                <!-- Ticket Attachments -->
+                                <TabItem Header="Attachments">
+
+                                    <StackPanel Margin="0,16,0,0">
+
+                                        <!-- Header and image count -->
+                                        <Grid Margin="0,0,0,16">
+
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+
+                                            <TextBlock
+                Style="{StaticResource Text.SectionTitle}"
+                Text="Ticket attachments" />
+
+                                            <StackPanel
+                Grid.Column="1"
+                VerticalAlignment="Center"
+                Orientation="Horizontal">
+
+                                                <TextBlock Text="{Binding ImageCount}" />
+                                                <TextBlock Text=" / " />
+                                                <TextBlock Text="{Binding MaxImages}" />
+                                                <TextBlock Text=" images" />
+
+                                            </StackPanel>
+
+                                        </Grid>
+
+                                        <!-- Loading indicator -->
+                                        <ProgressBar
+            Height="4"
+            Margin="0,0,0,12"
+            IsIndeterminate="True"
+            Visibility="{Binding IsLoadingImages,
+                Converter={StaticResource BoolToVis}}" />
+
+                                        <!-- Error message -->
+                                        <TextBlock
+    Margin="0,0,0,12"
+    Text="{Binding ImageError}"
+    TextWrapping="Wrap">
+
+                                            <TextBlock.Style>
+                                                <Style
+            TargetType="TextBlock"
+            BasedOn="{StaticResource Text.Error}">
+
+                                                    <Setter Property="Visibility"
+                    Value="Visible" />
+
+                                                    <Style.Triggers>
+                                                        <DataTrigger
+                    Binding="{Binding ImageError}"
+                    Value="">
+
+                                                            <Setter Property="Visibility"
+                            Value="Collapsed" />
+
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+
+                                                </Style>
+                                            </TextBlock.Style>
+
+                                        </TextBlock>
+
+                                        <!-- Empty state -->
+                                        <TextBlock
+            Margin="0,20"
+            HorizontalAlignment="Center"
+            Text="No images attached to this ticket.">
+
+                                            <TextBlock.Style>
+                                                <Style
+                    TargetType="TextBlock"
+                    BasedOn="{StaticResource Text.Muted}">
+
+                                                    <Setter Property="Visibility"
+                            Value="Collapsed" />
+
+                                                    <Style.Triggers>
+                                                        <MultiDataTrigger>
+                                                            <MultiDataTrigger.Conditions>
+                                                                <Condition
+                                    Binding="{Binding HasImages}"
+                                    Value="False" />
+                                                                <Condition
+                                    Binding="{Binding IsLoadingImages}"
+                                    Value="False" />
+                                                                <Condition
+                                    Binding="{Binding ImageError}"
+                                    Value="" />
+                                                            </MultiDataTrigger.Conditions>
+
+                                                            <Setter Property="Visibility"
+                                    Value="Visible" />
+                                                        </MultiDataTrigger>
+                                                    </Style.Triggers>
+
+                                                </Style>
+                                            </TextBlock.Style>
+
+                                        </TextBlock>
+
+                                        <!-- Selected image preview -->
+                                        <Border
+            Margin="0,0,0,16"
+            Padding="12"
+            BorderBrush="Gray"
+            BorderThickness="1"
+            CornerRadius="8">
+
+                                            <Border.Style>
+                                                <Style TargetType="Border">
+                                                    <Setter Property="Visibility"
+                            Value="Visible" />
+
+                                                    <Style.Triggers>
+                                                        <DataTrigger
+                            Binding="{Binding SelectedImage}"
+                            Value="{x:Null}">
+
+                                                            <Setter Property="Visibility"
+                                    Value="Collapsed" />
+
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Border.Style>
+
+                                            <StackPanel>
+
+                                                <Image
+                    Height="300"
+                    Source="{Binding SelectedImage.ImageData,
+                        Converter={StaticResource ByteArrayToImageConverter},
+                        ConverterParameter=1200}"
+                    Stretch="Uniform" />
+
+                                                <TextBlock
+                    Margin="0,12,0,4"
+                    HorizontalAlignment="Center"
+                    FontWeight="Medium"
+                    Text="{Binding SelectedImage.FileName}"
+                    TextWrapping="Wrap" />
+
+                                                <StackPanel
+                    HorizontalAlignment="Center"
+                    Orientation="Horizontal">
+
+                                                    <TextBlock
+                        Style="{StaticResource Text.Muted}"
+                        Text="Uploaded by: " />
+
+                                                    <TextBlock
+                        Style="{StaticResource Text.Muted}"
+                        Text="{Binding SelectedImage.UploadedBy.UserName}" />
+
+                                                </StackPanel>
+
+                                                <TextBlock
+                    Margin="0,4,0,0"
+                    HorizontalAlignment="Center"
+                    Style="{StaticResource Text.Caption}"
+                    Text="{Binding SelectedImage.UploadedAt,
+                        StringFormat='{}{0:yyyy-MM-dd HH:mm} UTC'}" />
+
+                                            </StackPanel>
+
+                                        </Border>
+
+                                        <!-- Image thumbnails -->
+                                        <ListBox
+            MaxHeight="180"
+            ItemsSource="{Binding TicketImages}"
+            SelectedItem="{Binding SelectedImage, Mode=TwoWay}"
+            Visibility="{Binding HasImages,
+                Converter={StaticResource BoolToVis}}"
+            ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+
+                                            <ListBox.ItemsPanel>
+                                                <ItemsPanelTemplate>
+                                                    <WrapPanel />
+                                                </ItemsPanelTemplate>
+                                            </ListBox.ItemsPanel>
+
+                                            <ListBox.ItemTemplate>
+                                                <DataTemplate>
+
+                                                    <StackPanel
+                        Width="110"
+                        Margin="4">
+
+                                                        <Border
+                            Height="80"
+                            CornerRadius="6"
+                            ClipToBounds="True">
+
+                                                            <Image
+                                Source="{Binding ImageData,
+                                    Converter={StaticResource ByteArrayToImageConverter}}"
+                                Stretch="Uniform" />
+
+                                                        </Border>
+
+                                                        <TextBlock
+                            Margin="0,6,0,0"
+                            HorizontalAlignment="Center"
+                            Text="{Binding FileName}"
+                            TextTrimming="CharacterEllipsis"
+                            ToolTip="{Binding FileName}" />
+
+                                                    </StackPanel>
+
+                                                </DataTemplate>
+                                            </ListBox.ItemTemplate>
+
+                                        </ListBox>
+
+                                    </StackPanel>
+
                                 </TabItem>
                             </TabControl>
                         </materialDesign:Card>

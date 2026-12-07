@@ -2,6 +2,7 @@
 using MainApp.Models;
 using MainApp.Models.Enums;
 using Microsoft.EntityFrameworkCore;
+using System.IO;
 
 namespace MainApp.Services
 {
@@ -95,9 +96,75 @@ namespace MainApp.Services
 
         public async Task<int> CreateTicketAsync(Ticket ticket)
         {
+            if (!session.IsLoggedIn ||
+                string.IsNullOrWhiteSpace(session.UserId))
+            {
+                throw new UnauthorizedAccessException(
+                    "You must be logged in.");
+            }
+
+            if (!session.HasPermission(Permission.CREATE_TICKET))
+            {
+                throw new UnauthorizedAccessException(
+                    "You do not have permission to create tickets.");
+            }
+
+            if (ticket.Images.Count > TicketImageService.MaxImagesPerTicket)
+            {
+                throw new InvalidOperationException(
+                    $"A ticket cannot contain more than " +
+                    $"{TicketImageService.MaxImagesPerTicket} images.");
+            }
+
+            foreach (var image in ticket.Images)
+            {
+                TicketImageService.ValidateImageData(
+                    image.ImageData,
+                    image.ContentType);
+
+                image.FileName = Path.GetFileName(image.FileName);
+
+                if (string.IsNullOrWhiteSpace(image.FileName) ||
+                    image.FileName.Length > 255)
+                {
+                    throw new InvalidOperationException(
+                        "Invalid image file name.");
+                }
+
+                image.Id = 0;
+                image.TicketId = 0;
+                image.Ticket = ticket;
+
+                image.UploadedById = session.UserId;
+                image.UploadedBy = session.CurrentUser!;
+                image.UploadedAt = DateTime.UtcNow;
+            }
+
             context.Tickets.Add(ticket);
-            await context.SaveChangesAsync(); // todo try catch
-            return ticket.Id;
+
+            try
+            {
+                await context.SaveChangesAsync();
+
+                return ticket.Id;
+            }
+            catch
+            {
+                foreach (var image in ticket.Images.ToList())
+                {
+                    context.Entry(image).State = EntityState.Detached;
+                }
+
+                if (ticket.TicketReferee != null)
+                {
+                    context.Entry(ticket.TicketReferee).State =
+                        EntityState.Detached;
+                }
+
+                context.Entry(ticket).State = EntityState.Detached;
+
+                throw;
+            }
         }
 
         public async Task<bool> AssignTicket(int id, string userId, bool forceAssign = false)

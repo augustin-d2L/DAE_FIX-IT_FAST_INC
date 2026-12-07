@@ -33,6 +33,7 @@ namespace MainApp.Models
 
         public List<Comment> Comments { get; set; } = new List<Comment>();
         public List<TicketHistory> Histories { get; set; } = new();
+        public List<TicketImage> Images { get; set; } = new();
         public string? CreatedById { get; set; }
         public User? CreatedBy { get; set; }
 

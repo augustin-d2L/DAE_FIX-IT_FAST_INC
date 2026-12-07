@@ -11,6 +11,7 @@ namespace MainApp.Data.Context
     {
         public DbSet<Ticket> Tickets { get; set; }
         public DbSet<TicketHistory> TicketHistories { get; set; }
+        public DbSet<TicketImage> TicketImages { get; set; }
         public DbSet<Config> Config { get; set; }
         public DbSet<TicketReferee> TicketReferees { get; set; }
         public DbSet<TicketRelated> TicketRelateds { get; set; }
@@ -138,7 +139,36 @@ namespace MainApp.Data.Context
 
                 e.HasIndex(h => new { h.TicketId, h.ChangedAt });
             });
+            modelBuilder.Entity<TicketImage>(e =>
+            {
+                e.Property(i => i.FileName)
+                    .IsRequired()
+                    .HasMaxLength(255);
 
+                e.Property(i => i.ContentType)
+                    .IsRequired()
+                    .HasMaxLength(100);
+
+                e.Property(i => i.ImageData)
+                    .IsRequired()
+                    .HasColumnType("longblob");
+
+                e.Property(i => i.UploadedAt)
+                    .IsRequired();
+
+                e.HasOne(i => i.Ticket)
+                    .WithMany(t => t.Images)
+                    .HasForeignKey(i => i.TicketId)
+                    .OnDelete(DeleteBehavior.Cascade);
+
+                e.HasOne(i => i.UploadedBy)
+                    .WithMany()
+                    .HasForeignKey(i => i.UploadedById)
+                    .IsRequired()
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                e.HasIndex(i => new { i.TicketId, i.UploadedAt });
+            });
 
             modelBuilder.Entity<TicketReferee>(e =>
             {

@@ -490,6 +490,47 @@ namespace MainApp.Migrations
                     b.ToTable("TicketHistories");
                 });
 
+            modelBuilder.Entity("MainApp.Models.TicketImage", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ContentType")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("FileName")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<byte[]>("ImageData")
+                        .IsRequired()
+                        .HasColumnType("longblob");
+
+                    b.Property<int>("TicketId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("UploadedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("UploadedById")
+                        .IsRequired()
+                        .HasColumnType("varchar(255)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UploadedById");
+
+                    b.HasIndex("TicketId", "UploadedAt");
+
+                    b.ToTable("TicketImages");
+                });
+
             modelBuilder.Entity("MainApp.Models.TicketReferee", b =>
                 {
                     b.Property<int>("Id")
@@ -910,6 +951,25 @@ namespace MainApp.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("MainApp.Models.TicketImage", b =>
+                {
+                    b.HasOne("MainApp.Models.Ticket", "Ticket")
+                        .WithMany("Images")
+                        .HasForeignKey("TicketId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("MainApp.Models.User", "UploadedBy")
+                        .WithMany()
+                        .HasForeignKey("UploadedById")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Ticket");
+
+                    b.Navigation("UploadedBy");
+                });
+
             modelBuilder.Entity("MainApp.Models.TicketReferee", b =>
                 {
                     b.HasOne("MainApp.Models.User", "LevelOneUser")
@@ -1050,6 +1110,8 @@ namespace MainApp.Migrations
                     b.Navigation("Comments");
 
                     b.Navigation("Histories");
+
+                    b.Navigation("Images");
 
                     b.Navigation("TicketReferee");
 

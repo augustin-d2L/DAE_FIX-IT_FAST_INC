@@ -93,6 +93,7 @@ namespace MainApp
                     services.AddTransient<IDisctrictService, DisctrictService>();
                     services.AddTransient<ITicketUrgencyService, TicketUrgencyService>();
                     services.AddTransient<ITicketService, TicketService>();
+                    services.AddTransient<ITicketImageService, TicketImageService>();       
                     services.AddScoped<EmployeeService>(); // todo supprimer
                     services.AddTransient<IClientService, ClientService>();
                     services.AddTransient<ICompanyService, CompanyService>();
