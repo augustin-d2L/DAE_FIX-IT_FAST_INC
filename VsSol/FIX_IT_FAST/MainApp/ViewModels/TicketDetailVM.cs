@@ -29,7 +29,7 @@ namespace MainApp.ViewModels
 
         public IReadOnlyList<TicketUrgency> TicketUrgenciesList { get; private set; }
         public IReadOnlyList<District> DistrictList { get; private set; }
-        public IReadOnlyList<TicketStatus> TicketStatusList { get; } = Enum.GetValues(typeof(TicketStatus)).Cast<TicketStatus>().ToList();
+        public IReadOnlyList<TicketStatus> TicketStatusList { get; } = Enum.GetValues(typeof(TicketStatus)).Cast<TicketStatus>().Where(t => t != TicketStatus.RESOLVED).ToList();
         public IReadOnlyList<Comment> CommentList { get; private set; }
         public IReadOnlyList<CommentType> CommentTypeList { get; private set; }
         public IReadOnlyList<EmployeeListItem> TeamMembers { get; private set; }
@@ -423,15 +423,8 @@ namespace MainApp.ViewModels
             Ticket.TicketUrgency = SelectedUrgency;
             Ticket.TicketUrgencyId = SelectedUrgency.Id;
 
-            if(Ticket.TicketStatus == TicketStatus.RESOLVED)
-            {
-                ResolveTicket();
-            }
-            else
-            {
-                await _ticketService.SaveTicketAsync(Ticket);
-                await ReloadTicket(Ticket.Id);
-            }
+            await _ticketService.SaveTicketAsync(Ticket);
+            await ReloadTicket(Ticket.Id);
         }
 
         private async Task SaveTicketDistrict()
@@ -453,7 +446,7 @@ namespace MainApp.ViewModels
 
         private async void ResolveTicket()
         {
-            ReloadTicket(Ticket.Id);
+            await ReloadTicket(Ticket.Id);
             bool hasUseful = Ticket?.Comments?.Any(c => c.IsUseful == true) ?? false;
             if (hasUseful)
             {
