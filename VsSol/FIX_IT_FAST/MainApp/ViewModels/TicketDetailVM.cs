@@ -63,7 +63,27 @@ namespace MainApp.ViewModels
         public District SelectedDistrict
         {
             get => _selectedDistrict;
-            set => SetProperty(ref _selectedDistrict, value);
+            set
+            {
+                if (SetProperty(ref _selectedDistrict, value))
+                {
+                    RaiseCommandsCanExecuteChanged();
+                }
+            }
+        }
+        private void RaiseCommandsCanExecuteChanged()
+        {
+            foreach (var cmd in new[] { TakeTicketCommand, EscalateCommand, SendBackCommand, AssignCommand, ChangeTicketDistrict, ResolveTicketCommand })
+            {
+                (cmd as RelaisCommande)?.RaiseCanExecuteChanged();
+            }
+               
+
+            foreach (var cmd in new[] { SaveTicketCommand, LinkTicketCommand, UnlinkTicketCommand })
+            {
+                (cmd as AsyncRelayCommand)?.RaiseCanExecuteChanged();
+            }
+               
         }
         private EmployeeListItem? _selectedTeamMember;
 
@@ -274,6 +294,7 @@ namespace MainApp.ViewModels
         public ICommand LinkTicketCommand { get; }
         public ICommand UnlinkTicketCommand { get; }
         public ICommand OpenLinkedTicketCommand { get; }
+        public ICommand ChangeTicketDistrict { get; }
 
         #endregion
 
@@ -336,6 +357,23 @@ namespace MainApp.ViewModels
                                           p => p is LinkableTicketItem && CanLinkTickets);
             UnlinkTicketCommand = new AsyncRelayCommand(p => UnlinkTicketAsync(p as LinkableTicketItem),
                                                         p => p is LinkableTicketItem && CanLinkTickets);
+            ChangeTicketDistrict = new RelaisCommande(async () =>
+            {
+
+                if (Ticket != null && SelectedDistrict != null)
+                {
+                    await SaveTicketDistrict();
+                    if (_session.UserDistrictIds.Contains(SelectedDistrict.Id))
+                    {
+                        await ReloadTicket(Ticket.Id);
+                    }
+                    else
+                    {
+                        MessageBox.Show("Le district du ticket a été modifié.", "Info", MessageBoxButton.OK, MessageBoxImage.Information);
+                        _navigation.NavigateTo(_session.HomePage);
+                    }
+                }
+            }, () => CanEscalate && SelectedDistrict != null && SelectedDistrict.Id != Ticket?.DistrictId);
             OpenLinkedTicketCommand = new RelaisCommandeParametre(p =>
             {
                 if (p is LinkableTicketItem item)
@@ -464,8 +502,28 @@ namespace MainApp.ViewModels
             Ticket.TicketUrgency = SelectedUrgency;
             Ticket.TicketUrgencyId = SelectedUrgency.Id;
 
+            if(Ticket.TicketStatus == TicketStatus.RESOLVED)
+            {
+                ResolveTicket();
+            }
+            else
+            {
+                await _ticketService.SaveTicketAsync(Ticket);
+                await ReloadTicket(Ticket.Id);
+            }
+        }
+
+        private async Task SaveTicketDistrict()
+        {
+            Ticket.District = SelectedDistrict;
+            Ticket.DistrictId = SelectedDistrict.Id;
+            if (Ticket.Level != 1)
+            {
+                Ticket.AssignedToId = null;
+            }
+
+
             await _ticketService.SaveTicketAsync(Ticket);
-            await ReloadTicket(Ticket.Id);
         }
 
         #endregion
@@ -474,7 +532,8 @@ namespace MainApp.ViewModels
 
         private async void ResolveTicket()
         {
-            bool hasUseful = Ticket.Comments.Any(c => c.IsUseful == true);
+            ReloadTicket(Ticket.Id);
+            bool hasUseful = Ticket?.Comments?.Any(c => c.IsUseful == true) ?? false;
             if (hasUseful)
             {
                 Ticket.TicketStatus = TicketStatus.RESOLVED;
@@ -509,7 +568,6 @@ namespace MainApp.ViewModels
         private async Task ReloadTicket(int ticketId)
         {
             Ticket = _ticketService.GetTicketById(ticketId);
-            Ticket = Ticket.DeepCopy(Ticket);
 
             if (Ticket == null)
             {
@@ -517,13 +575,21 @@ namespace MainApp.ViewModels
                 _navigation.NavigateTo(_session.HomePage);
                 return;
             }
+            Ticket = Ticket.DeepCopy(Ticket);
+
             TicketUrgenciesList = _ticketUrgencyService.GetAllTicketUrgencies();
             DistrictList = _districtService.GetAllDistricts();
             CommentTypeList = _commentTypeService.GetAllCommentTypes();
-
             CommentList = _commentService.GetAllCommentsByTicketId(Ticket.Id);
+
+            if (Ticket.TicketStatus == TicketStatus.RESOLVED || Ticket.TicketStatus == TicketStatus.CLOSED)
+            {
+                CommentTypeList = _commentTypeService.GetNoteType();
+            }
+            else
+                CommentTypeList = _commentTypeService.GetAllCommentTypes();
+
             Ticket.Comments = CommentList as List<Comment>;
-            OnPropertyChanged(nameof(CommentList));
 
             TicketHistoryList = await _ticketService.GetTicketHistoryAsync(Ticket.Id);
 
@@ -535,9 +601,18 @@ namespace MainApp.ViewModels
             TeamMembers = _employeeService.GetTechniansByLevel(Ticket.Level);
             SelectedTeamMember = TeamMembers.FirstOrDefault(m => m.Id == Ticket.AssignedToId);
             SendBackToName = LastUserName();
+
             LoadLinkableTickets();
             RefreshVisibility();
             (TakeTicketCommand as RelaisCommande)?.RaiseCanExecuteChanged();
+
+            OnPropertyChanged(nameof(CommentList));
+            OnPropertyChanged(nameof(TicketHistoryList));
+            OnPropertyChanged(nameof(DistrictList));
+            OnPropertyChanged(nameof(TicketUrgenciesList));
+            OnPropertyChanged(nameof(CommentTypeList));
+            OnPropertyChanged(nameof(TeamMembers));
+            OnPropertyChanged(nameof(SendBackToName));
         }
 
         private async void AssignTicket()
