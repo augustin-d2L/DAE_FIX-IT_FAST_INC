@@ -460,6 +460,9 @@ namespace MainApp.Migrations
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<Guid?>("ActionId")
+                        .HasColumnType("char(36)");
+
                     b.Property<DateTime>("ChangedAt")
                         .HasColumnType("datetime(6)");
 
@@ -484,6 +487,8 @@ namespace MainApp.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("UserId");
+
+                    b.HasIndex("TicketId", "ActionId");
 
                     b.HasIndex("TicketId", "ChangedAt");
 

@@ -126,6 +126,9 @@ namespace MainApp.Data.Context
                 e.Property(h => h.ChangedAt)
                     .IsRequired();
 
+                e.Property(h => h.ActionId)
+                    .IsRequired(false);
+
                 e.HasOne(h => h.Ticket)
                     .WithMany(t => t.Histories)
                     .HasForeignKey(h => h.TicketId)
@@ -138,6 +141,8 @@ namespace MainApp.Data.Context
                     .OnDelete(DeleteBehavior.Restrict);
 
                 e.HasIndex(h => new { h.TicketId, h.ChangedAt });
+
+                e.HasIndex(h => new { h.TicketId, h.ActionId });
             });
             modelBuilder.Entity<TicketImage>(e =>
             {

@@ -33,12 +33,8 @@ namespace MainApp.ViewModels
         public IReadOnlyList<Comment> CommentList { get; private set; }
         public IReadOnlyList<CommentType> CommentTypeList { get; private set; }
         public IReadOnlyList<EmployeeListItem> TeamMembers { get; private set; }
-        public IReadOnlyList<TicketHistory> TicketHistoryList
-        {
-            get;
-            private set;
-        } = new List<TicketHistory>();
-
+        public IReadOnlyList<TicketHistoryDisplay> TicketHistoryList { get; private set; }
+        = new List<TicketHistoryDisplay>();
         #endregion
 
         #region Properties
@@ -591,8 +587,7 @@ namespace MainApp.ViewModels
 
             Ticket.Comments = CommentList as List<Comment>;
 
-            TicketHistoryList = await _ticketService.GetTicketHistoryAsync(Ticket.Id);
-
+            TicketHistoryList = await _ticketService.GetTicketHistoryDisplayAsync(Ticket.Id);
             OnPropertyChanged(nameof(TicketHistoryList));
             await LoadTicketImagesAsync(ticketId);
 
