@@ -142,12 +142,9 @@
                                 </Border>
                                 <TextBox materialDesign:HintAssist.Hint="{DynamicResource Str.Ticket.Title}" Text="{Binding Ticket.Title, Mode=OneWay}" />
                                 <TextBox
-                                    MinHeight="110"
-                                    VerticalContentAlignment="Top"
                                     materialDesign:HintAssist.Hint="{DynamicResource Str.Ticket.Description}"
-                                    AcceptsReturn="True"
-                                    Text="{Binding Ticket.Description, Mode=OneWay}"
-                                    TextWrapping="Wrap" />
+                                    Style="{StaticResource In.TextMulti}"
+                                    Text="{Binding Ticket.Description, Mode=OneWay}" />
                             </StackPanel>
                         </materialDesign:Card>
 

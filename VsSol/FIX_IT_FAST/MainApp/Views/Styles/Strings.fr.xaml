@@ -47,6 +47,7 @@
     <sys:String x:Key="Str.CreateTicket.FilterByCompany">Filtrer la recherche d'employés par entreprise</sys:String>
     <sys:String x:Key="Str.CreateTicket.ClientSearch">Rechercher par courriel</sys:String>
     <sys:String x:Key="Str.CreateTicket.NewClient">Client introuvable ? Créer un nouveau client</sys:String>
+    <sys:String x:Key="Str.CreateTicket.NoClientFound">Aucun client trouvé.</sys:String>
     <sys:String x:Key="Str.CreateTicket.CreateClient">Créer ce client</sys:String>
     <sys:String x:Key="Str.CreateTicket.Submit">Créer le ticket</sys:String>
     <!--  Client  -->

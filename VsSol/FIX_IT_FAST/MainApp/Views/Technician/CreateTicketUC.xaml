@@ -56,12 +56,14 @@
                             <TextBox
                                 materialDesign:HintAssist.Hint="{DynamicResource Str.Ticket.Title}"
                                 Style="{StaticResource In.Text}"
-                                Text="{Binding TicketTitle, UpdateSourceTrigger=PropertyChanged}" />
+                                Text="{Binding TicketTitle, UpdateSourceTrigger=PropertyChanged}"
+                                MaxLength="100" />
 
                             <TextBox
                                 materialDesign:HintAssist.Hint="{DynamicResource Str.Ticket.Description}"
                                 Style="{StaticResource In.TextMulti}"
-                                Text="{Binding TicketDescription, UpdateSourceTrigger=PropertyChanged}" />
+                                Text="{Binding TicketDescription, UpdateSourceTrigger=PropertyChanged}"
+                                MaxLength="250" />
 
                             <ComboBox
                                 materialDesign:HintAssist.Hint="{DynamicResource Str.Ticket.District}"
@@ -83,16 +85,16 @@
                             <StackPanel>
 
                                 <TextBlock
-        Style="{StaticResource Text.SectionTitle}"
-        Text="Attachments" />
+                                    Style="{StaticResource Text.SectionTitle}"
+                                    Text="Attachments" />
 
                                 <StackPanel
-        Margin="0,8,0,12"
-        Orientation="Horizontal">
+                                    Margin="0,8,0,12"
+                                    Orientation="Horizontal">
 
                                     <TextBlock
-            Text="{Binding ImageCount}"
-            FontWeight="Medium" />
+                                        Text="{Binding ImageCount}"
+                                        FontWeight="Medium" />
 
                                     <TextBlock Text=" / " />
 
@@ -103,15 +105,15 @@
                                 </StackPanel>
 
                                 <Button
-        HorizontalAlignment="Left"
-        Command="{Binding AddImagesCommand}"
-        Style="{StaticResource Btn.Secondary}">
+                                    HorizontalAlignment="Left"
+                                    Command="{Binding AddImagesCommand}"
+                                    Style="{StaticResource Btn.Secondary}">
 
                                     <StackPanel Orientation="Horizontal">
 
                                         <materialDesign:PackIcon
-                Kind="ImagePlus"
-                Margin="0,0,8,0" />
+                                            Kind="ImagePlus"
+                                            Margin="0,0,8,0" />
 
                                         <TextBlock Text="Add images" />
 
@@ -120,18 +122,18 @@
                                 </Button>
 
                                 <TextBlock
-        Margin="0,8,0,12"
-        Style="{StaticResource Text.Caption}"
-        Text="PNG, JPG, JPEG - Max. 5 MB per image"
-        TextWrapping="Wrap" />
+                                    Margin="0,8,0,12"
+                                    Style="{StaticResource Text.Caption}"
+                                    Text="PNG, JPG, JPEG - Max. 5 MB per image"
+                                    TextWrapping="Wrap" />
                                 <!-- Selected image preview -->
                                 <!-- Selected image preview -->
                                 <Border
-    Margin="0,0,0,12"
-    Padding="8"
-    BorderBrush="Gray"
-    BorderThickness="1"
-    CornerRadius="8">
+                                    Margin="0,0,0,12"
+                                    Padding="8"
+                                    BorderBrush="Gray"
+                                    BorderThickness="1"
+                                    CornerRadius="8">
 
                                     <Border.Style>
                                         <Style TargetType="Border">
@@ -140,12 +142,12 @@
 
                                             <Style.Triggers>
                                                 <DataTrigger
-                    Binding="{Binding SelectedImage}"
-                    Value="{x:Null}">
+                                                    Binding="{Binding SelectedImage}"
+                                                    Value="{x:Null}">
 
                                                     <Setter
-                        Property="Visibility"
-                        Value="Collapsed" />
+                                                        Property="Visibility"
+                                                        Value="Collapsed" />
 
                                                 </DataTrigger>
                                             </Style.Triggers>
@@ -156,54 +158,54 @@
                                     <StackPanel>
 
                                         <Image
-            Height="280"
-            Source="{Binding SelectedImage.ImageData,
-                Converter={StaticResource ByteArrayToImageConverter},
-                ConverterParameter=1200}"
-            Stretch="Uniform" />
+                                            Height="280"
+                                            Source="{Binding SelectedImage.ImageData,
+                                                Converter={StaticResource ByteArrayToImageConverter},
+                                                ConverterParameter=1200}"
+                                            Stretch="Uniform" />
 
                                         <TextBlock
-            Margin="0,8,0,0"
-            HorizontalAlignment="Center"
-            FontWeight="Medium"
-            Text="{Binding SelectedImage.FileName}"
-            TextWrapping="Wrap" />
+                                            Margin="0,8,0,0"
+                                            HorizontalAlignment="Center"
+                                            FontWeight="Medium"
+                                            Text="{Binding SelectedImage.FileName}"
+                                            TextWrapping="Wrap" />
 
                                     </StackPanel>
 
                                 </Border>
                                 <ListBox
-        MaxHeight="300"
-        ItemsSource="{Binding SelectedImages}"
-        SelectedItem="{Binding SelectedImage}">
+                                    MaxHeight="300"
+                                    ItemsSource="{Binding SelectedImages}"
+                                    SelectedItem="{Binding SelectedImage}">
 
                                     <ListBox.ItemTemplate>
 
                                         <DataTemplate>
 
                                             <StackPanel
-                    Margin="4"
-                    Orientation="Horizontal">
+                                                Margin="4"
+                                                Orientation="Horizontal">
 
                                                 <Border
-                        Width="80"
-                        Height="65"
-                        Margin="0,0,12,0"
-                        CornerRadius="6"
-                        ClipToBounds="True">
+                                                    Width="80"
+                                                    Height="65"
+                                                    Margin="0,0,12,0"
+                                                    CornerRadius="6"
+                                                    ClipToBounds="True">
 
                                                     <Image
-                            Source="{Binding ImageData,
-                                Converter={StaticResource ByteArrayToImageConverter}}"
-                            Stretch="Uniform" />
+                                                        Source="{Binding ImageData,
+                                                            Converter={StaticResource ByteArrayToImageConverter}}"
+                                                        Stretch="Uniform" />
 
                                                 </Border>
 
                                                 <TextBlock
-                        MaxWidth="220"
-                        VerticalAlignment="Center"
-                        Text="{Binding FileName}"
-                        TextTrimming="CharacterEllipsis" />
+                                                    MaxWidth="220"
+                                                    VerticalAlignment="Center"
+                                                    Text="{Binding FileName}"
+                                                    TextTrimming="CharacterEllipsis" />
 
                                             </StackPanel>
 
@@ -214,16 +216,16 @@
                                 </ListBox>
 
                                 <Button
-        Margin="0,12,0,0"
-        HorizontalAlignment="Left"
-        Command="{Binding RemoveImageCommand}"
-        Style="{StaticResource Btn.Secondary}">
+                                    Margin="0,12,0,0"
+                                    HorizontalAlignment="Left"
+                                    Command="{Binding RemoveImageCommand}"
+                                    Style="{StaticResource Btn.Secondary}">
 
                                     <StackPanel Orientation="Horizontal">
 
                                         <materialDesign:PackIcon
-                Kind="Delete"
-                Margin="0,0,8,0" />
+                                            Kind="Delete"
+                                            Margin="0,0,8,0" />
 
                                         <TextBlock Text="Remove selected image" />
 
@@ -253,7 +255,7 @@
                                 Margin="0,0,0,8"
                                 materialDesign:HintAssist.Hint="{DynamicResource Str.CreateTicket.ClientSearch}"
                                 Style="{StaticResource In.Search}"
-                                Text="{Binding ClientSearchText, UpdateSourceTrigger=PropertyChanged, Delay=750}" />
+                                Text="{Binding ClientSearchText, UpdateSourceTrigger=PropertyChanged, Delay=300}" />
 
                             <ListBox
                                 MaxHeight="200"
@@ -275,6 +277,14 @@
                                     </DataTemplate>
                                 </ListBox.ItemTemplate>
                             </ListBox>
+                            <StackPanel Margin="4,8,0,0" Visibility="{Binding HasNoClientResults, Converter={StaticResource BoolToVis}}">
+                                <TextBlock Style="{StaticResource Text.Muted}" Text="{DynamicResource Str.CreateTicket.NoClientFound}" />
+                                <Button HorizontalAlignment="Left"
+                                    Margin="0,4,0,0"
+                                    Style="{StaticResource Btn.Text}"
+                                    Content="{DynamicResource Str.CreateTicket.NewClient}"
+                                    Command="{Binding OpenNewClientCommand}" />
+                            </StackPanel>
 
                             <Separator Style="{StaticResource Divider}" />
 
@@ -287,31 +297,31 @@
                                         Text="{Binding NewClientName, UpdateSourceTrigger=PropertyChanged}" />
 
                                     <TextBox
-    x:Name="EmailBox"
-    materialDesign:HintAssist.Hint="{DynamicResource Str.Client.Email}"
-    LostKeyboardFocus="EmailBox_LostKeyboardFocus"
-    PreviewKeyDown="EmailBox_PreviewKeyDown"
-    Style="{StaticResource In.Text}"
-    Text="{Binding NewClientEmail, UpdateSourceTrigger=PropertyChanged}" />
+                                        x:Name="EmailBox"
+                                        materialDesign:HintAssist.Hint="{DynamicResource Str.Client.Email}"
+                                        LostKeyboardFocus="EmailBox_LostKeyboardFocus"
+                                        PreviewKeyDown="EmailBox_PreviewKeyDown"
+                                        Style="{StaticResource In.Text}"
+                                        Text="{Binding NewClientEmail, UpdateSourceTrigger=PropertyChanged}" />
 
                                     <!-- Domain suggestions -->
                                     <Popup
-    x:Name="SuggestionsPopup"
-    Width="{Binding ActualWidth, ElementName=EmailBox}"
-    AllowsTransparency="True"
-    IsOpen="{Binding HasDomainSuggestions, Mode=OneWay}"
-    Placement="Bottom"
-    PlacementTarget="{Binding ElementName=EmailBox}"
-    StaysOpen="True"
-    VerticalOffset="-12">
+                                        x:Name="SuggestionsPopup"
+                                        Width="{Binding ActualWidth, ElementName=EmailBox}"
+                                        AllowsTransparency="True"
+                                        IsOpen="{Binding HasDomainSuggestions, Mode=OneWay}"
+                                        Placement="Bottom"
+                                        PlacementTarget="{Binding ElementName=EmailBox}"
+                                        StaysOpen="True"
+                                        VerticalOffset="-12">
 
                                         <materialDesign:Card Margin="0,0,6,6" Padding="0,4">
                                             <ListBox
-            x:Name="SuggestionsList"
-            ItemsSource="{Binding DomainSuggestions}"
-            LostKeyboardFocus="SuggestionsList_LostKeyboardFocus"
-            PreviewKeyDown="SuggestionsList_PreviewKeyDown"
-            PreviewMouseLeftButtonUp="SuggestionsList_PreviewMouseLeftButtonUp">
+                                                x:Name="SuggestionsList"
+                                                ItemsSource="{Binding DomainSuggestions}"
+                                                LostKeyboardFocus="SuggestionsList_LostKeyboardFocus"
+                                                PreviewKeyDown="SuggestionsList_PreviewKeyDown"
+                                                PreviewMouseLeftButtonUp="SuggestionsList_PreviewMouseLeftButtonUp">
 
                                                 <ListBox.ItemTemplate>
                                                     <DataTemplate>
@@ -319,9 +329,9 @@
                                                             <TextBlock Text="{Binding Domain, StringFormat='@{0}'}" />
 
                                                             <TextBlock
-                            Margin="10,0,0,0"
-                            Style="{StaticResource Text.Muted}"
-                            Text="{Binding Company.Name}" />
+                                                                Margin="10,0,0,0"
+                                                                Style="{StaticResource Text.Muted}"
+                                                                Text="{Binding Company.Name}" />
                                                         </StackPanel>
                                                     </DataTemplate>
                                                 </ListBox.ItemTemplate>
@@ -346,11 +356,11 @@
                                         SelectedItem="{Binding SelectedCompany}"
                                         Style="{StaticResource In.Combo}" />
                                     <TextBlock
-    Margin="0,0,0,12"
-    Style="{StaticResource Text.Error}"
-    Text="{Binding EmailErrorMessage}"
-    TextWrapping="Wrap"
-    Visibility="{Binding HasEmailError, Converter={StaticResource BoolToVis}}" />
+                                        Margin="0,0,0,12"
+                                        Style="{StaticResource Text.Error}"
+                                        Text="{Binding EmailErrorMessage}"
+                                        TextWrapping="Wrap"
+                                        Visibility="{Binding HasEmailError, Converter={StaticResource BoolToVis}}" />
 
                                     <Button
                                         HorizontalAlignment="Left"

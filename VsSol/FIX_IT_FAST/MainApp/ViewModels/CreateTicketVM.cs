@@ -10,6 +10,7 @@ using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Net;
 using System.Net.Mail;
 using System.Text;
 using System.Windows;
@@ -31,8 +32,20 @@ namespace MainApp.ViewModels
         private readonly IReadOnlyList<CompanyDomain> _allDomains;
         public IReadOnlyList<District> DistrictsList { get; }
         public IReadOnlyList<TicketUrgency> TicketUrgenciesList { get; }
-        public IReadOnlyList<Client> ClientsListResult { get; private set; } = new List<Client>();
         public IReadOnlyList<Company> CompaniesList { get; }
+        private IReadOnlyList<Client> _clientsListResult = new List<Client>();
+        public IReadOnlyList<Client> ClientsListResult
+        {
+            get => _clientsListResult;
+            private set
+            {
+                if (SetProperty(ref _clientsListResult, value))
+                    OnPropertyChanged(nameof(HasNoClientResults));
+            }
+        }
+        
+        public bool HasNoClientResults => !string.IsNullOrWhiteSpace(ClientSearchText) && ClientsListResult.Count == 0;
+        private bool _forcingClientSearch = false;
 
 
         #region Functional Properties
@@ -122,6 +135,21 @@ namespace MainApp.ViewModels
                 if (SetProperty(ref _selectedClient, value))
                 {
                     (CreateTicketCommand as RelaisCommande)?.RaiseCanExecuteChanged();
+
+                    if (value != null)
+                    {
+                        _forcingClientSearch = true;
+                        try
+                        {
+                            ClientSearchText = value.Email;
+                            ClientsListResult = new List<Client> { value };
+                            SelectedCompany = CompaniesList.FirstOrDefault(c => c.Id == value.CompanyId);
+                        }
+                        finally
+                        {
+                            _forcingClientSearch = false;
+                        }
+                    }
                 }
             }
         }
@@ -178,10 +206,9 @@ namespace MainApp.ViewModels
                 {
                     ValidateEmailCompany();
 
-                    (CreateClientCommand as RelaisCommande)?
-                        .RaiseCanExecuteChanged();
+                    (CreateClientCommand as RelaisCommande)?.RaiseCanExecuteChanged();
 
-                    SearchClient();
+                    if (!_forcingClientSearch) SearchClient();
                 }
             }
         }
@@ -195,7 +222,7 @@ namespace MainApp.ViewModels
             get => _clientSearchText;
             set
             {
-                if (SetProperty(ref _clientSearchText, value))
+                if (SetProperty(ref _clientSearchText, value) && !_forcingClientSearch)
                 {
                     SearchClient();
                 }
@@ -224,6 +251,14 @@ namespace MainApp.ViewModels
             get => _detectedCompanyName;
             private set => SetProperty(ref _detectedCompanyName, value);
         }
+
+        private bool _isNewClientOpen;
+        public bool IsNewClientOpen
+        {
+            get => _isNewClientOpen;
+            set => SetProperty(ref _isNewClientOpen, value);
+        }
+
         #region Image Properties
 
         public ObservableCollection<TicketImage> SelectedImages { get; } = new();
@@ -267,8 +302,8 @@ namespace MainApp.ViewModels
         public ICommand CreateTicketCommand { get; }
         public ICommand CreateClientCommand { get; }
         public ICommand AddImagesCommand { get; }
-
         public ICommand RemoveImageCommand { get; }
+        public ICommand OpenNewClientCommand { get; }
 
         #endregion
 
@@ -302,6 +337,13 @@ namespace MainApp.ViewModels
             CreateClientCommand = new RelaisCommande(CreateClient, CanCreateClient);
             AddImagesCommand = new RelaisCommande(
             AddImages, CanAddImages);
+
+            OpenNewClientCommand = new RelaisCommande(() =>
+            {
+                if (IsValidEmail(ClientSearchText))
+                    NewClientEmail = ClientSearchText.Trim();
+                IsNewClientOpen = true;
+            });
 
             RemoveImageCommand = new RelaisCommande(
                 RemoveImage, CanRemoveImage);
@@ -439,8 +481,8 @@ namespace MainApp.ViewModels
             {
                 Ticket newTicket = new Ticket
                 {
-                    Title = TicketTitle,
-                    Description = TicketDescription,
+                    Title = TicketTitle.Trim(),
+                    Description = TicketDescription.Trim(),
                     CreatedAt = DateTime.Now,
                     UpdatedAt = DateTime.Now,
                     Level = 1,
@@ -584,11 +626,13 @@ namespace MainApp.ViewModels
 
                 await _clientService.CreateClientAsync(newClient);
 
-                ClientSearchText = newClient.Email;
-                ClientsListResult = new List<Client> { newClient };
-                SelectedClient = newClient;
+                var created = (await _clientService.GetClientsByEmailAsync(newClient.Email)).FirstOrDefault();
+                SelectedClient = created ?? newClient;
 
-                OnPropertyChanged(nameof(ClientsListResult));
+                SelectedClient = newClient;
+                IsNewClientOpen = false;   
+                NewClientName = string.Empty;
+                NewClientEmail = string.Empty;
             }
             catch (Exception)
             {
@@ -703,6 +747,8 @@ namespace MainApp.ViewModels
             SelectedUrgency = null;
             SelectedImages.Clear();
             SelectedImage = null;
+            SelectedClient = null;
+            ClientSearchText = string.Empty;
             Notifier();
         }
         private void ValidateEmailCompany()

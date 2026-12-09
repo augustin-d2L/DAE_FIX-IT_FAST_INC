@@ -479,7 +479,7 @@ namespace MainApp.ViewModels
         private bool CanAddComment() => !String.IsNullOrWhiteSpace(CommentText) && SelectedCommentType != null;
         private async void AddComment()
         {
-            await _commentService.AddCommentAsync(new Comment(CommentText, Ticket.Id, _session.CurrentUser.Id, SelectedCommentType.Id));
+            await _commentService.AddCommentAsync(new Comment(CommentText.Trim(), Ticket.Id, _session.CurrentUser.Id, SelectedCommentType.Id));
             CommentText = String.Empty;
             CommentList = _commentService.GetAllCommentsByTicketId(Ticket.Id);
             OnPropertyChanged(nameof(CommentList));
