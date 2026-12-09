@@ -2,6 +2,7 @@
 using MainApp.Models;
 using MainApp.Models.Enums;
 using Microsoft.EntityFrameworkCore;
+using System.IO;
 
 namespace MainApp.Services
 {
@@ -95,11 +96,226 @@ namespace MainApp.Services
 
         public async Task<int> CreateTicketAsync(Ticket ticket)
         {
-            context.Tickets.Add(ticket);
-            await context.SaveChangesAsync(); // todo try catch
-            return ticket.Id;
-        }
+            if (!session.IsLoggedIn ||
+                string.IsNullOrWhiteSpace(session.UserId))
+            {
+                throw new UnauthorizedAccessException(
+                    "You must be logged in.");
+            }
 
+            if (!session.HasPermission(Permission.CREATE_TICKET))
+            {
+                throw new UnauthorizedAccessException(
+                    "You do not have permission to create tickets.");
+            }
+
+            if (ticket.Images.Count > TicketImageService.MaxImagesPerTicket)
+            {
+                throw new InvalidOperationException(
+                    $"A ticket cannot contain more than " +
+                    $"{TicketImageService.MaxImagesPerTicket} images.");
+            }
+
+            foreach (var image in ticket.Images)
+            {
+                TicketImageService.ValidateImageData(
+                    image.ImageData,
+                    image.ContentType);
+
+                image.FileName = Path.GetFileName(image.FileName);
+
+                if (string.IsNullOrWhiteSpace(image.FileName) ||
+                    image.FileName.Length > 255)
+                {
+                    throw new InvalidOperationException(
+                        "Invalid image file name.");
+                }
+
+                image.Id = 0;
+                image.TicketId = 0;
+                image.Ticket = ticket;
+
+                image.UploadedById = session.UserId;
+                image.UploadedBy = session.CurrentUser!;
+                image.UploadedAt = DateTime.UtcNow;
+            }
+
+            context.Tickets.Add(ticket);
+
+            try
+            {
+                await context.SaveChangesAsync();
+
+                return ticket.Id;
+            }
+            catch
+            {
+                foreach (var image in ticket.Images.ToList())
+                {
+                    context.Entry(image).State = EntityState.Detached;
+                }
+
+                if (ticket.TicketReferee != null)
+                {
+                    context.Entry(ticket.TicketReferee).State =
+                        EntityState.Detached;
+                }
+
+                context.Entry(ticket).State = EntityState.Detached;
+
+                throw;
+            }
+        }
+        public async Task<List<TicketHistoryDisplay>> GetTicketHistoryDisplayAsync(
+    int ticketId)
+        {
+            var histories = await GetTicketHistoryAsync(ticketId);
+
+            var users = await context.Set<User>()
+    .AsNoTracking()
+    .ToDictionaryAsync(
+        u => u.Id,
+        u => u.UserName ?? "Unknown user");
+
+            var clients = (await context.Set<Client>()
+                .AsNoTracking()
+                .ToListAsync())
+                .ToDictionary(c => c.Id.ToString(), c => c.Name);
+
+            var districts = (await context.Set<District>()
+                .AsNoTracking()
+                .ToListAsync())
+                .ToDictionary(d => d.Id.ToString(), d => d.Name);
+
+            var urgencies = (await context.Set<TicketUrgency>()
+                .AsNoTracking()
+                .ToListAsync())
+                .ToDictionary(u => u.Id.ToString(), u => u.Name);
+
+            var groups = histories.GroupBy(h => new
+            {
+                h.ActionId,
+                LegacyId = h.ActionId == null ? h.Id : 0
+            });
+
+            var result = new List<TicketHistoryDisplay>();
+
+            foreach (var group in groups)
+            {
+                var first = group.First();
+
+                var details = group.Select(h =>
+                {
+                    var oldValue = ResolveHistoryValue(
+                        h.FieldName, h.OldValue,
+                        users, clients, districts, urgencies);
+
+                    var newValue = ResolveHistoryValue(
+                        h.FieldName, h.NewValue,
+                        users, clients, districts, urgencies);
+
+                    var fieldLabel = h.FieldName switch
+                    {
+                        nameof(Ticket.AssignedToId) => "Assigned to",
+                        nameof(Ticket.ClientId) => "Client",
+                        nameof(Ticket.DistrictId) => "District",
+                        nameof(Ticket.TicketUrgencyId) => "Urgency",
+                        nameof(Ticket.TicketStatus) => "Status",
+                        _ => h.FieldName
+                    };
+
+                    return $"{fieldLabel}: {oldValue} → {newValue}";
+                });
+
+                result.Add(new TicketHistoryDisplay
+                {
+                    ChangedAt = first.ChangedAt,
+                    ModifiedBy = first.User?.UserName ?? "Unknown user",
+                    Action = GetHistoryAction(group),
+                    Details = string.Join(Environment.NewLine, details)
+                });
+            }
+
+            return result
+                .OrderByDescending(h => h.ChangedAt)
+                .ToList();
+        }
+        private static string GetHistoryAction(
+    IEnumerable<TicketHistory> histories)
+        {
+            var changes = histories.ToList();
+
+            var levelChange = changes.FirstOrDefault(
+                h => h.FieldName == nameof(Ticket.Level));
+
+            if (levelChange != null &&
+                int.TryParse(levelChange.OldValue, out int oldLevel) &&
+                int.TryParse(levelChange.NewValue, out int newLevel))
+            {
+                if (newLevel > oldLevel)
+                    return "Escalated";
+
+                if (newLevel < oldLevel)
+                    return "Sent back";
+            }
+
+            var assignmentChange = changes.FirstOrDefault(
+                h => h.FieldName == nameof(Ticket.AssignedToId));
+
+            if (assignmentChange != null)
+            {
+                return string.IsNullOrWhiteSpace(assignmentChange.NewValue)
+                    ? "Unassigned"
+                    : "Assigned";
+            }
+
+            var statusChange = changes.FirstOrDefault(
+                h => h.FieldName == nameof(Ticket.TicketStatus));
+
+            if (statusChange != null)
+            {
+                return statusChange.NewValue switch
+                {
+                    "RESOLVED" => "Resolved",
+                    "CLOSED" => "Closed",
+                    _ => "Status changed"
+                };
+            }
+
+            return "Updated";
+        }
+        private static string ResolveHistoryValue(
+    string fieldName,
+    string? value,
+    Dictionary<string, string> users,
+    Dictionary<string, string> clients,
+    Dictionary<string, string> districts,
+    Dictionary<string, string> urgencies)
+        {
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                return fieldName == nameof(Ticket.AssignedToId)
+                    ? "Unassigned"
+                    : "—";
+            }
+
+            return fieldName switch
+            {
+                nameof(Ticket.AssignedToId) =>
+                    users.GetValueOrDefault(value, "Unknown user"),
+
+                nameof(Ticket.ClientId) =>
+                    clients.GetValueOrDefault(value, "Unknown client"),
+
+                nameof(Ticket.DistrictId) =>
+                    districts.GetValueOrDefault(value, "Unknown district"),
+
+                nameof(Ticket.TicketUrgencyId) =>
+                    urgencies.GetValueOrDefault(value, "Unknown urgency"),
+
+                _ => value
+            };
+        }
         public async Task<bool> AssignTicket(int id, string userId, bool forceAssign = false)
         {
             await using var transaction = await context.Database.BeginTransactionAsync();
@@ -181,6 +397,7 @@ namespace MainApp.Services
             }
 
             var changedAt = DateTime.UtcNow;
+            var actionId = Guid.NewGuid();
 
             foreach (var property in entry.Properties)
             {
@@ -195,6 +412,7 @@ namespace MainApp.Services
 
                 var history = new TicketHistory
                 {
+                    ActionId = actionId,
                     TicketId = entry.Entity.Id,
                     UserId = userId,
                     ChangedAt = changedAt,

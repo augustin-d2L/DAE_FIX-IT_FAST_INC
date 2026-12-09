@@ -6,11 +6,15 @@
     xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:vm="clr-namespace:MainApp.ViewModels"
+    xmlns:converters="clr-namespace:MainApp.Helpers.Converters"
     d:DataContext="{d:DesignInstance Type=vm:CreateTicketVM}"
     d:DesignHeight="700"
     d:DesignWidth="1100"
     mc:Ignorable="d">
-
+    <UserControl.Resources>
+        <converters:ByteArrayToImageConverter
+        x:Key="ByteArrayToImageConverter" />
+    </UserControl.Resources>
     <Grid Background="{StaticResource App.Brush.Page}">
         <ScrollViewer VerticalScrollBarVisibility="Auto">
             <Grid MaxWidth="1180" Margin="32,24">
@@ -73,6 +77,161 @@
                                 ItemsSource="{Binding TicketUrgenciesList}"
                                 SelectedItem="{Binding SelectedUrgency}"
                                 Style="{StaticResource In.Combo}" />
+                            <Separator Style="{StaticResource Divider}" />
+
+                            <!-- Ticket images -->
+                            <StackPanel>
+
+                                <TextBlock
+        Style="{StaticResource Text.SectionTitle}"
+        Text="Attachments" />
+
+                                <StackPanel
+        Margin="0,8,0,12"
+        Orientation="Horizontal">
+
+                                    <TextBlock
+            Text="{Binding ImageCount}"
+            FontWeight="Medium" />
+
+                                    <TextBlock Text=" / " />
+
+                                    <TextBlock Text="{Binding MaxImages}" />
+
+                                    <TextBlock Text=" images" />
+
+                                </StackPanel>
+
+                                <Button
+        HorizontalAlignment="Left"
+        Command="{Binding AddImagesCommand}"
+        Style="{StaticResource Btn.Secondary}">
+
+                                    <StackPanel Orientation="Horizontal">
+
+                                        <materialDesign:PackIcon
+                Kind="ImagePlus"
+                Margin="0,0,8,0" />
+
+                                        <TextBlock Text="Add images" />
+
+                                    </StackPanel>
+
+                                </Button>
+
+                                <TextBlock
+        Margin="0,8,0,12"
+        Style="{StaticResource Text.Caption}"
+        Text="PNG, JPG, JPEG - Max. 5 MB per image"
+        TextWrapping="Wrap" />
+                                <!-- Selected image preview -->
+                                <!-- Selected image preview -->
+                                <Border
+    Margin="0,0,0,12"
+    Padding="8"
+    BorderBrush="Gray"
+    BorderThickness="1"
+    CornerRadius="8">
+
+                                    <Border.Style>
+                                        <Style TargetType="Border">
+
+                                            <Setter Property="Visibility" Value="Visible" />
+
+                                            <Style.Triggers>
+                                                <DataTrigger
+                    Binding="{Binding SelectedImage}"
+                    Value="{x:Null}">
+
+                                                    <Setter
+                        Property="Visibility"
+                        Value="Collapsed" />
+
+                                                </DataTrigger>
+                                            </Style.Triggers>
+
+                                        </Style>
+                                    </Border.Style>
+
+                                    <StackPanel>
+
+                                        <Image
+            Height="280"
+            Source="{Binding SelectedImage.ImageData,
+                Converter={StaticResource ByteArrayToImageConverter},
+                ConverterParameter=1200}"
+            Stretch="Uniform" />
+
+                                        <TextBlock
+            Margin="0,8,0,0"
+            HorizontalAlignment="Center"
+            FontWeight="Medium"
+            Text="{Binding SelectedImage.FileName}"
+            TextWrapping="Wrap" />
+
+                                    </StackPanel>
+
+                                </Border>
+                                <ListBox
+        MaxHeight="300"
+        ItemsSource="{Binding SelectedImages}"
+        SelectedItem="{Binding SelectedImage}">
+
+                                    <ListBox.ItemTemplate>
+
+                                        <DataTemplate>
+
+                                            <StackPanel
+                    Margin="4"
+                    Orientation="Horizontal">
+
+                                                <Border
+                        Width="80"
+                        Height="65"
+                        Margin="0,0,12,0"
+                        CornerRadius="6"
+                        ClipToBounds="True">
+
+                                                    <Image
+                            Source="{Binding ImageData,
+                                Converter={StaticResource ByteArrayToImageConverter}}"
+                            Stretch="Uniform" />
+
+                                                </Border>
+
+                                                <TextBlock
+                        MaxWidth="220"
+                        VerticalAlignment="Center"
+                        Text="{Binding FileName}"
+                        TextTrimming="CharacterEllipsis" />
+
+                                            </StackPanel>
+
+                                        </DataTemplate>
+
+                                    </ListBox.ItemTemplate>
+
+                                </ListBox>
+
+                                <Button
+        Margin="0,12,0,0"
+        HorizontalAlignment="Left"
+        Command="{Binding RemoveImageCommand}"
+        Style="{StaticResource Btn.Secondary}">
+
+                                    <StackPanel Orientation="Horizontal">
+
+                                        <materialDesign:PackIcon
+                Kind="Delete"
+                Margin="0,0,8,0" />
+
+                                        <TextBlock Text="Remove selected image" />
+
+                                    </StackPanel>
+
+                                </Button>
+
+                            </StackPanel>
                         </StackPanel>
                     </materialDesign:Card>
                     <!--#endregion-->

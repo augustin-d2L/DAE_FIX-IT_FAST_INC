@@ -746,15 +746,28 @@ namespace MainApp.Data.Context
         }
 
         // l'historique est en UTC dans l'app
-        private static void AddHistory(Sim s, string userId, string field, string? oldValue, string? newValue, DateTime t) =>
+        private static void AddHistory(
+    Sim s,
+    string userId,
+    string field,
+    string? oldValue,
+    string? newValue,
+    DateTime t,
+    Guid? actionId = null)
+        {
+            if (oldValue == newValue)
+                return;
+
             s.History.Add(new TicketHistory
             {
+                ActionId = actionId ?? Guid.NewGuid(),
                 UserId = userId,
                 ChangedAt = t.ToUniversalTime(),
                 FieldName = field,
                 OldValue = oldValue,
                 NewValue = newValue
             });
+        }
 
         private bool SetStatus(Sim s, string userId, TicketStatus status, DateTime t)
         {
@@ -776,11 +789,19 @@ namespace MainApp.Data.Context
                 return false;
 
             var tk = s.Ticket;
-            AddHistory(s, actorId, nameof(Ticket.AssignedToId), tk.AssignedToId, userId, t);
+            var actionId = Guid.NewGuid();
+
+            AddHistory(s, actorId, nameof(Ticket.AssignedToId),
+                tk.AssignedToId, userId, t, actionId);
+
             tk.AssignedToId = userId;
+
             if (tk.TicketStatus != TicketStatus.IN_PROGRESS)
             {
-                AddHistory(s, actorId, nameof(Ticket.TicketStatus), tk.TicketStatus.ToString(), TicketStatus.IN_PROGRESS.ToString(), t);
+                AddHistory(s, actorId, nameof(Ticket.TicketStatus),
+                    tk.TicketStatus.ToString(),
+                    TicketStatus.IN_PROGRESS.ToString(), t, actionId);
+
                 tk.TicketStatus = TicketStatus.IN_PROGRESS;
             }
 
@@ -800,7 +821,6 @@ namespace MainApp.Data.Context
             tk.UpdatedAt = t.ToUniversalTime();
             return true;
         }
-
         // TicketService.EscalateTicket(isUpper: true)
         private bool Escalate(Sim s, string actorId, DateTime t)
         {
@@ -808,11 +828,19 @@ namespace MainApp.Data.Context
                 return false;
 
             var tk = s.Ticket;
-            AddHistory(s, actorId, nameof(Ticket.AssignedToId), tk.AssignedToId, null, t);
-            AddHistory(s, actorId, nameof(Ticket.Level), tk.Level.ToString(), (tk.Level + 1).ToString(), t);
+            var actionId = Guid.NewGuid();
+
+            AddHistory(s, actorId, nameof(Ticket.AssignedToId),
+                tk.AssignedToId, null, t, actionId);
+
+            AddHistory(s, actorId, nameof(Ticket.Level),
+                tk.Level.ToString(),
+                (tk.Level + 1).ToString(), t, actionId);
+
             tk.AssignedToId = null;
             tk.Level++;
             tk.UpdatedAt = t.ToUniversalTime();
+
             return true;
         }
 
@@ -823,13 +851,24 @@ namespace MainApp.Data.Context
                 return false;
 
             var tk = s.Ticket;
-            var backTo = tk.Level == 2 ? s.Referee.LevelOneUserId : s.Referee.LevelTwoUserId;
-            AddHistory(s, actorId, nameof(Ticket.AssignedToId), tk.AssignedToId, backTo, t);
-            AddHistory(s, actorId, nameof(Ticket.Level), tk.Level.ToString(), (tk.Level - 1).ToString(), t);
+            var actionId = Guid.NewGuid();
+
+            var backTo = tk.Level == 2
+                ? s.Referee.LevelOneUserId
+                : s.Referee.LevelTwoUserId;
+
+            AddHistory(s, actorId, nameof(Ticket.AssignedToId),
+                tk.AssignedToId, backTo, t, actionId);
+
+            AddHistory(s, actorId, nameof(Ticket.Level),
+                tk.Level.ToString(),
+                (tk.Level - 1).ToString(), t, actionId);
+
             tk.AssignedToId = backTo;
             tk.Level--;
             tk.UpdatedAt = t.ToUniversalTime();
             s.AfterBack = true;
+
             return true;
         }
 

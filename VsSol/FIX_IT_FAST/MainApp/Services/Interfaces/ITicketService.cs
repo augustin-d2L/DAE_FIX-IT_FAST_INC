@@ -22,5 +22,6 @@ namespace MainApp.Services
 
         public Task<bool> SaveTicketAsync(Ticket ticket);
         Task<List<TicketHistory>> GetTicketHistoryAsync(int ticketId);
+        Task<List<TicketHistoryDisplay>> GetTicketHistoryDisplayAsync(int ticketId);
     }
 }

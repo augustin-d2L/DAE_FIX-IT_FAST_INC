@@ -6,6 +6,7 @@ using MainApp.Services.Interfaces;
 using MainApp.Services.navigation;
 using MainApp.ViewModels.@base;
 using MainApp.Views;
+using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -25,6 +26,7 @@ namespace MainApp.ViewModels
         private readonly ITicketService _ticketService;
         private readonly IClientService _clientService;
         private readonly ICompanyService _companyService;
+        private readonly ITicketImageService _ticketImageService;
         private bool PermissionCanCreateTicket => _session.HasPermission(Permission.CREATE_TICKET);
         private readonly IReadOnlyList<CompanyDomain> _allDomains;
         public IReadOnlyList<District> DistrictsList { get; }
@@ -44,7 +46,7 @@ namespace MainApp.ViewModels
             {
                 if (SetProperty(ref _isCreatingTicket, value))
                 {
-                    (CreateTicketCommand as RelaisCommande)?.RaiseCanExecuteChanged();
+                    RefreshImageCommands();
                 }
             }
         }
@@ -222,12 +224,51 @@ namespace MainApp.ViewModels
             get => _detectedCompanyName;
             private set => SetProperty(ref _detectedCompanyName, value);
         }
+        #region Image Properties
 
+        public ObservableCollection<TicketImage> SelectedImages { get; } = new();
+
+        public int ImageCount => SelectedImages.Count;
+
+        public int MaxImages => TicketImageService.MaxImagesPerTicket;
+
+        private TicketImage? _selectedImage;
+
+        public TicketImage? SelectedImage
+        {
+            get => _selectedImage;
+            set
+            {
+                if (SetProperty(ref _selectedImage, value))
+                {
+                    RefreshImageCommands();
+                }
+            }
+        }
+
+        private bool _isLoadingImages;
+
+        public bool IsLoadingImages
+        {
+            get => _isLoadingImages;
+            private set
+            {
+                if (SetProperty(ref _isLoadingImages, value))
+                {
+                    RefreshImageCommands();
+                }
+            }
+        }
+
+        #endregion
         #region Commands
 
         public ICommand GoToBackCommand { get; }
         public ICommand CreateTicketCommand { get; }
         public ICommand CreateClientCommand { get; }
+        public ICommand AddImagesCommand { get; }
+
+        public ICommand RemoveImageCommand { get; }
 
         #endregion
 
@@ -241,6 +282,7 @@ namespace MainApp.ViewModels
             ITicketService ticketService,
             IClientService clientService,
             ICompanyService companyService,
+            ITicketImageService ticketImageService,
             ITranslateService translateService
             ) : base(navigation, translateService)
         {
@@ -250,6 +292,7 @@ namespace MainApp.ViewModels
             _clientService = clientService;
             _companyService = companyService;
             _session = session;
+            _ticketImageService = ticketImageService;
 
             DistrictsList = _districtService.GetAllDistricts();
             TicketUrgenciesList = _ticketUrgencyService.GetAllTicketUrgencies();
@@ -257,7 +300,17 @@ namespace MainApp.ViewModels
             _allDomains = _companyService.GetAllDomains();
             CreateTicketCommand = new RelaisCommande(CreateTicket, CanCreateTicket);
             CreateClientCommand = new RelaisCommande(CreateClient, CanCreateClient);
+            AddImagesCommand = new RelaisCommande(
+            AddImages, CanAddImages);
 
+            RemoveImageCommand = new RelaisCommande(
+                RemoveImage, CanRemoveImage);
+
+            SelectedImages.CollectionChanged += (_, _) =>
+            {
+                OnPropertyChanged(nameof(ImageCount));
+                RefreshImageCommands();
+            };
             GoToBackCommand = new RelaisCommande(() =>
             {
                 _navigation.NavigateTo(_session.HomePage);
@@ -266,10 +319,108 @@ namespace MainApp.ViewModels
 
         #region Command Methods
 
+        
+        private bool CanAddImages()
+        {
+            return PermissionCanCreateTicket &&
+                   !IsCreatingTicket &&
+                   !IsLoadingImages &&
+                   SelectedImages.Count < MaxImages;
+        }
+        private async void AddImages()
+        {
+            if (!CanAddImages())
+                return;
+
+            var dialog = new OpenFileDialog
+            {
+                Title = "Select images",
+                Filter = "Image files (*.png;*.jpg;*.jpeg)|*.png;*.jpg;*.jpeg",
+                Multiselect = true,
+                CheckFileExists = true
+            };
+
+            if (dialog.ShowDialog() != true)
+                return;
+
+            int remaining = MaxImages - SelectedImages.Count;
+
+            if (dialog.FileNames.Length > remaining)
+            {
+                MessageBox.Show(
+                    $"You can only add {remaining} more image(s).",
+                    "Image limit",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+
+                return;
+            }
+
+            IsLoadingImages = true;
+
+            try
+            {
+                foreach (string filePath in dialog.FileNames)
+                {
+                    try
+                    {
+                        var image = await _ticketImageService
+                            .PrepareImageAsync(filePath);
+
+                        SelectedImages.Add(image);
+                        if (SelectedImage == null)
+                        {
+                            SelectedImage = image;
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show(
+                            $"{System.IO.Path.GetFileName(filePath)}: {ex.Message}",
+                            "Image error",
+                            MessageBoxButton.OK,
+                            MessageBoxImage.Warning);
+                    }
+                }
+            }
+            finally
+            {
+                IsLoadingImages = false;
+            }
+        }
+        private bool CanRemoveImage()
+        {
+            return PermissionCanCreateTicket &&
+                   !IsCreatingTicket &&
+                   !IsLoadingImages &&
+                   SelectedImage != null;
+        }
+        private void RemoveImage()
+        {
+            if (!CanRemoveImage())
+                return;
+
+            SelectedImages.Remove(SelectedImage!);
+
+            SelectedImage = null;
+        }
+        private void RefreshImageCommands()
+        {
+            (AddImagesCommand as RelaisCommande)?
+                .RaiseCanExecuteChanged();
+
+            (RemoveImageCommand as RelaisCommande)?
+                .RaiseCanExecuteChanged();
+
+            (CreateTicketCommand as RelaisCommande)?
+                .RaiseCanExecuteChanged();
+        }
         private bool CanCreateTicket()
         {
             return
+                PermissionCanCreateTicket &&
                 !IsCreatingTicket &&
+                !IsLoadingImages &&
                 !string.IsNullOrWhiteSpace(TicketTitle) &&
                 !string.IsNullOrWhiteSpace(TicketDescription) &&
                 SelectedDistrict != null &&
@@ -305,7 +456,14 @@ namespace MainApp.ViewModels
                     TicketUrgencyId = SelectedUrgency.Id,
                     DistrictId = SelectedDistrict.Id,
                     CreatedBy = _session.CurrentUser,
-                    AssignedToId = _session.UserId
+                    AssignedToId = _session.UserId,
+
+                    Images = SelectedImages.Select(image => new TicketImage
+                    {
+                        FileName = image.FileName,
+                        ContentType = image.ContentType,
+                        ImageData = image.ImageData.ToArray()
+                    }).ToList()
                 };
 
                 int newTicketId = await _ticketService.CreateTicketAsync(newTicket);
@@ -543,6 +701,8 @@ namespace MainApp.ViewModels
             TicketDescription = string.Empty;
             SelectedDistrict = null;
             SelectedUrgency = null;
+            SelectedImages.Clear();
+            SelectedImage = null;
             Notifier();
         }
         private void ValidateEmailCompany()
