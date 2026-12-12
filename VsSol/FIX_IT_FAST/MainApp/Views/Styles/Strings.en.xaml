@@ -25,7 +25,7 @@
     <sys:String x:Key="Str.Ticket.CreatedBy">Created by</sys:String>
     <sys:String x:Key="Str.Ticket.Description">Description</sys:String>
     <sys:String x:Key="Str.Ticket.District">Department</sys:String>
-    <sys:String x:Key="Str.Ticket.ChangeDistrict">Change department</sys:String>
+    <sys:String x:Key="Str.Ticket.ChangeDistrict">Change the department</sys:String>
     <sys:String x:Key="Str.Ticket.Edited">Edited</sys:String>
     <sys:String x:Key="Str.Ticket.Level">Level</sys:String>
     <sys:String x:Key="Str.Ticket.Status">Status</sys:String>
@@ -180,7 +180,7 @@
     <sys:String x:Key="Str.CompanyForm.Subtitle">Clients are linked to the company based on their email domain.</sys:String>
 
     <!--  Lookups  -->
-    <sys:String x:Key="Str.Lookups.Subtitle">Statuses, urgency levels and departments, in French and English.</sys:String>
+    <sys:String x:Key="Str.Lookups.Subtitle">Statuses, urgencies and departments, in French and English.</sys:String>
     <sys:String x:Key="Str.Lookups.Statuses">Statuses</sys:String>
     <sys:String x:Key="Str.Lookups.Urgencies">Urgencies</sys:String>
     <sys:String x:Key="Str.Lookups.Districts">Departments</sys:String>
@@ -195,18 +195,18 @@
     <sys:String x:Key="Str.Stats.Period30">30 days</sys:String>
     <sys:String x:Key="Str.Stats.SectionNow">Right now, in the call center:</sys:String>
     <sys:String x:Key="Str.Stats.Open">Open tickets</sys:String>
-    <sys:String x:Key="Str.Stats.SolvedAtN1">Solved by L1</sys:String>
-    <sys:String x:Key="Str.Stats.AvgResolution">Average resolution time</sys:String>
+    <sys:String x:Key="Str.Stats.SolvedAtN1">Resolved by N1</sys:String>
+    <sys:String x:Key="Str.Stats.AvgResolution">Avg resolution time</sys:String>
     <sys:String x:Key="Str.Stats.Backlog">Backlog trend</sys:String>
     <sys:String x:Key="Str.Stats.SectionFlow">Flow</sys:String>
     <sys:String x:Key="Str.Stats.CreatedVsResolved">Created vs resolved</sys:String>
     <sys:String x:Key="Str.Stats.ByStatus">By status</sys:String>
-    <sys:String x:Key="Str.Stats.SectionEscalation">Escalation and ticket age</sys:String>
-    <sys:String x:Key="Str.Stats.Funnel">Level escalation and send-back trend</sys:String>
-    <sys:String x:Key="Str.Stats.TicketAge">Age of open tickets</sys:String>
-    <sys:String x:Key="Str.Stats.SectionWhen">Ticket creation peaks</sys:String>
-    <sys:String x:Key="Str.Stats.Heatmap">Tickets created by day of the week and hour</sys:String>
-    <sys:String x:Key="Str.Stats.SectionBreakdown">Open tickets summary</sys:String>
+    <sys:String x:Key="Str.Stats.SectionEscalation">Escalation and Ticket Age</sys:String>
+    <sys:String x:Key="Str.Stats.Funnel">Escalated and Sent Back by Level</sys:String>
+    <sys:String x:Key="Str.Stats.TicketAge">Open ticket age</sys:String>
+    <sys:String x:Key="Str.Stats.SectionWhen">Ticket Creation Peaks</sys:String>
+    <sys:String x:Key="Str.Stats.Heatmap">Tickets created by weekday and hour</sys:String>
+    <sys:String x:Key="Str.Stats.SectionBreakdown">Opened Summary</sys:String>
     <sys:String x:Key="Str.Stats.ByDistrict">Open tickets by department</sys:String>
     <sys:String x:Key="Str.Stats.ByUrgency">Resolved on time by urgency (%)</sys:String>
     <sys:String x:Key="Str.Stats.SectionPeople">People and clients</sys:String>
@@ -240,9 +240,9 @@
     <sys:String x:Key="Str.EmpStats.Activity">Activity (logs)</sys:String>
     <sys:String x:Key="Str.EmpStats.NoActivity">No activity yet.</sys:String>
     <sys:String x:Key="Str.EmpStats.Created">Created the ticket</sys:String>
-    <sys:String x:Key="Str.EmpStats.Commented">Comment: {0}</sys:String>
-    <sys:String x:Key="Str.EmpStats.EscalatedTo">Escalated to L{0}</sys:String>
-    <sys:String x:Key="Str.EmpStats.SentBackTo">Sent back to L{0}</sys:String>
+    <sys:String x:Key="Str.EmpStats.Commented">Added to actions: {0}</sys:String>
+    <sys:String x:Key="Str.EmpStats.EscalatedTo">Escalated to N{0}</sys:String>
+    <sys:String x:Key="Str.EmpStats.SentBackTo">Sent back to N{0}</sys:String>
     <sys:String x:Key="Str.EmpStats.Took">Took the ticket</sys:String>
     <sys:String x:Key="Str.EmpStats.ToPool">Returned the ticket to the pool</sys:String>
     <sys:String x:Key="Str.EmpStats.AssignedTo">Assigned the ticket to {0}</sys:String>
@@ -257,8 +257,8 @@
     <sys:String x:Key="Str.Wall.CreatedToday">New tickets today</sys:String>
     <sys:String x:Key="Str.Wall.OpenNow">Open right now</sys:String>
     <sys:String x:Key="Str.Wall.InPools">Waiting in pools</sys:String>
-    <sys:String x:Key="Str.Wall.ToRescue">To rescue</sys:String>
-    <sys:String x:Key="Str.Wall.ToRescueHelp">Urgency deadline exceeded</sys:String>
+    <sys:String x:Key="Str.Wall.ToRescue">Late</sys:String>
+    <sys:String x:Key="Str.Wall.ToRescueHelp">Past their urgency deadline</sys:String>
     <sys:String x:Key="Str.Wall.ThisWeek">This week</sys:String>
     <sys:String x:Key="Str.Wall.Resolved">Resolved</sys:String>
     <sys:String x:Key="Str.Wall.Created">Created</sys:String>

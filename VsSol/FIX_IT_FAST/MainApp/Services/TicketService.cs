@@ -218,7 +218,7 @@ namespace MainApp.Services
                     {
                         nameof(Ticket.AssignedToId) => "Assigned to",
                         nameof(Ticket.ClientId) => "Client",
-                        nameof(Ticket.DistrictId) => "District",
+                        nameof(Ticket.DistrictId) => "Department",
                         nameof(Ticket.TicketUrgencyId) => "Urgency",
                         nameof(Ticket.TicketStatus) => "Status",
                         _ => h.FieldName
@@ -282,7 +282,7 @@ namespace MainApp.Services
                 };
             }
 
-            return "Updated";
+            return "Edited";
         }
         private static string ResolveHistoryValue(
     string fieldName,
@@ -308,7 +308,7 @@ namespace MainApp.Services
                     clients.GetValueOrDefault(value, "Unknown client"),
 
                 nameof(Ticket.DistrictId) =>
-                    districts.GetValueOrDefault(value, "Unknown district"),
+                    districts.GetValueOrDefault(value, "Unknown department"),
 
                 nameof(Ticket.TicketUrgencyId) =>
                     urgencies.GetValueOrDefault(value, "Unknown urgency"),

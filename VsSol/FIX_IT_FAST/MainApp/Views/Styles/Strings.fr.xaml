@@ -28,7 +28,7 @@
     <sys:String x:Key="Str.Ticket.Level">Niveau</sys:String>
     <sys:String x:Key="Str.Ticket.Status">Statut</sys:String>
     <sys:String x:Key="Str.Ticket.Title">Titre</sys:String>
-    <sys:String x:Key="Str.Ticket.Urgency">Urgence</sys:String>
+    <sys:String x:Key="Str.Ticket.Urgency">Criticité</sys:String>
     <!--  Main  -->
     <sys:String x:Key="Str.Main.Subtitle">Centre d'appels et gestion des tickets</sys:String>
     <sys:String x:Key="Str.Main.GoToLogin">Se connecter</sys:String>
@@ -89,7 +89,7 @@
     <!--  Workspace  -->
     <sys:String x:Key="Str.Workspace.Title">Mes tickets</sys:String>
     <sys:String x:Key="Str.Workspace.Mine">Mes tickets</sys:String>
-    <sys:String x:Key="Str.Workspace.Pool">Réserve</sys:String>
+    <sys:String x:Key="Str.Workspace.Pool">Pool</sys:String>
     <sys:String x:Key="Str.Workspace.MissingTakeTicketPermission">Vous n'avez pas la permission de prendre des tickets.</sys:String>
     <sys:String x:Key="Str.Workspace.TicketAlreadyAssigned">Le ticket est déjà assigné.</sys:String>
     <!--  Team  -->
@@ -137,9 +137,9 @@
     <sys:String x:Key="Str.ClientForm.Subtitle">Détails du client et entreprise associée.</sys:String>
     <sys:String x:Key="Str.ClientForm.SectionClient">Détails</sys:String>
     <!--  Lookups  -->
-    <sys:String x:Key="Str.Lookups.Subtitle">Statuts, niveaux d'urgence et départements, en français et en anglais.</sys:String>
+    <sys:String x:Key="Str.Lookups.Subtitle">Statuts, criticités et départements, en français et en anglais.</sys:String>
     <sys:String x:Key="Str.Lookups.Statuses">Statuts</sys:String>
-    <sys:String x:Key="Str.Lookups.Urgencies">Urgences</sys:String>
+    <sys:String x:Key="Str.Lookups.Urgencies">Criticités</sys:String>
     <sys:String x:Key="Str.Lookups.Districts">Départements</sys:String>
     <sys:String x:Key="Str.Lookups.NameFr">Nom (français)</sys:String>
     <sys:String x:Key="Str.Lookups.NameEn">Nom (anglais)</sys:String>
@@ -158,7 +158,7 @@
     <sys:String x:Key="Str.Detail.EscalateTitle">Escalade</sys:String>
     <sys:String x:Key="Str.Detail.SendBack">Renvoyer au niveau précédent</sys:String>
     <sys:String x:Key="Str.Detail.AssignTitle">Assignation</sys:String>
-    <sys:String x:Key="Str.Detail.ReturnToPool">Remettre dans la réserve</sys:String>
+    <sys:String x:Key="Str.Detail.ReturnToPool">Remettre dans le pool</sys:String>
     <!--  Users  -->
     <sys:String x:Key="Str.Users.GoToClients">Clients et entreprises</sys:String>
     <!--  Clients  -->
@@ -192,13 +192,13 @@
     <sys:String x:Key="Str.Stats.CreatedVsResolved">Créés vs résolus</sys:String>
     <sys:String x:Key="Str.Stats.ByStatus">Par statut</sys:String>
     <sys:String x:Key="Str.Stats.SectionEscalation">Escalade et âge des tickets</sys:String>
-    <sys:String x:Key="Str.Stats.Funnel">Tendance des montées et descentes de niveau</sys:String>
+    <sys:String x:Key="Str.Stats.Funnel">Escaladés et renvoyés par niveau</sys:String>
     <sys:String x:Key="Str.Stats.TicketAge">Âge des tickets ouverts</sys:String>
     <sys:String x:Key="Str.Stats.SectionWhen">Pics de création de tickets</sys:String>
     <sys:String x:Key="Str.Stats.Heatmap">Tickets créés par jour de la semaine et par heure</sys:String>
     <sys:String x:Key="Str.Stats.SectionBreakdown">Sommaire des tickets ouverts</sys:String>
     <sys:String x:Key="Str.Stats.ByDistrict">Tickets ouverts par département</sys:String>
-    <sys:String x:Key="Str.Stats.ByUrgency">Résolus dans les délais par urgence (%)</sys:String>
+    <sys:String x:Key="Str.Stats.ByUrgency">Résolus dans les délais par criticité (%)</sys:String>
     <sys:String x:Key="Str.Stats.SectionPeople">Personnes et clients</sys:String>
     <sys:String x:Key="Str.Stats.TechLoad">Charge de travail des techniciens</sys:String>
     <sys:String x:Key="Str.Stats.Technician">Technicien</sys:String>
@@ -231,7 +231,7 @@
     <sys:String x:Key="Str.EmpStats.Activity">Activité (logs)</sys:String>
     <sys:String x:Key="Str.EmpStats.NoActivity">Aucune activité pour l'instant.</sys:String>
     <sys:String x:Key="Str.EmpStats.Created">A créé le ticket</sys:String>
-    <sys:String x:Key="Str.EmpStats.Commented">Commentaire : {0}</sys:String>
+    <sys:String x:Key="Str.EmpStats.Commented">Ajouté aux actions : {0}</sys:String>
     <sys:String x:Key="Str.EmpStats.EscalatedTo">Escaladé au N{0}</sys:String>
     <sys:String x:Key="Str.EmpStats.SentBackTo">Renvoyé au N{0}</sys:String>
     <sys:String x:Key="Str.EmpStats.Took">A pris le ticket</sys:String>
@@ -248,8 +248,8 @@
     <sys:String x:Key="Str.Wall.CreatedToday">Nouveaux tickets aujourd'hui</sys:String>
     <sys:String x:Key="Str.Wall.OpenNow">Ouverts en ce moment</sys:String>
     <sys:String x:Key="Str.Wall.InPools">En attente dans les pools</sys:String>
-    <sys:String x:Key="Str.Wall.ToRescue">À sauver</sys:String>
-    <sys:String x:Key="Str.Wall.ToRescueHelp">Délai d'urgence dépassé</sys:String>
+    <sys:String x:Key="Str.Wall.ToRescue">En retard</sys:String>
+    <sys:String x:Key="Str.Wall.ToRescueHelp">Délai de criticité dépassé</sys:String>
     <sys:String x:Key="Str.Wall.ThisWeek">Cette semaine</sys:String>
     <sys:String x:Key="Str.Wall.Resolved">Résolus</sys:String>
     <sys:String x:Key="Str.Wall.Created">Créés</sys:String>
