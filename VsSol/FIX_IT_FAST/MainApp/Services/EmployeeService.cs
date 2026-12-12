@@ -183,7 +183,7 @@ namespace MainApp.Services
                 if (district == null)
                 {
                     return Error(
-                        "Le district sélectionné n'existe pas.");
+                        "Le département sélectionné n'existe pas.");
                 }
 
                 employee.Districts.Add(district);
@@ -283,7 +283,7 @@ namespace MainApp.Services
                 District newDistrict = await _context.District.FindAsync(preferredDistrict.Id);
 
                 if (newDistrict == null)
-                    return Error("This district does not exist.");
+                    return Error("This department does not exist.");
 
                 employee.Districts.Clear();
                 employee.Districts.Add(newDistrict);

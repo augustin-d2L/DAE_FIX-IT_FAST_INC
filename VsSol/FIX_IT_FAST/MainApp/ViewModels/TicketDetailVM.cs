@@ -365,7 +365,7 @@ namespace MainApp.ViewModels
                     }
                     else
                     {
-                        MessageBox.Show("Le district du ticket a été modifié.", "Info", MessageBoxButton.OK, MessageBoxImage.Information);
+                        MessageBox.Show("Le département du ticket a été modifié.", "Info", MessageBoxButton.OK, MessageBoxImage.Information);
                         _navigation.NavigateTo(_session.HomePage);
                     }
                 }
