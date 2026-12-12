@@ -183,9 +183,11 @@ namespace MainApp.ViewModels
 
         private void ApplyFilter()
         {
-            var search = SearchText.Trim();
+            if (SearchText != null)
+            {
+                var search = SearchText.Trim();
 
-            var filtered = string.IsNullOrEmpty(search)
+                var filtered = string.IsNullOrEmpty(search)
                 ? _allUsers
                 : _allUsers.Where(u =>
                     u.UserName.Contains(search, StringComparison.OrdinalIgnoreCase) ||
@@ -193,9 +195,22 @@ namespace MainApp.ViewModels
                     u.RoleName.Contains(search, StringComparison.OrdinalIgnoreCase) ||
                     u.DistrictsText.Contains(search, StringComparison.OrdinalIgnoreCase)).ToList();
 
-            Users.Clear();
-            foreach (var user in filtered)
-                Users.Add(user);
+                Users.Clear();
+                foreach (var user in filtered)
+                {
+                    Users.Add(user);
+                }
+
+            }
+            else
+            {
+                Users.Clear();
+                foreach (var user in _allUsers)
+                {
+                    Users.Add(user);
+                }
+
+            }
         }
 
         private void OpenResetDialog(EmployeeListItem user)

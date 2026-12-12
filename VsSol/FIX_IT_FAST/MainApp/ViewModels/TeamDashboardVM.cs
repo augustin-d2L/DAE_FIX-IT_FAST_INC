@@ -11,6 +11,7 @@ using System.ComponentModel;
 using System.Drawing.Interop;
 using System.Windows;
 using System.Windows.Input;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace MainApp.ViewModels
 {
@@ -30,6 +31,17 @@ namespace MainApp.ViewModels
                 {
                     _navigation.NavigateTo(Pages.TicketDetail, value.Id);
                 }
+            }
+        }
+        private string _currentFilter = "Tous";
+        private string _searchText = string.Empty;
+        public string SearchText
+        {
+            get => _searchText;
+            set
+            {
+                if (SetProperty(ref _searchText, value))
+                    ApplyFilter();
             }
         }
 
@@ -94,7 +106,7 @@ namespace MainApp.ViewModels
             GoToBackCommand = new RelaisCommande(() => _navigation.NavigateTo(_session.HomePage));
             LogoutCommand = new RelaisCommande(Logout);
             GoToStatsCommand = new RelaisCommande(() => _navigation.NavigateTo(Pages.Stats));
-
+            FilterCommand = new RelaisCommande(p => SetFilter(p as string));
             if (!CanAssignTicket)
             {
                 MessageBox.Show("You don't have permission to access this page.", "Access Denied", MessageBoxButton.OK, MessageBoxImage.Warning);
@@ -113,8 +125,60 @@ namespace MainApp.ViewModels
             CountTotal = _allTickets.Count;
             CountUnassigned = _allTickets.Count(t => t.AssignedTo == null);
             CountInProgress = _allTickets.Count(t => t.TicketStatus.Equals(TicketStatus.IN_PROGRESS));
-            CountLate = 0; // todo correspond à quoi ?
+            CountLate = _allTickets.Count(IsLate);
 
+        }
+
+        private bool IsLate(Ticket ticket)
+        {
+            if (ticket.TicketStatus == TicketStatus.RESOLVED || ticket.TicketStatus == TicketStatus.CLOSED)
+            {
+                return false;
+            }
+
+
+            var delay = ticket.TicketUrgency?.DelayInHours;
+            if (delay == null)
+            {
+                return false;
+            }
+
+            return DateTime.Now - ticket.CreatedAt > TimeSpan.FromHours(delay.Value);
+        }
+        
+
+        private void SetFilter(string? filter)
+        {
+            _currentFilter = string.IsNullOrWhiteSpace(filter) ? "Tous" : filter;
+            ApplyFilter();
+        }
+
+        private void ApplyFilter()
+        {
+            IEnumerable<Ticket> query = _allTickets;
+
+            query = _currentFilter switch
+            {
+                "Unassigned" => query.Where(t => t.AssignedTo == null),
+                "InProgress" => query.Where(t => t.TicketStatus == TicketStatus.IN_PROGRESS),
+                "Late" => query.Where(IsLate),
+                _ => query
+            };
+
+            var search = SearchText?.Trim();
+            if (!string.IsNullOrEmpty(search))
+            {
+                query = query.Where(t =>
+                    (t.Title?.Contains(search, StringComparison.OrdinalIgnoreCase) ?? false) ||
+                    (t.Client?.Name?.Contains(search, StringComparison.OrdinalIgnoreCase) ?? false) ||
+                    (t.Description?.Contains(search, StringComparison.OrdinalIgnoreCase) ?? false));
+            }
+
+            FilteredTickets.Clear();
+            foreach (var ticket in query)
+            {
+                FilteredTickets.Add(ticket);
+            }
         }
 
         private void Logout()
