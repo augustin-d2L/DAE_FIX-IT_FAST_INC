@@ -101,10 +101,10 @@
                         </Border>
                         <Border
                             Margin="8,0,0,0"
+                            Background="{Binding TicketStatus, Converter={StaticResource TicketStatusColorConverter}}"
                             DataContext="{Binding Ticket}"
                             Style="{StaticResource Tag.TicketStatus}">
-                            <TextBlock 
-                                Background="{Binding TicketStatus, Converter={StaticResource TicketStatusColorConverter}}"
+                            <TextBlock
                                 Style="{StaticResource Tag.Text}"
                                 Text="{Binding TicketStatus, Converter={StaticResource TicketStatusConverter}}" />
                         </Border>
