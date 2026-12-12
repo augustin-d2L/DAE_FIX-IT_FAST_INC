@@ -75,6 +75,17 @@
     <sys:String x:Key="Str.Detail.Assign">Assigner</sys:String>
     <sys:String x:Key="Str.Detail.Take">Prendre</sys:String>
     <sys:String x:Key="Str.Detail.Resolve">Marquer comme résolu</sys:String>
+    <sys:String x:Key="Str.Detail.Attachments">Pièces jointes</sys:String>
+    <sys:String x:Key="Str.Detail.TicketsAttachments">Pièces jointes du ticket</sys:String>
+    <sys:String x:Key="Str.Detail.History">Historique</sys:String>
+    <sys:String x:Key="Str.Detail.NoTicketsAttachments">Aucune pièce jointe à afficher.</sys:String>
+    <sys:String x:Key="Str.Detail.HistoryDate">Date (UTC)</sys:String>
+    <sys:String x:Key="Str.Detail.HistoryBy">Modifié par</sys:String>
+    <sys:String x:Key="Str.Detail.HistoryAction">Action</sys:String>
+    <sys:String x:Key="Str.Detail.HistoryDetails">Détails</sys:String>
+    <sys:String x:Key="Str.Detail.UploadedBy">Ajouté par :</sys:String>
+    <sys:String x:Key="Str.Detail.ImagesUnit">images</sys:String>
+    <sys:String x:Key="Str.Detail.ViewTicket">Consulter le ticket</sys:String>
     <!--  Workspace  -->
     <sys:String x:Key="Str.Workspace.Title">Mes tickets</sys:String>
     <sys:String x:Key="Str.Workspace.Mine">Mes tickets</sys:String>
@@ -249,4 +260,5 @@
     <sys:String x:Key="Str.Wall.ExitHint">Ctrl + Shift + Q : quitter l'affichage (démo)</sys:String>
     <sys:String x:Key="Str.Wall.ExitTitle">Quitter l'affichage</sys:String>
     <sys:String x:Key="Str.Wall.ExitHelp">Entrez le mot de passe du compte d'affichage pour vous déconnecter.</sys:String>
+
 </ResourceDictionary>

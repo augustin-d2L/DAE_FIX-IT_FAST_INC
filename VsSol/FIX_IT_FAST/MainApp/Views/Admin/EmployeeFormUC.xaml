@@ -6,6 +6,7 @@
     xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:viewModels="clr-namespace:MainApp.ViewModels"
+    xmlns:ctrl="clr-namespace:MainApp.Views.Controls"
     d:DataContext="{d:DesignInstance Type=viewModels:CreateEditAccountVM}"
     d:DesignHeight="760"
     d:DesignWidth="1000"
@@ -15,41 +16,57 @@
         <ScrollViewer VerticalScrollBarVisibility="Auto">
             <StackPanel MaxWidth="760" Margin="32,24">
 
-                <StackPanel Margin="0,0,0,24" Orientation="Horizontal">
-                    <Button
-                        Margin="0,0,12,0"
-                        Command="{Binding CancelCommand}"
-                        Style="{StaticResource Btn.Icon}"
-                        ToolTip="{DynamicResource Str.Common.Back}">
-                        <materialDesign:PackIcon Kind="ArrowLeft" />
-                    </Button>
-                    <StackPanel>
-                        <TextBlock>
-                            <TextBlock.Style>
-                                <Style BasedOn="{StaticResource Text.PageTitle}" TargetType="TextBlock">
-                                    <Setter Property="Text" Value="{DynamicResource Str.Account.Title}" />
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding IsEditMode}" Value="True">
-                                            <Setter Property="Text" Value="{DynamicResource Str.Account.EditTitle}" />
-                                        </DataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </TextBlock.Style>
-                        </TextBlock>
-                        <TextBlock>
-                            <TextBlock.Style>
-                                <Style BasedOn="{StaticResource Text.PageSubtitle}" TargetType="TextBlock">
-                                    <Setter Property="Text" Value="{DynamicResource Str.Account.Subtitle}" />
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding IsEditMode}" Value="True">
-                                            <Setter Property="Text" Value="{DynamicResource Str.Account.EditSubtitle}" />
-                                        </DataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </TextBlock.Style>
-                        </TextBlock>
+                <!--  header  -->
+                <Grid Margin="0,0,0,24">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Orientation="Horizontal">
+                        <Button
+                            Margin="0,0,12,0"
+                            VerticalAlignment="Center"
+                            Command="{Binding CancelCommand}"
+                            Style="{StaticResource Btn.Icon}"
+                            ToolTip="{DynamicResource Str.Common.Back}">
+                            <materialDesign:PackIcon Kind="ArrowLeft" />
+                        </Button>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock>
+                                <TextBlock.Style>
+                                    <Style BasedOn="{StaticResource Text.PageTitle}" TargetType="TextBlock">
+                                        <Setter Property="Text" Value="{DynamicResource Str.Account.Title}" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsEditMode}" Value="True">
+                                                <Setter Property="Text" Value="{DynamicResource Str.Account.EditTitle}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                            <TextBlock>
+                                <TextBlock.Style>
+                                    <Style BasedOn="{StaticResource Text.PageSubtitle}" TargetType="TextBlock">
+                                        <Setter Property="Text" Value="{DynamicResource Str.Account.Subtitle}" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsEditMode}" Value="True">
+                                                <Setter Property="Text" Value="{DynamicResource Str.Account.EditSubtitle}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </StackPanel>
                     </StackPanel>
-                </StackPanel>
+
+                    <StackPanel
+                        Grid.Column="1"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal">
+                        <ctrl:LanguageToggle VerticalAlignment="Center" />
+                    </StackPanel>
+                </Grid>
 
                 <materialDesign:Card Style="{StaticResource Surface}">
                     <StackPanel>
@@ -159,3 +176,4 @@
         </ScrollViewer>
     </Grid>
 </UserControl>
+    

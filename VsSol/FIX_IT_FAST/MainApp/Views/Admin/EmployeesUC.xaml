@@ -6,6 +6,7 @@
     xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:viewModels="clr-namespace:MainApp.ViewModels"
+    xmlns:ctrl="clr-namespace:MainApp.Views.Controls"
     d:DataContext="{d:DesignInstance Type=viewModels:EmployeeVM}"
     d:DesignHeight="650"
     d:DesignWidth="1100"
@@ -65,21 +66,26 @@
                     <RowDefinition Height="*" />
                 </Grid.RowDefinitions>
 
+                <!--  header  -->
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
 
-                    <StackPanel>
+                    <StackPanel VerticalAlignment="Center">
                         <TextBlock Style="{StaticResource Text.PageTitle}" Text="{DynamicResource Str.Users.Title}" />
                         <TextBlock Style="{StaticResource Text.PageSubtitle}" Text="{DynamicResource Str.Users.Subtitle}" />
                     </StackPanel>
 
-                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <StackPanel
+                        Grid.Column="1"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal">
 
                         <Button
                             Margin="0,0,8,0"
+                            VerticalAlignment="Center"
                             Command="{Binding GoToStatsCommand}"
                             Style="{StaticResource Btn.Secondary}">
                             <StackPanel Orientation="Horizontal">
@@ -94,6 +100,7 @@
                         </Button>
                         <Button
                             Margin="0,0,8,0"
+                            VerticalAlignment="Center"
                             Command="{Binding GoToClientsCommand}"
                             Style="{StaticResource Btn.Secondary}">
                             <StackPanel Orientation="Horizontal">
@@ -109,6 +116,7 @@
                         </Button>
                         <Button
                             Margin="0,0,8,0"
+                            VerticalAlignment="Center"
                             Command="{Binding GoToRolePermissionsCommand}"
                             Style="{StaticResource Btn.Secondary}">
                             <StackPanel Orientation="Horizontal">
@@ -123,27 +131,25 @@
                         </Button>
 
                         <Button
-    Margin="0,0,8,0"
-    Command="{Binding GoToTicketUrgenciesCommand}"
-            Visibility="{Binding CanManageTicketUrgencies,
-                         Converter={StaticResource BoolConverter}}"
-            Style="{StaticResource Btn.Secondary}">
-
-                                    <StackPanel Orientation="Horizontal">
-                                        <materialDesign:PackIcon
-                    Width="18"
-                    Height="18"
-                    Margin="0,0,8,0"
-                    VerticalAlignment="Center"
-                    Kind="AlertCircleOutline" />
-
-                                        <TextBlock Text="Gérer les criticités" />
-                                    </StackPanel>
-
-                         </Button>
+                            Margin="0,0,8,0"
+                            VerticalAlignment="Center"
+                            Command="{Binding GoToTicketUrgenciesCommand}"
+                            Visibility="{Binding CanManageTicketUrgencies, Converter={StaticResource BoolConverter}}"
+                            Style="{StaticResource Btn.Secondary}">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon
+                                    Width="18"
+                                    Height="18"
+                                    Margin="0,0,8,0"
+                                    VerticalAlignment="Center"
+                                    Kind="AlertCircleOutline" />
+                                <TextBlock Text="Gérer les criticités" />
+                            </StackPanel>
+                        </Button>
 
                         <Button
                             Margin="0,0,8,0"
+                            VerticalAlignment="Center"
                             Command="{Binding NewUserCommand}"
                             Style="{StaticResource Btn.Primary}">
                             <StackPanel Orientation="Horizontal">
@@ -157,7 +163,12 @@
                             </StackPanel>
                         </Button>
 
+                        <!--  language  -->
+                        <ctrl:LanguageToggle Margin="0,0,8,0" VerticalAlignment="Center" />
+
+                        <!--  account  -->
                         <materialDesign:PopupBox
+                            VerticalAlignment="Center"
                             PlacementMode="BottomAndAlignRightEdges"
                             StaysOpen="False"
                             ToolTip="{DynamicResource Str.Common.Account}">
@@ -250,3 +261,4 @@
         </Grid>
     </materialDesign:DialogHost>
 </UserControl>
+    

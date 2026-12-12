@@ -7,6 +7,7 @@
     xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:viewModels="clr-namespace:MainApp.ViewModels"
+    xmlns:ctrl="clr-namespace:MainApp.Views.Controls"
     d:DataContext="{d:DesignInstance Type=viewModels:StatsVM}"
     mc:Ignorable="d">
 
@@ -20,15 +21,16 @@
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
-                    <StackPanel Orientation="Horizontal">
+                    <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
                         <Button
                             Margin="0,0,12,0"
+                            VerticalAlignment="Center"
                             Command="{Binding GoToBackCommand}"
                             Style="{StaticResource Btn.Icon}"
                             ToolTip="{DynamicResource Str.Common.Back}">
                             <materialDesign:PackIcon Kind="ArrowLeft" />
                         </Button>
-                        <StackPanel>
+                        <StackPanel VerticalAlignment="Center">
                             <TextBlock Style="{StaticResource Text.PageTitle}" Text="{DynamicResource Str.Stats.Title}" />
                         </StackPanel>
                     </StackPanel>
@@ -37,6 +39,7 @@
                         VerticalAlignment="Center"
                         Orientation="Horizontal">
                         <RadioButton
+                            VerticalAlignment="Center"
                             Command="{Binding SetPeriodCommand}"
                             CommandParameter="7"
                             Content="{DynamicResource Str.Stats.Period7}"
@@ -44,6 +47,7 @@
                             Style="{StaticResource MaterialDesignChoiceChipPrimaryOutlineRadioButton}" />
                         <RadioButton
                             Margin="8,0,0,0"
+                            VerticalAlignment="Center"
                             Command="{Binding SetPeriodCommand}"
                             CommandParameter="30"
                             Content="{DynamicResource Str.Stats.Period30}"
@@ -52,11 +56,13 @@
                             Style="{StaticResource MaterialDesignChoiceChipPrimaryOutlineRadioButton}" />
                         <RadioButton
                             Margin="8,0,0,0"
+                            VerticalAlignment="Center"
                             Command="{Binding SetPeriodCommand}"
                             CommandParameter="0"
                             Content="{DynamicResource Str.Filter.All}"
                             GroupName="StatsPeriod"
                             Style="{StaticResource MaterialDesignChoiceChipPrimaryOutlineRadioButton}" />
+                        <ctrl:LanguageToggle Margin="16,0,0,0" VerticalAlignment="Center" />
                     </StackPanel>
                 </Grid>
                 <!--#endregion-->
@@ -477,3 +483,4 @@
         </ScrollViewer>
     </Grid>
 </UserControl>
+    

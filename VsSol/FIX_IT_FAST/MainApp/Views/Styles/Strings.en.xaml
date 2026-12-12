@@ -13,53 +13,61 @@
     <sys:String x:Key="Str.Common.Remove">Remove</sys:String>
     <sys:String x:Key="Str.Common.Save">Save</sys:String>
     <sys:String x:Key="Str.Common.Error">An error occurred.</sys:String>
+    <sys:String x:Key="Str.Common.Account">Account</sys:String>
 
     <!--  Filter  -->
     <sys:String x:Key="Str.Filter.All">All</sys:String>
+
     <!--  Ticket  -->
     <sys:String x:Key="Str.Ticket.AssignedTo">Assigned to</sys:String>
     <sys:String x:Key="Str.Ticket.Client">Client</sys:String>
-    <sys:String x:Key="Str.Ticket.CreatedAt">Created</sys:String>
+    <sys:String x:Key="Str.Ticket.CreatedAt">Created on</sys:String>
     <sys:String x:Key="Str.Ticket.CreatedBy">Created by</sys:String>
     <sys:String x:Key="Str.Ticket.Description">Description</sys:String>
     <sys:String x:Key="Str.Ticket.District">Department</sys:String>
-    <sys:String x:Key="Str.Ticket.ChangeDistrict">Change the district</sys:String>
+    <sys:String x:Key="Str.Ticket.ChangeDistrict">Change department</sys:String>
     <sys:String x:Key="Str.Ticket.Edited">Edited</sys:String>
     <sys:String x:Key="Str.Ticket.Level">Level</sys:String>
     <sys:String x:Key="Str.Ticket.Status">Status</sys:String>
     <sys:String x:Key="Str.Ticket.Title">Title</sys:String>
     <sys:String x:Key="Str.Ticket.Urgency">Urgency</sys:String>
+
     <!--  Main  -->
     <sys:String x:Key="Str.Main.Subtitle">Call center and ticket management</sys:String>
-    <sys:String x:Key="Str.Main.GoToLogin">Sign in</sys:String>
+    <sys:String x:Key="Str.Main.GoToLogin">Log in</sys:String>
+
     <!--  Login  -->
-    <sys:String x:Key="Str.Login.Subtitle">Sign in to access tickets</sys:String>
+    <sys:String x:Key="Str.Login.Subtitle">Log in to access tickets</sys:String>
     <sys:String x:Key="Str.Login.User">Username or email</sys:String>
     <sys:String x:Key="Str.Login.Password">Password</sys:String>
-    <sys:String x:Key="Str.Login.Submit">Sign in</sys:String>
+    <sys:String x:Key="Str.Login.Submit">Log in</sys:String>
     <sys:String x:Key="Str.Login.InvalidCredentials">Incorrect username or password.</sys:String>
+
     <!--  CreateTicket  -->
     <sys:String x:Key="Str.CreateTicket.Title">New ticket</sys:String>
-    <sys:String x:Key="Str.CreateTicket.Subtitle">Describe the issue and link it to a client.</sys:String>
+    <sys:String x:Key="Str.CreateTicket.Subtitle">Describe the problem and link it to a client.</sys:String>
     <sys:String x:Key="Str.CreateTicket.SectionTicket">Ticket</sys:String>
     <sys:String x:Key="Str.CreateTicket.SectionClient">Client</sys:String>
-    <sys:String x:Key="Str.CreateTicket.DistrictHelp">Department that will handle the ticket if escalation is needed</sys:String>
-    <sys:String x:Key="Str.CreateTicket.FilterByCompany">Filter employee search by company</sys:String>
+    <sys:String x:Key="Str.CreateTicket.DistrictHelp">Department that will handle the ticket if it is escalated</sys:String>
+    <sys:String x:Key="Str.CreateTicket.FilterByCompany">Filter the client search by company</sys:String>
     <sys:String x:Key="Str.CreateTicket.ClientSearch">Search by email</sys:String>
     <sys:String x:Key="Str.CreateTicket.NewClient">Client not found? Create a new client</sys:String>
     <sys:String x:Key="Str.CreateTicket.NoClientFound">No client found.</sys:String>
     <sys:String x:Key="Str.CreateTicket.CreateClient">Create this client</sys:String>
     <sys:String x:Key="Str.CreateTicket.Submit">Create ticket</sys:String>
+
     <!--  Client  -->
     <sys:String x:Key="Str.Client.Name">Client name</sys:String>
     <sys:String x:Key="Str.Client.Email">Email</sys:String>
     <sys:String x:Key="Str.Client.Company">Company</sys:String>
     <sys:String x:Key="Str.Client.DetectedCompany">Detected company:</sys:String>
+
     <!--  Company  -->
     <sys:String x:Key="Str.Company.Name">Company name</sys:String>
     <sys:String x:Key="Str.Company.Address">Address</sys:String>
     <sys:String x:Key="Str.Company.Domains">Email domains</sys:String>
-    <sys:String x:Key="Str.Company.DomainHint">Domain (ex. @alphabet.com)</sys:String>
+    <sys:String x:Key="Str.Company.DomainHint">Domain (e.g. @alphabet.com)</sys:String>
+
     <!--  Detail  -->
     <sys:String x:Key="Str.Detail.Handling">Handling</sys:String>
     <sys:String x:Key="Str.Detail.Linked">Linked tickets</sys:String>
@@ -67,7 +75,7 @@
     <sys:String x:Key="Str.Detail.LinkedFilter">Linked</sys:String>
     <sys:String x:Key="Str.Detail.IsLinked">Linked to this ticket</sys:String>
     <sys:String x:Key="Str.Detail.LinkSearchHint">Search by #, title or client…</sys:String>
-    <sys:String x:Key="Str.Detail.LinkNoResult">No ticket to display.</sys:String>
+    <sys:String x:Key="Str.Detail.LinkNoResult">No tickets to display.</sys:String>
     <sys:String x:Key="Str.Detail.Link">Link</sys:String>
     <sys:String x:Key="Str.Detail.Unlink">Unlink</sys:String>
     <sys:String x:Key="Str.Detail.Escalate">Escalate</sys:String>
@@ -75,16 +83,49 @@
     <sys:String x:Key="Str.Detail.Assign">Assign</sys:String>
     <sys:String x:Key="Str.Detail.Take">Take</sys:String>
     <sys:String x:Key="Str.Detail.Resolve">Mark as resolved</sys:String>
+    <sys:String x:Key="Str.Detail.EscalateTitle">Escalation</sys:String>
+    <sys:String x:Key="Str.Detail.SendBack">Send back to previous level</sys:String>
+    <sys:String x:Key="Str.Detail.AssignTitle">Assignment</sys:String>
+    <sys:String x:Key="Str.Detail.ReturnToPool">Return to pool</sys:String>
+    <sys:String x:Key="Str.Detail.Actions">Actions</sys:String>
+    <sys:String x:Key="Str.Detail.ActionDate">Date</sys:String>
+    <sys:String x:Key="Str.Detail.ActionBy">By</sys:String>
+    <sys:String x:Key="Str.Detail.ActionType">Type</sys:String>
+    <sys:String x:Key="Str.Detail.ActionDescription">Description</sys:String>
+    <sys:String x:Key="Str.Detail.IsSolution">Solution</sys:String>
+    <sys:String x:Key="Str.Detail.TypeAction">Action</sys:String>
+    <sys:String x:Key="Str.Detail.TypeNote">Note</sys:String>
+    <sys:String x:Key="Str.Detail.NewActionHint">Describe what you did or add a note…</sys:String>
+    <sys:String x:Key="Str.Detail.Attachments">Attachments</sys:String>
+    <sys:String x:Key="Str.Detail.TicketsAttachments">Ticket attachments</sys:String>
+    <sys:String x:Key="Str.Detail.History">History</sys:String>
+    <sys:String x:Key="Str.Detail.NoTicketsAttachments">No ticket attachments to display.</sys:String>
+    <sys:String x:Key="Str.Detail.HistoryDate">Date (UTC)</sys:String>
+    <sys:String x:Key="Str.Detail.HistoryBy">Modified by</sys:String>
+    <sys:String x:Key="Str.Detail.HistoryAction">Action</sys:String>
+    <sys:String x:Key="Str.Detail.HistoryDetails">Details</sys:String>
+    <sys:String x:Key="Str.Detail.UploadedBy">Uploaded by:</sys:String>
+    <sys:String x:Key="Str.Detail.ImagesUnit">images</sys:String>
+    <sys:String x:Key="Str.Detail.ViewTicket">View ticket</sys:String>
+
+
     <!--  Workspace  -->
     <sys:String x:Key="Str.Workspace.Title">My tickets</sys:String>
     <sys:String x:Key="Str.Workspace.Mine">My tickets</sys:String>
     <sys:String x:Key="Str.Workspace.Pool">Pool</sys:String>
-    <sys:String x:Key="Str.Workspace.MissingTakeTicketPermission">You don't have permission to take some ticket.</sys:String>
+    <sys:String x:Key="Str.Workspace.MissingTakeTicketPermission">You don't have permission to take tickets.</sys:String>
     <sys:String x:Key="Str.Workspace.TicketAlreadyAssigned">The ticket is already assigned.</sys:String>
+    <sys:String x:Key="Str.Workspace.NewTicket">New ticket</sys:String>
+
     <!--  Team  -->
+    <sys:String x:Key="Str.Team.Title">Team dashboard</sys:String>
+    <sys:String x:Key="Str.Team.Total">Total</sys:String>
+    <sys:String x:Key="Str.Team.Search">Search tickets, clients…</sys:String>
+    <sys:String x:Key="Str.Team.Empty">No tickets to display.</sys:String>
     <sys:String x:Key="Str.Team.Unassigned">Unassigned</sys:String>
     <sys:String x:Key="Str.Team.InProgress">In progress</sys:String>
     <sys:String x:Key="Str.Team.Late">Late</sys:String>
+
     <!--  Users  -->
     <sys:String x:Key="Str.Users.Title">Employees</sys:String>
     <sys:String x:Key="Str.Users.Subtitle">Employee and administrator accounts.</sys:String>
@@ -93,6 +134,10 @@
     <sys:String x:Key="Str.Users.Reset">Reset password</sys:String>
     <sys:String x:Key="Str.Users.ResetTitle">Reset password</sys:String>
     <sys:String x:Key="Str.Users.ResetConfirm">Reset</sys:String>
+    <sys:String x:Key="Str.Users.GoToClients">Clients and companies</sys:String>
+    <sys:String x:Key="Str.Users.GoToStats">Statistics</sys:String>
+    <sys:String x:Key="Str.Users.ViewStats">Employee statistics</sys:String>
+
     <!--  Account  -->
     <sys:String x:Key="Str.Account.Title">New employee account</sys:String>
     <sys:String x:Key="Str.Account.Subtitle">Create an account and assign a role.</sys:String>
@@ -103,7 +148,7 @@
     <sys:String x:Key="Str.Account.Password">Password</sys:String>
     <sys:String x:Key="Str.Account.NewPassword">New password</sys:String>
     <sys:String x:Key="Str.Account.ConfirmPassword">Confirm password</sys:String>
-    <sys:String x:Key="Str.Account.PasswordRules">8+ characters, upper and lower case, digit and symbol</sys:String>
+    <sys:String x:Key="Str.Account.PasswordRules">8 characters or more, upper and lower case, a digit and a symbol</sys:String>
     <sys:String x:Key="Str.Account.Role">Role</sys:String>
     <sys:String x:Key="Str.Account.TeamLevel">Managed level (team lead)</sys:String>
     <sys:String x:Key="Str.Account.TeamLevelHelp">A team lead manages one level</sys:String>
@@ -111,20 +156,29 @@
     <sys:String x:Key="Str.Account.PreferredDistrict">Preferred department</sys:String>
     <sys:String x:Key="Str.Account.Save">Create account</sys:String>
     <sys:String x:Key="Str.Account.EditTitle">Edit employee account</sys:String>
-    <sys:String x:Key="Str.Account.EditSubtitle">Update the employee's info and role.</sys:String>
+    <sys:String x:Key="Str.Account.EditSubtitle">Update the employee's information and role.</sys:String>
     <sys:String x:Key="Str.Account.SaveEdit">Save changes</sys:String>
+
     <!--  Clients  -->
     <sys:String x:Key="Str.Clients.Title">Clients and companies</sys:String>
     <sys:String x:Key="Str.Clients.Subtitle">A client belongs to a company based on their email domain.</sys:String>
     <sys:String x:Key="Str.Clients.New">New client</sys:String>
+    <sys:String x:Key="Str.Clients.NewCompany">New company</sys:String>
     <sys:String x:Key="Str.Clients.Search">Search clients or companies</sys:String>
     <sys:String x:Key="Str.Clients.TabClients">Clients</sys:String>
     <sys:String x:Key="Str.Clients.TabCompanies">Companies</sys:String>
+
     <!--  ClientForm  -->
     <sys:String x:Key="Str.ClientForm.Title">New client</sys:String>
     <sys:String x:Key="Str.ClientForm.EditTitle">Edit client</sys:String>
-    <sys:String x:Key="Str.ClientForm.Subtitle">Client details and linked company.</sys:String>
+    <sys:String x:Key="Str.ClientForm.Subtitle">Client details and associated company.</sys:String>
     <sys:String x:Key="Str.ClientForm.SectionClient">Details</sys:String>
+
+    <!--  CompanyForm  -->
+    <sys:String x:Key="Str.CompanyForm.Title">New company</sys:String>
+    <sys:String x:Key="Str.CompanyForm.EditTitle">Edit company</sys:String>
+    <sys:String x:Key="Str.CompanyForm.Subtitle">Clients are linked to the company based on their email domain.</sys:String>
+
     <!--  Lookups  -->
     <sys:String x:Key="Str.Lookups.Subtitle">Statuses, urgency levels and departments, in French and English.</sys:String>
     <sys:String x:Key="Str.Lookups.Statuses">Statuses</sys:String>
@@ -134,72 +188,39 @@
     <sys:String x:Key="Str.Lookups.NameEn">Name (English)</sys:String>
     <sys:String x:Key="Str.Lookups.Form">Add or edit</sys:String>
     <sys:String x:Key="Str.Lookups.New">New</sys:String>
-    <!--  Common  -->
-    <sys:String x:Key="Str.Common.Account">Account</sys:String>
-    <!--  Team  -->
-    <sys:String x:Key="Str.Team.Title">Team dashboard</sys:String>
-    <sys:String x:Key="Str.Team.Total">Total</sys:String>
-    <sys:String x:Key="Str.Team.Search">Search tickets, clients…</sys:String>
-    <sys:String x:Key="Str.Team.Empty">No tickets to display.</sys:String>
-    <!--  Workspace  -->
-    <sys:String x:Key="Str.Workspace.NewTicket">New ticket</sys:String>
-    <!--  Detail  -->
-    <sys:String x:Key="Str.Detail.EscalateTitle">Escalation</sys:String>
-    <sys:String x:Key="Str.Detail.SendBack">Send back to previous level</sys:String>
-    <sys:String x:Key="Str.Detail.AssignTitle">Assignment</sys:String>
-    <sys:String x:Key="Str.Detail.ReturnToPool">Return to pool</sys:String>
-    <!--  Users  -->
-    <sys:String x:Key="Str.Users.GoToClients">Clients and companies</sys:String>
-    <!--  Clients  -->
-    <sys:String x:Key="Str.Clients.NewCompany">New company</sys:String>
-    <!--  CompanyForm  -->
-    <sys:String x:Key="Str.CompanyForm.Title">New company</sys:String>
-    <sys:String x:Key="Str.CompanyForm.EditTitle">Edit company</sys:String>
-    <sys:String x:Key="Str.CompanyForm.Subtitle">Clients are linked to the company by their email domain.</sys:String>
-    <!--  Detail  -->
-    <sys:String x:Key="Str.Detail.Actions">Actions</sys:String>
-    <sys:String x:Key="Str.Detail.ActionDate">Date</sys:String>
-    <sys:String x:Key="Str.Detail.ActionBy">By</sys:String>
-    <sys:String x:Key="Str.Detail.ActionType">Type</sys:String>
-    <sys:String x:Key="Str.Detail.ActionDescription">Description</sys:String>
-    <sys:String x:Key="Str.Detail.IsSolution">Solution</sys:String>
-    <sys:String x:Key="Str.Detail.TypeAction">Action</sys:String>
-    <sys:String x:Key="Str.Detail.TypeNote">Note</sys:String>
-    <sys:String x:Key="Str.Detail.NewActionHint">Describe what you did, or add a note…</sys:String>
 
     <!--  Stats  -->
-    <sys:String x:Key="Str.Users.GoToStats">Statistics</sys:String>
     <sys:String x:Key="Str.Stats.Title">Statistics</sys:String>
     <sys:String x:Key="Str.Stats.Period7">7 days</sys:String>
     <sys:String x:Key="Str.Stats.Period30">30 days</sys:String>
-    <sys:String x:Key="Str.Stats.SectionNow">Currently, in the call center:</sys:String>
+    <sys:String x:Key="Str.Stats.SectionNow">Right now, in the call center:</sys:String>
     <sys:String x:Key="Str.Stats.Open">Open tickets</sys:String>
-    <sys:String x:Key="Str.Stats.SolvedAtN1">Solved by N1</sys:String>
-    <sys:String x:Key="Str.Stats.AvgResolution">Avg resolution time</sys:String>
+    <sys:String x:Key="Str.Stats.SolvedAtN1">Solved by L1</sys:String>
+    <sys:String x:Key="Str.Stats.AvgResolution">Average resolution time</sys:String>
     <sys:String x:Key="Str.Stats.Backlog">Backlog trend</sys:String>
     <sys:String x:Key="Str.Stats.SectionFlow">Flow</sys:String>
-    <sys:String x:Key="Str.Stats.CreatedVsResolved">Created vs Resolved</sys:String>
+    <sys:String x:Key="Str.Stats.CreatedVsResolved">Created vs resolved</sys:String>
     <sys:String x:Key="Str.Stats.ByStatus">By status</sys:String>
-    <sys:String x:Key="Str.Stats.SectionEscalation">Escalation and Ticket Age</sys:String>
-    <sys:String x:Key="Str.Stats.Funnel">Level Up/Down Trend by Level</sys:String>
-    <sys:String x:Key="Str.Stats.TicketAge">Open ticket age</sys:String>
-    <sys:String x:Key="Str.Stats.SectionWhen">Ticket Creation Peaks</sys:String>
-    <sys:String x:Key="Str.Stats.Heatmap">Tickets created by weekday and hour</sys:String>
-    <sys:String x:Key="Str.Stats.SectionBreakdown">Opened Summary</sys:String>
+    <sys:String x:Key="Str.Stats.SectionEscalation">Escalation and ticket age</sys:String>
+    <sys:String x:Key="Str.Stats.Funnel">Level escalation and send-back trend</sys:String>
+    <sys:String x:Key="Str.Stats.TicketAge">Age of open tickets</sys:String>
+    <sys:String x:Key="Str.Stats.SectionWhen">Ticket creation peaks</sys:String>
+    <sys:String x:Key="Str.Stats.Heatmap">Tickets created by day of the week and hour</sys:String>
+    <sys:String x:Key="Str.Stats.SectionBreakdown">Open tickets summary</sys:String>
     <sys:String x:Key="Str.Stats.ByDistrict">Open tickets by department</sys:String>
     <sys:String x:Key="Str.Stats.ByUrgency">Resolved on time by urgency (%)</sys:String>
     <sys:String x:Key="Str.Stats.SectionPeople">People and clients</sys:String>
-    <sys:String x:Key="Str.Stats.TechLoad">Technician work amount</sys:String>
+    <sys:String x:Key="Str.Stats.TechLoad">Technician workload</sys:String>
     <sys:String x:Key="Str.Stats.Technician">Technician</sys:String>
     <sys:String x:Key="Str.Stats.Level">Level</sys:String>
     <sys:String x:Key="Str.Stats.Resolved">Resolved</sys:String>
-    <sys:String x:Key="Str.Stats.TopCompanies">Most Asking Companies</sys:String>
-    <sys:String x:Key="Str.Stats.Oldest">Oldest Open Tickets</sys:String>
+    <sys:String x:Key="Str.Stats.TopCompanies">Most demanding companies</sys:String>
+    <sys:String x:Key="Str.Stats.Oldest">Oldest open tickets</sys:String>
     <sys:String x:Key="Str.Stats.Number">#</sys:String>
     <sys:String x:Key="Str.Stats.Age">Age</sys:String>
     <sys:String x:Key="Str.Stats.OnTime">Resolved on time</sys:String>
     <sys:String x:Key="Str.Stats.OnTimeShort">On time</sys:String>
-    <sys:String x:Key="Str.Stats.AvgTimeShort">Avg time</sys:String>
+    <sys:String x:Key="Str.Stats.AvgTimeShort">Avg. time</sys:String>
     <sys:String x:Key="Str.Stats.StatusOpen">Open</sys:String>
     <sys:String x:Key="Str.Stats.StatusInProgress">In progress</sys:String>
     <sys:String x:Key="Str.Stats.StatusResolved">Resolved</sys:String>
@@ -212,7 +233,6 @@
     <sys:String x:Key="Str.Stats.Age3">3-7 d</sys:String>
     <sys:String x:Key="Str.Stats.Age4">7 d +</sys:String>
     <sys:String x:Key="Str.Stats.DayUnit">d</sys:String>
-    <sys:String x:Key="Str.Users.ViewStats">Employee statistics</sys:String>
 
     <!--  Employee stats  -->
     <sys:String x:Key="Str.EmpStats.ResolvedPerDay">Resolved per day</sys:String>
@@ -221,35 +241,32 @@
     <sys:String x:Key="Str.EmpStats.NoActivity">No activity yet.</sys:String>
     <sys:String x:Key="Str.EmpStats.Created">Created the ticket</sys:String>
     <sys:String x:Key="Str.EmpStats.Commented">Comment: {0}</sys:String>
-    <sys:String x:Key="Str.EmpStats.EscalatedTo">Escalated to N{0}</sys:String>
-    <sys:String x:Key="Str.EmpStats.SentBackTo">Sent back to N{0}</sys:String>
+    <sys:String x:Key="Str.EmpStats.EscalatedTo">Escalated to L{0}</sys:String>
+    <sys:String x:Key="Str.EmpStats.SentBackTo">Sent back to L{0}</sys:String>
     <sys:String x:Key="Str.EmpStats.Took">Took the ticket</sys:String>
-    <sys:String x:Key="Str.EmpStats.ToPool">Put the ticket back in the pool</sys:String>
+    <sys:String x:Key="Str.EmpStats.ToPool">Returned the ticket to the pool</sys:String>
     <sys:String x:Key="Str.EmpStats.AssignedTo">Assigned the ticket to {0}</sys:String>
-    <sys:String x:Key="Str.EmpStats.Status">Changed status: {0}</sys:String>
+    <sys:String x:Key="Str.EmpStats.Status">Changed the status: {0}</sys:String>
     <sys:String x:Key="Str.EmpStats.Edited">Edited: {0}</sys:String>
 
-    <!--  Wallboard (display screen)  -->
+    <!--  Wallboard  -->
     <sys:String x:Key="Str.Wall.LastUpdate">Updated at {0}</sys:String>
-    <sys:String x:Key="Str.Wall.ConnectionLost">Connection lost, showing last data</sys:String>
+    <sys:String x:Key="Str.Wall.ConnectionLost">Connection lost, showing last known data</sys:String>
     <sys:String x:Key="Str.Wall.ResolvedToday">Resolved today</sys:String>
     <sys:String x:Key="Str.Wall.Yesterday">Yesterday:</sys:String>
     <sys:String x:Key="Str.Wall.CreatedToday">New tickets today</sys:String>
     <sys:String x:Key="Str.Wall.OpenNow">Open right now</sys:String>
     <sys:String x:Key="Str.Wall.InPools">Waiting in pools</sys:String>
     <sys:String x:Key="Str.Wall.ToRescue">To rescue</sys:String>
-    <sys:String x:Key="Str.Wall.ToRescueHelp">Past their urgency deadline</sys:String>
+    <sys:String x:Key="Str.Wall.ToRescueHelp">Urgency deadline exceeded</sys:String>
     <sys:String x:Key="Str.Wall.ThisWeek">This week</sys:String>
     <sys:String x:Key="Str.Wall.Resolved">Resolved</sys:String>
     <sys:String x:Key="Str.Wall.Created">Created</sys:String>
     <sys:String x:Key="Str.Wall.ResolvedWeek">Resolved this week</sys:String>
     <sys:String x:Key="Str.Wall.Top3">Top 3 of the week</sys:String>
-    <sys:String x:Key="Str.Wall.Top3Empty">No ticket resolved yet this week. Who's first?</sys:String>
+    <sys:String x:Key="Str.Wall.Top3Empty">No tickets resolved this week. Who will be first?</sys:String>
     <sys:String x:Key="Str.Wall.Latest">Latest resolved</sys:String>
-    <sys:String x:Key="Str.Wall.ExitHint">Ctrl + Shift + Q : exit the display (demo)</sys:String>
-    <sys:String x:Key="Str.Wall.ExitTitle">Exit the display</sys:String>
+    <sys:String x:Key="Str.Wall.ExitHint">Ctrl + Shift + Q: exit display (demo)</sys:String>
+    <sys:String x:Key="Str.Wall.ExitTitle">Exit display</sys:String>
     <sys:String x:Key="Str.Wall.ExitHelp">Enter the display account password to log out.</sys:String>
-    
-    
-    
 </ResourceDictionary>

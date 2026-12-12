@@ -7,6 +7,7 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:vm="clr-namespace:MainApp.ViewModels"
     xmlns:converters="clr-namespace:MainApp.Helpers.Converters"
+    xmlns:ctrl="clr-namespace:MainApp.Views.Controls"
     d:DataContext="{d:DesignInstance Type=vm:CreateTicketVM}"
     d:DesignHeight="700"
     d:DesignWidth="1100"
@@ -27,19 +28,23 @@
                 </Grid.RowDefinitions>
 
                 <!--  header  -->
-                <StackPanel Orientation="Horizontal">
+                <DockPanel LastChildFill="False">
+                    <ctrl:LanguageToggle
+                        VerticalAlignment="Top"
+                        DockPanel.Dock="Right" />
                     <Button
                         Margin="0,0,12,0"
                         Command="{Binding GoToBackCommand}"
+                        DockPanel.Dock="Left"
                         Style="{StaticResource Btn.Icon}"
                         ToolTip="{DynamicResource Str.Common.Back}">
                         <materialDesign:PackIcon Kind="ArrowLeft" />
                     </Button>
-                    <StackPanel>
+                    <StackPanel DockPanel.Dock="Left">
                         <TextBlock Style="{StaticResource Text.PageTitle}" Text="{DynamicResource Str.CreateTicket.Title}" />
                         <TextBlock Style="{StaticResource Text.PageSubtitle}" Text="{DynamicResource Str.CreateTicket.Subtitle}" />
                     </StackPanel>
-                </StackPanel>
+                </DockPanel>
 
                 <Grid Grid.Row="2">
                     <Grid.ColumnDefinitions>
@@ -250,7 +255,7 @@
                                 ItemsSource="{Binding CompaniesList}"
                                 SelectedItem="{Binding SelectedCompany}"
                                 Style="{StaticResource In.Combo}" />
-                            
+
                             <TextBox
                                 Margin="0,0,0,8"
                                 materialDesign:HintAssist.Hint="{DynamicResource Str.CreateTicket.ClientSearch}"
@@ -393,3 +398,4 @@
         </ScrollViewer>
     </Grid>
 </UserControl>
+    

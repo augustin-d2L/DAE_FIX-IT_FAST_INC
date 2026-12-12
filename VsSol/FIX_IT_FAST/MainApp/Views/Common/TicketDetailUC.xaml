@@ -8,6 +8,7 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:scm="clr-namespace:System.ComponentModel;assembly=WindowsBase"
     xmlns:viewmodels="clr-namespace:MainApp.ViewModels"
+    xmlns:ctrl="clr-namespace:MainApp.Views.Controls"
     d:DataContext="{d:DesignInstance Type=viewmodels:TicketDetailVM}"
     d:DesignHeight="760"
     mc:Ignorable="d">
@@ -28,8 +29,7 @@
                 <scm:SortDescription Direction="Ascending" PropertyName="CreatedAt" />
             </CollectionViewSource.SortDescriptions>
         </CollectionViewSource>
-        <converters:ByteArrayToImageConverter
-    x:Key="ByteArrayToImageConverter" />
+        <converters:ByteArrayToImageConverter x:Key="ByteArrayToImageConverter" />
     </UserControl.Resources>
 
     <Grid Background="{StaticResource App.Brush.Page}">
@@ -46,6 +46,7 @@
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
 
@@ -103,12 +104,18 @@
                             Margin="8,0,0,0"
                             DataContext="{Binding Ticket}"
                             Style="{StaticResource Tag.TicketStatus}">
-                            <TextBlock 
+                            <TextBlock
                                 Background="{Binding TicketStatus, Converter={StaticResource TicketStatusColorConverter}}"
                                 Style="{StaticResource Tag.Text}"
                                 Text="{Binding TicketStatus, Converter={StaticResource TicketStatusConverter}}" />
                         </Border>
                     </StackPanel>
+
+                    <!--  language  -->
+                    <ctrl:LanguageToggle
+                        Grid.Column="3"
+                        Margin="12,0,0,0"
+                        VerticalAlignment="Top" />
                 </Grid>
                 <!--#endregion-->
 
@@ -166,13 +173,22 @@
                                             <DataGrid.Columns>
                                                 <DataGridTextColumn
                                                     Width="140"
-                                                    Binding="{Binding PostedAt, StringFormat='{}{0:yyyy-MM-dd HH:mm}'}"
-                                                    Header="{DynamicResource Str.Detail.ActionDate}" />
+                                                    Binding="{Binding PostedAt, StringFormat='{}{0:yyyy-MM-dd HH:mm}'}">
+                                                    <DataGridTextColumn.Header>
+                                                        <TextBlock Text="{DynamicResource Str.Detail.ActionDate}" />
+                                                    </DataGridTextColumn.Header>
+                                                </DataGridTextColumn>
                                                 <DataGridTextColumn
                                                     Width="120"
-                                                    Binding="{Binding User.UserName}"
-                                                    Header="{DynamicResource Str.Detail.ActionBy}" />
-                                                <DataGridTemplateColumn Width="90" Header="{DynamicResource Str.Detail.ActionType}">
+                                                    Binding="{Binding User.UserName}">
+                                                    <DataGridTextColumn.Header>
+                                                        <TextBlock Text="{DynamicResource Str.Detail.ActionBy}" />
+                                                    </DataGridTextColumn.Header>
+                                                </DataGridTextColumn>
+                                                <DataGridTemplateColumn Width="90">
+                                                    <DataGridTemplateColumn.Header>
+                                                        <TextBlock Text="{DynamicResource Str.Detail.ActionType}" />
+                                                    </DataGridTemplateColumn.Header>
                                                     <DataGridTemplateColumn.CellTemplate>
                                                         <DataTemplate>
                                                             <Border Style="{StaticResource Tag.Status}">
@@ -188,7 +204,10 @@
                                                         </DataTemplate>
                                                     </DataGridTemplateColumn.CellTemplate>
                                                 </DataGridTemplateColumn>
-                                                <DataGridTemplateColumn Width="*" Header="{DynamicResource Str.Detail.ActionDescription}">
+                                                <DataGridTemplateColumn Width="*">
+                                                    <DataGridTemplateColumn.Header>
+                                                        <TextBlock Text="{DynamicResource Str.Detail.ActionDescription}" />
+                                                    </DataGridTemplateColumn.Header>
                                                     <DataGridTemplateColumn.CellTemplate>
                                                         <DataTemplate>
                                                             <TextBlock
@@ -199,7 +218,10 @@
                                                     </DataGridTemplateColumn.CellTemplate>
                                                 </DataGridTemplateColumn>
                                                 <!--  pas de checkbox pour une note  -->
-                                                <DataGridTemplateColumn Width="80" Header="{DynamicResource Str.Detail.IsSolution}">
+                                                <DataGridTemplateColumn Width="80">
+                                                    <DataGridTemplateColumn.Header>
+                                                        <TextBlock Text="{DynamicResource Str.Detail.IsSolution}" />
+                                                    </DataGridTemplateColumn.Header>
                                                     <DataGridTemplateColumn.CellTemplate>
                                                         <DataTemplate>
                                                             <CheckBox
@@ -329,14 +351,11 @@
                                                             <Setter Property="Background" Value="{StaticResource App.Brush.Secondary}" />
                                                         </DataTrigger>
                                                         <Trigger Property="IsMouseOver" Value="True">
-                                                            <Setter Property="Background"
-                                                                Value="{StaticResource App.Brush.Secondary}" />
+                                                            <Setter Property="Background" Value="{StaticResource App.Brush.Secondary}" />
                                                         </Trigger>
                                                         <Trigger Property="IsSelected" Value="True">
-                                                            <Setter Property="Background"
-                                                                    Value="{StaticResource App.Brush.Secondary}" />
+                                                            <Setter Property="Background" Value="{StaticResource App.Brush.Secondary}" />
                                                         </Trigger>
-
                                                     </Style.Triggers>
                                                 </Style>
                                             </DataGrid.RowStyle>
@@ -345,7 +364,7 @@
                                                     <Setter Property="HorizontalContentAlignment" Value="Center" />
                                                 </Style>
                                             </DataGrid.ColumnHeaderStyle>
-                                            
+
                                             <DataGrid.Columns>
                                                 <DataGridTextColumn
                                                     Width="50"
@@ -354,13 +373,22 @@
                                                 <DataGridTextColumn
                                                     Width="*"
                                                     MinWidth="120"
-                                                    Binding="{Binding Ticket.Title}"
-                                                    Header="{DynamicResource Str.Ticket.Title}" />
+                                                    Binding="{Binding Ticket.Title}">
+                                                    <DataGridTextColumn.Header>
+                                                        <TextBlock Text="{DynamicResource Str.Ticket.Title}" />
+                                                    </DataGridTextColumn.Header>
+                                                </DataGridTextColumn>
                                                 <DataGridTextColumn
                                                     Width="120"
-                                                    Binding="{Binding Ticket.Client.Name}"
-                                                    Header="{DynamicResource Str.Ticket.Client}" />
-                                                <DataGridTemplateColumn Width="80" Header="{DynamicResource Str.Ticket.Urgency}">
+                                                    Binding="{Binding Ticket.Client.Name}">
+                                                    <DataGridTextColumn.Header>
+                                                        <TextBlock Text="{DynamicResource Str.Ticket.Client}" />
+                                                    </DataGridTextColumn.Header>
+                                                </DataGridTextColumn>
+                                                <DataGridTemplateColumn Width="80">
+                                                    <DataGridTemplateColumn.Header>
+                                                        <TextBlock Text="{DynamicResource Str.Ticket.Urgency}" />
+                                                    </DataGridTemplateColumn.Header>
                                                     <DataGridTemplateColumn.CellTemplate>
                                                         <DataTemplate>
                                                             <Border DataContext="{Binding Ticket}" Style="{StaticResource Tag.Urgency}">
@@ -369,7 +397,10 @@
                                                         </DataTemplate>
                                                     </DataGridTemplateColumn.CellTemplate>
                                                 </DataGridTemplateColumn>
-                                                <DataGridTemplateColumn Width="80" Header="{DynamicResource Str.Ticket.Status}">
+                                                <DataGridTemplateColumn Width="80">
+                                                    <DataGridTemplateColumn.Header>
+                                                        <TextBlock Text="{DynamicResource Str.Ticket.Status}" />
+                                                    </DataGridTemplateColumn.Header>
                                                     <DataGridTemplateColumn.CellTemplate>
                                                         <DataTemplate>
                                                             <Border
@@ -394,7 +425,7 @@
                                                                 <Button
                                                                     Command="{Binding DataContext.OpenLinkedTicketCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                                                     CommandParameter="{Binding}"
-                                                                    ToolTip="Consulter le ticket">
+                                                                    ToolTip="{DynamicResource Str.Detail.ViewTicket}">
                                                                     <Button.Style>
                                                                         <Style BasedOn="{StaticResource Btn.Text}" TargetType="Button">
                                                                             <Setter Property="Visibility" Value="Collapsed" />
@@ -457,67 +488,75 @@
                                                                     </Button>
                                                                 </Grid>
                                                             </StackPanel>
-
                                                         </DataTemplate>
                                                     </DataGridTemplateColumn.CellTemplate>
                                                 </DataGridTemplateColumn>
                                             </DataGrid.Columns>
                                         </DataGrid>
-
                                         <!--#endregion-->
                                     </Grid>
                                 </TabItem>
 
                                 <!-- Ticket History -->
-                                <!-- Ticket History -->
-                                <TabItem Header="History">
+                                <TabItem Header="{DynamicResource Str.Detail.History}">
                                     <Grid Margin="0,16,0,0">
-                                        <DataGrid MaxHeight="360"
-                  ItemsSource="{Binding TicketHistoryList}"
-                  Style="{StaticResource Table}"
-                  AutoGenerateColumns="False"
-                  IsReadOnly="True"
-                  CanUserAddRows="False"
-                  CanUserDeleteRows="False">
+                                        <DataGrid
+                                            MaxHeight="360"
+                                            AutoGenerateColumns="False"
+                                            CanUserAddRows="False"
+                                            CanUserDeleteRows="False"
+                                            IsReadOnly="True"
+                                            ItemsSource="{Binding TicketHistoryList}"
+                                            Style="{StaticResource Table}">
 
                                             <DataGrid.Columns>
 
                                                 <DataGridTextColumn
-                    Width="145"
-                    Header="Date (UTC)"
-                    Binding="{Binding ChangedAt, StringFormat='{}{0:yyyy-MM-dd HH:mm:ss}'}" />
+                                                    Width="145"
+                                                    Binding="{Binding ChangedAt, StringFormat='{}{0:yyyy-MM-dd HH:mm:ss}'}">
+                                                    <DataGridTextColumn.Header>
+                                                        <TextBlock Text="{DynamicResource Str.Detail.HistoryDate}" />
+                                                    </DataGridTextColumn.Header>
+                                                </DataGridTextColumn>
 
                                                 <DataGridTextColumn
-                    Width="110"
-                    Header="Modified by"
-                    Binding="{Binding ModifiedBy}" />
+                                                    Width="110"
+                                                    Binding="{Binding ModifiedBy}">
+                                                    <DataGridTextColumn.Header>
+                                                        <TextBlock Text="{DynamicResource Str.Detail.HistoryBy}" />
+                                                    </DataGridTextColumn.Header>
+                                                </DataGridTextColumn>
 
                                                 <DataGridTextColumn
-                    Width="110"
-                    Header="Action"
-                    Binding="{Binding Action}" />
+                                                    Width="110"
+                                                    Binding="{Binding Action}">
+                                                    <DataGridTextColumn.Header>
+                                                        <TextBlock Text="{DynamicResource Str.Detail.HistoryAction}" />
+                                                    </DataGridTextColumn.Header>
+                                                </DataGridTextColumn>
 
-                                                <DataGridTemplateColumn
-                    Width="*"
-                    Header="Details">
-
+                                                <DataGridTemplateColumn Width="*">
+                                                    <DataGridTemplateColumn.Header>
+                                                        <TextBlock Text="{DynamicResource Str.Detail.HistoryDetails}" />
+                                                    </DataGridTemplateColumn.Header>
                                                     <DataGridTemplateColumn.CellTemplate>
                                                         <DataTemplate>
-                                                            <TextBlock Text="{Binding Details}"
-                                       TextWrapping="Wrap"
-                                       VerticalAlignment="Center"
-                                       Padding="5,8" />
+                                                            <TextBlock
+                                                                Padding="5,8"
+                                                                VerticalAlignment="Center"
+                                                                Text="{Binding Details}"
+                                                                TextWrapping="Wrap" />
                                                         </DataTemplate>
                                                     </DataGridTemplateColumn.CellTemplate>
-
                                                 </DataGridTemplateColumn>
 
                                             </DataGrid.Columns>
                                         </DataGrid>
                                     </Grid>
                                 </TabItem>
+
                                 <!-- Ticket Attachments -->
-                                <TabItem Header="Attachments">
+                                <TabItem Header="{DynamicResource Str.Detail.Attachments}">
 
                                     <StackPanel Margin="0,16,0,0">
 
@@ -530,18 +569,18 @@
                                             </Grid.ColumnDefinitions>
 
                                             <TextBlock
-                Style="{StaticResource Text.SectionTitle}"
-                Text="Ticket attachments" />
+                                                Style="{StaticResource Text.SectionTitle}"
+                                                Text="{DynamicResource Str.Detail.TicketsAttachments}" />
 
                                             <StackPanel
-                Grid.Column="1"
-                VerticalAlignment="Center"
-                Orientation="Horizontal">
+                                                Grid.Column="1"
+                                                VerticalAlignment="Center"
+                                                Orientation="Horizontal">
 
                                                 <TextBlock Text="{Binding ImageCount}" />
                                                 <TextBlock Text=" / " />
                                                 <TextBlock Text="{Binding MaxImages}" />
-                                                <TextBlock Text=" images" />
+                                                <TextBlock Margin="4,0,0,0" Text="{DynamicResource Str.Detail.ImagesUnit}" />
 
                                             </StackPanel>
 
@@ -549,101 +588,64 @@
 
                                         <!-- Loading indicator -->
                                         <ProgressBar
-            Height="4"
-            Margin="0,0,0,12"
-            IsIndeterminate="True"
-            Visibility="{Binding IsLoadingImages,
-                Converter={StaticResource BoolToVis}}" />
+                                            Height="4"
+                                            Margin="0,0,0,12"
+                                            IsIndeterminate="True"
+                                            Visibility="{Binding IsLoadingImages, Converter={StaticResource BoolToVis}}" />
 
                                         <!-- Error message -->
                                         <TextBlock
-    Margin="0,0,0,12"
-    Text="{Binding ImageError}"
-    TextWrapping="Wrap">
-
+                                            Margin="0,0,0,12"
+                                            Text="{Binding ImageError}"
+                                            TextWrapping="Wrap">
                                             <TextBlock.Style>
-                                                <Style
-            TargetType="TextBlock"
-            BasedOn="{StaticResource Text.Error}">
-
-                                                    <Setter Property="Visibility"
-                    Value="Visible" />
-
+                                                <Style BasedOn="{StaticResource Text.Error}" TargetType="TextBlock">
+                                                    <Setter Property="Visibility" Value="Visible" />
                                                     <Style.Triggers>
-                                                        <DataTrigger
-                    Binding="{Binding ImageError}"
-                    Value="">
-
-                                                            <Setter Property="Visibility"
-                            Value="Collapsed" />
-
+                                                        <DataTrigger Binding="{Binding ImageError}" Value="">
+                                                            <Setter Property="Visibility" Value="Collapsed" />
                                                         </DataTrigger>
                                                     </Style.Triggers>
-
                                                 </Style>
                                             </TextBlock.Style>
-
                                         </TextBlock>
 
                                         <!-- Empty state -->
                                         <TextBlock
-            Margin="0,20"
-            HorizontalAlignment="Center"
-            Text="No images attached to this ticket.">
-
+                                            Margin="0,20"
+                                            HorizontalAlignment="Center"
+                                            Text="{DynamicResource Str.Detail.NoTicketsAttachments}">
                                             <TextBlock.Style>
-                                                <Style
-                    TargetType="TextBlock"
-                    BasedOn="{StaticResource Text.Muted}">
-
-                                                    <Setter Property="Visibility"
-                            Value="Collapsed" />
-
+                                                <Style BasedOn="{StaticResource Text.Muted}" TargetType="TextBlock">
+                                                    <Setter Property="Visibility" Value="Collapsed" />
                                                     <Style.Triggers>
                                                         <MultiDataTrigger>
                                                             <MultiDataTrigger.Conditions>
-                                                                <Condition
-                                    Binding="{Binding HasImages}"
-                                    Value="False" />
-                                                                <Condition
-                                    Binding="{Binding IsLoadingImages}"
-                                    Value="False" />
-                                                                <Condition
-                                    Binding="{Binding ImageError}"
-                                    Value="" />
+                                                                <Condition Binding="{Binding HasImages}" Value="False" />
+                                                                <Condition Binding="{Binding IsLoadingImages}" Value="False" />
+                                                                <Condition Binding="{Binding ImageError}" Value="" />
                                                             </MultiDataTrigger.Conditions>
-
-                                                            <Setter Property="Visibility"
-                                    Value="Visible" />
+                                                            <Setter Property="Visibility" Value="Visible" />
                                                         </MultiDataTrigger>
                                                     </Style.Triggers>
-
                                                 </Style>
                                             </TextBlock.Style>
-
                                         </TextBlock>
 
                                         <!-- Selected image preview -->
                                         <Border
-            Margin="0,0,0,16"
-            Padding="12"
-            BorderBrush="Gray"
-            BorderThickness="1"
-            CornerRadius="8">
+                                            Margin="0,0,0,16"
+                                            Padding="12"
+                                            BorderBrush="Gray"
+                                            BorderThickness="1"
+                                            CornerRadius="8">
 
                                             <Border.Style>
                                                 <Style TargetType="Border">
-                                                    <Setter Property="Visibility"
-                            Value="Visible" />
-
+                                                    <Setter Property="Visibility" Value="Visible" />
                                                     <Style.Triggers>
-                                                        <DataTrigger
-                            Binding="{Binding SelectedImage}"
-                            Value="{x:Null}">
-
-                                                            <Setter Property="Visibility"
-                                    Value="Collapsed" />
-
+                                                        <DataTrigger Binding="{Binding SelectedImage}" Value="{x:Null}">
+                                                            <Setter Property="Visibility" Value="Collapsed" />
                                                         </DataTrigger>
                                                     </Style.Triggers>
                                                 </Style>
@@ -652,39 +654,30 @@
                                             <StackPanel>
 
                                                 <Image
-                    Height="300"
-                    Source="{Binding SelectedImage.ImageData,
-                        Converter={StaticResource ByteArrayToImageConverter},
-                        ConverterParameter=1200}"
-                    Stretch="Uniform" />
+                                                    Height="300"
+                                                    Source="{Binding SelectedImage.ImageData, Converter={StaticResource ByteArrayToImageConverter}, ConverterParameter=1200}"
+                                                    Stretch="Uniform" />
 
                                                 <TextBlock
-                    Margin="0,12,0,4"
-                    HorizontalAlignment="Center"
-                    FontWeight="Medium"
-                    Text="{Binding SelectedImage.FileName}"
-                    TextWrapping="Wrap" />
+                                                    Margin="0,12,0,4"
+                                                    HorizontalAlignment="Center"
+                                                    FontWeight="Medium"
+                                                    Text="{Binding SelectedImage.FileName}"
+                                                    TextWrapping="Wrap" />
 
-                                                <StackPanel
-                    HorizontalAlignment="Center"
-                    Orientation="Horizontal">
-
+                                                <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                                                    <TextBlock Style="{StaticResource Text.Muted}" Text="{DynamicResource Str.Detail.UploadedBy}" />
                                                     <TextBlock
-                        Style="{StaticResource Text.Muted}"
-                        Text="Uploaded by: " />
-
-                                                    <TextBlock
-                        Style="{StaticResource Text.Muted}"
-                        Text="{Binding SelectedImage.UploadedBy.UserName}" />
-
+                                                        Margin="4,0,0,0"
+                                                        Style="{StaticResource Text.Muted}"
+                                                        Text="{Binding SelectedImage.UploadedBy.UserName}" />
                                                 </StackPanel>
 
                                                 <TextBlock
-                    Margin="0,4,0,0"
-                    HorizontalAlignment="Center"
-                    Style="{StaticResource Text.Caption}"
-                    Text="{Binding SelectedImage.UploadedAt,
-                        StringFormat='{}{0:yyyy-MM-dd HH:mm} UTC'}" />
+                                                    Margin="0,4,0,0"
+                                                    HorizontalAlignment="Center"
+                                                    Style="{StaticResource Text.Caption}"
+                                                    Text="{Binding SelectedImage.UploadedAt, StringFormat='{}{0:yyyy-MM-dd HH:mm} UTC'}" />
 
                                             </StackPanel>
 
@@ -692,12 +685,11 @@
 
                                         <!-- Image thumbnails -->
                                         <ListBox
-            MaxHeight="180"
-            ItemsSource="{Binding TicketImages}"
-            SelectedItem="{Binding SelectedImage, Mode=TwoWay}"
-            Visibility="{Binding HasImages,
-                Converter={StaticResource BoolToVis}}"
-            ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                            MaxHeight="180"
+                                            ItemsSource="{Binding TicketImages}"
+                                            ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                            SelectedItem="{Binding SelectedImage, Mode=TwoWay}"
+                                            Visibility="{Binding HasImages, Converter={StaticResource BoolToVis}}">
 
                                             <ListBox.ItemsPanel>
                                                 <ItemsPanelTemplate>
@@ -707,32 +699,22 @@
 
                                             <ListBox.ItemTemplate>
                                                 <DataTemplate>
-
-                                                    <StackPanel
-                        Width="110"
-                        Margin="4">
-
+                                                    <StackPanel Width="110" Margin="4">
                                                         <Border
-                            Height="80"
-                            CornerRadius="6"
-                            ClipToBounds="True">
-
+                                                            Height="80"
+                                                            ClipToBounds="True"
+                                                            CornerRadius="6">
                                                             <Image
-                                Source="{Binding ImageData,
-                                    Converter={StaticResource ByteArrayToImageConverter}}"
-                                Stretch="Uniform" />
-
+                                                                Source="{Binding ImageData, Converter={StaticResource ByteArrayToImageConverter}}"
+                                                                Stretch="Uniform" />
                                                         </Border>
-
                                                         <TextBlock
-                            Margin="0,6,0,0"
-                            HorizontalAlignment="Center"
-                            Text="{Binding FileName}"
-                            TextTrimming="CharacterEllipsis"
-                            ToolTip="{Binding FileName}" />
-
+                                                            Margin="0,6,0,0"
+                                                            HorizontalAlignment="Center"
+                                                            Text="{Binding FileName}"
+                                                            TextTrimming="CharacterEllipsis"
+                                                            ToolTip="{Binding FileName}" />
                                                     </StackPanel>
-
                                                 </DataTemplate>
                                             </ListBox.ItemTemplate>
 
@@ -808,11 +790,12 @@
                             <StackPanel Visibility="{Binding CanEscalate, Converter={StaticResource BoolToVis}}">
                                 <Separator Style="{StaticResource Divider}" />
                                 <TextBlock Style="{StaticResource Text.SectionTitle}" Text="{DynamicResource Str.Ticket.District}" />
-                                <ComboBox materialDesign:HintAssist.Hint="{DynamicResource Str.Ticket.District}"
-                                          DisplayMemberPath="Name"
-                                          ItemsSource="{Binding DistrictList}"
-                                          SelectedItem="{Binding SelectedDistrict}"
-                                          Style="{StaticResource In.Combo}" />
+                                <ComboBox
+                                    materialDesign:HintAssist.Hint="{DynamicResource Str.Ticket.District}"
+                                    DisplayMemberPath="Name"
+                                    ItemsSource="{Binding DistrictList}"
+                                    SelectedItem="{Binding SelectedDistrict}"
+                                    Style="{StaticResource In.Combo}" />
                                 <Button
                                     Command="{Binding ChangeTicketDistrict}"
                                     Content="{DynamicResource Str.Ticket.ChangeDistrict}"
@@ -884,3 +867,4 @@
         </ScrollViewer>
     </Grid>
 </UserControl>
+    

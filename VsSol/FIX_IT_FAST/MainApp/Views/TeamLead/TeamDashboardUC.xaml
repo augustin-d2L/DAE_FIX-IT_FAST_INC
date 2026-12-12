@@ -6,6 +6,7 @@
     xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:viewModels="clr-namespace:MainApp.ViewModels"
+    xmlns:ctrl="clr-namespace:MainApp.Views.Controls"
     d:DataContext="{d:DesignInstance Type=viewModels:TeamDashboardVM}"
     d:DesignHeight="650"
     d:DesignWidth="1100"
@@ -27,6 +28,7 @@
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
@@ -61,9 +63,15 @@
                     </StackPanel>
                 </Button>
 
+                <!--  language  -->
+                <ctrl:LanguageToggle 
+                    Grid.Column="2"
+                    Margin="0,0,8,0"
+                    VerticalAlignment="Center" />
+
                 <!--  account  -->
                 <materialDesign:PopupBox
-                    Grid.Column="2"
+                    Grid.Column="3"
                     PlacementMode="BottomAndAlignRightEdges"
                     StaysOpen="False"
                     ToolTip="{DynamicResource Str.Common.Account}">
@@ -259,3 +267,4 @@
         </Grid>
     </Grid>
 </UserControl>
+    

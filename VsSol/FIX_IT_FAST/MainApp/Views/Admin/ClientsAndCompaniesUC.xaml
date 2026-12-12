@@ -6,6 +6,7 @@
     xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:viewModels="clr-namespace:MainApp.ViewModels"
+    xmlns:ctrl="clr-namespace:MainApp.Views.Controls"
     d:DataContext="{d:DesignInstance Type=viewModels:ClientsAndCompaniesVM}"
     d:DesignHeight="650"
     d:DesignWidth="1100"
@@ -21,31 +22,44 @@
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
 
+            <!--  header  -->
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
-                <StackPanel Orientation="Horizontal">
+
+                <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
                     <Button
                         Margin="0,0,12,0"
+                        VerticalAlignment="Center"
                         Command="{Binding GoToBackCommand}"
                         Style="{StaticResource Btn.Icon}"
                         ToolTip="{DynamicResource Str.Common.Back}">
                         <materialDesign:PackIcon Kind="ArrowLeft" />
                     </Button>
-                    <StackPanel>
+                    <StackPanel VerticalAlignment="Center">
                         <TextBlock Style="{StaticResource Text.PageTitle}" Text="{DynamicResource Str.Clients.Title}" />
                         <TextBlock Style="{StaticResource Text.PageSubtitle}" Text="{DynamicResource Str.Clients.Subtitle}" />
                     </StackPanel>
                 </StackPanel>
-                <StackPanel Grid.Column="1" Orientation="Horizontal">
+
+                <!--  buttons + language, same line, centered  -->
+                <StackPanel
+                    Grid.Column="1"
+                    VerticalAlignment="Center"
+                    Orientation="Horizontal">
                     <Button
                         Margin="0,0,8,0"
+                        VerticalAlignment="Center"
                         Command="{Binding NewCompanyCommand}"
                         Content="{DynamicResource Str.Clients.NewCompany}"
                         Style="{StaticResource Btn.Secondary}" />
-                    <Button Command="{Binding NewClientCommand}" Style="{StaticResource Btn.Primary}">
+                    <Button
+                        Margin="0,0,12,0"
+                        VerticalAlignment="Center"
+                        Command="{Binding NewClientCommand}"
+                        Style="{StaticResource Btn.Primary}">
                         <StackPanel Orientation="Horizontal">
                             <materialDesign:PackIcon
                                 Width="18"
@@ -53,9 +67,10 @@
                                 Margin="0,0,8,0"
                                 VerticalAlignment="Center"
                                 Kind="Plus" />
-                            <TextBlock Text="{DynamicResource Str.Clients.New}" />
+                            <TextBlock VerticalAlignment="Center" Text="{DynamicResource Str.Clients.New}" />
                         </StackPanel>
                     </Button>
+                    <ctrl:LanguageToggle VerticalAlignment="Center" />
                 </StackPanel>
             </Grid>
 
@@ -149,3 +164,4 @@
         </Grid>
     </Grid>
 </UserControl>
+    
