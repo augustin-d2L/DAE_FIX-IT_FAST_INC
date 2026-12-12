@@ -343,6 +343,8 @@
                                             <DataGrid.ColumnHeaderStyle>
                                                 <Style BasedOn="{StaticResource MaterialDesignDataGridColumnHeader}" TargetType="DataGridColumnHeader">
                                                     <Setter Property="HorizontalContentAlignment" Value="Center" />
+                                                    <Setter Property="BorderBrush" Value="#B5B2A8" />
+                                                    <Setter Property="BorderThickness" Value="0,0,1,1" />
                                                 </Style>
                                             </DataGrid.ColumnHeaderStyle>
                                             

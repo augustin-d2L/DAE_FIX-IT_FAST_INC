@@ -304,6 +304,14 @@
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="materialDesign:DataGridAssist.CellPadding" Value="12,8,12,8" />
         <Setter Property="materialDesign:DataGridAssist.ColumnHeaderPadding" Value="12,8,12,8" />
+        <Setter Property="MinColumnWidth" Value="50" />
+        <!--  séparateur vertical entre les headers (implicit ici, sinon le style implicit de MD3 gagne sur ColumnHeaderStyle)  -->
+        <Style.Resources>
+            <Style BasedOn="{StaticResource MaterialDesignDataGridColumnHeader}" TargetType="DataGridColumnHeader">
+                <Setter Property="BorderBrush" Value="#B5B2A8" />
+                <Setter Property="BorderThickness" Value="0,0,.8,0.1" />
+            </Style>
+        </Style.Resources>
     </Style>
     <!--#endregion-->
 
