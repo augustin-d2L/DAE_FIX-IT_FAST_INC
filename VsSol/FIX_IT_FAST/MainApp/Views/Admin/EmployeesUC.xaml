@@ -81,66 +81,61 @@
                         <Button
                             Margin="0,0,8,0"
                             Command="{Binding GoToStatsCommand}"
-                            Style="{StaticResource Btn.Secondary}">
+                            Style="{StaticResource Btn.Secondary}"
+                            ToolTip="{DynamicResource Str.Users.GoToStats}">
                             <StackPanel Orientation="Horizontal">
                                 <materialDesign:PackIcon
                                     Width="18"
                                     Height="18"
-                                    Margin="0,0,8,0"
                                     VerticalAlignment="Center"
                                     Kind="ChartBoxOutline" />
-                                <TextBlock Text="{DynamicResource Str.Users.GoToStats}" />
                             </StackPanel>
                         </Button>
                         <Button
                             Margin="0,0,8,0"
                             Command="{Binding GoToClientsCommand}"
-                            Style="{StaticResource Btn.Secondary}">
+                            Style="{StaticResource Btn.Secondary}"
+                            ToolTip="{DynamicResource Str.Users.GoToClients}">
                             <StackPanel Orientation="Horizontal">
                                 <materialDesign:PackIcon
                                     Width="18"
                                     Height="18"
-                                    Margin="0,0,8,0"
                                     VerticalAlignment="Center"
                                     Kind="CallOutline" />
-                                <Label Content="{DynamicResource Str.Users.GoToClients}" />
                             </StackPanel>
 
                         </Button>
                         <Button
                             Margin="0,0,8,0"
                             Command="{Binding GoToRolePermissionsCommand}"
-                            Style="{StaticResource Btn.Secondary}">
+                            Style="{StaticResource Btn.Secondary}"
+                            ToolTip="Role Management AGUIBOU METTRE DANS .resx">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon
+                                    Width="18"
+                                    Height="18"
+                                    VerticalAlignment="Center"
+                                    Kind="ShieldAccountOutline" />
+                            </StackPanel>
+                        </Button>
+
+                        <Button
+                            Margin="0,0,8,0"
+                            Command="{Binding GoToTicketUrgenciesCommand}"
+                            Style="{StaticResource Btn.Secondary}"
+                            ToolTip="Gérer les criticités AGUIBOU METTRE DANS .RESX"
+                            Visibility="{Binding CanManageTicketUrgencies, Converter={StaticResource BoolConverter}}">
+
                             <StackPanel Orientation="Horizontal">
                                 <materialDesign:PackIcon
                                     Width="18"
                                     Height="18"
                                     Margin="0,0,8,0"
                                     VerticalAlignment="Center"
-                                    Kind="ShieldAccountOutline" />
-                                <TextBlock Text="Role Management" />
+                                    Kind="AlertCircleOutline" />
                             </StackPanel>
+
                         </Button>
-
-                        <Button
-    Margin="0,0,8,0"
-    Command="{Binding GoToTicketUrgenciesCommand}"
-            Visibility="{Binding CanManageTicketUrgencies,
-                         Converter={StaticResource BoolConverter}}"
-            Style="{StaticResource Btn.Secondary}">
-
-                                    <StackPanel Orientation="Horizontal">
-                                        <materialDesign:PackIcon
-                    Width="18"
-                    Height="18"
-                    Margin="0,0,8,0"
-                    VerticalAlignment="Center"
-                    Kind="AlertCircleOutline" />
-
-                                        <TextBlock Text="Gérer les criticités" />
-                                    </StackPanel>
-
-                         </Button>
 
                         <Button
                             Margin="0,0,8,0"
