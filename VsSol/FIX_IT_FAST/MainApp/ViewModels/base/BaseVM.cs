@@ -2,6 +2,8 @@
 using MainApp.Services.Interfaces;
 using MainApp.Services.navigation;
 using System.ComponentModel;
+using System.Diagnostics;
+using System.Windows;
 
 namespace MainApp.ViewModels.@base
 {
@@ -46,5 +48,18 @@ namespace MainApp.ViewModels.@base
         protected string T(string key) => _translateService.T(key);
 
         public virtual void Dispose() => _translateService.LanguageChanged -= HandleLanguageChanged;
+
+        protected async Task RunSafeAsync(Func<Task> action, string errorMessage)
+        {
+            try
+            {
+                await action();
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine(ex);
+                MessageBox.Show(errorMessage, "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
     }
 }

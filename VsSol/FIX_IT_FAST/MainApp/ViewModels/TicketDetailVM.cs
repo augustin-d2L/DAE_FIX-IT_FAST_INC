@@ -317,16 +317,19 @@ namespace MainApp.ViewModels
             SaveTicketCommand = new AsyncRelayCommand(SaveTicket, CanSaveTicket);
             TakeTicketCommand = new RelaisCommande(async () =>
             {
-                if (Ticket != null)
+                await RunSafeAsync(async () =>
                 {
-                    int id = Ticket.Id;
-                    bool ok = await _ticketService.AssignTicket(id, _session.UserId, false);
-                    if (!ok)
+                    if (Ticket != null)
                     {
-                        MessageBox.Show("Ce ticket a déjà été pris par quelqu'un d'autre.", "Info", MessageBoxButton.OK, MessageBoxImage.Information);
+                        int id = Ticket.Id;
+                        bool ok = await _ticketService.AssignTicket(id, _session.UserId, false);
+                        if (!ok)
+                        {
+                            MessageBox.Show("Ce ticket a déjà été pris par quelqu'un d'autre.", "Info", MessageBoxButton.OK, MessageBoxImage.Information);
+                        }
+                        ReloadTicket(id);
                     }
-                    ReloadTicket(id);
-                }
+                }, "Erreur lors de la prise du ticket");
             }, () => CanTakeTicket);
             SendBackCommand = new RelaisCommande(async () =>
             {
@@ -355,20 +358,22 @@ namespace MainApp.ViewModels
                                                         p => p is LinkableTicketItem && CanLinkTickets);
             ChangeTicketDistrict = new RelaisCommande(async () =>
             {
-
-                if (Ticket != null && SelectedDistrict != null)
+                await RunSafeAsync(async () =>
                 {
-                    await SaveTicketDistrict();
-                    if (_session.UserDistrictIds.Contains(SelectedDistrict.Id))
+                    if (Ticket != null && SelectedDistrict != null)
                     {
-                        await ReloadTicket(Ticket.Id);
+                        await SaveTicketDistrict();
+                        if (_session.UserDistrictIds.Contains(SelectedDistrict.Id))
+                        {
+                            await ReloadTicket(Ticket.Id);
+                        }
+                        else
+                        {
+                            MessageBox.Show("Le département du ticket a été modifié.", "Info", MessageBoxButton.OK, MessageBoxImage.Information);
+                            _navigation.NavigateTo(_session.HomePage);
+                        }
                     }
-                    else
-                    {
-                        MessageBox.Show("Le département du ticket a été modifié.", "Info", MessageBoxButton.OK, MessageBoxImage.Information);
-                        _navigation.NavigateTo(_session.HomePage);
-                    }
-                }
+                }, "Erreur lors de la modification du district du ticket");
             }, () => CanEscalate && SelectedDistrict != null && SelectedDistrict.Id != Ticket?.DistrictId);
             OpenLinkedTicketCommand = new RelaisCommandeParametre(p =>
             {
@@ -383,13 +388,16 @@ namespace MainApp.ViewModels
 
         private async void EscalateTicket(int id, bool escalate)
         {
-            bool ok = await _ticketService.EscalateTicket(id, escalate);
-            if (!ok)
+            await RunSafeAsync(async () =>
             {
-                MessageBox.Show("Ce ticket ne peut pas être escaladé.", "Info", MessageBoxButton.OK, MessageBoxImage.Error);
-                return;
-            }
-            _navigation.NavigateTo(_session.HomePage);
+                bool ok = await _ticketService.EscalateTicket(id, escalate);
+                if (!ok)
+                {
+                    MessageBox.Show("Ce ticket ne peut pas être escaladé.", "Info", MessageBoxButton.OK, MessageBoxImage.Error);
+                    return;
+                }
+                _navigation.NavigateTo(_session.HomePage);
+            }, "Erreur lors de l'escalade du ticket");
         }
         #endregion
 
@@ -446,30 +454,36 @@ namespace MainApp.ViewModels
 
         private async Task LinkTicketAsync(LinkableTicketItem? item)
         {
-            if (Ticket == null || item == null || item.Ticket.Id == Ticket.Id)
-                return;
-
-            if (!await _linkedTicketService.LinkTicketAsync(Ticket.Id, item.Ticket.Id))
+            await RunSafeAsync(async () =>
             {
-                MessageBox.Show("Impossible de lier ce ticket.", "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
-                return;
-            }
-            item.IsLinked = true;
-            RefreshLinkFilter();
+                if (Ticket == null || item == null || item.Ticket.Id == Ticket.Id)
+                    return;
+
+                if (!await _linkedTicketService.LinkTicketAsync(Ticket.Id, item.Ticket.Id))
+                {
+                    MessageBox.Show("Impossible de lier ce ticket.", "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
+                    return;
+                }
+                item.IsLinked = true;
+                RefreshLinkFilter();
+            }, "Impossible de lier le ticket.");
         }
 
         private async Task UnlinkTicketAsync(LinkableTicketItem? item)
         {
-            if (Ticket == null || item == null)
-                return;
-
-            if (!await _linkedTicketService.UnlinkTicketAsync(Ticket.Id, item.Ticket.Id))
+            await RunSafeAsync(async () =>
             {
-                MessageBox.Show("Impossible de délier ce ticket.", "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
-                return;
-            }
-            item.IsLinked = false;
-            RefreshLinkFilter();
+                if (Ticket == null || item == null)
+                    return;
+
+                if (!await _linkedTicketService.UnlinkTicketAsync(Ticket.Id, item.Ticket.Id))
+                {
+                    MessageBox.Show("Impossible de délier ce ticket.", "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
+                    return;
+                }
+                item.IsLinked = false;
+                RefreshLinkFilter();
+            }, "Impossible de délier le ticket.");
         }
 
         #endregion
@@ -479,10 +493,13 @@ namespace MainApp.ViewModels
         private bool CanAddComment() => !String.IsNullOrWhiteSpace(CommentText) && SelectedCommentType != null;
         private async void AddComment()
         {
-            await _commentService.AddCommentAsync(new Comment(CommentText.Trim(), Ticket.Id, _session.CurrentUser.Id, SelectedCommentType.Id));
-            CommentText = String.Empty;
-            CommentList = _commentService.GetAllCommentsByTicketId(Ticket.Id);
-            OnPropertyChanged(nameof(CommentList));
+            await RunSafeAsync(async () =>
+            {
+                await _commentService.AddCommentAsync(new Comment(CommentText.Trim(), Ticket.Id, _session.CurrentUser.Id, SelectedCommentType.Id));
+                CommentText = String.Empty;
+                CommentList = _commentService.GetAllCommentsByTicketId(Ticket.Id);
+                OnPropertyChanged(nameof(CommentList));
+            }, "Impossible d'ajouter le commentaire.");
         }
 
         #endregion
@@ -521,17 +538,20 @@ namespace MainApp.ViewModels
 
         private async void ResolveTicket()
         {
-            await ReloadTicket(Ticket.Id);
-            bool hasUseful = Ticket?.Comments?.Any(c => c.IsUseful == true) ?? false;
-            if (hasUseful)
+            await RunSafeAsync(async () =>
             {
-                Ticket.TicketStatus = TicketStatus.RESOLVED;
-                Ticket.ResolvedAt = DateTime.Now;
-                await SaveTicket();
-                await GoToBack();
-            }
-            else
-                MessageBox.Show("sauvegarde impossible du ticket, il faut un minimum d'une infromation pertinente à la résolution pour pouvoir résoudre le ticket", "Info", MessageBoxButton.OK);
+                await ReloadTicket(Ticket.Id);
+                bool hasUseful = Ticket?.Comments?.Any(c => c.IsUseful == true) ?? false;
+                if (hasUseful)
+                {
+                    Ticket.TicketStatus = TicketStatus.RESOLVED;
+                    Ticket.ResolvedAt = DateTime.Now;
+                    await SaveTicket();
+                    await GoToBack();
+                }
+                else
+                    MessageBox.Show("Impossible de sauvegarder le ticket : vous devez renseigner au moins une information pertinente pour sa résolution.", "Information", MessageBoxButton.OK, MessageBoxImage.Information);
+            }, "Impossible de résoudre le ticket.");
         }
 
         #endregion
@@ -556,72 +576,78 @@ namespace MainApp.ViewModels
 
         private async Task ReloadTicket(int ticketId)
         {
-            Ticket = _ticketService.GetTicketById(ticketId);
-
-            if (Ticket == null)
+            await RunSafeAsync(async () =>
             {
-                MessageBox.Show($"Ticket #{ticketId} not found.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                _navigation.NavigateTo(_session.HomePage);
-                return;
-            }
-            Ticket = Ticket.DeepCopy(Ticket);
+                Ticket = _ticketService.GetTicketById(ticketId);
 
-            TicketUrgenciesList = _ticketUrgencyService.GetAllTicketUrgencies();
-            DistrictList = _districtService.GetAllDistricts();
-            CommentTypeList = _commentTypeService.GetAllCommentTypes();
-            CommentList = _commentService.GetAllCommentsByTicketId(Ticket.Id);
+                if (Ticket == null)
+                {
+                    MessageBox.Show($"Ticket #{ticketId} not found.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    _navigation.NavigateTo(_session.HomePage);
+                    return;
+                }
+                Ticket = Ticket.DeepCopy(Ticket);
 
-            if (Ticket.TicketStatus == TicketStatus.RESOLVED || Ticket.TicketStatus == TicketStatus.CLOSED)
-            {
-                CommentTypeList = _commentTypeService.GetNoteType();
-            }
-            else
+                TicketUrgenciesList = _ticketUrgencyService.GetAllTicketUrgencies();
+                DistrictList = _districtService.GetAllDistricts();
                 CommentTypeList = _commentTypeService.GetAllCommentTypes();
+                CommentList = _commentService.GetAllCommentsByTicketId(Ticket.Id);
 
-            Ticket.Comments = CommentList as List<Comment>;
+                if (Ticket.TicketStatus == TicketStatus.RESOLVED || Ticket.TicketStatus == TicketStatus.CLOSED)
+                {
+                    CommentTypeList = _commentTypeService.GetNoteType();
+                }
+                else
+                    CommentTypeList = _commentTypeService.GetAllCommentTypes();
 
-            TicketHistoryList = await _ticketService.GetTicketHistoryDisplayAsync(Ticket.Id);
-            OnPropertyChanged(nameof(TicketHistoryList));
-            await LoadTicketImagesAsync(ticketId);
+                Ticket.Comments = CommentList as List<Comment>;
 
-            SelectedUrgency = TicketUrgenciesList.FirstOrDefault(u => u.Id == Ticket.TicketUrgency.Id);
-            SelectedDistrict = DistrictList.FirstOrDefault(d => d.Id == Ticket.District.Id);
-            TeamMembers = _employeeService.GetTechniansByLevel(Ticket.Level);
-            SelectedTeamMember = TeamMembers.FirstOrDefault(m => m.Id == Ticket.AssignedToId);
-            SendBackToName = LastUserName();
+                TicketHistoryList = await _ticketService.GetTicketHistoryDisplayAsync(Ticket.Id);
+                OnPropertyChanged(nameof(TicketHistoryList));
+                await LoadTicketImagesAsync(ticketId);
 
-            LoadLinkableTickets();
-            RefreshVisibility();
-            (TakeTicketCommand as RelaisCommande)?.RaiseCanExecuteChanged();
+                SelectedUrgency = TicketUrgenciesList.FirstOrDefault(u => u.Id == Ticket.TicketUrgency.Id);
+                SelectedDistrict = DistrictList.FirstOrDefault(d => d.Id == Ticket.District.Id);
+                TeamMembers = _employeeService.GetTechniansByLevel(Ticket.Level);
+                SelectedTeamMember = TeamMembers.FirstOrDefault(m => m.Id == Ticket.AssignedToId);
+                SendBackToName = LastUserName();
 
-            OnPropertyChanged(nameof(CommentList));
-            OnPropertyChanged(nameof(TicketHistoryList));
-            OnPropertyChanged(nameof(DistrictList));
-            OnPropertyChanged(nameof(TicketUrgenciesList));
-            OnPropertyChanged(nameof(CommentTypeList));
-            OnPropertyChanged(nameof(TeamMembers));
-            OnPropertyChanged(nameof(SendBackToName));
+                LoadLinkableTickets();
+                RefreshVisibility();
+                (TakeTicketCommand as RelaisCommande)?.RaiseCanExecuteChanged();
+
+                OnPropertyChanged(nameof(CommentList));
+                OnPropertyChanged(nameof(TicketHistoryList));
+                OnPropertyChanged(nameof(DistrictList));
+                OnPropertyChanged(nameof(TicketUrgenciesList));
+                OnPropertyChanged(nameof(CommentTypeList));
+                OnPropertyChanged(nameof(TeamMembers));
+                OnPropertyChanged(nameof(SendBackToName));
+            }, "Impossible de charger les détails du ticket.");
         }
 
         private async void AssignTicket()
         {
-            if (Ticket == null || SelectedTeamMember == null)
-                return;
-
-            int id = Ticket.Id;
-            bool ok = await _ticketService.AssignTicket(id, SelectedTeamMember.Id, true);
-
-            if (!ok)
+            await RunSafeAsync(async () =>
             {
-                MessageBox.Show("Impossible d'assigner ce ticket.", "Info", MessageBoxButton.OK, MessageBoxImage.Error);
-                return;
-            }
-            else
-            {
-                MessageBox.Show($"Ticket #{id} assigné avec succès à {SelectedTeamMember.UserName}.", "Info", MessageBoxButton.OK, MessageBoxImage.Information);
-            }
+                if (Ticket == null || SelectedTeamMember == null)
+                    return;
 
-            ReloadTicket(id);
+                int id = Ticket.Id;
+                bool ok = await _ticketService.AssignTicket(id, SelectedTeamMember.Id, true);
+
+                if (!ok)
+                {
+                    MessageBox.Show("Impossible d'assigner ce ticket.", "Info", MessageBoxButton.OK, MessageBoxImage.Error);
+                    return;
+                }
+                else
+                {
+                    MessageBox.Show($"Ticket #{id} assigné avec succès à {SelectedTeamMember.UserName}.", "Info", MessageBoxButton.OK, MessageBoxImage.Information);
+                }
+
+                ReloadTicket(id);
+            }, "Impossible d'assigner le ticket.");
         }
         private string LastUserName()
         {
