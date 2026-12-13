@@ -506,7 +506,8 @@ namespace MainApp.ViewModels
 
         #region SaveTicket
 
-        private bool CanSaveTicket() => Ticket != null;
+        // district/urgence sont set à la fin du load, avant ça save crash
+        private bool CanSaveTicket() => Ticket != null && SelectedDistrict != null && SelectedUrgency != null;
         private async Task SaveTicket()
         {
             Ticket.District = SelectedDistrict;

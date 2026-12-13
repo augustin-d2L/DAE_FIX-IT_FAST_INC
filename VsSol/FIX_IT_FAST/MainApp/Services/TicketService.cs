@@ -10,6 +10,9 @@ namespace MainApp.Services
     AppDbContext context,
     UserSession session) : ITicketService
     {
+        // lu direct dans la db, sinon le context (vit toute l'app) redonne les vieilles valeurs
+        private IQueryable<Ticket> FreshTickets => context.Tickets.AsNoTracking();
+
         public IReadOnlyList<Ticket> GetAllTickets() =>
              context.Tickets.Where(t => t.TicketStatus != Models.Enums.TicketStatus.CLOSED) // todo ticket resolved ???
                  .Include(t => t.Client)
@@ -23,7 +26,7 @@ namespace MainApp.Services
                  .ToList();
 
         public IReadOnlyList<Ticket> GetLevelTickets(int level) =>
-             context.Tickets.Where(t => t.Level == level && t.TicketStatus != Models.Enums.TicketStatus.CLOSED) // todo ticket resolved ???
+             FreshTickets.Where(t => t.Level == level && t.TicketStatus != Models.Enums.TicketStatus.CLOSED) // todo ticket resolved ???
                  .Include(t => t.Client)
                  .Include(t => t.TicketUrgency)
                  .Include(t => t.District)
@@ -44,7 +47,7 @@ namespace MainApp.Services
         {
             var ids = userDistrictIds.ToList();
 
-            return context.Tickets
+            return FreshTickets
                     .Where(t => t.Level == level
              && t.AssignedToId == null
              && t.TicketStatus != TicketStatus.CLOSED
@@ -83,7 +86,7 @@ namespace MainApp.Services
                  .FirstOrDefault(t => t.Id == id);
 
         public IReadOnlyList<Ticket> GetUserTickets(string userId) =>
-                context.Tickets
+                FreshTickets
                     .Where(t => t.AssignedToId == userId && t.TicketStatus != Models.Enums.TicketStatus.CLOSED)
                     .Include(t => t.Client)
                     .Include(t => t.TicketUrgency)
