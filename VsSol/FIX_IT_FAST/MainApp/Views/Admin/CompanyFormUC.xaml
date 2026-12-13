@@ -5,6 +5,8 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:behaviors="clr-namespace:MainApp.Helpers.Behaviors"
+xmlns:services="clr-namespace:MainApp.Services"
     xmlns:viewModels="clr-namespace:MainApp.ViewModels"
     xmlns:ctrl="clr-namespace:MainApp.Views.Controls"
     d:DataContext="{d:DesignInstance Type=viewModels:CompanyFormVM}"
@@ -60,13 +62,15 @@
                 <materialDesign:Card Style="{StaticResource Surface}">
                     <StackPanel>
                         <TextBox
-                            materialDesign:HintAssist.Hint="{DynamicResource Str.Company.Name}"
-                            Style="{StaticResource In.Text}"
-                            Text="{Binding CompanyName, UpdateSourceTrigger=PropertyChanged}" />
+    materialDesign:HintAssist.Hint="{DynamicResource Str.Company.Name}"
+    MaxLength="{x:Static services:Validation.MaxCompanyNameLength}"
+    Style="{StaticResource In.Text}"
+    Text="{Binding CompanyName, UpdateSourceTrigger=PropertyChanged}" />
                         <TextBox
-                            materialDesign:HintAssist.Hint="{DynamicResource Str.Company.Address}"
-                            Style="{StaticResource In.Text}"
-                            Text="{Binding CompanyAddress, UpdateSourceTrigger=PropertyChanged}" />
+    materialDesign:HintAssist.Hint="{DynamicResource Str.Company.Address}"
+    MaxLength="{x:Static services:Validation.MaxCompanyAddressLength}"
+    Style="{StaticResource In.Text}"
+    Text="{Binding CompanyAddress, UpdateSourceTrigger=PropertyChanged}" />
 
                         <Separator Style="{StaticResource Divider}" />
 
@@ -100,10 +104,12 @@
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <TextBox
-                                Margin="0"
-                                materialDesign:HintAssist.Hint="{DynamicResource Str.Company.DomainHint}"
-                                Style="{StaticResource In.Text}"
-                                Text="{Binding NewDomainText, UpdateSourceTrigger=PropertyChanged}">
+    Margin="0"
+    materialDesign:HintAssist.Hint="{DynamicResource Str.Company.DomainHint}"
+    behaviors:InputBehavior.NoWhitespace="True"
+    MaxLength="254"
+    Style="{StaticResource In.Text}"
+    Text="{Binding NewDomainText, UpdateSourceTrigger=PropertyChanged}">
                                 <TextBox.InputBindings>
                                     <KeyBinding Key="Enter" Command="{Binding AddDomainCommand}" />
                                 </TextBox.InputBindings>

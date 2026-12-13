@@ -1,12 +1,13 @@
 namespace MainApp.Models
 {
     /// <summary>
-    /// Une ligne du tableau des employés (vue admin). Juste du display, pas une entité EF.
+    /// Represents an employee row in the administration view.
     /// </summary>
     public record EmployeeListItem(
         string Id,
         string UserName,
         string Email,
         string RoleName,
-        string DistrictsText);
+        string DistrictsText,
+        bool IsAdmin = false);
 }

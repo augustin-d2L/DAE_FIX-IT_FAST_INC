@@ -35,6 +35,7 @@ namespace MainApp.ViewModels
         public IReadOnlyList<EmployeeListItem> TeamMembers { get; private set; }
         public IReadOnlyList<TicketHistoryDisplay> TicketHistoryList { get; private set; }
         = new List<TicketHistoryDisplay>();
+        private bool _isAddingComment;
         #endregion
 
         #region Properties
@@ -258,7 +259,19 @@ namespace MainApp.ViewModels
         public bool CanChangeUrgency => CanEdit;
         public bool CanChangeStatus => CanEdit || IsMine;
         public bool CanSave => CanEdit || CanChangeStatus;
-
+        private bool IsTicketInputValid()
+        {
+            return Ticket != null
+                && Validation.EstObligatoire(Ticket.Title)
+                && Validation.LongueurValide(
+                    Ticket.Title, 1, Validation.MaxTicketTitleLength)
+                && Validation.EstObligatoire(Ticket.Description)
+                && Validation.LongueurValide(
+                    Ticket.Description, 1,
+                    Validation.MaxTicketDescriptionLength)
+                && SelectedDistrict != null
+                && SelectedUrgency != null;
+        }
         public bool CanAssignTicket => _session.HasPermission(Permission.ASSIGN_TICKET) && SelectedTeamMember != null && Ticket != null && SelectedTeamMember.Id != Ticket.AssignedToId;
 
         public bool CanTakeTicket => _session.HasPermission(Permission.TAKE_TICKET) && IsAtTicketLevel && Ticket?.AssignedToId == null;
@@ -490,25 +503,91 @@ namespace MainApp.ViewModels
 
         #region AddCommment
 
-        private bool CanAddComment() => !String.IsNullOrWhiteSpace(CommentText) && SelectedCommentType != null;
+        private bool CanAddComment()
+        {
+            return !_isAddingComment
+                && Ticket != null
+                && _session.CurrentUser != null
+                && Validation.EstObligatoire(CommentText)
+                && Validation.LongueurValide(
+                    CommentText, 1, Validation.MaxCommentLength)
+                && SelectedCommentType != null;
+        }
+
         private async void AddComment()
         {
-            await RunSafeAsync(async () =>
+            if (!CanAddComment())
+                return;
+
+            _isAddingComment = true;
+
+            (AddCommentCommand as RelaisCommande)?
+                .RaiseCanExecuteChanged();
+
+            try
             {
-                await _commentService.AddCommentAsync(new Comment(CommentText.Trim(), Ticket.Id, _session.CurrentUser.Id, SelectedCommentType.Id));
-                CommentText = String.Empty;
-                CommentList = _commentService.GetAllCommentsByTicketId(Ticket.Id);
-                OnPropertyChanged(nameof(CommentList));
-            }, "Impossible d'ajouter le commentaire.");
+                await RunSafeAsync(async () =>
+                {
+                    int ticketId = Ticket!.Id;
+
+                    var comment = new Comment(
+                        CommentText.Trim(),
+                        ticketId,
+                        _session.CurrentUser.Id,
+                        SelectedCommentType.Id);
+
+                    await _commentService.AddCommentAsync(comment);
+
+                    if (Ticket?.Id != ticketId)
+                        return;
+
+                    CommentText = string.Empty;
+
+                    CommentList = _commentService
+                        .GetAllCommentsByTicketId(ticketId);
+
+                    OnPropertyChanged(nameof(CommentList));
+
+                }, "Unable to add the comment.");
+            }
+            finally
+            {
+                _isAddingComment = false;
+
+                (AddCommentCommand as RelaisCommande)?
+                    .RaiseCanExecuteChanged();
+            }
         }
+
 
         #endregion
 
         #region SaveTicket
 
-        private bool CanSaveTicket() => Ticket != null;
+        private bool CanSaveTicket()
+        {
+            return Ticket != null && CanSave;
+        }
+
         private async Task SaveTicket()
         {
+            if (!CanSaveTicket())
+                return;
+
+            if (!IsTicketInputValid())
+            {
+                MessageBox.Show(
+                    "Please check the ticket title, description, district and urgency.",
+                    "Validation error",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+
+                return;
+            }
+
+            Ticket.Title = Ticket.Title.Trim();
+            Ticket.Description = Ticket.Description.Trim();
+
             Ticket.District = SelectedDistrict;
             Ticket.DistrictId = SelectedDistrict.Id;
 
@@ -518,6 +597,7 @@ namespace MainApp.ViewModels
             await _ticketService.SaveTicketAsync(Ticket);
             await ReloadTicket(Ticket.Id);
         }
+
 
         private async Task SaveTicketDistrict()
         {
@@ -541,6 +621,8 @@ namespace MainApp.ViewModels
             await RunSafeAsync(async () =>
             {
                 await ReloadTicket(Ticket.Id);
+                if (!CanResolve || !IsTicketInputValid())
+                    return;
                 bool hasUseful = Ticket?.Comments?.Any(c => c.IsUseful == true) ?? false;
                 if (hasUseful)
                 {

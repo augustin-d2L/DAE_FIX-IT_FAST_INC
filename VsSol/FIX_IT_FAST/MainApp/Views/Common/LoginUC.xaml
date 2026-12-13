@@ -5,6 +5,8 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:behaviors="clr-namespace:MainApp.Helpers.Behaviors"
+xmlns:services="clr-namespace:MainApp.Services"
     xmlns:viewModels="clr-namespace:MainApp.ViewModels"
     xmlns:ctrl="clr-namespace:MainApp.Views.Controls"
     d:DataContext="{d:DesignInstance Type=viewModels:LoginVM}"
@@ -47,14 +49,17 @@
                     Text="{DynamicResource Str.Login.Subtitle}" />
 
                 <TextBox
-                    materialDesign:HintAssist.Hint="{DynamicResource Str.Login.User}"
-                    Style="{StaticResource In.Text}"
-                    Text="{Binding NameInput, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+    materialDesign:HintAssist.Hint="{DynamicResource Str.Login.User}"
+    behaviors:InputBehavior.NoWhitespace="True"
+    MaxLength="{x:Static services:Validation.MaxUsernameLength}"
+    Style="{StaticResource In.Text}"
+    Text="{Binding NameInput, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
 
                 <PasswordBox
-                    materialDesign:HintAssist.Hint="{DynamicResource Str.Login.Password}"
-                    PasswordChanged="PasswordBox_PasswordChanged"
-                    Style="{StaticResource In.Password}" />
+    x:Name="LoginPasswordBox"
+    materialDesign:HintAssist.Hint="{DynamicResource Str.Login.Password}"
+    PasswordChanged="PasswordBox_PasswordChanged"
+    Style="{StaticResource In.Password}" />
 
                 <!--  error msg TODO: Visibility converter  -->
                 <TextBlock

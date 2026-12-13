@@ -21,27 +21,37 @@ namespace MainApp.Services
             string password)
         {
             if (string.IsNullOrWhiteSpace(identifier) ||
-                string.IsNullOrWhiteSpace(password))
+    string.IsNullOrWhiteSpace(password))
             {
                 return null;
             }
 
-            identifier = identifier.Trim();
-
-            User? user;
-
-            if (identifier.Contains('@'))
+            if (!Validation.UsernameValide(identifier) &&
+                !Validation.EmailValide(identifier))
             {
-                user = await _userManager.Users.Include(u => u.Role)
-                    .Include(u => u.Districts)
-                    .FirstOrDefaultAsync(u => u.NormalizedEmail == _userManager.NormalizeEmail(identifier));
+                return null;
             }
-            else
+
+
+            var users = _userManager.Users
+                .Include(u => u.Role)
+                .Include(u => u.Districts);
+
+            var normalizedUsername =
+                _userManager.NormalizeName(identifier);
+
+            User? user = await users.FirstOrDefaultAsync(
+                u => u.NormalizedUserName == normalizedUsername);
+
+            if (user == null && Validation.EmailValide(identifier))
             {
-                user = await _userManager.Users.Include(u => u.Role)
-                    .Include(u => u.Districts)
-                    .FirstOrDefaultAsync(u => u.NormalizedUserName == _userManager.NormalizeName(identifier));
+                var normalizedEmail =
+                    _userManager.NormalizeEmail(identifier);
+
+                user = await users.FirstOrDefaultAsync(
+                    u => u.NormalizedEmail == normalizedEmail);
             }
+
 
             if (user == null)
                 return null;

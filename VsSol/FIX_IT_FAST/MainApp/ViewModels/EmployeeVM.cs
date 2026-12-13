@@ -116,11 +116,22 @@ namespace MainApp.ViewModels
                 _navigation.NavigateTo(Pages.CreateOrEditAccount);
             });
 
-            EditUserCommand = new RelaisCommandeParametre(parametre =>
-            {
-                if (parametre is EmployeeListItem user)
-                    _navigation.NavigateTo(Pages.CreateOrEditAccount, parametre);
-            });
+            EditUserCommand = new RelaisCommandeParametre(
+    parameter =>
+    {
+        if (parameter is EmployeeListItem user
+            && !user.IsAdmin
+            && _session.HasPermission(Permission.MANAGE_EMPLOYEES))
+        {
+            _navigation.NavigateTo(
+                Pages.CreateOrEditAccount, user);
+        }
+    },
+    parameter =>
+        parameter is EmployeeListItem user
+        && !user.IsAdmin
+        && _session.HasPermission(Permission.MANAGE_EMPLOYEES)
+);
             GoToTicketUrgenciesCommand = new RelaisCommande(
                     () =>
                     {
@@ -232,6 +243,7 @@ namespace MainApp.ViewModels
             ResetError = string.Empty;
         }
 
+
         private async Task ConfirmResetAsync()
         {
             if (_isResetting || _resetTarget == null)
@@ -241,13 +253,20 @@ namespace MainApp.ViewModels
 
             if (string.IsNullOrWhiteSpace(ResetPassword))
             {
-                ResetError = "Le mot de passe est obligatoire.";
+                ResetError = "Password is required.";
+                return;
+            }
+
+            if (!Validation.PasswordInputValide(ResetPassword))
+            {
+                ResetError =
+                    $"Password must not contain whitespace and must not exceed {Validation.MaxPasswordLength} characters.";
                 return;
             }
 
             if (ResetPassword != ResetPasswordConfirm)
             {
-                ResetError = "Les mots de passe ne correspondent pas.";
+                ResetError = "Passwords do not match.";
                 return;
             }
 
@@ -255,22 +274,32 @@ namespace MainApp.ViewModels
             {
                 _isResetting = true;
 
-                var result = await _employeeService.ResetPasswordAsync(_resetTarget.Id, ResetPassword);
+                var result = await _employeeService.ResetPasswordAsync(
+                    _resetTarget.Id,
+                    ResetPassword);
 
                 if (result.Succeeded)
+                {
                     CloseResetDialog();
+                }
                 else
-                    ResetError = string.Join(Environment.NewLine, result.Errors.Select(e => e.Description));
+                {
+                    ResetError = string.Join(
+                        Environment.NewLine,
+                        result.Errors.Select(e => e.Description));
+                }
             }
             catch (Exception)
             {
-                ResetError = "Une erreur est survenue pendant la réinitialisation.";
+                ResetError =
+                    "An error occurred while resetting the password.";
             }
             finally
             {
                 _isResetting = false;
             }
         }
+
 
         #endregion
     }

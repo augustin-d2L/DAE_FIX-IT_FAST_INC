@@ -156,7 +156,7 @@ namespace MainApp.ViewModels
             try
             {
                 User? user = await _authService.LoginAsync(
-                    NameInput.Trim(),
+                    NameInput,
                     PwdInput
                 );
 

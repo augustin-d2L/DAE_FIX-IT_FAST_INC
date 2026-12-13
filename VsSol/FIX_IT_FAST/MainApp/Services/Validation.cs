@@ -1,19 +1,39 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿
+using System;
+using System.Linq;
 using System.Text.RegularExpressions;
 
 namespace MainApp.Services
 {
     public static class Validation
     {
-        
-       
-            // Vérifier si un champ obligatoire est rempli
-            public static bool EstObligatoire(string? valeur)
-            {
-                return !string.IsNullOrWhiteSpace(valeur);
-            }
+        public const int MaxClientNameLength = 100;
+        public const int MaxCompanyNameLength = 150;
+        public const int MaxTicketTitleLength = 250;
+        public const int MaxTicketDescriptionLength = 500;
+        public const int MaxCommentLength = 250;
+        public const int MaxCompanyAddressLength = 255;
+        public const int MaxUsernameLength = 256;
+        public const int MaxEmailLength = 256;
+        public const int MaxPasswordLength = 128;
+        public const int MaxDomainLength = 253;
+        public static bool EstObligatoire(string? valeur)
+        {
+            return !string.IsNullOrWhiteSpace(valeur);
+        }
+        public static bool DomainValide(string? domain)
+        {
+            if (!LongueurValide(domain, 1, MaxDomainLength))
+                return false;
+
+            if (ContientEspaces(domain))
+                return false;
+
+            return Regex.IsMatch(
+                domain!,
+                @"\A(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,63}\z");
+        }
+
         public static string? ValiderChampObligatoire(
             string? valeur,
             string nomChamp)
@@ -25,35 +45,59 @@ namespace MainApp.Services
 
             return null;
         }
-        // Vérifier la longueur d'un texte
+
         public static bool LongueurValide(
-                string? valeur,
-                int min,
-                int max)
-            {
-                if (valeur == null)
-                    return false;
+            string? valeur,
+            int min,
+            int max)
+        {
+            if (valeur == null)
+                return false;
 
-                return valeur.Length >= min && valeur.Length <= max;
-            }
+            return valeur.Length >= min &&
+                   valeur.Length <= max;
+        }
 
-            // Vérifier le format d'une adresse courriel
-            public static bool EmailValide(string? email)
-            {
-                if (string.IsNullOrWhiteSpace(email))
-                    return false;
+        public static bool ContientEspaces(string? valeur)
+        {
+            return valeur != null &&
+                   valeur.Any(char.IsWhiteSpace);
+        }
 
-                return Regex.IsMatch(
-                    email,
-                    @"^[^@\s]+@[^@\s]+\.[^@\s]+$"
-                );
-            }
+        public static bool UsernameValide(string? username)
+        {
+            if (!LongueurValide(username, 1, MaxUsernameLength))
+                return false;
 
-            // Vérifier si un élément a été sélectionné
-            public static bool SelectionValide(object? valeur)
-            {
-                return valeur != null;
-            }
+            return Regex.IsMatch(
+                username!,
+                @"\A[a-zA-Z0-9._@+\-]+\z"
+            );
+        }
+
+        public static bool EmailValide(string? email)
+        {
+            if (!LongueurValide(email, 1, MaxEmailLength))
+                return false;
+
+            if (ContientEspaces(email))
+                return false;
+
+            return Regex.IsMatch(
+                email!,
+                @"\A[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,63}\z"
+            );
+        }
+
+        public static bool PasswordInputValide(string? password)
+        {
+            return LongueurValide(password, 1, MaxPasswordLength)
+                && !ContientEspaces(password);
+        }
+
+        public static bool SelectionValide(object? valeur)
+        {
+            return valeur != null;
         }
     }
-
+}

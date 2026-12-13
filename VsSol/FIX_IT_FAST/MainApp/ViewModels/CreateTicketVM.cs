@@ -457,18 +457,23 @@ namespace MainApp.ViewModels
             (CreateTicketCommand as RelaisCommande)?
                 .RaiseCanExecuteChanged();
         }
+
         private bool CanCreateTicket()
         {
-            return
-                PermissionCanCreateTicket &&
-                !IsCreatingTicket &&
-                !IsLoadingImages &&
-                !string.IsNullOrWhiteSpace(TicketTitle) &&
-                !string.IsNullOrWhiteSpace(TicketDescription) &&
-                SelectedDistrict != null &&
-                SelectedUrgency != null &&
-                SelectedClient != null;
+            return PermissionCanCreateTicket
+                && !IsCreatingTicket
+                && !IsLoadingImages
+                && Validation.EstObligatoire(TicketTitle)
+                && Validation.LongueurValide(
+                    TicketTitle, 1, Validation.MaxTicketTitleLength)
+                && Validation.EstObligatoire(TicketDescription)
+                && Validation.LongueurValide(
+                    TicketDescription, 1, Validation.MaxTicketDescriptionLength)
+                && SelectedDistrict != null
+                && SelectedUrgency != null
+                && SelectedClient != null;
         }
+
         private async void CreateTicket()//creer le ticket et mettre en DB
         {
             if(!PermissionCanCreateTicket)
@@ -476,6 +481,8 @@ namespace MainApp.ViewModels
                 MessageBox.Show("You don't have permission to create a ticket.", "Permission Denied", MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
+            if (!CanCreateTicket())
+                return;
             IsCreatingTicket = true;
             try
             {
@@ -568,14 +575,18 @@ namespace MainApp.ViewModels
             }
         }
 
+
         private bool CanCreateClient()
         {
-            return
-                !string.IsNullOrWhiteSpace(NewClientName) &&
-                !string.IsNullOrWhiteSpace(NewClientEmail) &&
-                SelectedCompany != null &&
-                IsEmailCompanyValid();
+            return _session.HasPermission(Permission.CREATE_CLIENT)
+                && Validation.EstObligatoire(NewClientName)
+                && Validation.LongueurValide(
+                    NewClientName, 1, Validation.MaxClientNameLength)
+                && Validation.EmailValide(NewClientEmail)
+                && SelectedCompany != null
+                && IsEmailCompanyValid();
         }
+
         private async void CreateClient()
         {
             if (!_session.HasPermission(Permission.CREATE_CLIENT))
@@ -587,6 +598,13 @@ namespace MainApp.ViewModels
             if (string.IsNullOrWhiteSpace(NewClientName))
             {
                 MessageBox.Show("Client name is required.");
+                return;
+            }
+            if (!Validation.LongueurValide(
+    NewClientName, 1, Validation.MaxClientNameLength))
+            {
+                MessageBox.Show(
+                    $"Client name must not exceed {Validation.MaxClientNameLength} characters.");
                 return;
             }
 
@@ -604,14 +622,14 @@ namespace MainApp.ViewModels
 
             try
             {
-                if (_companyService.FindCompanyIdByEmail(NewClientEmail.Trim())
+                if (_companyService.FindCompanyIdByEmail(NewClientEmail)
                     != SelectedCompany.Id)
                 {
                     MessageBox.Show("The email domain does not match the selected company.");
                     return;
                 }
 
-                if (_clientService.EmailExists(NewClientEmail.Trim()))
+                if (_clientService.EmailExists(NewClientEmail))
                 {
                     MessageBox.Show("This email is already used by another client.");
                     return;
@@ -620,7 +638,7 @@ namespace MainApp.ViewModels
                 Client newClient = new()
                 {
                     Name = NewClientName.Trim(),
-                    Email = NewClientEmail.Trim(),
+                    Email = NewClientEmail,
                     CompanyId = SelectedCompany.Id
                 };
 
@@ -778,21 +796,9 @@ namespace MainApp.ViewModels
             }
         }
 
-        private bool IsValidEmail(string email)
+        private bool IsValidEmail(string? email)
         {
-            bool isValid = false;
-            if (!string.IsNullOrWhiteSpace(email))
-            {
-                try
-                {
-                    var mailAddress = new MailAddress(email);
-                    return true;
-                }
-                catch (FormatException)
-                {
-                }
-            }
-            return isValid;
+            return Validation.EmailValide(email);
         }
 
         #endregion

@@ -43,6 +43,7 @@ namespace MainApp.Services
         // 2. RÉCUPÉRER TOUS LES EMPLOYÉS
         // ==========================================
 
+
         public IReadOnlyList<EmployeeListItem> GetAllEmployees()
         {
             return _userManager.Users
@@ -55,14 +56,16 @@ namespace MainApp.Services
                     u.Id,
                     u.UserName ?? string.Empty,
                     u.Email ?? string.Empty,
-                    u.Role?.Name.ToUpperInvariant() ?? "AUCUN",
+                    u.Role?.Name.ToUpperInvariant() ?? "NONE",
                     u.Districts.Any()
                         ? string.Join(", ",
                             u.Districts.Select(d => d.Name))
-                        : "—"
+                        : "—",
+                    u.IsAdmin
                 ))
                 .ToList();
         }
+
 
         // ==========================================
         // 3. RÉINITIALISER LE MOT DE PASSE
@@ -74,10 +77,14 @@ namespace MainApp.Services
         {
             if (string.IsNullOrWhiteSpace(newPassword))
             {
-                return Error(
-                    "Le mot de passe est obligatoire.");
+                return Error("Password is required.");
             }
 
+            if (!Validation.PasswordInputValide(newPassword))
+            {
+                return Error(
+                    $"Password must not contain whitespace and must not exceed {Validation.MaxPasswordLength} characters.");
+            }
             var user = await _userManager.FindByIdAsync(userId);
 
             if (user == null)
@@ -117,8 +124,22 @@ namespace MainApp.Services
                     "Tous les champs obligatoires doivent être remplis.");
             }
 
-            username = username.Trim();
-            email = email.Trim();
+            if (!Validation.UsernameValide(username))
+            {
+                return Error(
+                    $"Username contains invalid characters or exceeds {Validation.MaxUsernameLength} characters.");
+            }
+
+            if (!Validation.EmailValide(email))
+            {
+                return Error("Invalid email address.");
+            }
+
+            if (!Validation.PasswordInputValide(password))
+            {
+                return Error(
+                    $"Password must not contain whitespace and must not exceed {Validation.MaxPasswordLength} characters.");
+            }
 
             // 2. Récupérer le rôle depuis la base de données
 
@@ -244,14 +265,25 @@ namespace MainApp.Services
             if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(selectedRoleId))
                 return Error("All fields must be filled before updating the employee.");
 
-            username = username.Trim();
-            email = email.Trim();
+            if (!Validation.UsernameValide(username))
+            {
+                return Error(
+                    $"Username contains invalid characters or exceeds {Validation.MaxUsernameLength} characters.");
+            }
+
+            if (!Validation.EmailValide(email))
+            {
+                return Error("Invalid email address.");
+            }
 
             //get first employee, and load districts of user too (force refetch from ef core db)
             User? employee = await _userManager.Users.Include(u => u.Districts).FirstOrDefaultAsync(u => u.Id == userId);
 
             if (employee == null)
                 return Error("Employee not found.");
+
+            if (employee.IsAdmin)
+                return Error("Administrator accounts cannot be modified.");
 
             var role = await _roleManager.FindByIdAsync(selectedRoleId);
 
@@ -324,23 +356,30 @@ namespace MainApp.Services
                 });
         }
 
+
         public IReadOnlyList<EmployeeListItem> GetTechniansByLevel(int level)
         {
             return _userManager.Users
                 .Include(u => u.Districts)
                 .Include(u => u.Role)
                 .AsNoTracking()
-                .Where(u => u.Role.Level.Equals(level) && u.Role.IsTechnician)
+                .Where(u => u.Role.Level.Equals(level)
+                    && u.Role.IsTechnician)
                 .OrderBy(u => u.UserName)
                 .ToList()
                 .Select(u => new EmployeeListItem(
                     u.Id,
                     u.UserName ?? string.Empty,
                     u.Email ?? string.Empty,
-                    u.Role?.Name.ToUpperInvariant() ?? "AUCUN",
-                    u.Districts.Any()  ? string.Join(", ",   u.Districts.Select(d => d.Name))  : "—"
+                    u.Role?.Name.ToUpperInvariant() ?? "NONE",
+                    u.Districts.Any()
+                        ? string.Join(", ",
+                            u.Districts.Select(d => d.Name))
+                        : "—",
+                    u.IsAdmin
                 ))
                 .ToList();
         }
+
     }
 }

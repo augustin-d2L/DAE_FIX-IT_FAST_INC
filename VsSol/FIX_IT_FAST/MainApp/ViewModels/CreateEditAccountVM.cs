@@ -254,7 +254,24 @@ namespace MainApp.ViewModels
 
                 return;
             }
+            if (!Validation.UsernameValide(UserName))
+            {
+                ErrorMessage = "Invalid username. Whitespace is not allowed.";
+                return;
+            }
 
+            if (!Validation.EmailValide(Email))
+            {
+                ErrorMessage = "Please enter a valid email address.";
+                return;
+            }
+
+            if (!Validation.PasswordInputValide(Password))
+            {
+                ErrorMessage =
+                    $"Password must not contain whitespace and must not exceed {Validation.MaxPasswordLength} characters.";
+                return;
+            }
             // Vérifier la confirmation du mot de passe
             if (Password != ConfirmPassword)
             {
@@ -280,8 +297,8 @@ namespace MainApp.ViewModels
 
                 // Création du compte avec l'ID du rôle
                 var result = await _employeeService.CreateEmployeeAsync(
-                    UserName.Trim(),
-                    Email.Trim(),
+                    UserName,
+                    Email,
                     Password,
                     SelectedRole.Id,
                     PhoneNumber,
@@ -360,6 +377,17 @@ namespace MainApp.ViewModels
 
                 return;
             }
+            if (!Validation.UsernameValide(UserName))
+            {
+                ErrorMessage = "Invalid username. Whitespace is not allowed.";
+                return;
+            }
+
+            if (!Validation.EmailValide(Email))
+            {
+                ErrorMessage = "Please enter a valid email address.";
+                return;
+            }
 
             try
             {
@@ -367,8 +395,8 @@ namespace MainApp.ViewModels
 
                 var result = await _employeeService.UpdateEmployeeAsync(
                     _editedUserId,
-                    UserName.Trim(),
-                    Email.Trim(),
+                    UserName,
+                    Email,
                     SelectedRole.Id,
                     PhoneNumber,
                     IsN2Selected ? SelectedDistrict : null
