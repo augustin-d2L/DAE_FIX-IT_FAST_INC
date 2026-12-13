@@ -87,7 +87,7 @@
                         IsReadOnly="True"
                         SelectionMode="Single"
                         CanUserAddRows="False"
-                        Style="{StaticResource Table}">
+                        Style="{StaticResource Table.Clickable}">
 
                         <DataGrid.Columns>
 

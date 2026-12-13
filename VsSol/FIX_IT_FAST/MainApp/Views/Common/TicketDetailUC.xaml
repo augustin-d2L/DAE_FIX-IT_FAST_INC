@@ -315,12 +315,12 @@
                                                     Content="{DynamicResource Str.Filter.All}"
                                                     GroupName="LinkFilter"
                                                     IsChecked="{Binding ShowAllTickets}"
-                                                    Style="{StaticResource MaterialDesignChoiceChipPrimaryOutlineRadioButton}" />
+                                                    Style="{StaticResource Chip}" />
                                                 <RadioButton
                                                     Margin="8,0,0,0"
                                                     GroupName="LinkFilter"
                                                     IsChecked="{Binding ShowOnlyLinked}"
-                                                    Style="{StaticResource MaterialDesignChoiceChipPrimaryOutlineRadioButton}">
+                                                    Style="{StaticResource Chip}">
                                                     <StackPanel Orientation="Horizontal">
                                                         <materialDesign:PackIcon
                                                             Width="14"

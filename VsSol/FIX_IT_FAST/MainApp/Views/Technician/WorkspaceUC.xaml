@@ -95,7 +95,7 @@
                             Margin="0,8,0,0"
                             ItemsSource="{Binding MyTickets}"
                             SelectedItem="{Binding SelectedTicket, Mode=TwoWay}"
-                            Style="{StaticResource Table}">
+                            Style="{StaticResource Table.Clickable}">
                             <DataGrid.Columns>
                                 <DataGridTextColumn
                                     Width="64"
@@ -190,7 +190,7 @@
                                 Grid.Row="1"
                                 ItemsSource="{Binding PoolTickets}"
                                 SelectedItem="{Binding SelectedTicket, Mode=TwoWay}"
-                                Style="{StaticResource Table}">
+                                Style="{StaticResource Table.Clickable}">
                                 <DataGrid.Columns>
                                     <DataGridTextColumn
                                         Width="64"
