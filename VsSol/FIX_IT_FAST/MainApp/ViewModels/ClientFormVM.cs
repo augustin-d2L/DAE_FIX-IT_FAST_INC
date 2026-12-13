@@ -205,7 +205,7 @@ namespace MainApp.ViewModels
             }
 
             var name = ClientName.Trim();
-            var email = ClientEmail.Trim();
+            var email = ClientEmail;
 
             if (!Validation.EstObligatoire(name))
             {

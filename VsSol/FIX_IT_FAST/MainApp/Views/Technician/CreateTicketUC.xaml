@@ -5,6 +5,8 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:behaviors="clr-namespace:MainApp.Helpers.Behaviors"
+    xmlns:services="clr-namespace:MainApp.Services"
     xmlns:vm="clr-namespace:MainApp.ViewModels"
     xmlns:converters="clr-namespace:MainApp.Helpers.Converters"
     xmlns:ctrl="clr-namespace:MainApp.Views.Controls"
@@ -59,16 +61,16 @@
                             <TextBlock Style="{StaticResource Text.SectionTitle}" Text="{DynamicResource Str.CreateTicket.SectionTicket}" />
 
                             <TextBox
-                                materialDesign:HintAssist.Hint="{DynamicResource Str.Ticket.Title}"
-                                Style="{StaticResource In.Text}"
-                                Text="{Binding TicketTitle, UpdateSourceTrigger=PropertyChanged}"
-                                MaxLength="100" />
+    materialDesign:HintAssist.Hint="{DynamicResource Str.Ticket.Title}"
+    Style="{StaticResource In.Text}"
+    Text="{Binding TicketTitle, UpdateSourceTrigger=PropertyChanged}"
+    MaxLength="{x:Static services:Validation.MaxTicketTitleLength}" />
 
                             <TextBox
-                                materialDesign:HintAssist.Hint="{DynamicResource Str.Ticket.Description}"
-                                Style="{StaticResource In.TextMulti}"
-                                Text="{Binding TicketDescription, UpdateSourceTrigger=PropertyChanged}"
-                                MaxLength="250" />
+    materialDesign:HintAssist.Hint="{DynamicResource Str.Ticket.Description}"
+    Style="{StaticResource In.TextMulti}"
+    Text="{Binding TicketDescription, UpdateSourceTrigger=PropertyChanged}"
+    MaxLength="{x:Static services:Validation.MaxTicketDescriptionLength}" />
 
                             <ComboBox
                                 materialDesign:HintAssist.Hint="{DynamicResource Str.Ticket.District}"

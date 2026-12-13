@@ -6,6 +6,7 @@
     xmlns:converters="clr-namespace:MainApp.Helpers.Converters"
     xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:services="clr-namespace:MainApp.Services"
     xmlns:scm="clr-namespace:System.ComponentModel;assembly=WindowsBase"
     xmlns:viewmodels="clr-namespace:MainApp.ViewModels"
     xmlns:ctrl="clr-namespace:MainApp.Views.Controls"
@@ -147,11 +148,27 @@
                                     Visibility="{Binding Ticket.IsEdited, Converter={StaticResource BoolToVis}}">
                                     <TextBlock Style="{StaticResource Tag.Text}" Text="{DynamicResource Str.Ticket.Edited}" />
                                 </Border>
-                                <TextBox materialDesign:HintAssist.Hint="{DynamicResource Str.Ticket.Title}" Text="{Binding Ticket.Title, Mode=OneWay}" />
                                 <TextBox
-                                    materialDesign:HintAssist.Hint="{DynamicResource Str.Ticket.Description}"
-                                    Style="{StaticResource In.TextMulti}"
-                                    Text="{Binding Ticket.Description, Mode=OneWay}" />
+    materialDesign:HintAssist.Hint="{DynamicResource Str.Ticket.Title}"
+    MaxLength="{x:Static services:Validation.MaxTicketTitleLength}"
+    Text="{Binding Ticket.Title, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBox
+    materialDesign:HintAssist.Hint="{DynamicResource Str.Ticket.Description}"
+    
+    MaxLength="{x:Static services:Validation.MaxTicketDescriptionLength}"
+    
+    Text="{Binding Ticket.Description, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                                    <TextBox.Style>
+                                        <Style BasedOn="{StaticResource In.TextMulti}" TargetType="TextBox">
+                                            <Setter Property="IsReadOnly" Value="True" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding CanEdit}" Value="True">
+                                                    <Setter Property="IsReadOnly" Value="False" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBox.Style>
+                                </TextBox>
                             </StackPanel>
                         </materialDesign:Card>
 
@@ -268,7 +285,7 @@
                                                 materialDesign:HintAssist.Hint="{DynamicResource Str.Detail.NewActionHint}"
                                                 Style="{StaticResource In.Text}"
                                                 Text="{Binding CommentText, UpdateSourceTrigger=PropertyChanged}"
-                                                MaxLength="250"/>
+                                                MaxLength="{x:Static services:Validation.MaxCommentLength}"/>
                                             <Button
                                                 Grid.Column="4"
                                                 VerticalAlignment="Center"

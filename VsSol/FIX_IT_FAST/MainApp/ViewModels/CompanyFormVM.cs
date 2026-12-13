@@ -129,15 +129,19 @@ namespace MainApp.ViewModels
             ErrorMessage = string.Empty;
 
             // accepts "@alpha.com" or "alpha.com"
-            var domain = NewDomainText.Trim().TrimStart('@').ToLowerInvariant();
+            var domain = NewDomainText.ToLowerInvariant();
 
-            if (!Regex.IsMatch(domain, @"^[a-z0-9-]+(\.[a-z0-9-]+)+$"))
+            if (domain.StartsWith("@"))
+                domain = domain[1..];
+
+            if (!Validation.DomainValide(domain))
             {
                 ErrorMessage = "The domain is not valid (e.g. alpha.com).";
                 return;
             }
 
-            if (Domains.Contains(domain))
+            if (Domains.Any(d =>
+                string.Equals(d, domain, StringComparison.OrdinalIgnoreCase)))
             {
                 ErrorMessage = "This domain is already in the list.";
                 return;

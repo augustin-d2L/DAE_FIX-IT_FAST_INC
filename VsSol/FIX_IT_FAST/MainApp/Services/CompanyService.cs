@@ -40,6 +40,49 @@ namespace MainApp.Services
                                          && (excludeCompanyId == null || c.Id != excludeCompanyId));
         }
 
+        private void ValidateCompany(
+            string name,
+            string address,
+            HashSet<string> domains,
+            int? excludeCompanyId = null)
+        {
+            if (string.IsNullOrWhiteSpace(name))
+                throw new ArgumentException("Company name is required.");
+
+            if (name.Length > Validation.MaxCompanyNameLength)
+                throw new ArgumentException(
+                    $"Company name must not exceed {Validation.MaxCompanyNameLength} characters.");
+
+            if (string.IsNullOrWhiteSpace(address))
+                throw new ArgumentException("Company address is required.");
+
+            if (address.Length > Validation.MaxCompanyAddressLength)
+                throw new ArgumentException(
+                    $"Company address must not exceed {Validation.MaxCompanyAddressLength} characters.");
+
+            if (NameExists(name, excludeCompanyId))
+                throw new InvalidOperationException(
+                    "A company with this name already exists.");
+
+            if (domains.Count == 0)
+                throw new ArgumentException(
+                    "Add at least one email domain.");
+
+            foreach (var domain in domains)
+            {
+                if (!Validation.DomainValide(domain))
+                    throw new ArgumentException(
+                        $"Invalid domain: {domain}.");
+
+                var usedBy = GetCompanyNameUsingDomain(
+                    domain, excludeCompanyId);
+
+                if (usedBy != null)
+                    throw new InvalidOperationException(
+                        $"The domain {domain} is already used by {usedBy}.");
+            }
+        }
+
         // null si no domain input
         public string? GetCompanyNameUsingDomain(string domain, int? excludeCompanyId = null)
         {
@@ -51,45 +94,120 @@ namespace MainApp.Services
                 .FirstOrDefault();
         }
 
-        public async Task CreateCompanyAsync(string name, string address, IEnumerable<string> domains)
+
+        public async Task CreateCompanyAsync(
+            string name,
+            string address,
+            IEnumerable<string> domains)
         {
+            name = name?.Trim() ?? string.Empty;
+            address = address?.Trim() ?? string.Empty;
+
+            var normalizedDomains = NormalizeDomains(domains);
+
+            ValidateCompany(
+                name,
+                address,
+                normalizedDomains);
+
             var company = new Company
             {
                 Name = name,
                 Address = address,
-                Domains = NormalizeDomains(domains).Select(d => new CompanyDomain { Domain = d }).ToList()
+                Domains = normalizedDomains
+                    .Select(d => new CompanyDomain
+                    {
+                        Domain = d
+                    })
+                    .ToList()
             };
 
             context.Company.Add(company);
+
             await context.SaveChangesAsync();
         }
 
-        public async Task UpdateCompanyAsync(int id, string name, string address, IEnumerable<string> domains)
+
+
+        public async Task UpdateCompanyAsync(
+            int id,
+            string name,
+            string address,
+            IEnumerable<string> domains)
         {
             var company = await context.Company
                 .Include(c => c.Domains)
                 .FirstOrDefaultAsync(c => c.Id == id)
-                ?? throw new InvalidOperationException("Company not found.");
+                ?? throw new InvalidOperationException(
+                    "Company not found.");
+
+            name = name?.Trim() ?? string.Empty;
+            address = address?.Trim() ?? string.Empty;
+
+            var wanted = NormalizeDomains(domains);
+
+            ValidateCompany(name, address, wanted, id);
 
             company.Name = name;
             company.Address = address;
 
-            var wanted = NormalizeDomains(domains);
             var current = company.Domains.ToList();
 
-            foreach (var old in current.Where(d => !wanted.Contains(d.Domain.ToLower())))
+            foreach (var old in current.Where(
+                d => !wanted.Contains(d.Domain)))
+            {
                 context.CompanyDomains.Remove(old);
+            }
 
-            var currentNames = current.Select(d => d.Domain.ToLower()).ToHashSet();
-            foreach (var domain in wanted.Where(d => !currentNames.Contains(d)))
-                context.CompanyDomains.Add(new CompanyDomain { Domain = domain, CompanyId = company.Id });
+            var currentNames = current
+                .Select(d => d.Domain)
+                .ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+            foreach (var domain in wanted.Where(
+                d => !currentNames.Contains(d)))
+            {
+                context.CompanyDomains.Add(new CompanyDomain
+                {
+                    Domain = domain,
+                    CompanyId = company.Id
+                });
+            }
 
             await context.SaveChangesAsync();
         }
 
-        private static HashSet<string> NormalizeDomains(IEnumerable<string> domains) =>
-            domains.Select(d => d.Trim().TrimStart('@').ToLower())
-                   .Where(d => d.Length > 0)
-                   .ToHashSet();
+
+
+        private static HashSet<string> NormalizeDomains(
+            IEnumerable<string> domains)
+        {
+            ArgumentNullException.ThrowIfNull(domains);
+
+            var normalized = new HashSet<string>(
+                StringComparer.OrdinalIgnoreCase);
+
+            foreach (var value in domains)
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                    throw new ArgumentException(
+                        "Domain cannot be empty.");
+
+                var domain = value.ToLowerInvariant();
+
+                if (domain.StartsWith("@"))
+                    domain = domain[1..];
+
+                if (!Validation.DomainValide(domain))
+                    throw new ArgumentException(
+                        $"Invalid domain: {value}.");
+
+                if (!normalized.Add(domain))
+                    throw new ArgumentException(
+                        $"Duplicate domain: {domain}.");
+            }
+
+            return normalized;
+        }
+
     }
 }

@@ -5,6 +5,8 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:behaviors="clr-namespace:MainApp.Helpers.Behaviors"
+xmlns:services="clr-namespace:MainApp.Services"
     xmlns:viewModels="clr-namespace:MainApp.ViewModels"
     xmlns:ctrl="clr-namespace:MainApp.Views.Controls"
     d:DataContext="{d:DesignInstance Type=viewModels:ClientFormVM}"
@@ -63,12 +65,15 @@
 
                         <TextBox
                             materialDesign:HintAssist.Hint="{DynamicResource Str.Client.Name}"
+                            MaxLength="{x:Static services:Validation.MaxClientNameLength}"
                             Style="{StaticResource In.Text}"
                             Text="{Binding ClientName, UpdateSourceTrigger=PropertyChanged}" />
 
                         <TextBox
                             x:Name="EmailBox"
                             materialDesign:HintAssist.Hint="{DynamicResource Str.Client.Email}"
+                            behaviors:InputBehavior.NoWhitespace="True"
+                            MaxLength="{x:Static services:Validation.MaxEmailLength}"
                             LostKeyboardFocus="EmailBox_LostKeyboardFocus"
                             PreviewKeyDown="EmailBox_PreviewKeyDown"
                             Style="{StaticResource In.Text}"

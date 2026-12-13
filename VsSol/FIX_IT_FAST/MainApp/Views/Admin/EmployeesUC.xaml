@@ -5,6 +5,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:behaviors="clr-namespace:MainApp.Helpers.Behaviors"
     xmlns:viewModels="clr-namespace:MainApp.ViewModels"
     xmlns:ctrl="clr-namespace:MainApp.Views.Controls"
     d:DataContext="{d:DesignInstance Type=viewModels:EmployeeVM}"
@@ -12,7 +13,10 @@
     d:DesignWidth="1100"
     mc:Ignorable="d">
 
-    <materialDesign:DialogHost CloseOnClickAway="False" IsOpen="{Binding IsResetDialogOpen}">
+    <materialDesign:DialogHost
+    CloseOnClickAway="False"
+    IsOpen="{Binding IsResetDialogOpen}"
+    DialogOpened="ResetDialog_Opened">
 
         <!--#region reset pwd (optional do it later or not)-->
         <materialDesign:DialogHost.DialogContent>
@@ -24,16 +28,23 @@
                     Text="{Binding ResetTargetName}" />
 
                 <PasswordBox
-                    materialDesign:HintAssist.Hint="{DynamicResource Str.Account.NewPassword}"
-                    PasswordChanged="PasswordBox_PasswordChanged"
-                    Style="{StaticResource In.Password}"
-                    Tag="{Binding ResetPassword, Mode=OneWayToSource}" />
+    x:Name="ResetPasswordBox"
+    materialDesign:HintAssist.HelperText="{DynamicResource Str.Account.PasswordRules}"
+    materialDesign:HintAssist.Hint="{DynamicResource Str.Account.NewPassword}"
+    behaviors:InputBehavior.NoWhitespace="True"
+    MaxLength="128"
+    PasswordChanged="PasswordBox_PasswordChanged"
+    Style="{StaticResource In.Password}"
+    Tag="{Binding ResetPassword, Mode=OneWayToSource}" />
 
                 <PasswordBox
-                    materialDesign:HintAssist.Hint="{DynamicResource Str.Account.ConfirmPassword}"
-                    PasswordChanged="PasswordBox_PasswordChanged"
-                    Style="{StaticResource In.Password}"
-                    Tag="{Binding ResetPasswordConfirm, Mode=OneWayToSource}" />
+    x:Name="ResetPasswordConfirmBox"
+    materialDesign:HintAssist.Hint="{DynamicResource Str.Account.ConfirmPassword}"
+    behaviors:InputBehavior.NoWhitespace="True"
+    MaxLength="128"
+    PasswordChanged="PasswordBox_PasswordChanged"
+    Style="{StaticResource In.Password}"
+    Tag="{Binding ResetPasswordConfirm, Mode=OneWayToSource}" />
 
                 <TextBlock
                     Margin="0,0,0,16"

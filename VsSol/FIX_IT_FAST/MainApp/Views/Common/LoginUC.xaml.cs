@@ -1,39 +1,93 @@
-﻿using MainApp.ViewModels;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿
+using MainApp.ViewModels;
+using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
 
 namespace MainApp.Views
 {
-    /// <summary>
-    /// Logique d'interaction pour LoginWindow.xaml
-    /// </summary>
     public partial class LoginUC : UserControl
     {
+        private LoginVM? _viewModel;
+
         public LoginUC()
         {
             InitializeComponent();
+
+            Loaded += LoginUC_Loaded;
+            Unloaded += LoginUC_Unloaded;
+            DataContextChanged += LoginUC_DataContextChanged;
         }
 
-        // Source - https://stackoverflow.com/a/25001115
-        // Posted by Steve In CO
-        // Retrieved 2026-03-22, License - CC BY-SA 3.0
-
-        private void PasswordBox_PasswordChanged(object sender, RoutedEventArgs e)
+        private void LoginUC_Loaded(
+            object sender, RoutedEventArgs e)
         {
-            if (this.DataContext != null)
-            { ((LoginVM)this.DataContext).PwdInput = ((PasswordBox)sender).Password; }
+            AttachViewModel();
         }
 
+        private void LoginUC_Unloaded(
+            object sender, RoutedEventArgs e)
+        {
+            LoginPasswordBox.Clear();
+            DetachViewModel();
+        }
+
+        private void LoginUC_DataContextChanged(
+            object sender,
+            DependencyPropertyChangedEventArgs e)
+        {
+            DetachViewModel();
+
+            if (IsLoaded)
+                AttachViewModel();
+        }
+
+        private void AttachViewModel()
+        {
+            DetachViewModel();
+
+            _viewModel = DataContext as LoginVM;
+
+            if (_viewModel != null)
+            {
+                _viewModel.PropertyChanged +=
+                    ViewModel_PropertyChanged;
+
+                if (string.IsNullOrEmpty(_viewModel.PwdInput))
+                    LoginPasswordBox.Clear();
+            }
+        }
+
+        private void DetachViewModel()
+        {
+            if (_viewModel != null)
+            {
+                _viewModel.PropertyChanged -=
+                    ViewModel_PropertyChanged;
+
+                _viewModel = null;
+            }
+        }
+
+        private void ViewModel_PropertyChanged(
+            object? sender,
+            PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName == nameof(LoginVM.PwdInput)
+                && string.IsNullOrEmpty(_viewModel?.PwdInput))
+            {
+                LoginPasswordBox.Clear();
+            }
+        }
+
+        private void PasswordBox_PasswordChanged(
+            object sender, RoutedEventArgs e)
+        {
+            if (DataContext is LoginVM vm
+                && sender is PasswordBox passwordBox)
+            {
+                vm.PwdInput = passwordBox.Password;
+            }
+        }
     }
 }
