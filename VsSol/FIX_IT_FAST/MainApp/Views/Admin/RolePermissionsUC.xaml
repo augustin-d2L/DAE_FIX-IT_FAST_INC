@@ -33,7 +33,7 @@
                         Margin="0,0,8,0"
                         FontSize="18"
                         Text="←" />
-                    <TextBlock Text="Retour" />
+                    <TextBlock Text="{DynamicResource Str.Common.Back}" />
                 </StackPanel>
             </Button>
 
@@ -43,13 +43,13 @@
                     FontSize="28"
                     FontWeight="Bold"
                     Foreground="#1E293B"
-                    Text="Gestion des rôles" />
+                    Text="{DynamicResource Str.Role.Title}" />
 
                 <TextBlock
                     Margin="0,8,0,0"
                     FontSize="14"
                     Foreground="#64748B"
-                    Text="Modifier les permissions attribuées aux rôles" />
+                    Text="{DynamicResource Str.Role.Subtitle}" />
             </StackPanel>
 
             <!--  language  -->
@@ -64,7 +64,7 @@
             <TextBlock
                 Margin="0,0,0,8"
                 FontWeight="SemiBold"
-                Text="Sélectionner un rôle" />
+                Text="{DynamicResource Str.Role.Select}" />
 
             <ComboBox
                 Height="38"
@@ -90,7 +90,7 @@
                     DockPanel.Dock="Top"
                     FontSize="18"
                     FontWeight="SemiBold"
-                    Text="Permissions disponibles" />
+                    Text="{DynamicResource Str.Role.AvailablePermissions}" />
 
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <ItemsControl ItemsSource="{Binding Permissions}">
@@ -130,7 +130,7 @@
                 HorizontalAlignment="Right"
                 BorderThickness="0"
                 Command="{Binding SaveCommand}"
-                Content="Enregistrer les permissions"
+                Content="{DynamicResource Str.Role.Save}"
                 Cursor="Hand"
                 FontWeight="SemiBold" />
         </StackPanel>

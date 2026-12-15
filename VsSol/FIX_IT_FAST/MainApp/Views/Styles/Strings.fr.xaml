@@ -260,5 +260,57 @@
     <sys:String x:Key="Str.Wall.ExitHint">Ctrl + Shift + Q : quitter l'affichage (démo)</sys:String>
     <sys:String x:Key="Str.Wall.ExitTitle">Quitter l'affichage</sys:String>
     <sys:String x:Key="Str.Wall.ExitHelp">Entrez le mot de passe du compte d'affichage pour vous déconnecter.</sys:String>
+    <!-- Urgency Management -->
+    <sys:String x:Key="Str.Urgency.Title">Gestion des criticités</sys:String>
+    <sys:String x:Key="Str.Urgency.Subtitle">Ajouter, modifier et supprimer les criticités des tickets.</sys:String>
+    <sys:String x:Key="Str.Urgency.Existing">Criticités existantes</sys:String>
+    <sys:String x:Key="Str.Urgency.AddTitle">Ajouter une criticité</sys:String>
+    <sys:String x:Key="Str.Urgency.EditTitle">Modifier la criticité</sys:String>
+    <sys:String x:Key="Str.Urgency.Name">Nom de la criticité</sys:String>
+    <sys:String x:Key="Str.Urgency.Priority">Priorité</sys:String>
+
+    <!-- Common additional resources -->
+    <sys:String x:Key="Str.Common.Id">ID</sys:String>
+    <sys:String x:Key="Str.Common.Name">Nom</sys:String>
+    <sys:String x:Key="Str.Common.New">Nouveau</sys:String>
+    <sys:String x:Key="Str.Common.Delete">Supprimer</sys:String>
+    <!-- Urgency feedback messages -->
+    <sys:String x:Key="Str.Urgency.LoadError">Impossible de charger les criticités.</sys:String>
+    <sys:String x:Key="Str.Urgency.InvalidPriority">Veuillez saisir une priorité positive valide.</sys:String>
+    <sys:String x:Key="Str.Urgency.AddSuccess">Criticité ajoutée avec succès.</sys:String>
+    <sys:String x:Key="Str.Urgency.UpdateSuccess">Criticité modifiée avec succès.</sys:String>
+    <sys:String x:Key="Str.Urgency.SaveError">Une erreur est survenue lors de l'enregistrement de la criticité.</sys:String>
+    <sys:String x:Key="Str.Urgency.DeleteConfirmation">Voulez-vous vraiment supprimer la criticité "{0}" ?</sys:String>
+    <sys:String x:Key="Str.Urgency.DeleteSuccess">Criticité supprimée avec succès.</sys:String>
+    <sys:String x:Key="Str.Urgency.DeleteError">Une erreur est survenue lors de la suppression de la criticité.</sys:String>
+    <sys:String x:Key="Str.Common.DeleteConfirmation">Confirmation de suppression</sys:String>
+    <sys:String x:Key="Str.Role.LoadError">Impossible de charger les rôles.</sys:String>
+    <sys:String x:Key="Str.Role.SaveSuccess">Permissions enregistrées avec succès.</sys:String>
+    <sys:String x:Key="Str.Role.SaveError">Une erreur est survenue pendant l'enregistrement.</sys:String>
+    <!-- Role management -->
+    <sys:String x:Key="Str.Role.Title">Gestion des rôles</sys:String>
+    <sys:String x:Key="Str.Role.Subtitle">Modifier les permissions attribuées aux rôles</sys:String>
+    <sys:String x:Key="Str.Role.Select">Sélectionner un rôle</sys:String>
+    <sys:String x:Key="Str.Role.AvailablePermissions">Permissions disponibles</sys:String>
+    <sys:String x:Key="Str.Role.Save">Enregistrer les permissions</sys:String>
+
+    <!-- Permissions -->
+    <sys:String x:Key="Str.Permission.CREATE_TICKET">Créer des tickets</sys:String>
+    <sys:String x:Key="Str.Permission.EDIT_TICKET">Modifier les tickets</sys:String>
+    <sys:String x:Key="Str.Permission.ADD_COMMENT">Ajouter des commentaires</sys:String>
+    <sys:String x:Key="Str.Permission.TAKE_TICKET">Prendre des tickets</sys:String>
+    <sys:String x:Key="Str.Permission.ASSIGN_TICKET">Assigner les tickets</sys:String>
+    <sys:String x:Key="Str.Permission.ESCALATE_TICKET">Escalader les tickets</sys:String>
+    <sys:String x:Key="Str.Permission.ARCHIVE_TICKET">Archiver les tickets</sys:String>
+    <sys:String x:Key="Str.Permission.CREATE_CLIENT">Créer des clients</sys:String>
+    <sys:String x:Key="Str.Permission.EDIT_CLIENT">Modifier les clients</sys:String>
+    <sys:String x:Key="Str.Permission.MANAGE_EMPLOYEES">Gérer les employés</sys:String>
+    <sys:String x:Key="Str.Permission.MANAGE_COMPANY">Gérer les entreprises</sys:String>
+    <sys:String x:Key="Str.Permission.MANAGE_ROLES">Gérer les rôles</sys:String>
+    <sys:String x:Key="Str.Permission.MANAGE_DISTRICTS">Gérer les départements</sys:String>
+    <sys:String x:Key="Str.Permission.MANAGE_TICKETS">Gérer les tickets</sys:String>
+    <sys:String x:Key="Str.Permission.MANAGE_TICKET_URGENCIES">Gérer les criticités</sys:String>
+    <sys:String x:Key="Str.Permission.VIEW_STATS">Consulter les statistiques</sys:String>
+    <sys:String x:Key="Str.Permission.VIEW_WALLBOARD">Consulter l'écran d'affichage</sys:String>
 
 </ResourceDictionary>

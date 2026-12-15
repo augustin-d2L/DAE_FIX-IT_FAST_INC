@@ -8,7 +8,20 @@ namespace MainApp.Models
     {
         public Permission Permission { get; set; }
 
-        public string DisplayName { get; set; } = string.Empty;
+        private string _displayName = string.Empty;
+
+        public string DisplayName
+        {
+            get => _displayName;
+            set
+            {
+                if (_displayName == value)
+                    return;
+
+                _displayName = value;
+                OnPropertyChanged();
+            }
+        }
 
         private bool _isSelected;
 
