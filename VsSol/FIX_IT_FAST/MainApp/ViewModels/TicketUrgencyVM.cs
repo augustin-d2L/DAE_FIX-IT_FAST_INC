@@ -32,9 +32,10 @@ namespace MainApp.ViewModels
                 if (SetProperty(ref _selectedUrgency, value))
                 {
                     Name = value?.Name ?? string.Empty;
-                    Priority = value?.Priority ?? 1;
+                    Priority = value?.Priority.ToString() ?? "1";
 
                     OnPropertyChanged(nameof(IsEditing));
+                    CommandManager.InvalidateRequerySuggested();
                 }
             }
         }
@@ -49,13 +50,25 @@ namespace MainApp.ViewModels
             set => SetProperty(ref _name, value);
         }
 
-        private int _priority = 1;
+        private string _priority = "1";
 
-        public int Priority
+        public string Priority
         {
             get => _priority;
-            set => SetProperty(ref _priority, value);
+            set
+            {
+                if (SetProperty(ref _priority, value))
+                {
+                    OnPropertyChanged(nameof(IsPriorityValid));
+                    CommandManager.InvalidateRequerySuggested();
+                }
+            }
         }
+
+        public bool IsPriorityValid =>
+            !string.IsNullOrWhiteSpace(Priority) &&
+            int.TryParse(Priority, out int priority) &&
+            priority > 0;
 
         private string _message = string.Empty;
 
@@ -73,7 +86,9 @@ namespace MainApp.ViewModels
             set
             {
                 if (SetProperty(ref _isBusy, value))
+                {
                     CommandManager.InvalidateRequerySuggested();
+                }
             }
         }
 
@@ -90,7 +105,8 @@ namespace MainApp.ViewModels
 
         public TicketUrgencyVM(
             INavigationService navigation,
-            ITicketUrgencyService urgencyService, ITranslateService translateService)
+            ITicketUrgencyService urgencyService,
+            ITranslateService translateService)
             : base(navigation, translateService)
         {
             _urgencyService = urgencyService;
@@ -101,7 +117,7 @@ namespace MainApp.ViewModels
 
             SaveCommand = new RelaisCommandeParametre(
                 _ => _ = SaveAsync(),
-                _ => !IsBusy);
+                _ => !IsBusy && IsPriorityValid);
 
             DeleteCommand = new RelaisCommandeParametre(
                 _ => _ = DeleteAsync(),
@@ -132,7 +148,7 @@ namespace MainApp.ViewModels
             }
             catch (Exception)
             {
-                Message = "Impossible de charger les criticités.";
+                Message = "Unable to load urgencies.";
             }
         }
 
@@ -140,7 +156,7 @@ namespace MainApp.ViewModels
         {
             SelectedUrgency = null;
             Name = string.Empty;
-            Priority = 1;
+            Priority = "1";
             Message = string.Empty;
         }
 
@@ -148,6 +164,13 @@ namespace MainApp.ViewModels
         {
             if (IsBusy)
                 return;
+
+            if (!IsPriorityValid ||
+                !int.TryParse(Priority, out int priority))
+            {
+                Message = "Please enter a valid positive priority.";
+                return;
+            }
 
             IsBusy = true;
             Message = string.Empty;
@@ -157,24 +180,24 @@ namespace MainApp.ViewModels
                 if (SelectedUrgency == null)
                 {
                     await _urgencyService.AddAsync(
-                        Name, Priority);
+                        Name, priority);
 
                     ClearForm();
                     LoadUrgencies();
 
-                    Message = "Criticité ajoutée avec succès.";
+                    Message = "Urgency added successfully.";
                 }
                 else
                 {
                     await _urgencyService.UpdateAsync(
                         SelectedUrgency.Id,
                         Name,
-                        Priority);
+                        priority);
 
                     ClearForm();
                     LoadUrgencies();
 
-                    Message = "Criticité modifiée avec succès.";
+                    Message = "Urgency updated successfully.";
                 }
             }
             catch (InvalidOperationException ex)
@@ -187,14 +210,13 @@ namespace MainApp.ViewModels
             }
             catch (Exception)
             {
-                Message = "Une erreur est survenue pendant l'enregistrement.";
+                Message = "An error occurred while saving the urgency.";
             }
             finally
             {
                 IsBusy = false;
             }
         }
-
 
         private async Task DeleteAsync()
         {
@@ -204,8 +226,8 @@ namespace MainApp.ViewModels
             var urgency = SelectedUrgency;
 
             var confirmation = MessageBox.Show(
-                $"Voulez-vous vraiment supprimer la criticité « {urgency.Name} » ?",
-                "Confirmation de suppression",
+                $"Are you sure you want to delete the urgency \"{urgency.Name}\"?",
+                "Delete confirmation",
                 MessageBoxButton.YesNo,
                 MessageBoxImage.Warning,
                 MessageBoxResult.No);
@@ -223,7 +245,7 @@ namespace MainApp.ViewModels
                 ClearForm();
                 LoadUrgencies();
 
-                Message = "Criticité supprimée avec succès.";
+                Message = "Urgency deleted successfully.";
             }
             catch (InvalidOperationException ex)
             {
@@ -235,14 +257,13 @@ namespace MainApp.ViewModels
             }
             catch (Exception)
             {
-                Message = "Une erreur est survenue pendant la suppression.";
+                Message = "An error occurred while deleting the urgency.";
             }
             finally
             {
                 IsBusy = false;
             }
         }
-
 
         #endregion
     }

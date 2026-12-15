@@ -87,8 +87,13 @@ namespace MainApp.Data.Context
 
             modelBuilder.Entity<TicketUrgency>(e =>
             {
-                e.Property(u => u.Name).IsRequired().HasMaxLength(50);
+                e.Property(u => u.Name)
+                    .IsRequired()
+                    .HasMaxLength(50);
+
                 e.HasIndex(u => u.Name).IsUnique();
+
+                e.HasIndex(u => u.Priority).IsUnique();
             });
 
             modelBuilder.Entity<Ticket>(e =>
