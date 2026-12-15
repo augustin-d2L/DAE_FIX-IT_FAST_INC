@@ -44,7 +44,7 @@
                             CommandParameter="7"
                             Content="{DynamicResource Str.Stats.Period7}"
                             GroupName="StatsPeriod"
-                            Style="{StaticResource MaterialDesignChoiceChipPrimaryOutlineRadioButton}" />
+                            Style="{StaticResource Chip}" />
                         <RadioButton
                             Margin="8,0,0,0"
                             VerticalAlignment="Center"
@@ -53,7 +53,7 @@
                             Content="{DynamicResource Str.Stats.Period30}"
                             GroupName="StatsPeriod"
                             IsChecked="True"
-                            Style="{StaticResource MaterialDesignChoiceChipPrimaryOutlineRadioButton}" />
+                            Style="{StaticResource Chip}" />
                         <RadioButton
                             Margin="8,0,0,0"
                             VerticalAlignment="Center"
@@ -61,7 +61,7 @@
                             CommandParameter="0"
                             Content="{DynamicResource Str.Filter.All}"
                             GroupName="StatsPeriod"
-                            Style="{StaticResource MaterialDesignChoiceChipPrimaryOutlineRadioButton}" />
+                            Style="{StaticResource Chip}" />
                         <ctrl:LanguageToggle Margin="16,0,0,0" VerticalAlignment="Center" />
                     </StackPanel>
                 </Grid>

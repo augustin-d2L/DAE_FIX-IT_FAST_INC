@@ -1,13 +1,17 @@
-﻿using MainApp.Helpers.Commands;
+﻿using MainApp.Helpers;
+using MainApp.Helpers.Commands;
 using MainApp.Models;
 using MainApp.Services;
 using MainApp.Services.Interfaces;
 using MainApp.Services.navigation;
 using MainApp.ViewModels.@base;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
+using Microsoft.Extensions.DependencyInjection;
 using System.Collections.ObjectModel;
+using System.Diagnostics;
 using System.Windows;
 using System.Windows.Input;
+using System.Windows.Threading;
 
 namespace MainApp.ViewModels
 {
@@ -17,6 +21,8 @@ namespace MainApp.ViewModels
 
         private readonly UserSession _session;
         private readonly ITicketService _ticketService;
+        private readonly IServiceScopeFactory _scopeFactory;
+        private readonly DispatcherTimer? _timer;
 
         public bool CanCreateTicket => _session.HasPermission(Permission.CREATE_TICKET);
 
@@ -52,10 +58,11 @@ namespace MainApp.ViewModels
 
         #endregion
 
-        public WorkspaceVM(INavigationService navigation, ITicketService ticketService, UserSession session, ITranslateService translateService) : base(navigation, translateService)
+        public WorkspaceVM(INavigationService navigation, ITicketService ticketService, IServiceScopeFactory scopeFactory, UserSession session, ITranslateService translateService) : base(navigation, translateService)
         {
             _session = session;
             _ticketService = ticketService;
+            _scopeFactory = scopeFactory;
 
             CreateTicketCommand = new RelaisCommande(GoToCreateTicket, () => CanCreateTicket);
             LogoutCommand = new RelaisCommande(Logout);
@@ -74,16 +81,39 @@ namespace MainApp.ViewModels
             MyTickets = new ObservableCollection<Ticket>(ticketService.GetUserTickets(_session.UserId));
             if (CanTakeTicket)
             {
-                PoolTickets = GetPoolTickets();
+                PoolTickets = GetPoolTickets(_ticketService);
             }
 
+            _timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(10) };
+            _timer.Tick += (_, _) => Refresh();
+            _timer.Start();
         }
 
         private void GoToCreateTicket() => _navigation.NavigateTo(Pages.CreateTicket);
 
+        // va chercher les tickets assignés/pool sans avoir à changer de page
+        private void Refresh()
+        {
+            try
+            {
+                // diviser context pour deux threads simultanés (concurrency) (ex: take ticket)
+                using var scope = _scopeFactory.CreateScope();
+                var ticketService = scope.ServiceProvider.GetRequiredService<ITicketService>();
+
+                MyTickets.SyncWith(ticketService.GetUserTickets(_session.UserId!));
+                if (CanTakeTicket)
+                    PoolTickets.SyncWith(GetPoolTickets(ticketService));
+            }
+            catch (Exception ex)
+            {
+                // db down ou context occupé, on réessaie au prochain tick
+                Debug.WriteLine(ex);
+            }
+        }
 
 
-        private ObservableCollection<Ticket> GetPoolTickets()
+
+        private ObservableCollection<Ticket> GetPoolTickets(ITicketService ticketService)
         {
 
             if (string.IsNullOrEmpty(_session.UserId))
@@ -94,10 +124,10 @@ namespace MainApp.ViewModels
 
             if (_session.UserLevel == null)
             {
-                return new ObservableCollection<Ticket>(_ticketService.GetAllTickets());
+                return new ObservableCollection<Ticket>(ticketService.GetAllTickets());
             }
 
-            return new ObservableCollection<Ticket>(_ticketService.GetPoolTickets(_session.UserLevel.Value, _session.UserDistrictIds));
+            return new ObservableCollection<Ticket>(ticketService.GetPoolTickets(_session.UserLevel.Value, _session.UserDistrictIds));
         }
 
         private void Logout()
@@ -125,6 +155,12 @@ namespace MainApp.ViewModels
             MyTickets.Add(ticket);
 
             _navigation.NavigateTo(Pages.TicketDetail, ticket.Id);
+        }
+
+        public override void Dispose()
+        {
+            _timer?.Stop();
+            base.Dispose();
         }
     }
 }

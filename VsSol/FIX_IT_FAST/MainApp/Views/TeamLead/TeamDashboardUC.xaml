@@ -153,28 +153,28 @@
                         Content="{DynamicResource Str.Filter.All}"
                         GroupName="TeamFilter"
                         IsChecked="True"
-                        Style="{StaticResource MaterialDesignChoiceChipPrimaryOutlineRadioButton}" />
+                        Style="{StaticResource Chip}" />
                     <RadioButton
                         Margin="8,0,0,0"
                         Command="{Binding FilterCommand}"
                         CommandParameter="Unassigned"
                         Content="{DynamicResource Str.Team.Unassigned}"
                         GroupName="TeamFilter"
-                        Style="{StaticResource MaterialDesignChoiceChipPrimaryOutlineRadioButton}" />
+                        Style="{StaticResource Chip}" />
                     <RadioButton
                         Margin="8,0,0,0"
                         Command="{Binding FilterCommand}"
                         CommandParameter="InProgress"
                         Content="{DynamicResource Str.Team.InProgress}"
                         GroupName="TeamFilter"
-                        Style="{StaticResource MaterialDesignChoiceChipPrimaryOutlineRadioButton}" />
+                        Style="{StaticResource Chip}" />
                     <RadioButton
                         Margin="8,0,0,0"
                         Command="{Binding FilterCommand}"
                         CommandParameter="Late"
                         Content="{DynamicResource Str.Team.Late}"
                         GroupName="TeamFilter"
-                        Style="{StaticResource MaterialDesignChoiceChipPrimaryOutlineRadioButton}" />
+                        Style="{StaticResource Chip}" />
                 </StackPanel>
             </Grid>
             <!--#endregion-->
@@ -188,7 +188,7 @@
                     <DataGrid
                         ItemsSource="{Binding FilteredTickets}"
                         SelectedItem="{Binding SelectedTicket, Mode=TwoWay}"
-                        Style="{StaticResource Table}">
+                        Style="{StaticResource Table.Clickable}">
                         <DataGrid.Columns>
                             <DataGridTextColumn
                                 Width="64"

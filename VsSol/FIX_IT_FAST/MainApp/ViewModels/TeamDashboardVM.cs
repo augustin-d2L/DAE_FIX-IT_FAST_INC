@@ -1,4 +1,5 @@
-﻿using MainApp.Helpers.Commands;
+﻿using MainApp.Helpers;
+using MainApp.Helpers.Commands;
 using MainApp.Models;
 using MainApp.Models.Enums;
 using MainApp.Services;
@@ -6,11 +7,14 @@ using MainApp.Services.Interfaces;
 using MainApp.Services.navigation;
 using MainApp.ViewModels.@base;
 using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.DependencyInjection;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.Diagnostics;
 using System.Drawing.Interop;
 using System.Windows;
 using System.Windows.Input;
+using System.Windows.Threading;
 using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace MainApp.ViewModels
@@ -18,7 +22,7 @@ namespace MainApp.ViewModels
     internal class TeamDashboardVM : BaseVM
     {
         #region Fields
-        private readonly ITicketService _ticketService;
+        private readonly IServiceScopeFactory _scopeFactory;
         private readonly UserSession _session;
 
         private Ticket? _selectedTicket;
@@ -59,9 +63,10 @@ namespace MainApp.ViewModels
 
         #endregion
 
-        private IReadOnlyList<Ticket> _allTickets;
+        private IReadOnlyList<Ticket> _allTickets = [];
+        private readonly DispatcherTimer _timer;
 
-        public ObservableCollection<Ticket> FilteredTickets { get; set; }
+        public ObservableCollection<Ticket> FilteredTickets { get; } = new();
 
 
         private int _countTotal;
@@ -98,9 +103,9 @@ namespace MainApp.ViewModels
 
         #endregion
 
-        public TeamDashboardVM(INavigationService navigation, ITicketService ticketService, UserSession session, ITranslateService translateService) : base(navigation, translateService)
+        public TeamDashboardVM(INavigationService navigation, IServiceScopeFactory scopeFactory, UserSession session, ITranslateService translateService) : base(navigation, translateService)
         {
-            _ticketService = ticketService;
+            _scopeFactory = scopeFactory;
             _session = session;
 
             GoToBackCommand = new RelaisCommande(() => _navigation.NavigateTo(_session.HomePage));
@@ -114,19 +119,34 @@ namespace MainApp.ViewModels
             }
 
             LoadData();
+
+            _timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(10) };
+            _timer.Tick += (_, _) => LoadData();
+            _timer.Start();
         }
 
 
-        private async Task LoadData()
+        private void LoadData()
         {
-            _allTickets = _ticketService.GetLevelTickets(_session.UserLevel.Value);
-            FilteredTickets = new ObservableCollection<Ticket>(_allTickets);
+            try
+            {
+                // diviser context pour deux threads simultanés (concurrency)
+                using var scope = _scopeFactory.CreateScope();
+                _allTickets = scope.ServiceProvider.GetRequiredService<ITicketService>().GetLevelTickets(_session.UserLevel.Value);
+            }
+            catch (Exception ex)
+            {
+                // db down ou context occupé, on réessaie au prochain tick
+                Debug.WriteLine(ex);
+                return;
+            }
 
             CountTotal = _allTickets.Count;
             CountUnassigned = _allTickets.Count(t => t.AssignedTo == null);
             CountInProgress = _allTickets.Count(t => t.TicketStatus.Equals(TicketStatus.IN_PROGRESS));
             CountLate = _allTickets.Count(IsLate);
 
+            ApplyFilter();
         }
 
         private bool IsLate(Ticket ticket)
@@ -174,17 +194,19 @@ namespace MainApp.ViewModels
                     (t.Description?.Contains(search, StringComparison.OrdinalIgnoreCase) ?? false));
             }
 
-            FilteredTickets.Clear();
-            foreach (var ticket in query)
-            {
-                FilteredTickets.Add(ticket);
-            }
+            FilteredTickets.SyncWith(query);
         }
 
         private void Logout()
         {
             _session.Logout();
             _navigation.NavigateTo(Pages.Login);
+        }
+
+        public override void Dispose()
+        {
+            _timer.Stop();
+            base.Dispose();
         }
     }
 }
