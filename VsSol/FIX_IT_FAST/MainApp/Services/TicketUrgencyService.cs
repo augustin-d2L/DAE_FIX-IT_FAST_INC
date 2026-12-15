@@ -43,7 +43,7 @@ namespace MainApp.Services
 
             context.TicketUrgencies.Add(urgency);
 
-            await context.SaveChangesAsync();
+            await SaveUrgencyAsync(urgency);
         }
 
         // Modifier une criticité
@@ -93,7 +93,7 @@ namespace MainApp.Services
 
             context.TicketUrgencies.Remove(urgency);
 
-            await context.SaveChangesAsync();
+            await SaveUrgencyAsync(urgency);
         }
 
         // Vérifier les autorisations
@@ -123,22 +123,29 @@ namespace MainApp.Services
         }
 
         // Valider les informations
+
         private async Task ValidateAsync(
             string name, int priority, int? id = null)
         {
             if (string.IsNullOrWhiteSpace(name))
             {
                 throw new InvalidOperationException(
-                    "Le nom de la criticité est obligatoire.");
+                    "The urgency name is required.");
+            }
+
+            if (name.Trim().Length > 50)
+            {
+                throw new InvalidOperationException(
+                    "The urgency name must not exceed 50 characters.");
             }
 
             if (priority <= 0)
             {
                 throw new InvalidOperationException(
-                    "La priorité doit être supérieure à zéro.");
+                    "The priority must be greater than zero.");
             }
 
-            string normalizedName = name.Trim().ToLower();
+            string normalizedName = name.Trim().ToLowerInvariant();
 
             bool nameExists = await context.TicketUrgencies
                 .AnyAsync(u =>
@@ -148,8 +155,35 @@ namespace MainApp.Services
             if (nameExists)
             {
                 throw new InvalidOperationException(
-                    "Une criticité portant ce nom existe déjà.");
+                    "An urgency with this name already exists.");
+            }
+
+            bool priorityExists = await context.TicketUrgencies
+                .AnyAsync(u =>
+                    u.Priority == priority &&
+                    (!id.HasValue || u.Id != id.Value));
+
+            if (priorityExists)
+            {
+                throw new InvalidOperationException(
+                    "An urgency with this priority already exists.");
             }
         }
+        private async Task SaveUrgencyAsync(TicketUrgency urgency)
+        {
+            try
+            {
+                await context.SaveChangesAsync();
+            }
+            catch (DbUpdateException)
+            {
+                await context.Entry(urgency).ReloadAsync();
+
+                throw new InvalidOperationException(
+                    "Unable to save the urgency. " +
+                    "The name or priority may already be in use.");
+            }
+        }
+
     }
 }

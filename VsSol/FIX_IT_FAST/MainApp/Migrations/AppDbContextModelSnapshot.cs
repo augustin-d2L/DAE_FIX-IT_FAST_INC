@@ -616,6 +616,9 @@ namespace MainApp.Migrations
                     b.HasIndex("Name")
                         .IsUnique();
 
+                    b.HasIndex("Priority")
+                        .IsUnique();
+
                     b.ToTable("TicketUrgencies");
 
                     b.HasData(
