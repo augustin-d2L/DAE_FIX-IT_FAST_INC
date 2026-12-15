@@ -14,7 +14,7 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <!-- En-tête -->
+        <!-- Header -->
         <Grid Grid.Row="0">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
@@ -36,28 +36,29 @@
                         Height="18"
                         Margin="0,0,8,0"/>
 
-                    <TextBlock Text="Retour"/>
+                    <TextBlock
+                        Text="{DynamicResource Str.Common.Back}"/>
                 </StackPanel>
             </Button>
 
             <StackPanel Grid.Column="1" VerticalAlignment="Center">
                 <TextBlock
-                    Text="Gestion des criticités"
+                    Text="{DynamicResource Str.Urgency.Title}"
                     Style="{StaticResource Text.PageTitle}"/>
 
                 <TextBlock
-                    Text="Ajouter, modifier et supprimer les criticités des tickets."
+                    Text="{DynamicResource Str.Urgency.Subtitle}"
                     Style="{StaticResource Text.PageSubtitle}"/>
             </StackPanel>
 
-            <!-- language -->
+            <!-- Language selector -->
             <ctrl:LanguageToggle
                 Grid.Column="2"
                 Margin="12,0,0,0"
-                VerticalAlignment="Center" />
+                VerticalAlignment="Center"/>
         </Grid>
 
-        <!-- Contenu principal -->
+        <!-- Main content -->
         <Grid Grid.Row="2">
 
             <Grid.ColumnDefinitions>
@@ -66,7 +67,7 @@
                 <ColumnDefinition Width="340"/>
             </Grid.ColumnDefinitions>
 
-            <!-- Liste des criticités -->
+            <!-- Urgency list -->
             <materialDesign:Card
                 Grid.Column="0"
                 Padding="16"
@@ -77,7 +78,7 @@
                     <TextBlock
                         DockPanel.Dock="Top"
                         Margin="0,0,0,16"
-                        Text="Criticités existantes"
+                        Text="{DynamicResource Str.Urgency.Existing}"
                         Style="{StaticResource Text.SectionTitle}"/>
 
                     <DataGrid
@@ -92,19 +93,37 @@
                         <DataGrid.Columns>
 
                             <DataGridTextColumn
-                                Header="ID"
                                 Binding="{Binding Id}"
-                                Width="60"/>
+                                Width="60">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <TextBlock
+                                            Text="{DynamicResource Str.Common.Id}"/>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                            </DataGridTextColumn>
 
                             <DataGridTextColumn
-                                Header="Nom"
                                 Binding="{Binding Name}"
-                                Width="*"/>
+                                Width="*">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <TextBlock
+                                            Text="{DynamicResource Str.Common.Name}"/>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                            </DataGridTextColumn>
 
                             <DataGridTextColumn
-                                Header="Priorité"
                                 Binding="{Binding Priority}"
-                                Width="100"/>
+                                Width="100">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <TextBlock
+                                            Text="{DynamicResource Str.Urgency.Priority}"/>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                            </DataGridTextColumn>
 
                         </DataGrid.Columns>
 
@@ -112,7 +131,7 @@
                 </DockPanel>
             </materialDesign:Card>
 
-            <!-- Formulaire -->
+            <!-- Urgency form -->
             <materialDesign:Card
                 Grid.Column="2"
                 Padding="24"
@@ -121,20 +140,26 @@
 
                 <StackPanel>
 
-
+                    <!-- Dynamic form title -->
                     <TextBlock Margin="0,0,0,24">
                         <TextBlock.Style>
-                            <Style TargetType="TextBlock"
-               BasedOn="{StaticResource Text.SectionTitle}">
+                            <Style
+                                TargetType="TextBlock"
+                                BasedOn="{StaticResource Text.SectionTitle}">
 
-                                <Setter Property="Text"
-                    Value="Ajouter une criticité"/>
+                                <Setter
+                                    Property="Text"
+                                    Value="{DynamicResource Str.Urgency.AddTitle}"/>
 
                                 <Style.Triggers>
-                                    <DataTrigger Binding="{Binding IsEditing}"
-                             Value="True">
-                                        <Setter Property="Text"
-                            Value="Modifier la criticité"/>
+                                    <DataTrigger
+                                        Binding="{Binding IsEditing}"
+                                        Value="True">
+
+                                        <Setter
+                                            Property="Text"
+                                            Value="{DynamicResource Str.Urgency.EditTitle}"/>
+
                                     </DataTrigger>
                                 </Style.Triggers>
 
@@ -142,55 +167,51 @@
                         </TextBlock.Style>
                     </TextBlock>
 
-
-                    <!-- Nom -->
+                    <!-- Name -->
                     <TextBlock
-                        Text="Nom de la criticité"
+                        Text="{DynamicResource Str.Urgency.Name}"
                         FontWeight="Medium"
                         Margin="0,0,0,8"/>
 
                     <TextBox
-                    Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}"
-                    MaxLength="50"
-                    Margin="0,0,0,20"/>
+                        Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}"
+                        MaxLength="50"
+                        Margin="0,0,0,20"/>
 
-                    <!-- Priorité -->
-
-                    <!-- Priorité -->
+                    <!-- Priority -->
                     <TextBlock
-    Text="Priorité"
-    FontWeight="Medium"
-    Margin="0,0,0,8"/>
+                        Text="{DynamicResource Str.Urgency.Priority}"
+                        FontWeight="Medium"
+                        Margin="0,0,0,8"/>
 
                     <TextBox
-    Text="{Binding Priority, UpdateSourceTrigger=PropertyChanged}"
-    MaxLength="10"
-    Margin="0,0,0,24"/>
+                        Text="{Binding Priority, UpdateSourceTrigger=PropertyChanged}"
+                        MaxLength="10"
+                        Margin="0,0,0,24"/>
 
-                    <!-- Enregistrer -->
+                    <!-- Save -->
                     <Button
-    Content="Enregistrer"
-    Command="{Binding SaveCommand}"
-    Style="{StaticResource Btn.Primary}"
-    Margin="0,0,0,12"/>
+                        Content="{DynamicResource Str.Common.Save}"
+                        Command="{Binding SaveCommand}"
+                        Style="{StaticResource Btn.Primary}"
+                        Margin="0,0,0,12"/>
 
-
-                    <!-- Nouveau -->
+                    <!-- New -->
                     <Button
-                        Content="Nouveau"
+                        Content="{DynamicResource Str.Common.New}"
                         Command="{Binding NewCommand}"
                         Style="{StaticResource Btn.Secondary}"
                         Margin="0,0,0,12"/>
 
-                    <!-- Supprimer -->
+                    <!-- Delete -->
                     <Button
-                        Content="Supprimer"
+                        Content="{DynamicResource Str.Common.Delete}"
                         Command="{Binding DeleteCommand}"
                         Style="{StaticResource Btn.Secondary}"
                         Foreground="#DC2626"
                         Margin="0,0,0,16"/>
 
-                    <!-- Message -->
+                    <!-- Feedback message -->
                     <TextBlock
                         Text="{Binding Message}"
                         TextWrapping="Wrap"
@@ -202,4 +223,3 @@
         </Grid>
     </Grid>
 </UserControl>
-    

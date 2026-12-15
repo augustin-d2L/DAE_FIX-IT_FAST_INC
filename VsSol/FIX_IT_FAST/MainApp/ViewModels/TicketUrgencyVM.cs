@@ -1,5 +1,4 @@
-﻿
-using MainApp.Helpers.Commands;
+﻿using MainApp.Helpers.Commands;
 using MainApp.Models;
 using MainApp.Services;
 using MainApp.Services.Interfaces;
@@ -70,13 +69,13 @@ namespace MainApp.ViewModels
             int.TryParse(Priority, out int priority) &&
             priority > 0;
 
-        private string _message = string.Empty;
+        private string _messageKey = string.Empty;
+        private string _rawMessage = string.Empty;
 
-        public string Message
-        {
-            get => _message;
-            set => SetProperty(ref _message, value);
-        }
+        public string Message =>
+            !string.IsNullOrEmpty(_messageKey)
+                ? T(_messageKey)
+                : _rawMessage;
 
         private bool _isBusy;
 
@@ -130,9 +129,42 @@ namespace MainApp.ViewModels
             LoadUrgencies();
         }
 
+        #region Localization
+
+        private void SetMessage(string key)
+        {
+            _messageKey = key;
+            _rawMessage = string.Empty;
+
+            OnPropertyChanged(nameof(Message));
+        }
+
+        private void SetRawMessage(string message)
+        {
+            _messageKey = string.Empty;
+            _rawMessage = message;
+
+            OnPropertyChanged(nameof(Message));
+        }
+
+        private void ClearMessage()
+        {
+            _messageKey = string.Empty;
+            _rawMessage = string.Empty;
+
+            OnPropertyChanged(nameof(Message));
+        }
+
+        protected override void OnLanguageChanged()
+        {
+            OnPropertyChanged(nameof(Message));
+        }
+
+        #endregion
+
         #region Methods
 
-        private void LoadUrgencies()
+        private bool LoadUrgencies()
         {
             try
             {
@@ -145,10 +177,13 @@ namespace MainApp.ViewModels
                 {
                     Urgencies.Add(urgency);
                 }
+
+                return true;
             }
             catch (Exception)
             {
-                Message = "Unable to load urgencies.";
+                SetMessage("Str.Urgency.LoadError");
+                return false;
             }
         }
 
@@ -157,7 +192,8 @@ namespace MainApp.ViewModels
             SelectedUrgency = null;
             Name = string.Empty;
             Priority = "1";
-            Message = string.Empty;
+
+            ClearMessage();
         }
 
         private async Task SaveAsync()
@@ -168,12 +204,12 @@ namespace MainApp.ViewModels
             if (!IsPriorityValid ||
                 !int.TryParse(Priority, out int priority))
             {
-                Message = "Please enter a valid positive priority.";
+                SetMessage("Str.Urgency.InvalidPriority");
                 return;
             }
 
             IsBusy = true;
-            Message = string.Empty;
+            ClearMessage();
 
             try
             {
@@ -183,9 +219,11 @@ namespace MainApp.ViewModels
                         Name, priority);
 
                     ClearForm();
-                    LoadUrgencies();
 
-                    Message = "Urgency added successfully.";
+                    if (LoadUrgencies())
+                    {
+                        SetMessage("Str.Urgency.AddSuccess");
+                    }
                 }
                 else
                 {
@@ -195,22 +233,24 @@ namespace MainApp.ViewModels
                         priority);
 
                     ClearForm();
-                    LoadUrgencies();
 
-                    Message = "Urgency updated successfully.";
+                    if (LoadUrgencies())
+                    {
+                        SetMessage("Str.Urgency.UpdateSuccess");
+                    }
                 }
             }
             catch (InvalidOperationException ex)
             {
-                Message = ex.Message;
+                SetRawMessage(ex.Message);
             }
             catch (UnauthorizedAccessException ex)
             {
-                Message = ex.Message;
+                SetRawMessage(ex.Message);
             }
             catch (Exception)
             {
-                Message = "An error occurred while saving the urgency.";
+                SetMessage("Str.Urgency.SaveError");
             }
             finally
             {
@@ -226,8 +266,10 @@ namespace MainApp.ViewModels
             var urgency = SelectedUrgency;
 
             var confirmation = MessageBox.Show(
-                $"Are you sure you want to delete the urgency \"{urgency.Name}\"?",
-                "Delete confirmation",
+                string.Format(
+                    T("Str.Urgency.DeleteConfirmation"),
+                    urgency.Name),
+                T("Str.Common.DeleteConfirmation"),
                 MessageBoxButton.YesNo,
                 MessageBoxImage.Warning,
                 MessageBoxResult.No);
@@ -236,28 +278,30 @@ namespace MainApp.ViewModels
                 return;
 
             IsBusy = true;
-            Message = string.Empty;
+            ClearMessage();
 
             try
             {
                 await _urgencyService.DeleteAsync(urgency.Id);
 
                 ClearForm();
-                LoadUrgencies();
 
-                Message = "Urgency deleted successfully.";
+                if (LoadUrgencies())
+                {
+                    SetMessage("Str.Urgency.DeleteSuccess");
+                }
             }
             catch (InvalidOperationException ex)
             {
-                Message = ex.Message;
+                SetRawMessage(ex.Message);
             }
             catch (UnauthorizedAccessException ex)
             {
-                Message = ex.Message;
+                SetRawMessage(ex.Message);
             }
             catch (Exception)
             {
-                Message = "An error occurred while deleting the urgency.";
+                SetMessage("Str.Urgency.DeleteError");
             }
             finally
             {

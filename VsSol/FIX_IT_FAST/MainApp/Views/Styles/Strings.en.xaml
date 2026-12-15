@@ -269,4 +269,56 @@
     <sys:String x:Key="Str.Wall.ExitHint">Ctrl + Shift + Q: exit display (demo)</sys:String>
     <sys:String x:Key="Str.Wall.ExitTitle">Exit display</sys:String>
     <sys:String x:Key="Str.Wall.ExitHelp">Enter the display account password to log out.</sys:String>
+    <!-- Urgency Management -->
+    <sys:String x:Key="Str.Urgency.Title">Urgency management</sys:String>
+    <sys:String x:Key="Str.Urgency.Subtitle">Add, edit and delete ticket urgencies.</sys:String>
+    <sys:String x:Key="Str.Urgency.Existing">Existing urgencies</sys:String>
+    <sys:String x:Key="Str.Urgency.AddTitle">Add an urgency</sys:String>
+    <sys:String x:Key="Str.Urgency.EditTitle">Edit urgency</sys:String>
+    <sys:String x:Key="Str.Urgency.Name">Urgency name</sys:String>
+    <sys:String x:Key="Str.Urgency.Priority">Priority</sys:String>
+
+    <!-- Common additional resources -->
+    <sys:String x:Key="Str.Common.Id">ID</sys:String>
+    <sys:String x:Key="Str.Common.Name">Name</sys:String>
+    <sys:String x:Key="Str.Common.New">New</sys:String>
+    <sys:String x:Key="Str.Common.Delete">Delete</sys:String>
+    <!-- Urgency feedback messages -->
+    <sys:String x:Key="Str.Urgency.LoadError">Unable to load urgencies.</sys:String>
+    <sys:String x:Key="Str.Urgency.InvalidPriority">Please enter a valid positive priority.</sys:String>
+    <sys:String x:Key="Str.Urgency.AddSuccess">Urgency added successfully.</sys:String>
+    <sys:String x:Key="Str.Urgency.UpdateSuccess">Urgency updated successfully.</sys:String>
+    <sys:String x:Key="Str.Urgency.SaveError">An error occurred while saving the urgency.</sys:String>
+    <sys:String x:Key="Str.Urgency.DeleteConfirmation">Are you sure you want to delete the urgency "{0}"?</sys:String>
+    <sys:String x:Key="Str.Urgency.DeleteSuccess">Urgency deleted successfully.</sys:String>
+    <sys:String x:Key="Str.Urgency.DeleteError">An error occurred while deleting the urgency.</sys:String>
+    <sys:String x:Key="Str.Common.DeleteConfirmation">Delete confirmation</sys:String>
+    <sys:String x:Key="Str.Role.LoadError">Unable to load roles.</sys:String>
+    <sys:String x:Key="Str.Role.SaveSuccess">Permissions saved successfully.</sys:String>
+    <sys:String x:Key="Str.Role.SaveError">An error occurred while saving permissions.</sys:String>
+    <!-- Role management -->
+    <sys:String x:Key="Str.Role.Title">Role management</sys:String>
+    <sys:String x:Key="Str.Role.Subtitle">Modify permissions assigned to roles</sys:String>
+    <sys:String x:Key="Str.Role.Select">Select a role</sys:String>
+    <sys:String x:Key="Str.Role.AvailablePermissions">Available permissions</sys:String>
+    <sys:String x:Key="Str.Role.Save">Save permissions</sys:String>
+
+    <!-- Permissions -->
+    <sys:String x:Key="Str.Permission.CREATE_TICKET">Create tickets</sys:String>
+    <sys:String x:Key="Str.Permission.EDIT_TICKET">Edit tickets</sys:String>
+    <sys:String x:Key="Str.Permission.ADD_COMMENT">Add comments</sys:String>
+    <sys:String x:Key="Str.Permission.TAKE_TICKET">Take tickets</sys:String>
+    <sys:String x:Key="Str.Permission.ASSIGN_TICKET">Assign tickets</sys:String>
+    <sys:String x:Key="Str.Permission.ESCALATE_TICKET">Escalate tickets</sys:String>
+    <sys:String x:Key="Str.Permission.ARCHIVE_TICKET">Archive tickets</sys:String>
+    <sys:String x:Key="Str.Permission.CREATE_CLIENT">Create clients</sys:String>
+    <sys:String x:Key="Str.Permission.EDIT_CLIENT">Edit clients</sys:String>
+    <sys:String x:Key="Str.Permission.MANAGE_EMPLOYEES">Manage employees</sys:String>
+    <sys:String x:Key="Str.Permission.MANAGE_COMPANY">Manage companies</sys:String>
+    <sys:String x:Key="Str.Permission.MANAGE_ROLES">Manage roles</sys:String>
+    <sys:String x:Key="Str.Permission.MANAGE_DISTRICTS">Manage departments</sys:String>
+    <sys:String x:Key="Str.Permission.MANAGE_TICKETS">Manage tickets</sys:String>
+    <sys:String x:Key="Str.Permission.MANAGE_TICKET_URGENCIES">Manage urgencies</sys:String>
+    <sys:String x:Key="Str.Permission.VIEW_STATS">View statistics</sys:String>
+    <sys:String x:Key="Str.Permission.VIEW_WALLBOARD">View wallboard</sys:String>
 </ResourceDictionary>

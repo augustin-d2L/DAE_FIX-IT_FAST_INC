@@ -101,7 +101,7 @@ namespace MainApp.ViewModels
             }
             catch (Exception)
             {
-                Message = "Impossible de charger les rôles.";
+                Message = "Str.Role.LoadError";
             }
         }
 
@@ -143,14 +143,14 @@ namespace MainApp.ViewModels
                         combinedPermissions);
 
                 Message = result.Succeeded
-                    ? "Permissions enregistrées avec succès."
+                    ? "Str.Role.SaveSuccess"
                     : string.Join(
                         Environment.NewLine,
                         result.Errors.Select(e => e.Description));
             }
             catch (Exception)
             {
-                Message = "Une erreur est survenue pendant l'enregistrement.";
+                Message = "Str.Role.SaveError";
             }
             finally
             {
