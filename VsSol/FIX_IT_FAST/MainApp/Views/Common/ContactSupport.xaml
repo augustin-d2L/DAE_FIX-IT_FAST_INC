@@ -1,0 +1,97 @@
+<UserControl
+    x:Class="MainApp.Views.ContactSupportUC"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ctrl="clr-namespace:MainApp.Views.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:services="clr-namespace:MainApp.Services"
+    xmlns:viewModels="clr-namespace:MainApp.ViewModels"
+    d:DataContext="{d:DesignInstance Type=viewModels:ContactSupportVM}"
+    d:DesignHeight="650"
+    d:DesignWidth="1000"
+    mc:Ignorable="d">
+
+    <Grid Background="{StaticResource App.Brush.Page}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel MaxWidth="760" Margin="32,24">
+
+                <Grid Margin="0,0,0,24">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Orientation="Horizontal">
+                        <Button
+                            Margin="0,0,12,0"
+                            VerticalAlignment="Center"
+                            Command="{Binding CancelCommand}"
+                            Style="{StaticResource Btn.Icon}"
+                            ToolTip="{DynamicResource Str.Common.Back}">
+                            <materialDesign:PackIcon Kind="ArrowLeft" />
+                        </Button>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Style="{StaticResource Text.PageTitle}" Text="{DynamicResource Str.ContactSupport.Title}" />
+                            <TextBlock Style="{StaticResource Text.PageSubtitle}" Text="{DynamicResource Str.ContactSupport.Subtitle}" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <ctrl:LanguageToggle Grid.Column="1" VerticalAlignment="Center" />
+                </Grid>
+
+                <materialDesign:Card Style="{StaticResource Surface}">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Text.SectionTitle}" Text="{DynamicResource Str.ContactSupport.Section}" />
+
+                        <TextBox
+                            materialDesign:HintAssist.Hint="{DynamicResource Str.ContactSupport.Subject}"
+                            MaxLength="{x:Static services:Validation.MaxSupportSubjectLength}"
+                            Style="{StaticResource In.Text}"
+                            Text="{Binding Subject, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock
+                            Margin="0,4,0,0"
+                            HorizontalAlignment="Right"
+                            Opacity="0.6"
+                            Text="{Binding SubjectCounter}" />
+
+                        <TextBox
+                            Height="Auto"
+                            MinHeight="140"
+                            Margin="0,16,0,0"
+                            VerticalAlignment="Top"
+                            VerticalContentAlignment="Top"
+                            materialDesign:HintAssist.Hint="{DynamicResource Str.ContactSupport.Message}"
+                            AcceptsReturn="True"
+                            MaxLength="{x:Static services:Validation.MaxSupportMessageLength}"
+                            Style="{StaticResource In.Text}"
+                            Text="{Binding Message, UpdateSourceTrigger=PropertyChanged}"
+                            TextWrapping="Wrap"
+                            VerticalScrollBarVisibility="Auto" />
+                        <TextBlock
+                            Margin="0,4,0,0"
+                            HorizontalAlignment="Right"
+                            Opacity="0.6"
+                            Text="{Binding MessageCounter}" />
+
+                        <StackPanel
+                            Margin="0,24,0,0"
+                            HorizontalAlignment="Right"
+                            Orientation="Horizontal">
+                            <Button
+                                Margin="0,0,8,0"
+                                Command="{Binding CancelCommand}"
+                                Content="{DynamicResource Str.Common.Cancel}"
+                                Style="{StaticResource Btn.Text}" />
+                            <Button
+                                Command="{Binding SendMessageCommand}"
+                                Content="{DynamicResource Str.ContactSupport.Send}"
+                                Style="{StaticResource Btn.Primary}" />
+                        </StackPanel>
+                    </StackPanel>
+                </materialDesign:Card>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

@@ -61,6 +61,7 @@
                             <TextBlock Text="{DynamicResource Str.Workspace.NewTicket}" />
                         </StackPanel>
                     </Button>
+                    <ctrl:ContactSupportButton />
                     <ctrl:LanguageToggle />
                     <materialDesign:PopupBox
                         PlacementMode="BottomAndAlignRightEdges"

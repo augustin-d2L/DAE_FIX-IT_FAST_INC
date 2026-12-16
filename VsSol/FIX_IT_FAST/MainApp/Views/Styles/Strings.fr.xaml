@@ -313,4 +313,18 @@
     <sys:String x:Key="Str.Permission.VIEW_STATS">Consulter les statistiques</sys:String>
     <sys:String x:Key="Str.Permission.VIEW_WALLBOARD">Consulter l'écran d'affichage</sys:String>
 
+    <!--  ContactSupport  -->
+    <sys:String x:Key="Str.ContactSupport.Title">Contacter le support</sys:String>
+    <sys:String x:Key="Str.ContactSupport.Subtitle">Décrivez votre problème, nous vous répondrons rapidement.</sys:String>
+    <sys:String x:Key="Str.ContactSupport.Section">Votre demande</sys:String>
+    <sys:String x:Key="Str.ContactSupport.Subject">Objet</sys:String>
+    <sys:String x:Key="Str.ContactSupport.Message">Message</sys:String>
+    <sys:String x:Key="Str.ContactSupport.Send">Envoyer</sys:String>
+    <sys:String x:Key="Str.ContactSupport.SendSuccess">Votre message a bien été envoyé.</sys:String>
+    <sys:String x:Key="Str.ContactSupport.SendError">Impossible d'envoyer le message. Veuillez réessayer.</sys:String>
+    <sys:String x:Key="Str.ContactSupport.Required">L'objet et le message sont obligatoires.</sys:String>
+    <sys:String x:Key="Str.ContactSupport.MessageSent">Votre message a bien été envoyé.</sys:String>
+    <sys:String x:Key="Str.ContactSupport.ErrorSendingMessage">Impossible d'envoyer le message. Veuillez réessayer.</sys:String>
+    <sys:String x:Key="Str.Common.Message">Message</sys:String>
+
 </ResourceDictionary>

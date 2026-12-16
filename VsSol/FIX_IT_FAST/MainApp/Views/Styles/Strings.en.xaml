@@ -321,4 +321,18 @@
     <sys:String x:Key="Str.Permission.MANAGE_TICKET_URGENCIES">Manage urgencies</sys:String>
     <sys:String x:Key="Str.Permission.VIEW_STATS">View statistics</sys:String>
     <sys:String x:Key="Str.Permission.VIEW_WALLBOARD">View wallboard</sys:String>
+
+    <!--  ContactSupport  -->
+    <sys:String x:Key="Str.ContactSupport.Title">Contact support</sys:String>
+    <sys:String x:Key="Str.ContactSupport.Subtitle">Describe your issue and we will get back to you shortly.</sys:String>
+    <sys:String x:Key="Str.ContactSupport.Section">Your request</sys:String>
+    <sys:String x:Key="Str.ContactSupport.Subject">Subject</sys:String>
+    <sys:String x:Key="Str.ContactSupport.Message">Message</sys:String>
+    <sys:String x:Key="Str.ContactSupport.Send">Send</sys:String>
+    <sys:String x:Key="Str.ContactSupport.SendSuccess">Your message has been sent.</sys:String>
+    <sys:String x:Key="Str.ContactSupport.SendError">Unable to send the message. Please try again.</sys:String>
+    <sys:String x:Key="Str.ContactSupport.Required">Subject and message are required.</sys:String>
+    <sys:String x:Key="Str.ContactSupport.MessageSent">Your message has been sent.</sys:String>
+    <sys:String x:Key="Str.ContactSupport.ErrorSendingMessage">Unable to send the message. Please try again.</sys:String>
+    <sys:String x:Key="Str.Common.Message">Message</sys:String>
 </ResourceDictionary>

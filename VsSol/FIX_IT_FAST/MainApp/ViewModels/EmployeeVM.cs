@@ -35,8 +35,14 @@ namespace MainApp.ViewModels
                     ApplyFilter();
             }
         }
-        public bool CanManageTicketUrgencies =>
-            _session.HasPermission(Permission.MANAGE_TICKET_URGENCIES);
+
+        private int _unreadMessagesCount;
+
+        public string? UnreadMessagesBadge => _unreadMessagesCount <= 0 ? null : (_unreadMessagesCount > 9 ? "9+" : _unreadMessagesCount.ToString());
+
+
+        public bool CanManageTicketUrgencies => _session.HasPermission(Permission.MANAGE_TICKET_URGENCIES);
+
         #region Reset password dialog
 
         private bool _isResetDialogOpen;
@@ -99,10 +105,12 @@ namespace MainApp.ViewModels
 
         #endregion
 
-        public EmployeeVM(INavigationService navigation, EmployeeService employeeService, UserSession session, ITranslateService translateService) : base(navigation, translateService)
+        public EmployeeVM(INavigationService navigation, EmployeeService employeeService, UserSession session, ITranslateService translateService, IMessageSupportService messageSupportService) : base(navigation, translateService)
         {
             _session = session;
             _employeeService = employeeService;
+
+            _unreadMessagesCount =  messageSupportService.CountUnread();
 
             LogoutCommand = new RelaisCommande(() =>
             {

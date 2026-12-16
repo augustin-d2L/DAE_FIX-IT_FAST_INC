@@ -31,6 +31,7 @@
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
 
                 <StackPanel>
@@ -62,16 +63,20 @@
                         <TextBlock Text="{DynamicResource Str.Users.GoToStats}" />
                     </StackPanel>
                 </Button>
-
+                <!--  support  -->
+                <ctrl:ContactSupportButton
+                    Grid.Column="2"
+                    Margin="0,0,8,0"
+                    VerticalAlignment="Center" />
                 <!--  language  -->
                 <ctrl:LanguageToggle 
-                    Grid.Column="2"
+                    Grid.Column="3"
                     Margin="0,0,8,0"
                     VerticalAlignment="Center" />
 
                 <!--  account  -->
                 <materialDesign:PopupBox
-                    Grid.Column="3"
+                    Grid.Column="4"
                     PlacementMode="BottomAndAlignRightEdges"
                     StaysOpen="False"
                     ToolTip="{DynamicResource Str.Common.Account}">

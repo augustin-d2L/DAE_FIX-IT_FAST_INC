@@ -98,6 +98,11 @@
             <DataTemplate DataType="{x:Type viewModels:WallboardVM}">
                 <views:WallboardUC />
             </DataTemplate>
+
+            <!--  écran d'affichage contact support  -->
+            <DataTemplate DataType="{x:Type viewModels:ContactSupportVM}">
+                <views:ContactSupportUC />
+            </DataTemplate>
             <!--#endregion-->
             
             

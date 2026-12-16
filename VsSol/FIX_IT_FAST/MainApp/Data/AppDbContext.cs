@@ -16,6 +16,8 @@ namespace MainApp.Data.Context
         public DbSet<TicketReferee> TicketReferees { get; set; }
         public DbSet<TicketRelated> TicketRelateds { get; set; }
 
+        public DbSet<MessageSupport> MessageSupports { get; set; }
+
         public DbSet<CommentType> CommentTypes { get; set; }
 
         public DbSet<TicketUrgency> TicketUrgencies { get; set; }
@@ -232,6 +234,7 @@ namespace MainApp.Data.Context
             SeedRoles(modelBuilder.Entity<Role>());
             SeedDistricts(modelBuilder.Entity<District>());
             SeedConfig(modelBuilder.Entity<Config>());
+            SeedMessageSupport(modelBuilder.Entity<MessageSupport>());
             ConfigureDistrictUsers(modelBuilder);
         }
 
@@ -375,6 +378,13 @@ namespace MainApp.Data.Context
             };
 
             builder.HasData(admin, n1, n2, n3, teamLead1, teamLead2, teamLead3, display);
+        }
+
+        private void SeedMessageSupport(EntityTypeBuilder<MessageSupport> builder)
+        {
+            var message1 = new MessageSupport { Id = 1, IsRead=false, CreatedAt = DateTime.Now, Object = "Bienvenue", FromUserId = "2" ,Message = "Bienvenue sur le support technique de FIX IT FAST." };
+            var message2 = new MessageSupport { Id = 2, IsRead=true, CreatedAt = DateTime.Now, Object = "Problème", FromUserId = "2", Message = "Veuillez fournir des informations détaillées sur votre problème." };
+            builder.HasData(message1, message2);
         }
     }
 }

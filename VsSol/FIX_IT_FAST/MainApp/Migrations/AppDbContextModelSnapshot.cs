@@ -263,6 +263,59 @@ namespace MainApp.Migrations
                         });
                 });
 
+            modelBuilder.Entity("MainApp.Models.MessageSupport", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("FromUserId")
+                        .IsRequired()
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<bool>("IsRead")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("Message")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Object")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FromUserId");
+
+                    b.ToTable("MessageSupports");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedAt = new DateTime(2026, 12, 16, 12, 28, 44, 808, DateTimeKind.Local).AddTicks(9412),
+                            FromUserId = "2",
+                            IsRead = false,
+                            Message = "Bienvenue sur le support technique de FIX IT FAST.",
+                            Object = "Bienvenue"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CreatedAt = new DateTime(2026, 12, 16, 12, 28, 44, 809, DateTimeKind.Local).AddTicks(682),
+                            FromUserId = "2",
+                            IsRead = true,
+                            Message = "Veuillez fournir des informations détaillées sur votre problème.",
+                            Object = "Problème"
+                        });
+                });
+
             modelBuilder.Entity("MainApp.Models.Role", b =>
                 {
                     b.Property<string>("Id")
@@ -893,6 +946,17 @@ namespace MainApp.Migrations
                         .IsRequired();
 
                     b.Navigation("Company");
+                });
+
+            modelBuilder.Entity("MainApp.Models.MessageSupport", b =>
+                {
+                    b.HasOne("MainApp.Models.User", "FromUser")
+                        .WithMany()
+                        .HasForeignKey("FromUserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("FromUser");
                 });
 
             modelBuilder.Entity("MainApp.Models.Ticket", b =>

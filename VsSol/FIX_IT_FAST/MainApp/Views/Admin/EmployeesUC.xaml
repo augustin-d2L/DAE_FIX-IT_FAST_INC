@@ -156,6 +156,25 @@
 
                         </Button>
 
+                        <materialDesign:Badged
+                            Margin="0,0,16,0"
+                            VerticalAlignment="Center"
+                            Badge="{Binding UnreadMessagesBadge}"
+                            BadgeColorZoneMode="PrimaryDark">
+                            <Button
+                                Command="{Binding GoToMessageCommand}"
+                                Style="{StaticResource Btn.Secondary}"
+                                ToolTip="{DynamicResource Str.Users.GotToSupportMessages}">
+                                <StackPanel Orientation="Horizontal">
+                                    <materialDesign:PackIcon
+                                        Width="18"
+                                        Height="18"
+                                        VerticalAlignment="Center"
+                                        Kind="Message" />
+                                </StackPanel>
+                            </Button>
+                        </materialDesign:Badged>
+
                         <Button
                             Margin="0,0,8,0"
                             VerticalAlignment="Center"
@@ -172,6 +191,8 @@
                             </StackPanel>
                         </Button>
 
+                        
+                        
                         <!--  language  -->
                         <ctrl:LanguageToggle Margin="0,0,8,0" VerticalAlignment="Center" />
 
