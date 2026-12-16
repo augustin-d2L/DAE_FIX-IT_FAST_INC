@@ -9,9 +9,11 @@ namespace MainApp.Services.Interfaces
     {
         public Task<MessageSupport> SendMessage(string objectMessage, string message, string userId);
 
+        
+
         public Task<IEnumerable<MessageSupport>> GetMessages();
 
-        public Task MarkAsRead(int messageId);
+        public Task<MessageSupport> GetMessage(int messageId);
 
         public int CountUnread();
     }

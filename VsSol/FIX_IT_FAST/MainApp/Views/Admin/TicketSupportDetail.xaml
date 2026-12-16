@@ -1,0 +1,66 @@
+<UserControl
+    x:Class="MainApp.Views.TicketSupportDetail"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ctrl="clr-namespace:MainApp.Views.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewModels="clr-namespace:MainApp.ViewModels"
+    d:DataContext="{d:DesignInstance Type=viewModels:TicketSupportDetailVM}"
+    d:DesignHeight="650"
+    d:DesignWidth="1000"
+    mc:Ignorable="d">
+
+    <Grid Background="{StaticResource App.Brush.Page}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel MaxWidth="760" Margin="32,24">
+
+                <Grid Margin="0,0,0,24">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Orientation="Horizontal">
+                        <Button
+                            Margin="0,0,12,0"
+                            VerticalAlignment="Center"
+                            Command="{Binding GoBackCommand}"
+                            Style="{StaticResource Btn.Icon}"
+                            ToolTip="{DynamicResource Str.Common.Back}">
+                            <materialDesign:PackIcon Kind="ArrowLeft" />
+                        </Button>
+                        <TextBlock
+                            VerticalAlignment="Center"
+                            Style="{StaticResource Text.PageTitle}"
+                            Text="{DynamicResource Str.Support.DetailTitle}" />
+                    </StackPanel>
+
+                    <ctrl:LanguageToggle Grid.Column="1" VerticalAlignment="Center" />
+                </Grid>
+
+                <materialDesign:Card Style="{StaticResource Surface}">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Text.SectionTitle}" Text="{Binding Message.Object}" TextWrapping="Wrap" />
+
+                        <StackPanel Margin="0,0,0,4" Orientation="Horizontal">
+                            <TextBlock Margin="0,0,8,0" Opacity="0.6" Text="{DynamicResource Str.Support.From}" />
+                            <TextBlock FontWeight="Medium" Text="{Binding Message.FromUser.UserName}" />
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Margin="0,0,8,0" Opacity="0.6" Text="{DynamicResource Str.Detail.ActionDate}" />
+                            <TextBlock Text="{Binding Message.CreatedAt, StringFormat=g}" />
+                        </StackPanel>
+
+                        <Separator Margin="0,16" />
+
+                        <TextBlock Margin="0,0,0,8" Opacity="0.6" Text="{DynamicResource Str.ContactSupport.Message}" />
+                        <TextBlock Text="{Binding Message.Message}" TextWrapping="Wrap" />
+                    </StackPanel>
+                </materialDesign:Card>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

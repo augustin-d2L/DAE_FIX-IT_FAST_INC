@@ -101,6 +101,8 @@ namespace MainApp.ViewModels
         public ICommand GoToStatsCommand { get; }
         public ICommand EmployeeStatsCommand { get; }
 
+        public ICommand GoToMessageCommand { get; }
+
         #endregion
 
         #endregion
@@ -122,6 +124,11 @@ namespace MainApp.ViewModels
             NewUserCommand = new RelaisCommande(() =>
             {
                 _navigation.NavigateTo(Pages.CreateOrEditAccount);
+            });
+
+            GoToMessageCommand = new RelaisCommande(() =>
+            {
+                _navigation.NavigateTo(Pages.TicketSupportList);
             });
 
             EditUserCommand = new RelaisCommandeParametre(

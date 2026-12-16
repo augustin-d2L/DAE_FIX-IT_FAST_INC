@@ -1,0 +1,103 @@
+<UserControl
+    x:Class="MainApp.Views.TicketSupport"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:ctrl="clr-namespace:MainApp.Views.Controls"
+    xmlns:viewModels="clr-namespace:MainApp.ViewModels"
+    d:DataContext="{d:DesignInstance Type=viewModels:TicketSupportVM}"
+    d:DesignHeight="650"
+    d:DesignWidth="1100"
+    mc:Ignorable="d">
+
+    <Grid Background="{StaticResource App.Brush.Page}">
+        <Grid Margin="32,24">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="24" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <!--  header  -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Style="{StaticResource Text.PageTitle}" Text="{DynamicResource Str.Support.Title}" />
+                    <TextBlock Style="{StaticResource Text.PageSubtitle}" Text="{DynamicResource Str.Support.Subtitle}" />
+                </StackPanel>
+
+                <StackPanel
+                    Grid.Column="1"
+                    VerticalAlignment="Center"
+                    Orientation="Horizontal">
+                    <Button
+                        Margin="0,0,8,0"
+                        Command="{Binding GoBackCommand}"
+                        Style="{StaticResource Btn.Secondary}"
+                        ToolTip="{DynamicResource Str.Common.Back}">
+                        <materialDesign:PackIcon Kind="ArrowLeft" />
+                    </Button>
+                    <ctrl:LanguageToggle VerticalAlignment="Center" />
+                </StackPanel>
+            </Grid>
+
+            <!--  messages  -->
+            <materialDesign:Card
+                Grid.Row="2"
+                Padding="8"
+                Style="{StaticResource Surface}">
+                <DataGrid
+                    AutoGenerateColumns="False"
+                    IsReadOnly="True"
+                    ItemsSource="{Binding Messages}"
+                    SelectedItem="{Binding SelectedMessage}"
+                    Style="{StaticResource Table}">
+                    <DataGrid.Columns>
+                        <DataGridTemplateColumn Width="60">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <materialDesign:PackIcon VerticalAlignment="Center">
+                                        <materialDesign:PackIcon.Style>
+                                            <Style TargetType="materialDesign:PackIcon">
+                                                <Setter Property="Kind" Value="Email" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsRead}" Value="True">
+                                                        <Setter Property="Kind" Value="EmailOpenOutline" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </materialDesign:PackIcon.Style>
+                                    </materialDesign:PackIcon>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <DataGridTextColumn Width="200" Binding="{Binding FromUser.UserName}">
+                            <DataGridTextColumn.Header>
+                                <TextBlock Text="{DynamicResource Str.Support.From}" />
+                            </DataGridTextColumn.Header>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Width="*" Binding="{Binding Object}">
+                            <DataGridTextColumn.Header>
+                                <TextBlock Text="{DynamicResource Str.ContactSupport.Subject}" />
+                            </DataGridTextColumn.Header>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Width="180" Binding="{Binding CreatedAt, StringFormat=g}">
+                            <DataGridTextColumn.Header>
+                                <TextBlock Text="{DynamicResource Str.Detail.ActionDate}" />
+                            </DataGridTextColumn.Header>
+                        </DataGridTextColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </materialDesign:Card>
+        </Grid>
+    </Grid>
+</UserControl>

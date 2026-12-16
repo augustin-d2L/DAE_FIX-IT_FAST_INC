@@ -26,5 +26,7 @@ namespace MainApp.Services.navigation
         public const string EmployeeStats = "employee-stats";
 
         public const string ContactSupport = "contact-support";
+        public const string TicketSupportDetail = "ticket-support";
+        public const string TicketSupportList = "ticket-support-list";
     }
 }

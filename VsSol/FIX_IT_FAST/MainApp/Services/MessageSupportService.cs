@@ -2,10 +2,6 @@
 using MainApp.Models;
 using MainApp.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Text;
-
 namespace MainApp.Services
 {
     public class MessageSupportService(AppDbContext context) : IMessageSupportService
@@ -15,27 +11,26 @@ namespace MainApp.Services
             return context.MessageSupports.Count(m => !m.IsRead);
         }
 
-        public Task<IEnumerable<MessageSupport>> GetMessages()
+        public async Task<IEnumerable<MessageSupport>> GetMessages()
         {
-            return null;
-           // return await context.MessageSupports.Where(m => !m.IsRead).OrderByDescending(m => m.CreatedAt).ToListAsync();
+            return await context.MessageSupports
+                .Include(m => m.FromUser)
+                .OrderBy(m => m.IsRead)
+                .ThenByDescending(m => m.CreatedAt)
+                .ToListAsync();
         }
 
-        public async Task MarkAsRead(int messageId)
+        public async Task<MessageSupport?> GetMessage(int messageId)
         {
-            try
+            var message = await context.MessageSupports.Include(m => m.FromUser).FirstOrDefaultAsync(m => m.Id == messageId);
+
+            if (message != null && !message.IsRead)
             {
-                var message = context.MessageSupports.FirstOrDefault(m => m.Id == messageId);
-                if (message != null)
-                {
-                    message.IsRead = true;
-                    await context.SaveChangesAsync();
-                }
+                message.IsRead = true;
+                await context.SaveChangesAsync();
             }
-            catch (Exception ex)
-            {
-                throw new Exception("An error occurred while marking the message as read.", ex);
-            }
+
+            return message;
         }
 
         public async Task<MessageSupport> SendMessage(string objectMessage, string message, string userId)

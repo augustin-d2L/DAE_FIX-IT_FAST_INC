@@ -335,4 +335,14 @@
     <sys:String x:Key="Str.ContactSupport.MessageSent">Your message has been sent.</sys:String>
     <sys:String x:Key="Str.ContactSupport.ErrorSendingMessage">Unable to send the message. Please try again.</sys:String>
     <sys:String x:Key="Str.Common.Message">Message</sys:String>
+
+    <!--  Support  -->
+    <sys:String x:Key="Str.Support.Title">Support messages</sys:String>
+    <sys:String x:Key="Str.Support.Subtitle">View received requests.</sys:String>
+    <sys:String x:Key="Str.Support.From">From</sys:String>
+    <sys:String x:Key="Str.Support.LoadError">Unable to load messages.</sys:String>
+    <sys:String x:Key="Str.Support.DetailTitle">Support message</sys:String>
+    <sys:String x:Key="Str.Support.ErrorTitle">Error</sys:String>
+    <sys:String x:Key="Str.Support.NotFound">Message not found.</sys:String>
+    <sys:String x:Key="Str.Support.LoadOneError">Unable to load the message.</sys:String>
 </ResourceDictionary>

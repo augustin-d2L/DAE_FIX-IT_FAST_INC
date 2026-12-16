@@ -327,4 +327,14 @@
     <sys:String x:Key="Str.ContactSupport.ErrorSendingMessage">Impossible d'envoyer le message. Veuillez réessayer.</sys:String>
     <sys:String x:Key="Str.Common.Message">Message</sys:String>
 
+    <!--  Support  -->
+    <sys:String x:Key="Str.Support.Title">Messages de support</sys:String>
+    <sys:String x:Key="Str.Support.Subtitle">Consultez les demandes reçues.</sys:String>
+    <sys:String x:Key="Str.Support.From">De</sys:String>
+    <sys:String x:Key="Str.Support.LoadError">Impossible de charger les messages.</sys:String>
+    <sys:String x:Key="Str.Support.DetailTitle">Message de support</sys:String>
+    <sys:String x:Key="Str.Support.ErrorTitle">Erreur</sys:String>
+    <sys:String x:Key="Str.Support.NotFound">Message introuvable.</sys:String>
+    <sys:String x:Key="Str.Support.LoadOneError">Impossible de charger le message.</sys:String>
+
 </ResourceDictionary>

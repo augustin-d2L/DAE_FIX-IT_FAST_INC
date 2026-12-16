@@ -103,6 +103,15 @@
             <DataTemplate DataType="{x:Type viewModels:ContactSupportVM}">
                 <views:ContactSupportUC />
             </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModels:TicketSupportVM}">
+                <views:TicketSupport />
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModels:TicketSupportDetailVM}">
+                <views:TicketSupportDetail />
+            </DataTemplate>
+
             <!--#endregion-->
             
             
