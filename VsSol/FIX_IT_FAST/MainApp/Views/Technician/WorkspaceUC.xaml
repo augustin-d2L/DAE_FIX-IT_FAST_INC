@@ -65,7 +65,7 @@
                                     Width="18"
                                     Height="18"
                                     VerticalAlignment="Center"
-                                    Kind="CallOutline" />
+                                    Kind="EmailOutline" />
                                 <TextBlock Text="{DynamicResource Str.Workspace.ContactAdmin}" />
                             </StackPanel>
 
