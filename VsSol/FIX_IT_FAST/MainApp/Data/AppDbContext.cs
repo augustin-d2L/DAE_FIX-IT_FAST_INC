@@ -28,6 +28,8 @@ namespace MainApp.Data.Context
         public DbSet<Role> Roles { get; set; }
         public DbSet<User> Users { get; set; }
 
+        public DbSet<Message> Messages { get; set; }
+
         public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
         {
         }
@@ -223,6 +225,18 @@ namespace MainApp.Data.Context
             {
                 e.Property(ct => ct.Name).IsRequired().HasMaxLength(100);
                 e.Property(ct => ct.Color).IsRequired().HasMaxLength(7);
+            });
+
+            modelBuilder.Entity<Message>(e =>
+            {
+                e.Property(m => m.Title).IsRequired().HasMaxLength(100);
+                e.Property(m => m.Content).IsRequired().HasMaxLength(500);
+                e.Property(m => m.CreatedAt).IsRequired();
+                e.Property(m => m.IsRead).IsRequired();
+                e.HasOne(m => m.Sender)
+                 .WithMany(u => u.Messages)
+                 .HasForeignKey(m => m.SenderId)
+                 .OnDelete(DeleteBehavior.Restrict);
             });
 
             // seulement les données de référence ici (les ids sont utilisés dans le XAML et le code)

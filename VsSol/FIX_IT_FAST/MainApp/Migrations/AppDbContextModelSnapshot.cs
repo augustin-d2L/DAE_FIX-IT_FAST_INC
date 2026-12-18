@@ -263,6 +263,41 @@ namespace MainApp.Migrations
                         });
                 });
 
+            modelBuilder.Entity("MainApp.Models.Message", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("IsRead")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("SenderId")
+                        .IsRequired()
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SenderId");
+
+                    b.ToTable("Messages");
+                });
+
             modelBuilder.Entity("MainApp.Models.Role", b =>
                 {
                     b.Property<string>("Id")
@@ -895,6 +930,17 @@ namespace MainApp.Migrations
                     b.Navigation("Company");
                 });
 
+            modelBuilder.Entity("MainApp.Models.Message", b =>
+                {
+                    b.HasOne("MainApp.Models.User", "Sender")
+                        .WithMany("Messages")
+                        .HasForeignKey("SenderId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Sender");
+                });
+
             modelBuilder.Entity("MainApp.Models.Ticket", b =>
                 {
                     b.HasOne("MainApp.Models.User", "AssignedTo")
@@ -1133,6 +1179,8 @@ namespace MainApp.Migrations
 
             modelBuilder.Entity("MainApp.Models.User", b =>
                 {
+                    b.Navigation("Messages");
+
                     b.Navigation("Tickets");
                 });
 #pragma warning restore 612, 618
