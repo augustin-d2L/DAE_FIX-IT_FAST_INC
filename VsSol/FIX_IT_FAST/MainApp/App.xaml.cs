@@ -101,6 +101,7 @@ namespace MainApp
                     services.AddTransient<ICommentTypeService, CommentTypeService>();
                     services.AddTransient<ILinkedTicketService, LinkedTicketService>();
                     services.AddTransient<IStatsService, StatsService>();
+                    services.AddTransient<IMessageService, MessageService>();
 
                     services.AddScoped<RoleService>();
                     services.AddTransient<IEmployeeService, EmployeeService>();

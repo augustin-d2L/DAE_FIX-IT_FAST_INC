@@ -30,6 +30,8 @@ namespace MainApp.ViewModels
 
         public bool CanAssignTicket => _session.HasPermission(Permission.ASSIGN_TICKET);
 
+        public ContactAdminVM ContactAdminPopup { get; }
+
         public ObservableCollection<Ticket> MyTickets { get; } = new();
         public ObservableCollection<Ticket> PoolTickets { get; } = new();
 
@@ -53,12 +55,13 @@ namespace MainApp.ViewModels
 
         public ICommand TakeTicketCommand { get; }
 
+        public ICommand ContactAdminCommand { get; }
 
         #endregion
 
         #endregion
 
-        public WorkspaceVM(INavigationService navigation, ITicketService ticketService, IServiceScopeFactory scopeFactory, UserSession session, ITranslateService translateService) : base(navigation, translateService)
+        public WorkspaceVM(INavigationService navigation, ITicketService ticketService, IServiceScopeFactory scopeFactory, UserSession session, ITranslateService translateService, IMessageService messageService) : base(navigation, translateService)
         {
             _session = session;
             _ticketService = ticketService;
@@ -68,6 +71,13 @@ namespace MainApp.ViewModels
             LogoutCommand = new RelaisCommande(Logout);
             TakeTicketCommand = new RelaisCommande(t => TakeTicket(t as Ticket), t => t is Ticket && CanTakeTicket);
 
+            ContactAdminPopup = new ContactAdminVM(session, navigation, translateService, messageService);
+            ContactAdminPopup.MessageSent += message =>
+            {
+                MessageBox.Show("Message envoyé à l'administrateur.", "Succès", MessageBoxButton.OK, MessageBoxImage.Information);
+            };
+
+            ContactAdminCommand = new RelaisCommande(() => ContactAdminPopup.IsOpen = true);
 
 
 

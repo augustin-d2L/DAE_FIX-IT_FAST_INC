@@ -116,6 +116,14 @@
     <sys:String x:Key="Str.Workspace.MissingTakeTicketPermission">You don't have permission to take tickets.</sys:String>
     <sys:String x:Key="Str.Workspace.TicketAlreadyAssigned">The ticket is already assigned.</sys:String>
     <sys:String x:Key="Str.Workspace.NewTicket">New ticket</sys:String>
+    <sys:String x:Key="Str.Workspace.ContactAdmin">Contact administrator</sys:String>
+
+    <!--Contact Admin-->
+    <sys:String x:Key="Str.ContactAdmin.MessageTitle">Message Title</sys:String>
+    <sys:String x:Key="Str.ContactAdmin.MessageContent">Message Content</sys:String>
+    <sys:String x:Key="Str.ContactAdmin.SendMessage">Send Message</sys:String>
+    <sys:String x:Key="Str.ContactAdmin.Title">Contact an administrator</sys:String>
+    <sys:String x:Key="Str.ContactAdmin.Help">Describe your issue: an administrator will receive your message and get back to you.</sys:String>
 
     <!--  Team  -->
     <sys:String x:Key="Str.Team.Title">Team dashboard</sys:String>

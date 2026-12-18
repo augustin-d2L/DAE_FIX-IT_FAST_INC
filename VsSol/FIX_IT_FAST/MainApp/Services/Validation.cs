@@ -17,6 +17,10 @@ namespace MainApp.Services
         public const int MaxEmailLength = 256;
         public const int MaxPasswordLength = 128;
         public const int MaxDomainLength = 253;
+        // Contact Admin
+        public const int MaxMessageTitleLength = 100;
+        public const int MaxMessageContentLength = 500;
+
         public static bool EstObligatoire(string? valeur)
         {
             return !string.IsNullOrWhiteSpace(valeur);
