@@ -1318,5 +1318,45 @@
         private static readonly Script OutageScript = new("net-panne", "Guylaine Boivin", 1, "2", ["act@3", "act@4", "up@2", "take:16@8", "act@20", "fix@60", "resolve@2"], 40);
 
         #endregion
+
+        #region Messages à l'admin
+
+        // HoursAgo : il y a combien d'heures le message a été envoyé
+        private static readonly MessageSeed[] Messages =
+        [
+            new("12", "Compte verrouillé après mise à jour",
+        "Bonjour, depuis la mise à jour de ce matin mon compte se verrouille après chaque pause. J'ai dû demander à t1 de le débloquer deux fois. Pouvez-vous vérifier les règles de verrouillage?",
+        1.5, false),
+
+    new("16", "Accès au département Sécurité",
+        "Je reçois de plus en plus de billets de sécurité dans le pool N2 mais je ne peux pas les prendre. Serait-il possible de m'ajouter au département Sécurité?",
+        3, false),
+
+    new("14", "Client en double dans la recherche",
+        "La cliente Sophie Cloutier apparaît deux fois quand je cherche par courriel. Je ne sais pas lequel choisir à la création du billet.",
+        6, false),
+
+    new("20", "Licence de l'outil de diagnostic expirée",
+        "La licence de l'outil de diagnostic réseau expire vendredi. Sans elle, les billets matériel N3 vont prendre beaucoup plus de temps. Qui s'occupe du renouvellement?",
+        20, true),
+
+    new("13", "Ajouter une urgence « Critique »?",
+        "Pour les pannes qui touchent tout un client, « Urgent » ne suffit pas toujours à faire ressortir le billet. Est-ce qu'on pourrait ajouter un niveau au-dessus?",
+        26, true),
+
+    new("18", "Images trop lourdes dans les billets",
+        "Certains clients envoient des captures de plus de 5 Mo et l'ajout échoue. Est-ce qu'on peut augmenter la limite ou compresser automatiquement?",
+        49, false),
+
+    new("15", "Mot de passe oublié",
+        "Bonjour, je n'arrive plus à me connecter sur le poste de garde de la fin de semaine. Pouvez-vous réinitialiser mon mot de passe? Merci!",
+        74, true),
+
+    new("21", "Erreur en ouvrant un billet lié",
+        "En cliquant sur un billet lié depuis l'onglet « Billets liés », l'application affiche parfois « Ticket not found » alors que le billet existe. Ça arrive surtout sur les billets fermés.",
+        120, true),
+];
+
+        #endregion
     }
 }

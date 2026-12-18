@@ -49,6 +49,8 @@ namespace MainApp.Data.Context
 
         private sealed record CompanySeed(int Id, string Name, string Address, string Code, double Weight, string[] Domains);
 
+        private sealed record MessageSeed(string SenderId, string Title, string Content, double HoursAgo, bool IsRead);
+
         private sealed record ClientSeed(int Id, int CompanyId, string Name, string Email, double Weight)
         {
             public string FirstName => (Name.StartsWith("Me ") ? Name[3..] : Name).Split(' ')[0];
@@ -116,10 +118,33 @@ namespace MainApp.Data.Context
 
         public static void SeedIfEmpty(AppDbContext db)
         {
-            if (db.Users.Any())
+            if (!db.Users.Any())
+                new DemoSeeder(db, DateTime.Now).Run();
+
+            // à part : s'ajoute aussi à une BD déjà remplie
+            SeedMessagesIfEmpty(db);
+        }
+
+        private static void SeedMessagesIfEmpty(AppDbContext db)
+        {
+            if (db.Messages.Any())
                 return;
 
-            new DemoSeeder(db, DateTime.Now).Run();
+            var now = DateTime.Now;
+            var userIds = db.Users.Select(u => u.Id).ToHashSet();
+
+            db.Messages.AddRange(Messages
+                .Where(m => userIds.Contains(m.SenderId))   // ignore un expéditeur absent de la BD
+                .Select(m => new Message
+                {
+                    SenderId = m.SenderId,
+                    Title = m.Title,
+                    Content = m.Content,
+                    CreatedAt = now.AddHours(-m.HoursAgo),
+                    IsRead = m.IsRead
+                }));
+
+            db.SaveChanges();
         }
 
         private DemoSeeder(AppDbContext db, DateTime now)
