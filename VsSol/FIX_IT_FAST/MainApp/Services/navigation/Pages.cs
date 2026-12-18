@@ -24,5 +24,6 @@ namespace MainApp.Services.navigation
         public const string TeamDashboard = "team-dashboard";
         public const string Wallboard = "wallboard";
         public const string EmployeeStats = "employee-stats";
+        public const string AdminMessages = "admin-messages";
     }
 }

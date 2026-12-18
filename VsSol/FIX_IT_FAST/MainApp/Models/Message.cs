@@ -1,18 +1,31 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Text;
 
 namespace MainApp.Models
 {
-    public class Message
+    public class Message : INotifyPropertyChanged
     {
         [Key]
         public int Id { get; set; }
         public string Title { get; set; }
         public string Content { get; set; }
         public DateTime CreatedAt { get; set; }
-        public bool IsRead { get; set; }
+        private bool _isRead;
+        public bool IsRead
+        {
+            get => _isRead;
+            set
+            {
+                if (_isRead == value) return;
+                _isRead = value;
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsRead)));
+            }
+        }
+
+        public event PropertyChangedEventHandler? PropertyChanged;
 
         //link to the user who sent the message
         public string SenderId { get; set; }

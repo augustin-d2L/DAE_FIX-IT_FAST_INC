@@ -95,6 +95,20 @@
                         Orientation="Horizontal">
 
                         <Button
+                        Margin="0,0,8,0"
+                        VerticalAlignment="Center"
+                        Command="{Binding GoToMessagesCommand}"
+                        Style="{StaticResource Btn.Secondary}"
+                        ToolTip="{DynamicResource Str.ContactAdmin.GoToMessage}">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon
+                                Width="18"
+                                Height="18"
+                                VerticalAlignment="Center"
+                                Kind="EmailOutline" />
+                            </StackPanel>
+                        </Button>
+                        <Button
                             Margin="0,0,8,0"
                             VerticalAlignment="Center"
                             Command="{Binding GoToStatsCommand}"

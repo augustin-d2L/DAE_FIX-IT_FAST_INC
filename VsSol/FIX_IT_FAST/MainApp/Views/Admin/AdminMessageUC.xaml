@@ -1,0 +1,202 @@
+﻿<UserControl
+    x:Class="MainApp.Views.Admin.AdminMessageUC"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+    xmlns:ctrl="clr-namespace:MainApp.Views.Controls"
+    xmlns:vm="clr-namespace:MainApp.ViewModels"
+    d:DataContext="{d:DesignInstance Type=vm:AdminMessagesVM}"
+    d:DesignHeight="650"
+    d:DesignWidth="1100"
+    mc:Ignorable="d"
+    Background="{StaticResource App.Brush.Page}">
+
+    <Grid Margin="32,24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="24" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <Button
+                Margin="0,0,20,0"
+                VerticalAlignment="Center"
+                Command="{Binding GoToBackCommand}"
+                Style="{StaticResource Btn.Secondary}">
+                <StackPanel Orientation="Horizontal">
+                    <materialDesign:PackIcon
+                        Width="18" Height="18"
+                        Margin="0,0,8,0"
+                        Kind="ArrowLeft" />
+                    <TextBlock Text="{DynamicResource Str.Common.Back}" />
+                </StackPanel>
+            </Button>
+
+            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                <TextBlock Style="{StaticResource Text.PageTitle}" Text="{DynamicResource Str.AdminMessages.Title}" />
+                <TextBlock Style="{StaticResource Text.PageSubtitle}" Text="{DynamicResource Str.AdminMessages.Subtitle}" />
+            </StackPanel>
+
+            <ctrl:LanguageToggle
+                Grid.Column="2"
+                Margin="12,0,0,0"
+                VerticalAlignment="Center" />
+        </Grid>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="24" />
+                <ColumnDefinition Width="400" />
+            </Grid.ColumnDefinitions>
+
+            <!--#region liste-->
+            <materialDesign:Card Padding="8" Style="{StaticResource Surface}">
+                <Grid>
+                    <DataGrid
+                        ItemsSource="{Binding MessageList}"
+                        SelectedItem="{Binding SelectedMessage, Mode=TwoWay}"
+                        Style="{StaticResource Table.Clickable}">
+                        <DataGrid.Columns>
+
+                            <DataGridTemplateColumn Width="40">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Ellipse
+                                            Width="8" Height="8"
+                                            HorizontalAlignment="Center"
+                                            Fill="{StaticResource App.Brush.Primary}">
+                                            <Ellipse.Style>
+                                                <Style TargetType="Ellipse">
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsRead}" Value="True">
+                                                            <Setter Property="Visibility" Value="Collapsed" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Ellipse.Style>
+                                        </Ellipse>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <DataGridTextColumn Width="*" MinWidth="160" Binding="{Binding Title}">
+                                <DataGridTextColumn.Header>
+                                    <TextBlock Text="{DynamicResource Str.Ticket.Title}" />
+                                </DataGridTextColumn.Header>
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Width="180" Binding="{Binding Sender.UserName}">
+                                <DataGridTextColumn.Header>
+                                    <TextBlock Text="{DynamicResource Str.AdminMessages.From}" />
+                                </DataGridTextColumn.Header>
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Width="150" Binding="{Binding CreatedAt, StringFormat='{}{0:yyyy-MM-dd HH:mm}'}">
+                                <DataGridTextColumn.Header>
+                                    <TextBlock Text="{DynamicResource Str.Ticket.CreatedAt}" />
+                                </DataGridTextColumn.Header>
+                            </DataGridTextColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <StackPanel
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Visibility="{Binding HasNoMessages, Converter={StaticResource BoolToVis}}">
+                        <materialDesign:PackIcon
+                            Width="40" Height="40"
+                            HorizontalAlignment="Center"
+                            Foreground="{StaticResource App.Brush.TextMuted}"
+                            Kind="MessageTextOutline" />
+                        <TextBlock
+                            Margin="0,8,0,0"
+                            Style="{StaticResource Text.Muted}"
+                            Text="{DynamicResource Str.AdminMessages.Empty}" />
+                    </StackPanel>
+                </Grid>
+            </materialDesign:Card>
+            <!--#endregion-->
+
+            <!--#region détail-->
+            <materialDesign:Card Grid.Column="2" Style="{StaticResource Surface}">
+                <Grid>
+                    <DockPanel>
+                        <DockPanel.Style>
+                            <Style TargetType="DockPanel">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding SelectedMessage}" Value="{x:Null}">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </DockPanel.Style>
+
+                        <StackPanel DockPanel.Dock="Top">
+                            <TextBlock
+                                Style="{StaticResource Text.SectionTitle}"
+                                Text="{Binding SelectedMessage.Title}"
+                                TextWrapping="Wrap" />
+
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon
+                                    Width="16" Height="16"
+                                    Margin="0,0,6,0"
+                                    VerticalAlignment="Center"
+                                    Foreground="{StaticResource App.Brush.TextMuted}"
+                                    Kind="AccountOutline" />
+                                <TextBlock FontWeight="Medium" Text="{Binding SelectedMessage.Sender.UserName}" />
+                            </StackPanel>
+
+                            <TextBlock
+                                Margin="22,2,0,0"
+                                Style="{StaticResource Text.Caption}"
+                                Text="{Binding SelectedMessage.Sender.Email}" />
+
+                            <TextBlock
+                                Margin="22,2,0,0"
+                                Style="{StaticResource Text.Caption}"
+                                Text="{Binding SelectedMessage.CreatedAt, StringFormat='{}{0:yyyy-MM-dd HH:mm}'}" />
+
+                            <Separator Style="{StaticResource Divider}" />
+                        </StackPanel>
+
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <TextBlock
+                                Foreground="{StaticResource App.Brush.Text}"
+                                Text="{Binding SelectedMessage.Content}"
+                                TextWrapping="Wrap" />
+                        </ScrollViewer>
+                    </DockPanel>
+
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Text="{DynamicResource Str.AdminMessages.SelectHint}"
+                        TextWrapping="Wrap">
+                        <TextBlock.Style>
+                            <Style BasedOn="{StaticResource Text.Muted}" TargetType="TextBlock">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding SelectedMessage}" Value="{x:Null}">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </Grid>
+            </materialDesign:Card>
+            <!--#endregion-->
+        </Grid>
+    </Grid>
+</UserControl>

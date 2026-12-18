@@ -94,6 +94,7 @@ namespace MainApp.ViewModels
         public ICommand GoToTicketUrgenciesCommand { get; }
         public ICommand GoToStatsCommand { get; }
         public ICommand EmployeeStatsCommand { get; }
+        public ICommand GoToMessagesCommand { get; }
 
         #endregion
 
@@ -185,6 +186,8 @@ namespace MainApp.ViewModels
             ConfirmResetCommand = new RelaisCommandeParametre(
                 _ => _ = ConfirmResetAsync(),
                 _ => !_isResetting);
+
+            GoToMessagesCommand = new RelaisCommande(GoToMessages);
 
             _allUsers = _employeeService.GetAllEmployees();
             Users = new ObservableCollection<EmployeeListItem>(_allUsers);
@@ -300,6 +303,10 @@ namespace MainApp.ViewModels
             }
         }
 
+        private void GoToMessages()
+        {
+            _navigation.NavigateTo(Pages.AdminMessages);
+        }
 
         #endregion
     }

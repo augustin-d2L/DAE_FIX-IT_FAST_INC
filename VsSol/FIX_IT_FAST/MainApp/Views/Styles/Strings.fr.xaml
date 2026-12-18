@@ -156,11 +156,17 @@
     <sys:String x:Key="Str.Workspace.NewTicket">Nouveau ticket</sys:String>
     <sys:String x:Key="Str.Workspace.ContactAdmin">Contacter un administrateur</sys:String>
     <!--Contact Admin-->
+    <sys:String x:Key="Str.ContactAdmin.GoToMessage">Messages</sys:String>
     <sys:String x:Key="Str.ContactAdmin.MessageTitle">Titre du message</sys:String>
     <sys:String x:Key="Str.ContactAdmin.MessageContent">Contenu du message</sys:String>
     <sys:String x:Key="Str.ContactAdmin.SendMessage">Envoyer le message</sys:String>
     <sys:String x:Key="Str.ContactAdmin.Title">Contacter un administrateur</sys:String>
     <sys:String x:Key="Str.ContactAdmin.Help">Décris ton problème : un administrateur recevra ton message et te répondra.</sys:String>
+    <sys:String x:Key="Str.AdminMessages.Title">Messages reçus</sys:String>
+    <sys:String x:Key="Str.AdminMessages.Subtitle">Messages envoyés par les techniciens</sys:String>
+    <sys:String x:Key="Str.AdminMessages.From">De</sys:String>
+    <sys:String x:Key="Str.AdminMessages.Empty">Aucun message pour l'instant.</sys:String>
+    <sys:String x:Key="Str.AdminMessages.SelectHint">Sélectionne un message pour le lire.</sys:String>
     <!--  Detail  -->
     <sys:String x:Key="Str.Detail.EscalateTitle">Escalade</sys:String>
     <sys:String x:Key="Str.Detail.SendBack">Renvoyer au niveau précédent</sys:String>

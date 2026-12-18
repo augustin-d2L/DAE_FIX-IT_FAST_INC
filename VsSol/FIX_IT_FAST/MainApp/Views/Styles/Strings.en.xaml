@@ -119,11 +119,17 @@
     <sys:String x:Key="Str.Workspace.ContactAdmin">Contact administrator</sys:String>
 
     <!--Contact Admin-->
+    <sys:String x:Key="Str.ContactAdmin.GoToMessage">Messages</sys:String>
     <sys:String x:Key="Str.ContactAdmin.MessageTitle">Message Title</sys:String>
     <sys:String x:Key="Str.ContactAdmin.MessageContent">Message Content</sys:String>
     <sys:String x:Key="Str.ContactAdmin.SendMessage">Send Message</sys:String>
     <sys:String x:Key="Str.ContactAdmin.Title">Contact an administrator</sys:String>
     <sys:String x:Key="Str.ContactAdmin.Help">Describe your issue: an administrator will receive your message and get back to you.</sys:String>
+    <sys:String x:Key="Str.AdminMessages.Title">Received messages</sys:String>
+    <sys:String x:Key="Str.AdminMessages.Subtitle">Messages sent by technicians</sys:String>
+    <sys:String x:Key="Str.AdminMessages.From">From</sys:String>
+    <sys:String x:Key="Str.AdminMessages.Empty">No messages yet.</sys:String>
+    <sys:String x:Key="Str.AdminMessages.SelectHint">Select a message to read it.</sys:String>
 
     <!--  Team  -->
     <sys:String x:Key="Str.Team.Title">Team dashboard</sys:String>
