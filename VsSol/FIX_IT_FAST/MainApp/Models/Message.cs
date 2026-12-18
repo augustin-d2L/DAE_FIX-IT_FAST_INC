@@ -23,11 +23,11 @@ namespace MainApp.Models
                     
         }
 
-        public Message(string Title, string Content, string SenderId)
+        public Message(string Title, string Content, User Sender)
         {
             this.Title = Title.Trim();
             this.Content = Content.Trim();
-            this.SenderId = SenderId;
+            this.Sender = Sender;
 
             this.CreatedAt = DateTime.Now;
             this.IsRead = false;
