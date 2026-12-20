@@ -1,0 +1,415 @@
+<UserControl
+    x:Class="MainApp.Views.KnowledgeBaseUC"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes"
+    xmlns:ctrl="clr-namespace:MainApp.Views.Controls"
+    Background="{StaticResource App.Brush.Page}">
+
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="KBVisibility"/>
+    </UserControl.Resources>
+
+    <Grid Margin="32,24">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <DockPanel Grid.Row="0" Margin="0,0,0,24">
+
+            <Button
+                DockPanel.Dock="Left"
+                Content="{DynamicResource Str.Common.Back}"
+                Command="{Binding BackCommand}"
+                Style="{StaticResource Btn.Secondary}"
+                Margin="0,0,20,0"/>
+
+            <ctrl:LanguageToggle
+                DockPanel.Dock="Right"
+                Margin="16,0,0,0"/>
+
+            <Button
+                DockPanel.Dock="Right"
+                Content="{DynamicResource Str.KB.NewArticle}"
+                Command="{Binding NewCommand}"
+                Style="{StaticResource Btn.Primary}"/>
+
+            <StackPanel>
+                <TextBlock
+                    Text="{DynamicResource Str.KB.Title}"
+                    Style="{StaticResource Text.PageTitle}"/>
+
+                <TextBlock
+                    Text="{DynamicResource Str.KB.Subtitle}"
+                    Style="{StaticResource Text.PageSubtitle}"
+                    TextWrapping="Wrap"/>
+            </StackPanel>
+
+        </DockPanel>
+
+        <!-- Search and category filter -->
+        <Grid Grid.Row="1"
+              Margin="0,0,0,20"
+              IsEnabled="{Binding IsViewing}">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="220"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBox
+                Grid.Column="0"
+                Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                md:HintAssist.Hint="{DynamicResource Str.KB.SearchHint}"
+                MaxLength="200"
+                Margin="0,0,12,0">
+
+                <TextBox.InputBindings>
+                    <KeyBinding Key="Enter"
+                                Command="{Binding SearchCommand}"/>
+                </TextBox.InputBindings>
+
+            </TextBox>
+
+            <ComboBox
+                Grid.Column="1"
+                ItemsSource="{Binding FilterCategories}"
+                SelectedItem="{Binding FilterCategory, Mode=TwoWay}"
+                DisplayMemberPath="Name"
+                Margin="0,0,12,0"/>
+
+            <Button
+                Grid.Column="2"
+                Content="{DynamicResource Str.KB.Search}"
+                Command="{Binding SearchCommand}"
+                Style="{StaticResource Btn.Primary}"/>
+
+        </Grid>
+
+        <!-- Main content -->
+        <Grid Grid.Row="2">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="20"/>
+                <ColumnDefinition Width="3*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Article list -->
+            <md:Card
+                Grid.Column="0"
+                Padding="16"
+                Style="{StaticResource Surface}">
+
+                <DockPanel>
+
+                    <TextBlock
+                        DockPanel.Dock="Top"
+                        Text="{DynamicResource Str.KB.Articles}"
+                        Style="{StaticResource Text.SectionTitle}"
+                        Margin="0,0,0,16"/>
+
+                    <ListBox
+                        ItemsSource="{Binding Articles}"
+                        SelectedItem="{Binding SelectedArticle, Mode=TwoWay}"
+                        IsEnabled="{Binding IsViewing}"
+                        ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+
+                        <ListBox.ItemContainerStyle>
+                            <Style TargetType="ListBoxItem">
+                                <Setter Property="HorizontalContentAlignment"
+                                        Value="Stretch"/>
+                                <Setter Property="Padding" Value="12"/>
+                            </Style>
+                        </ListBox.ItemContainerStyle>
+
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Margin="0,4">
+
+                                    <TextBlock
+                                        Text="{Binding Title}"
+                                        FontSize="16"
+                                        FontWeight="SemiBold"
+                                        TextWrapping="Wrap"/>
+
+                                    <TextBlock
+                                        Text="{Binding Category.Name}"
+                                        Foreground="#64748B"
+                                        Margin="0,6,0,0"/>
+
+                                    <TextBlock
+                                        Text="{Binding UpdatedAt, StringFormat={}{0:yyyy-MM-dd}}"
+                                        Foreground="#64748B"
+                                        FontSize="12"
+                                        Margin="0,4,0,0"/>
+
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+
+                    </ListBox>
+
+                </DockPanel>
+            </md:Card>
+
+            <!-- Article details -->
+            <md:Card
+                Grid.Column="2"
+                Padding="24"
+                Style="{StaticResource Surface}"
+                Visibility="{Binding IsViewing, Converter={StaticResource KBVisibility}}">
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+
+                    <StackPanel>
+
+                        <TextBlock
+                            Text="{Binding SelectedArticle.Title}"
+                            Style="{StaticResource Text.PageTitle}"
+                            TextWrapping="Wrap"/>
+
+                        <TextBlock
+                            Text="{Binding SelectedArticle.Category.Name}"
+                            Foreground="#64748B"
+                            Margin="0,8,0,4"/>
+
+                        <TextBlock
+                            Text="{Binding SelectedArticle.CreatedBy.UserName}"
+                            Foreground="#64748B"/>
+
+                        <Separator Margin="0,16"/>
+
+                        <TextBlock
+                            Text="{DynamicResource Str.KB.Problem}"
+                            Style="{StaticResource Text.SectionTitle}"/>
+
+                        <TextBlock
+                            Text="{Binding SelectedArticle.Problem}"
+                            TextWrapping="Wrap"
+                            Margin="0,8,0,24"/>
+
+                        <TextBlock
+                            Text="{DynamicResource Str.KB.Solution}"
+                            Style="{StaticResource Text.SectionTitle}"/>
+
+                        <TextBlock
+                            Text="{Binding SelectedArticle.Solution}"
+                            TextWrapping="Wrap"
+                            Margin="0,8,0,24"/>
+
+                        <TextBlock
+                            Text="{DynamicResource Str.KB.Keywords}"
+                            Style="{StaticResource Text.SectionTitle}"/>
+
+                        <TextBlock
+                            Text="{Binding SelectedArticle.Keywords}"
+                            TextWrapping="Wrap"
+                            Margin="0,8,0,20"/>
+
+                        <TextBlock
+                            Text="{DynamicResource Str.KB.SourceTicket}"
+                            FontWeight="SemiBold"/>
+
+                        <TextBlock
+                            Text="{Binding SelectedArticle.SourceTicketId, TargetNullValue=-}"
+                            Margin="0,8,0,20"/>
+
+                        <Separator Margin="0,0,0,16"/>
+
+                        <WrapPanel>
+
+                            <Button
+                                Content="{DynamicResource Str.Common.Edit}"
+                                Command="{Binding EditCommand}"
+                                Style="{StaticResource Btn.Primary}"
+                                Margin="0,0,12,8"/>
+
+                            <Button
+                                Content="{DynamicResource Str.Common.Delete}"
+                                Command="{Binding DeleteCommand}"
+                                Style="{StaticResource Btn.Secondary}"
+                                Foreground="#DC2626"
+                                Margin="0,0,0,8"/>
+
+                        </WrapPanel>
+
+                    </StackPanel>
+
+                </ScrollViewer>
+
+            </md:Card>
+
+            <!-- Create and edit form -->
+            <md:Card
+                Grid.Column="2"
+                Padding="24"
+                Style="{StaticResource Surface}"
+                Visibility="{Binding IsEditing, Converter={StaticResource KBVisibility}}">
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+
+                    <StackPanel IsEnabled="{Binding IsNotBusy}">
+
+                        <TextBlock
+                            Text="{Binding FormTitle}"
+                            Style="{StaticResource Text.SectionTitle}"
+                            Margin="0,0,0,20"/>
+
+                        <!-- Import a resolved ticket -->
+                        <Border
+                            BorderBrush="#CBD5E1"
+                            BorderThickness="1"
+                            CornerRadius="6"
+                            Padding="12"
+                            Margin="0,0,0,20">
+
+                            <StackPanel>
+
+                                <TextBlock
+                                    Text="{DynamicResource Str.KB.Import}"
+                                    FontWeight="SemiBold"
+                                    Margin="0,0,0,8"/>
+
+                                <DockPanel>
+
+                                    <Button
+                                        DockPanel.Dock="Right"
+                                        Content="{DynamicResource Str.KB.ImportButton}"
+                                        Command="{Binding ImportCommand}"
+                                        Style="{StaticResource Btn.Secondary}"
+                                        Margin="12,0,0,0"/>
+
+                                    <TextBox
+                                        Text="{Binding TicketIdInput, UpdateSourceTrigger=PropertyChanged}"
+                                        md:HintAssist.Hint="{DynamicResource Str.KB.TicketId}"
+                                        MaxLength="10"/>
+
+                                </DockPanel>
+
+                                <TextBlock
+                                    Text="{Binding SourceTicketId, StringFormat={}# {0}}"
+                                    Margin="0,8,0,0"/>
+
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Title -->
+                        <TextBlock
+                            Text="{DynamicResource Str.KB.ArticleTitle}"
+                            FontWeight="Medium"
+                            Margin="0,0,0,8"/>
+
+                        <TextBox
+                            Text="{Binding Title, UpdateSourceTrigger=PropertyChanged}"
+                            MaxLength="200"
+                            Margin="0,0,0,16"/>
+
+                        <!-- Category -->
+                        <TextBlock
+                            Text="{DynamicResource Str.KB.Category}"
+                            FontWeight="Medium"
+                            Margin="0,0,0,8"/>
+
+                        <ComboBox
+                            ItemsSource="{Binding Categories}"
+                            SelectedItem="{Binding SelectedCategory, Mode=TwoWay}"
+                            DisplayMemberPath="Name"
+                            Margin="0,0,0,16"/>
+
+                        <!-- Problem -->
+                        <TextBlock
+                            Text="{DynamicResource Str.KB.Problem}"
+                            FontWeight="Medium"
+                            Margin="0,0,0,8"/>
+
+                        <TextBox
+                            Text="{Binding Problem, UpdateSourceTrigger=PropertyChanged}"
+                            AcceptsReturn="True"
+                            TextWrapping="Wrap"
+                            VerticalScrollBarVisibility="Auto"
+                            MaxLength="2000"
+                            Height="110"
+                            Margin="0,0,0,16"/>
+
+                        <!-- Solution -->
+                        <TextBlock
+                            Text="{DynamicResource Str.KB.Solution}"
+                            FontWeight="Medium"
+                            Margin="0,0,0,8"/>
+
+                        <TextBox
+                            Text="{Binding Solution, UpdateSourceTrigger=PropertyChanged}"
+                            AcceptsReturn="True"
+                            TextWrapping="Wrap"
+                            VerticalScrollBarVisibility="Auto"
+                            MaxLength="5000"
+                            Height="180"
+                            Margin="0,0,0,16"/>
+
+                        <!-- Keywords -->
+                        <TextBlock
+                            Text="{DynamicResource Str.KB.Keywords}"
+                            FontWeight="Medium"
+                            Margin="0,0,0,8"/>
+
+                        <TextBox
+                            Text="{Binding Keywords, UpdateSourceTrigger=PropertyChanged}"
+                            MaxLength="500"
+                            Margin="0,0,0,20"/>
+
+                        <TextBlock
+                            Text="{DynamicResource Str.KB.PrivacyNotice}"
+                            TextWrapping="Wrap"
+                            Foreground="#92400E"
+                            Margin="0,0,0,16"/>
+
+                        <!-- Actions -->
+                        <WrapPanel>
+
+                            <Button
+                                Content="{DynamicResource Str.Common.Save}"
+                                Command="{Binding SaveCommand}"
+                                Style="{StaticResource Btn.Primary}"
+                                Margin="0,0,12,8"/>
+
+                            <Button
+                                Content="{DynamicResource Str.Common.Cancel}"
+                                Command="{Binding CancelCommand}"
+                                Style="{StaticResource Btn.Secondary}"
+                                Margin="0,0,0,8"/>
+
+                        </WrapPanel>
+
+                    </StackPanel>
+
+                </ScrollViewer>
+
+            </md:Card>
+
+        </Grid>
+
+        <!-- Feedback -->
+        <StackPanel Grid.Row="3" Margin="0,12,0,0">
+
+            <ProgressBar
+                IsIndeterminate="True"
+                Height="4"
+                Visibility="{Binding IsBusy, Converter={StaticResource KBVisibility}}"/>
+
+            <TextBlock
+                Text="{Binding Message}"
+                TextWrapping="Wrap"
+                FontWeight="Medium"
+                Margin="0,8,0,0"/>
+
+        </StackPanel>
+
+    </Grid>
+</UserControl>

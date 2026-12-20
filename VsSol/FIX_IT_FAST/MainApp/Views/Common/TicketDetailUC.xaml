@@ -804,6 +804,12 @@
                                 Content="{DynamicResource Str.Detail.Resolve}"
                                 Style="{StaticResource Btn.Secondary}"
                                 Visibility="{Binding CanResolve, Converter={StaticResource BoolToVis}}" />
+                            <Button
+    Margin="0,0,0,8"
+    Command="{Binding CreateKnowledgeArticleCommand}"
+    Content="{DynamicResource Str.KB.CreateFromTicket}"
+    Style="{StaticResource Btn.Secondary}"
+    Visibility="{Binding CanCreateKnowledgeArticle, Converter={StaticResource BoolToVis}}"/>
 
                             <!--  change district -->
                             <StackPanel Visibility="{Binding CanEscalate, Converter={StaticResource BoolToVis}}">

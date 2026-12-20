@@ -12,6 +12,8 @@ namespace MainApp.Data.Context
         public DbSet<Ticket> Tickets { get; set; }
         public DbSet<TicketHistory> TicketHistories { get; set; }
         public DbSet<TicketImage> TicketImages { get; set; }
+        public DbSet<KnowledgeCategory> KnowledgeCategories { get; set; }
+        public DbSet<KnowledgeArticle> KnowledgeArticles { get; set; }
         public DbSet<Config> Config { get; set; }
         public DbSet<TicketReferee> TicketReferees { get; set; }
         public DbSet<TicketRelated> TicketRelateds { get; set; }
@@ -36,6 +38,92 @@ namespace MainApp.Data.Context
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
+            modelBuilder.Entity<KnowledgeCategory>(e =>
+            {
+                e.Property(c => c.Name)
+                    .IsRequired()
+                    .HasMaxLength(100);
+
+                e.Property(c => c.Description)
+                    .HasMaxLength(500);
+
+                e.HasIndex(c => c.Name)
+                    .IsUnique();
+
+                e.HasData(
+                    new KnowledgeCategory
+                    {
+                        Id = 1,
+                        Name = "Network",
+                        Description = "Network and connectivity issues"
+                    },
+                    new KnowledgeCategory
+                    {
+                        Id = 2,
+                        Name = "Software",
+                        Description = "Software and application issues"
+                    },
+                    new KnowledgeCategory
+                    {
+                        Id = 3,
+                        Name = "Hardware",
+                        Description = "Computer and equipment issues"
+                    },
+                    new KnowledgeCategory
+                    {
+                        Id = 4,
+                        Name = "Security",
+                        Description = "Security and access issues"
+                    },
+                    new KnowledgeCategory
+                    {
+                        Id = 5,
+                        Name = "Other",
+                        Description = "Other technical issues"
+                    }
+                );
+            });
+
+            modelBuilder.Entity<KnowledgeArticle>(e =>
+            {
+                e.Property(a => a.Title)
+                    .IsRequired()
+                    .HasMaxLength(200);
+
+                e.Property(a => a.Problem)
+                    .IsRequired()
+                    .HasMaxLength(2000);
+
+                e.Property(a => a.Solution)
+                    .IsRequired()
+                    .HasMaxLength(5000);
+
+                e.Property(a => a.Keywords)
+                    .HasMaxLength(500);
+
+                e.Property(a => a.CreatedAt)
+                    .IsRequired();
+
+                e.Property(a => a.UpdatedAt)
+                    .IsRequired();
+
+                e.HasIndex(a => a.Title);
+
+                e.HasOne(a => a.Category)
+                    .WithMany(c => c.Articles)
+                    .HasForeignKey(a => a.CategoryId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                e.HasOne(a => a.CreatedBy)
+                    .WithMany()
+                    .HasForeignKey(a => a.CreatedById)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                e.HasOne(a => a.SourceTicket)
+                    .WithMany()
+                    .HasForeignKey(a => a.SourceTicketId)
+                    .OnDelete(DeleteBehavior.SetNull);
+            });
             modelBuilder.Entity<User>(e =>
             {
                 e.HasIndex(u => u.NormalizedEmail).IsUnique();

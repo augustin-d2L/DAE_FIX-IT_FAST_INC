@@ -312,5 +312,39 @@
     <sys:String x:Key="Str.Permission.MANAGE_TICKET_URGENCIES">Gérer les criticités</sys:String>
     <sys:String x:Key="Str.Permission.VIEW_STATS">Consulter les statistiques</sys:String>
     <sys:String x:Key="Str.Permission.VIEW_WALLBOARD">Consulter l'écran d'affichage</sys:String>
+    <!-- Knowledge Base -->
+    <sys:String x:Key="Str.KB.Title">Base de connaissances</sys:String>
+    <sys:String x:Key="Str.KB.Subtitle">Rechercher et partager des solutions techniques</sys:String>
+    <sys:String x:Key="Str.KB.Articles">Articles</sys:String>
+    <sys:String x:Key="Str.KB.NewArticle">Nouvel article</sys:String>
+    <sys:String x:Key="Str.KB.EditArticle">Modifier un article</sys:String>
+    <sys:String x:Key="Str.KB.Search">Rechercher</sys:String>
+    <sys:String x:Key="Str.KB.SearchHint">Rechercher des articles...</sys:String>
+    <sys:String x:Key="Str.KB.AllCategories">Toutes les catégories</sys:String>
+    <sys:String x:Key="Str.KB.ArticleTitle">Titre</sys:String>
+    <sys:String x:Key="Str.KB.Category">Catégorie</sys:String>
+    <sys:String x:Key="Str.KB.Problem">Problème</sys:String>
+    <sys:String x:Key="Str.KB.Solution">Solution</sys:String>
+    <sys:String x:Key="Str.KB.Keywords">Mots-clés</sys:String>
+    <sys:String x:Key="Str.KB.SourceTicket">Billet d'origine</sys:String>
+    <sys:String x:Key="Str.KB.TicketId">Identifiant du billet</sys:String>
+    <sys:String x:Key="Str.KB.Import">Importer un billet résolu</sys:String>
+    <sys:String x:Key="Str.KB.ImportButton">Importer</sys:String>
+    <sys:String x:Key="Str.KB.Created">Article créé avec succès.</sys:String>
+    <sys:String x:Key="Str.KB.Updated">Article modifié avec succès.</sys:String>
+    <sys:String x:Key="Str.KB.Deleted">Article supprimé avec succès.</sys:String>
+    <sys:String x:Key="Str.KB.Imported">Billet importé. Vérifiez et complétez l'article avant de l'enregistrer.</sys:String>
+    <sys:String x:Key="Str.KB.AccessDenied">Accès refusé.</sys:String>
+    <sys:String x:Key="Str.KB.Error">Une erreur est survenue lors du traitement de votre demande.</sys:String>
+    <sys:String x:Key="Str.KB.DeleteTitle">Supprimer un article</sys:String>
+    <sys:String x:Key="Str.KB.DeleteConfirmation">Voulez-vous vraiment supprimer « {0} » ?</sys:String>
+    <sys:String x:Key="Str.KB.ImportConfirmation">L'importation remplacera le titre, le problème et la solution actuels. Continuer ?</sys:String>
+    <sys:String x:Key="Str.KB.PrivacyNotice">Retirez les informations personnelles et confidentielles avant d'enregistrer l'article.</sys:String>
+
+    <!-- Knowledge Base permissions -->
+    <sys:String x:Key="Str.Permission.VIEW_KNOWLEDGE_BASE">Consulter la base de connaissances</sys:String>
+    <sys:String x:Key="Str.Permission.CREATE_KNOWLEDGE_ARTICLE">Créer des articles</sys:String>
+    <sys:String x:Key="Str.Permission.MANAGE_KNOWLEDGE_BASE">Gérer la base de connaissances</sys:String>
+    <sys:String x:Key="Str.KB.CreateFromTicket">Créer un article</sys:String>
 
 </ResourceDictionary>

@@ -35,6 +35,10 @@ namespace MainApp.ViewModels
                     ApplyFilter();
             }
         }
+        public bool CanViewKnowledgeBase =>
+    _session.HasPermission(Permission.VIEW_KNOWLEDGE_BASE);
+
+        public ICommand GoToKnowledgeBaseCommand { get; }
         public bool CanManageTicketUrgencies =>
             _session.HasPermission(Permission.MANAGE_TICKET_URGENCIES);
         #region Reset password dialog
@@ -109,6 +113,9 @@ namespace MainApp.ViewModels
                 _session.Logout();
                 _navigation.NavigateTo(Pages.Login);
             });
+            GoToKnowledgeBaseCommand = new RelaisCommande(
+            () => _navigation.NavigateTo(Pages.KnowledgeBase),
+            () => CanViewKnowledgeBase);
 
             // était dans le DashboardVM (team lead) avant, c'est une affaire d'admin
             NewUserCommand = new RelaisCommande(() =>

@@ -45,7 +45,26 @@
                 </StackPanel>
 
                 <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button
+    Margin="0,0,8,0"
+    Command="{Binding GoToKnowledgeBaseCommand}"
+    Style="{StaticResource Btn.Secondary}"
+    Visibility="{Binding CanViewKnowledgeBase, Converter={StaticResource BoolToVis}}">
 
+                        <StackPanel Orientation="Horizontal">
+
+                            <materialDesign:PackIcon
+            Width="18"
+            Height="18"
+            Margin="0,0,8,0"
+            VerticalAlignment="Center"
+            Kind="BookOpenVariant"/>
+
+                            <TextBlock Text="{DynamicResource Str.KB.Title}"/>
+
+                        </StackPanel>
+
+                    </Button>
                     <Button
                         Margin="0,0,8,0"
                         Command="{Binding CreateTicketCommand}"

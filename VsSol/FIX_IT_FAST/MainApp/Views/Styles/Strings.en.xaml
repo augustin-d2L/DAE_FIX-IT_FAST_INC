@@ -321,4 +321,38 @@
     <sys:String x:Key="Str.Permission.MANAGE_TICKET_URGENCIES">Manage urgencies</sys:String>
     <sys:String x:Key="Str.Permission.VIEW_STATS">View statistics</sys:String>
     <sys:String x:Key="Str.Permission.VIEW_WALLBOARD">View wallboard</sys:String>
+    <!-- Knowledge Base -->
+    <sys:String x:Key="Str.KB.Title">Knowledge Base</sys:String>
+    <sys:String x:Key="Str.KB.Subtitle">Find and share technical solutions</sys:String>
+    <sys:String x:Key="Str.KB.Articles">Articles</sys:String>
+    <sys:String x:Key="Str.KB.NewArticle">New article</sys:String>
+    <sys:String x:Key="Str.KB.EditArticle">Edit article</sys:String>
+    <sys:String x:Key="Str.KB.Search">Search</sys:String>
+    <sys:String x:Key="Str.KB.SearchHint">Search articles...</sys:String>
+    <sys:String x:Key="Str.KB.AllCategories">All categories</sys:String>
+    <sys:String x:Key="Str.KB.ArticleTitle">Title</sys:String>
+    <sys:String x:Key="Str.KB.Category">Category</sys:String>
+    <sys:String x:Key="Str.KB.Problem">Problem</sys:String>
+    <sys:String x:Key="Str.KB.Solution">Solution</sys:String>
+    <sys:String x:Key="Str.KB.Keywords">Keywords</sys:String>
+    <sys:String x:Key="Str.KB.SourceTicket">Source ticket</sys:String>
+    <sys:String x:Key="Str.KB.TicketId">Ticket ID</sys:String>
+    <sys:String x:Key="Str.KB.Import">Import a resolved ticket</sys:String>
+    <sys:String x:Key="Str.KB.ImportButton">Import</sys:String>
+    <sys:String x:Key="Str.KB.Created">Article created successfully.</sys:String>
+    <sys:String x:Key="Str.KB.Updated">Article updated successfully.</sys:String>
+    <sys:String x:Key="Str.KB.Deleted">Article deleted successfully.</sys:String>
+    <sys:String x:Key="Str.KB.Imported">Ticket imported. Review and complete the article before saving.</sys:String>
+    <sys:String x:Key="Str.KB.AccessDenied">Access denied.</sys:String>
+    <sys:String x:Key="Str.KB.Error">An error occurred while processing your request.</sys:String>
+    <sys:String x:Key="Str.KB.DeleteTitle">Delete article</sys:String>
+    <sys:String x:Key="Str.KB.DeleteConfirmation">Are you sure you want to delete "{0}"?</sys:String>
+    <sys:String x:Key="Str.KB.ImportConfirmation">Importing this ticket will replace the current title, problem and solution. Continue?</sys:String>
+    <sys:String x:Key="Str.KB.PrivacyNotice">Remove confidential and personal information before saving the article.</sys:String>
+
+    <!-- Knowledge Base permissions -->
+    <sys:String x:Key="Str.Permission.VIEW_KNOWLEDGE_BASE">View knowledge base</sys:String>
+    <sys:String x:Key="Str.Permission.CREATE_KNOWLEDGE_ARTICLE">Create knowledge articles</sys:String>
+    <sys:String x:Key="Str.Permission.MANAGE_KNOWLEDGE_BASE">Manage knowledge base</sys:String>
+    <sys:String x:Key="Str.KB.CreateFromTicket">Create knowledge article</sys:String>
 </ResourceDictionary>

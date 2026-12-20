@@ -263,6 +263,121 @@ namespace MainApp.Migrations
                         });
                 });
 
+            modelBuilder.Entity("MainApp.Models.KnowledgeArticle", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CategoryId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("CreatedById")
+                        .IsRequired()
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("Keywords")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<string>("Problem")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("varchar(2000)");
+
+                    b.Property<string>("Solution")
+                        .IsRequired()
+                        .HasMaxLength(5000)
+                        .HasColumnType("varchar(5000)");
+
+                    b.Property<int?>("SourceTicketId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CategoryId");
+
+                    b.HasIndex("CreatedById");
+
+                    b.HasIndex("SourceTicketId");
+
+                    b.HasIndex("Title");
+
+                    b.ToTable("KnowledgeArticles");
+                });
+
+            modelBuilder.Entity("MainApp.Models.KnowledgeCategory", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("KnowledgeCategories");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Description = "Network and connectivity issues",
+                            Name = "Network"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Description = "Software and application issues",
+                            Name = "Software"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Description = "Computer and equipment issues",
+                            Name = "Hardware"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Description = "Security and access issues",
+                            Name = "Security"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Description = "Other technical issues",
+                            Name = "Other"
+                        });
+                });
+
             modelBuilder.Entity("MainApp.Models.Role", b =>
                 {
                     b.Property<string>("Id")
@@ -895,6 +1010,32 @@ namespace MainApp.Migrations
                     b.Navigation("Company");
                 });
 
+            modelBuilder.Entity("MainApp.Models.KnowledgeArticle", b =>
+                {
+                    b.HasOne("MainApp.Models.KnowledgeCategory", "Category")
+                        .WithMany("Articles")
+                        .HasForeignKey("CategoryId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("MainApp.Models.User", "CreatedBy")
+                        .WithMany()
+                        .HasForeignKey("CreatedById")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("MainApp.Models.Ticket", "SourceTicket")
+                        .WithMany()
+                        .HasForeignKey("SourceTicketId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("Category");
+
+                    b.Navigation("CreatedBy");
+
+                    b.Navigation("SourceTicket");
+                });
+
             modelBuilder.Entity("MainApp.Models.Ticket", b =>
                 {
                     b.HasOne("MainApp.Models.User", "AssignedTo")
@@ -1106,6 +1247,11 @@ namespace MainApp.Migrations
             modelBuilder.Entity("MainApp.Models.District", b =>
                 {
                     b.Navigation("Tickets");
+                });
+
+            modelBuilder.Entity("MainApp.Models.KnowledgeCategory", b =>
+                {
+                    b.Navigation("Articles");
                 });
 
             modelBuilder.Entity("MainApp.Models.Role", b =>

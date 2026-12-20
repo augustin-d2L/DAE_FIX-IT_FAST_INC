@@ -83,6 +83,12 @@
                     </materialDesign:PopupBox.ToggleContent>
                     <StackPanel MinWidth="200">
                         <Button
+    HorizontalContentAlignment="Left"
+    Command="{Binding GoToKnowledgeBaseCommand}"
+    Content="{DynamicResource Str.KB.Title}"
+    Style="{StaticResource Btn.Text}"
+    Visibility="{Binding CanViewKnowledgeBase, Converter={StaticResource BoolToVis}}"/>
+                        <Button
                             HorizontalContentAlignment="Left"
                             Command="{Binding LogoutCommand}"
                             Content="{DynamicResource Str.Common.Logout}"

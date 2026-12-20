@@ -93,6 +93,9 @@
             <DataTemplate DataType="{x:Type viewModels:EmployeeStatsVM}">
                 <views:EmployeeStatsUC />
             </DataTemplate>
+            <DataTemplate DataType="{x:Type viewModels:KnowledgeBaseVM}">
+                <views:KnowledgeBaseUC />
+            </DataTemplate>
 
             <!--  écran d'affichage call center  -->
             <DataTemplate DataType="{x:Type viewModels:WallboardVM}">

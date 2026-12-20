@@ -31,7 +31,9 @@ namespace MainApp.Models
 
         VIEW_STATS = 1L << 14,
         VIEW_WALLBOARD = 1L << 15,
-
+        VIEW_KNOWLEDGE_BASE = 1L << 17,
+        CREATE_KNOWLEDGE_ARTICLE = 1L << 18,
+        MANAGE_KNOWLEDGE_BASE = 1L << 19,
         ALL = long.MaxValue
     }
     public static class PermissionExtensions

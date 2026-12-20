@@ -21,7 +21,8 @@ namespace MainApp.Services.navigation
         {
             [Pages.Stats] = Permission.VIEW_STATS,
             [Pages.EmployeeStats] = Permission.VIEW_STATS,
-            [Pages.Wallboard] = Permission.VIEW_WALLBOARD
+            [Pages.Wallboard] = Permission.VIEW_WALLBOARD,
+            [Pages.KnowledgeBase] = Permission.VIEW_KNOWLEDGE_BASE
         };
 
         public NavigationService(IServiceProvider provider)

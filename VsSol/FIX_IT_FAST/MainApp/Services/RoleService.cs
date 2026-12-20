@@ -81,7 +81,12 @@ namespace MainApp.Services
                 Permission.MANAGE_ROLES |
                 Permission.MANAGE_DISTRICTS |
                 Permission.MANAGE_TICKETS |
-                Permission.MANAGE_TICKET_URGENCIES;
+                Permission.MANAGE_TICKET_URGENCIES |
+                Permission.VIEW_STATS |
+                Permission.VIEW_WALLBOARD |
+                Permission.VIEW_KNOWLEDGE_BASE |
+                Permission.CREATE_KNOWLEDGE_ARTICLE |
+                Permission.MANAGE_KNOWLEDGE_BASE;
 
             if ((permissions & ~allowedPermissions) != Permission.NONE)
             {

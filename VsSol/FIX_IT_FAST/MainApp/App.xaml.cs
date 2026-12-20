@@ -93,7 +93,8 @@ namespace MainApp
                     services.AddTransient<IDisctrictService, DisctrictService>();
                     services.AddTransient<ITicketUrgencyService, TicketUrgencyService>();
                     services.AddTransient<ITicketService, TicketService>();
-                    services.AddTransient<ITicketImageService, TicketImageService>();       
+                    services.AddTransient<ITicketImageService, TicketImageService>();
+                    services.AddTransient<IKnowledgeBaseService, KnowledgeBaseService>();
                     services.AddScoped<EmployeeService>(); // todo supprimer
                     services.AddTransient<IClientService, ClientService>();
                     services.AddTransient<ICompanyService, CompanyService>();
@@ -127,8 +128,10 @@ namespace MainApp
                     services.AddTransient<WallboardVM>();
                     services.AddTransient<ClientsAndCompaniesVM>();
                     services.AddTransient<ClientFormVM>();
+                    services.AddTransient<KnowledgeBaseVM>();
                     services.AddTransient<TicketUrgencyVM>();
                     services.AddTransient<CompanyFormVM>();
+
                 })
                 .Build();
         }
@@ -159,6 +162,7 @@ namespace MainApp
                 navigation.AddPage<ClientFormVM>(Pages.ClientForm);
                 navigation.AddPage<CompanyFormVM>(Pages.CompanyForm);
                 navigation.AddPage<TicketUrgencyVM>(Pages.TicketUrgencies);
+                navigation.AddPage<KnowledgeBaseVM>(Pages.KnowledgeBase);
 
                 // Une portée gardée pour toute la vie de l'application (services Scoped)
                 var scope = AppHost.Services.CreateScope();

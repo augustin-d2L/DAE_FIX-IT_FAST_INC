@@ -49,6 +49,10 @@ namespace MainApp.ViewModels
             }
         }
 
+        public bool CanViewKnowledgeBase =>
+    _session.HasPermission(Permission.VIEW_KNOWLEDGE_BASE);
+
+        public ICommand GoToKnowledgeBaseCommand { get; }
         public string CurrentUserName => _session.CurrentUser?.UserName ?? string.Empty;
 
         public ObservableCollection<string> UserName;
@@ -107,6 +111,9 @@ namespace MainApp.ViewModels
         {
             _scopeFactory = scopeFactory;
             _session = session;
+            GoToKnowledgeBaseCommand = new RelaisCommande(
+    () => _navigation.NavigateTo(Pages.KnowledgeBase),
+    () => CanViewKnowledgeBase);
 
             GoToBackCommand = new RelaisCommande(() => _navigation.NavigateTo(_session.HomePage));
             LogoutCommand = new RelaisCommande(Logout);

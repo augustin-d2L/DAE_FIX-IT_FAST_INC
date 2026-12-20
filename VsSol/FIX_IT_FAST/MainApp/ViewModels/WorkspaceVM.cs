@@ -29,7 +29,10 @@ namespace MainApp.ViewModels
         public bool CanTakeTicket => _session.HasPermission(Permission.TAKE_TICKET);
 
         public bool CanAssignTicket => _session.HasPermission(Permission.ASSIGN_TICKET);
+        public bool CanViewKnowledgeBase =>
+    _session.HasPermission(Permission.VIEW_KNOWLEDGE_BASE);
 
+        public ICommand GoToKnowledgeBaseCommand { get; }
         public ObservableCollection<Ticket> MyTickets { get; } = new();
         public ObservableCollection<Ticket> PoolTickets { get; } = new();
 
@@ -63,7 +66,9 @@ namespace MainApp.ViewModels
             _session = session;
             _ticketService = ticketService;
             _scopeFactory = scopeFactory;
-
+            GoToKnowledgeBaseCommand = new RelaisCommande(
+                () => _navigation.NavigateTo(Pages.KnowledgeBase),
+                () => CanViewKnowledgeBase);
             CreateTicketCommand = new RelaisCommande(GoToCreateTicket, () => CanCreateTicket);
             LogoutCommand = new RelaisCommande(Logout);
             TakeTicketCommand = new RelaisCommande(t => TakeTicket(t as Ticket), t => t is Ticket && CanTakeTicket);

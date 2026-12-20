@@ -11,7 +11,7 @@ namespace MainApp.Services.navigation
         public const string TicketDetail = "ticket-detail";
         public const string TicketOnlyViewDetail = "ticket-view-detail";
         public const string CreateOrEditAccount = "create-edit-account";
-
+        public const string KnowledgeBase = "knowledge-base";
         public const string Workspace = "workspace";
         public const string Employees = "employees";
         public const string RolePermissions = "role-permissions";

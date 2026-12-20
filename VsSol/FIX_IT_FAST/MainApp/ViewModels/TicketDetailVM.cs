@@ -39,6 +39,19 @@ namespace MainApp.ViewModels
         #endregion
 
         #region Properties
+        public ICommand CreateKnowledgeArticleCommand { get; }
+
+        public bool CanCreateKnowledgeArticle =>
+            Ticket != null &&
+            (Ticket.TicketStatus == TicketStatus.RESOLVED ||
+             Ticket.TicketStatus == TicketStatus.CLOSED) &&
+            _session.HasPermission(Permission.VIEW_KNOWLEDGE_BASE) &&
+            (_session.HasPermission(Permission.CREATE_KNOWLEDGE_ARTICLE) ||
+             _session.HasPermission(Permission.MANAGE_KNOWLEDGE_BASE)) &&
+            (_session.IsAdmin ||
+             _session.HasPermission(Permission.MANAGE_TICKETS) ||
+             Ticket.AssignedToId == _session.UserId ||
+             Ticket.CreatedById == _session.UserId);
 
         private Ticket? _ticket;
         public Ticket? Ticket
@@ -80,7 +93,11 @@ namespace MainApp.ViewModels
             {
                 (cmd as AsyncRelayCommand)?.RaiseCanExecuteChanged();
             }
-               
+            OnPropertyChanged(nameof(CanCreateKnowledgeArticle));
+
+            (CreateKnowledgeArticleCommand as RelaisCommande)?
+                .RaiseCanExecuteChanged();
+
         }
         private EmployeeListItem? _selectedTeamMember;
 
@@ -323,7 +340,17 @@ namespace MainApp.ViewModels
             _employeeService = employeeService;
             _linkedTicketService = linkedTicketService;
             _ticketImageService = ticketImageService;
-
+            CreateKnowledgeArticleCommand = new RelaisCommande(
+                    () =>
+                    {
+                        if (CanCreateKnowledgeArticle && Ticket != null)
+                        {
+                            _navigation.NavigateTo(
+                                Pages.KnowledgeBase,
+                                Ticket.Id);
+                        }
+                    },
+                    () => CanCreateKnowledgeArticle);
             GoToBackCommand = new AsyncRelayCommand(GoToBack);
             ResolveTicketCommand = new RelaisCommande(ResolveTicket);
             AddCommentCommand = new RelaisCommande(AddComment, CanAddComment);
