@@ -1,0 +1,124 @@
+﻿<UserControl
+    x:Class="MainApp.Views.Controls.NotificationBell"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes">
+
+    <UserControl.Resources>
+        <!--  icone selon le type  -->
+        <Style x:Key="NotifIcon" TargetType="materialDesign:PackIcon">
+            <Setter Property="Width" Value="20" />
+            <Setter Property="Height" Value="20" />
+            <Setter Property="Margin" Value="0,2,12,0" />
+            <Setter Property="Kind" Value="BellOutline" />
+            <Setter Property="Foreground" Value="{StaticResource App.Brush.Primary}" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Type}" Value="TICKET_SENT_BACK">
+                    <Setter Property="Kind" Value="ArrowDownBold" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Type}" Value="NEW_IN_POOL">
+                    <Setter Property="Kind" Value="InboxArrowDownOutline" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Type}" Value="DELAY_BREACHED">
+                    <Setter Property="Kind" Value="TimerAlertOutline" />
+                    <Setter Property="Foreground" Value="{StaticResource App.Brush.Danger}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Type}" Value="PING_PONG">
+                    <Setter Property="Kind" Value="SwapVertical" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Type}" Value="STUCK">
+                    <Setter Property="Kind" Value="PauseCircleOutline" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Type}" Value="STAT_ANOMALY">
+                    <Setter Property="Kind" Value="ChartBellCurve" />
+                    <Setter Property="Foreground" Value="{StaticResource App.Brush.Danger}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Type}" Value="INACTIVE_ACCOUNT">
+                    <Setter Property="Kind" Value="AccountClockOutline" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+
+    <!--  pastille a part du PopupBox, sinon elle se fait couper  -->
+    <Grid>
+        <materialDesign:PopupBox
+            Margin="0,6,8,6"
+            PlacementMode="BottomAndAlignRightEdges"
+            StaysOpen="False"
+            ToolTip="Notifications">
+            <materialDesign:PopupBox.ToggleContent>
+                <materialDesign:PackIcon
+                    Width="24"
+                    Height="24"
+                    Kind="BellOutline" />
+            </materialDesign:PopupBox.ToggleContent>
+
+            <StackPanel Width="400">
+                <Grid Margin="16,8,8,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock
+                        VerticalAlignment="Center"
+                        Style="{StaticResource Text.SectionTitle}"
+                        Text="Notifications" />
+                    <Button
+                        Grid.Column="1"
+                        Command="{Binding MarkAllReadCommand}"
+                        Content="Tout marquer comme lu"
+                        Style="{StaticResource Btn.Text}" />
+                </Grid>
+
+                <Separator Margin="0" Style="{StaticResource Divider}" />
+
+                <TextBlock
+                    Margin="16"
+                    Style="{StaticResource Text.Muted}"
+                    Text="Aucune notification."
+                    Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVis}}" />
+
+                <ScrollViewer MaxHeight="420" VerticalScrollBarVisibility="Auto">
+                    <ItemsControl ItemsSource="{Binding Notifications}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="16,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <materialDesign:PackIcon Style="{StaticResource NotifIcon}" />
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock Text="{Binding Message}" TextWrapping="Wrap" />
+                                        <TextBlock Style="{StaticResource Text.Caption}" Text="{Binding CreatedAt, StringFormat='{}{0:yyyy-MM-dd HH:mm}'}" />
+                                    </StackPanel>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </StackPanel>
+        </materialDesign:PopupBox>
+
+        <!--  nb de notifs  -->
+        <Border
+            Height="16"
+            MinWidth="16"
+            Padding="4,0"
+            HorizontalAlignment="Right"
+            VerticalAlignment="Top"
+            Background="{StaticResource App.Brush.Danger}"
+            CornerRadius="8"
+            IsHitTestVisible="False"
+            Visibility="{Binding HasNotifications, Converter={StaticResource BoolToVis}}">
+            <TextBlock
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                FontSize="10"
+                FontWeight="SemiBold"
+                Foreground="White"
+                Text="{Binding BadgeText}" />
+        </Border>
+    </Grid>
+</UserControl>

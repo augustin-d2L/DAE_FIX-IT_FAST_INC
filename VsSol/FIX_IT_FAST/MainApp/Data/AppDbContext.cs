@@ -25,6 +25,8 @@ namespace MainApp.Data.Context
 
         public DbSet<CompanyDomain> CompanyDomains { get; set; }
         public DbSet<Comment> Comments { get; set; }
+        public DbSet<Notification> Notifications { get; set; }
+        public DbSet<DismissedNotification> DismissedNotifications { get; set; }
         public DbSet<Role> Roles { get; set; }
         public DbSet<User> Users { get; set; }
 
@@ -223,6 +225,28 @@ namespace MainApp.Data.Context
             {
                 e.Property(ct => ct.Name).IsRequired().HasMaxLength(100);
                 e.Property(ct => ct.Color).IsRequired().HasMaxLength(7);
+            });
+
+            modelBuilder.Entity<Notification>(e =>
+            {
+                e.Property(n => n.Message).IsRequired().HasMaxLength(250);
+                e.Property(n => n.DedupKey).HasMaxLength(100);
+
+                e.HasOne(n => n.User).WithMany()
+                 .HasForeignKey(n => n.UserId).OnDelete(DeleteBehavior.Cascade);
+
+                // si 2 postes du meme user scannent en meme temps
+                e.HasIndex(n => new { n.UserId, n.DedupKey }).IsUnique();
+            });
+
+            modelBuilder.Entity<DismissedNotification>(e =>
+            {
+                e.Property(d => d.DedupKey).IsRequired().HasMaxLength(100);
+
+                e.HasOne(d => d.User).WithMany()
+                 .HasForeignKey(d => d.UserId).OnDelete(DeleteBehavior.Cascade);
+
+                e.HasIndex(d => new { d.UserId, d.DedupKey }).IsUnique();
             });
 
             // seulement les données de référence ici (les ids sont utilisés dans le XAML et le code)

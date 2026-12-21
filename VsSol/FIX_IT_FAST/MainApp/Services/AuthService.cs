@@ -82,6 +82,10 @@ namespace MainApp.Services
                     .ResetAccessFailedCountAsync(user);
             }
 
+            // pour ping admin compte inactif notification
+            user.LastLoginAt = DateTime.Now;
+            await _userManager.UpdateAsync(user);
+
             return user;
         }
     }

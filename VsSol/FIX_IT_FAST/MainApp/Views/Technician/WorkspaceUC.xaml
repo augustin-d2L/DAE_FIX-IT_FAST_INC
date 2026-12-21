@@ -61,6 +61,7 @@
                             <TextBlock Text="{DynamicResource Str.Workspace.NewTicket}" />
                         </StackPanel>
                     </Button>
+                    <ctrl:NotificationBell Margin="0,0,8,0" VerticalAlignment="Center" />
                     <ctrl:LanguageToggle />
                     <materialDesign:PopupBox
                         PlacementMode="BottomAndAlignRightEdges"

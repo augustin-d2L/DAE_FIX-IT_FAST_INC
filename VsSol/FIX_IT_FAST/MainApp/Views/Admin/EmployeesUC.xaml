@@ -172,6 +172,9 @@
                             </StackPanel>
                         </Button>
 
+                        <!--  notifications  -->
+                        <ctrl:NotificationBell Margin="0,0,8,0" VerticalAlignment="Center" />
+
                         <!--  language  -->
                         <ctrl:LanguageToggle Margin="0,0,8,0" VerticalAlignment="Center" />
 

@@ -101,6 +101,8 @@ namespace MainApp
                     services.AddTransient<ICommentTypeService, CommentTypeService>();
                     services.AddTransient<ILinkedTicketService, LinkedTicketService>();
                     services.AddTransient<IStatsService, StatsService>();
+                    services.AddTransient<INotificationService, NotificationService>();
+                    services.AddTransient<NotificationScanner>();
 
                     services.AddScoped<RoleService>();
                     services.AddTransient<IEmployeeService, EmployeeService>();
@@ -129,6 +131,7 @@ namespace MainApp
                     services.AddTransient<ClientFormVM>();
                     services.AddTransient<TicketUrgencyVM>();
                     services.AddTransient<CompanyFormVM>();
+                    services.AddTransient<NotificationBellVM>();
                 })
                 .Build();
         }
@@ -168,7 +171,9 @@ namespace MainApp
 
                 using (var seedScope = AppHost.Services.CreateScope())
                 {
-                    DemoSeeder.SeedIfEmpty(seedScope.ServiceProvider.GetRequiredService<AppDbContext>());
+                    var seedDb = seedScope.ServiceProvider.GetRequiredService<AppDbContext>();
+                    DemoSeeder.SeedIfEmpty(seedDb);
+                    DemoSeeder.SeedDemoNotifications(seedDb);
                 }
 
                 PreloadDatabase(sp);

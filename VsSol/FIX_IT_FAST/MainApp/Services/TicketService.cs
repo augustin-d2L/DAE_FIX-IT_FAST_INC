@@ -1,6 +1,7 @@
 ﻿using MainApp.Data.Context;
 using MainApp.Models;
 using MainApp.Models.Enums;
+using MainApp.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using System.IO;
 
@@ -8,7 +9,8 @@ namespace MainApp.Services
 {
     public class TicketService(
     AppDbContext context,
-    UserSession session) : ITicketService
+    UserSession session,
+    INotificationService notificationService) : ITicketService
     {
         // lu direct dans la db, sinon le context (vit toute l'app) redonne les vieilles valeurs
         private IQueryable<Ticket> FreshTickets => context.Tickets.AsNoTracking();
@@ -475,6 +477,9 @@ namespace MainApp.Services
                 ticket.UpdatedAt = DateTime.UtcNow;
 
                 TrackTicketChanges(ticket.Id);
+
+                // up = notiff new in pool, down = sent notif back to last user
+                context.Notifications.AddRange(isUpper ? notificationService.NewInPool(ticket) : notificationService.SentBack(ticket));
 
                 await context.SaveChangesAsync();
                 await transaction.CommitAsync();

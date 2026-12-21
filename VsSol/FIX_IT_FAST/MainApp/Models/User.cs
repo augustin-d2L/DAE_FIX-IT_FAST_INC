@@ -12,6 +12,7 @@ namespace MainApp.Models
 
         public Role? Role { get; set; }
         public string? RoleId { get; set; }
+        public DateTime? LastLoginAt { get; set; }
 
         public bool HasPermission(Permission permission)
         {
